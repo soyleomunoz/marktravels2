@@ -1,0 +1,80 @@
+# Mark Travels · landing
+
+Sitio estático (HTML, CSS y JS puros, sin frameworks) para GitHub Pages: https://soyleomunoz.github.io/marktravels2/
+(aún sin dominio propio). Desarrollado por GestixPro (Leonardo Muñoz). Responder y comentar en español de Chile.
+Cambios puntuales, con la ubicación exacta, sin reescribir archivos completos.
+
+## Empresa (datos reales, no inventar otros)
+
+- Servicios: transporte de pasajeros, de personal, encomiendas y traspasos, turismo (hoy viajes a Mendoza) y viajes
+  especiales o particulares dentro y fuera de Chile. Santiago, Chile.
+- Registro Sernatur N° 110049. Flota propia: bus y vans (la foto de `#flota` es la real de la empresa).
+- Uno de sus principales clientes: supermercados Líder (traslado de personal, encomiendas y traspasos). Solo el nombre, sin su logo.
+- Software propio de gestión de transporte: versión web y app móvil para Android y iPhone.
+- Recibe conductores con vehículo propio o para vehículos de la empresa.
+- WhatsApp +56 9 8669 5299 (`WHATSAPP` al inicio del script de index.html). Instagram https://www.instagram.com/marktravels.cl/
+- Faltan para la política de privacidad: razón social, RUT, domicilio y correo. No inventarlos.
+- Las imágenes de servicios, empresas, software, conductores, van, bus y portadas del blog son ilustrativas (hechas en Canva).
+  Si llegan fotos o capturas reales, reemplazarlas con el mismo nombre de archivo y proporción.
+
+## Qué se edita y qué se genera
+
+index.html es la única fuente. Después de cualquier cambio, un solo comando:
+
+    python3 tools/blog_estatico.py              # agrega --og-home si cambió la escena del inicio
+
+Genera `en/`, `pt/`, `blog/`, `en/blog/`, `pt/blog/`, `og/blog/`, `404.html`, `sitemap.xml`, `robots.txt` y `llms.txt`:
+**nunca editarlos a mano**. La acción "Generar idiomas y blog" hace lo mismo en cada push, por si alguien lo olvida.
+Necesita Node.js (y Pillow para portadas nuevas; Playwright solo para `--og-home`).
+
+- `tools/generar_idiomas.py`: arma /en/ y /pt/. `tools/idiomas/en.json` y `pt.json` tienen los textos (`textos`), los del
+  JavaScript (`js`, igual a `var T`), las fichas de los artículos, el menú Compartir y las páginas de artículo (`blog`).
+  Los cuerpos de los artículos y la política están en `tools/idiomas/en/` y `pt/`. `es.json` solo tiene lo de las páginas de artículo.
+- Texto nuevo en index.html: ponerle `data-i="clave"` (o `data-ia="atributo:clave"`) y agregar la clave en en.json y pt.json.
+  Si falta alguna, el comando se detiene y dice cuál.
+- Las páginas de artículo y el 404 toman de index.html el menú, el pie, los íconos, los colores y los bloques de CSS por el
+  nombre de su comentario (`/* ==== Menú superior ==== */`, Artículos, Blog, Pie de página, Botones flotantes): no renombrarlos.
+
+## Artículo nuevo del blog
+
+1. En `const ARTICLES` de index.html, agregarlo AL INICIO (slug, fecha, lectura, cat, cta, cover, alt, title, resumen, html con
+   subtítulos `<h3>` y las fuentes al final). `cta`: `viaje`, `personal`, `conductor` o nada (WhatsApp).
+2. Su tarjeta en `#blog-grid`: la más reciente va como `nota nota--g` (la grande) y la anterior pasa a tarjeta normal.
+3. Portada propia de 1400x735 en `img/blog/<slug>.jpg` y otra de 700 px en `img/blog/<slug>-700.webp`. Nada genérico: las
+   actuales usan la estela roja, blanca y verde de la marca. Diseño editable en Canva: "Portadas del blog – Mark Travels".
+4. Traducción: ficha en `articulos` de en.json y pt.json, y cuerpo en `tools/idiomas/en/<clave>.html` y `pt/<clave>.html`.
+5. Correr el comando y subir todo.
+
+## Diseño
+
+- Referencia: el banner de la marca (emblema MARK, montañas, cintas roja, blanca y verde sobre negro azulado). El logo, las
+  montañas y las cintas están trazados como SVG al inicio del body; no editar sus puntos a mano.
+- Tipografía Overpass (basada en la letra de las señales de carretera), alojada en assets/fonts. Íconos: Phosphor (MIT).
+- Colores por modo en `[data-theme="dark"]` (por defecto) y `[data-theme="light"]`. Rojo solo para acciones; verde de señal
+  (`--senal`) para la "señal de ruta", que se repite en el sitio. Contraste AA en los dos modos.
+- Formas: botones redondeados completos, tarjetas 22px, campos 12px, señales 10px.
+- Inicio: van en marcha con ruedas, luces y estela; montañas y barandas a distintas velocidades; bus que cruza y letrero.
+  Se detiene fuera de pantalla y queda quieto con `prefers-reduced-motion`.
+- `#mendoza`: la van recorre el perfil de altura según el scroll (`P` = kilómetro y altitud aproximada).
+- Sin listeners de scroll: todo con IntersectionObserver. Los hover solo con mouse. Sin guiones largos en los textos.
+- El punto medio va como `<span class="pto">·</span>`: en Overpass ese signo no tiene ancho propio.
+
+## Reglas fijas de GestixPro
+
+- Cada artículo termina con la publicidad de GestixPro, con su propio WhatsApp (`GX_WHATSAPP` = 56975233425), nunca el del
+  cliente. Sus clics no cuentan como eventos de medición.
+- Botón Compartir solo dentro del artículo, nunca en las tarjetas. El bloque "GestixPro · Compartir" es estándar: no modificarlo.
+- Clic derecho bloqueado y sin desplazamiento horizontal en todas las páginas. Crédito de GestixPro en la última fila del pie.
+
+## Publicidad y medición
+
+`TRACKING` al inicio del script: vacío (no se carga nada ni aparece el aviso de cookies). Con IDs, aparece el aviso, nada se
+carga antes de "Aceptar" y la política muestra la versión que corresponde.
+
+## Al conectar un dominio
+
+1. Crear `CNAME` y reemplazar `https://soyleomunoz.github.io/marktravels2` por el dominio en index.html (head) y en
+   `site` de tools/blog.config.json.
+2. Correr `python3 tools/blog_estatico.py` y subir.
+3. IndexNow (`tools/indexnow.py`, su acción y la clave `<32 hex>.txt` de la raíz) queda en pausa hasta que exista el CNAME.
+   No borrar la clave. Dar de alta el sitio en Google Search Console y Bing con el `sitemap.xml`.

@@ -1,0 +1,4 @@
+# GitHub Pages: no publicar las herramientas ni las notas internas del repositorio.
+exclude:
+  - tools
+  - CLAUDE.md

@@ -1,0 +1,522 @@
+#!/usr/bin/env python3
+"""Publica todo lo que se genera a partir de index.html. Es el único comando que hay que correr:
+
+    python3 tools/blog_estatico.py              después de cambiar index.html o tools/idiomas/
+    python3 tools/blog_estatico.py --og-home    además rehace og-image.jpg (uno por idioma) con la escena del inicio
+
+Versión para Mark Travels del generador estándar de GestixPro: tres idiomas y el diseño del sitio.
+El blog de la landing se lee en un modal, pero Google y los buscadores de IA no indexan bien lo que
+solo vive dentro de un modal, y WhatsApp o Facebook no leen lo que va después del "#". Por eso cada
+artículo tiene además su página completa. Genera:
+
+  en/index.html, pt/index.html          (con tools/generar_idiomas.py)
+  blog/<slug>.html                      artículos en español
+  en/blog/<slug>.html, pt/blog/...      artículos en inglés y portugués
+  og/blog/<slug>.jpg                    imagen para compartir de cada artículo (1200x630)
+  404.html, sitemap.xml, robots.txt, llms.txt
+
+El menú, el pie, los colores, los íconos y los estilos salen de index.html: si cambian ahí, cambian aquí.
+Necesita Node.js; Pillow para las imágenes nuevas de artículos y Playwright solo para --og-home.
+"""
+import argparse
+import datetime as dt
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import unicodedata
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import quote, urlparse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import generar_idiomas as gi  # noqa: E402
+
+RAIZ = gi.RAIZ
+CFG = json.loads((RAIZ / "tools/blog.config.json").read_text(encoding="utf-8"))
+SITIO = CFG["site"].rstrip("/")
+E = html.escape
+MESES = ("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre").split()
+CODIGOS = ("es",) + gi.IDIOMAS
+
+
+def dic(codigo):
+    return json.loads((RAIZ / ("tools/idiomas/%s.json" % codigo)).read_text(encoding="utf-8"))
+
+
+def carpeta(codigo):
+    return "" if codigo == "es" else codigo + "/"
+
+
+def fecha_larga(iso):
+    d = dt.date.fromisoformat(iso)
+    return "%d de %s de %d" % (d.day, MESES[d.month - 1], d.year)
+
+
+# ── Piezas que se toman de la landing ────────────────────────────────────────
+def pieza(texto, patron):
+    m = re.search(patron, texto, flags=re.S)
+    if not m:
+        raise SystemExit("No encontré en index.html: " + patron)
+    return m.group(0)
+
+
+def estilos(es):
+    """Solo los bloques de CSS que usan las páginas de artículo (cada bloque parte con /* ==== Nombre ==== */)."""
+    css = pieza(es, r"<style>.*?</style>")[7:-8]
+    trozos = re.split(r"(?=/\* =+ (?!Mark Travels)[^=]+ =+ \*/)", css)
+    usar = ("Menú superior", "Artículos", "Blog", "Pie de página", "Botones flotantes")
+    bloques = {re.match(r"/\* =+ (.+?) =+ \*/", t).group(1): t for t in trozos[1:]}
+    faltan = [u for u in usar if u not in bloques]
+    if faltan:
+        raise SystemExit("Faltan bloques de CSS en index.html: " + ", ".join(faltan))
+    return trozos[0] + "".join(bloques[u] for u in usar)
+
+
+def simbolos(es, cuerpo):
+    """Sprite SVG con solo los dibujos que se usan en la página (y los que esos usan a su vez)."""
+    raiz = ET.fromstring(pieza(es, r'<svg width="0" height="0".*?</defs></svg>'))
+    por_id = {e.get("id"): e for e in raiz[0]}
+    quedan, listos = set(re.findall(r'<use href="#([\w-]+)"', cuerpo)), set()
+    while quedan:
+        i = quedan.pop()
+        listos.add(i)
+        quedan |= set(re.findall(r'(?:href="|url\()#([\w-]+)', ET.tostring(por_id[i], encoding="unicode"))) - listos
+    dibujos = "\n".join(ET.tostring(e, encoding="unicode").strip() for e in raiz[0] if e.get("id") in listos)
+    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>\n%s\n</defs></svg>' % dibujos
+
+
+def wa(numero, texto):
+    return "https://wa.me/%s?text=%s" % (numero, quote(texto, safe=""))
+
+
+# ── Página de artículo ───────────────────────────────────────────────────────
+CSS_ARTICULO = """/* ============ Página de artículo ============ */
+.ficha{position:relative;overflow:clip;padding-top:calc(var(--nav) + clamp(34px,6vw,72px))}
+.ficha>.cinta{position:absolute;top:0;right:0;width:clamp(150px,31vw,470px);transform:scaleX(-1)}
+.ficha>.wrap{position:relative}
+.migas{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:.95rem;color:var(--mu);margin-bottom:clamp(16px,2vw,24px)}
+.migas a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--linea2)}
+.ficha h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.04;letter-spacing:-.032em;max-width:22ch}
+.ficha .sub{font-size:clamp(1.1rem,1.5vw,1.3rem);margin-top:20px}
+.ficha__meta{display:flex;align-items:center;gap:18px;margin-top:24px;color:var(--mu)}
+.ficha__portada{margin-top:clamp(26px,3.4vw,44px)}
+.ficha__portada img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:var(--r)}
+.ficha__in{display:grid;gap:clamp(30px,4vw,44px);padding-block:clamp(32px,5vw,72px) clamp(50px,7vw,96px)}
+.ruta strong{display:block;color:var(--hd);font-size:1.05rem}
+.ruta div{position:relative;margin-top:12px}
+.ruta ol{display:grid}
+.ruta div::before,.ruta i{content:"";position:absolute;left:8px;top:20px;bottom:20px;width:4px;border-radius:4px;background:var(--linea2)}
+.ruta i{background:linear-gradient(180deg,#dc1620 0 36%,var(--tinta) 36% 64%,#0b8f4a 64%);clip-path:inset(0 0 calc(100% - var(--p,0%)) 0 round 4px);transition:clip-path .5s var(--sale)}
+.ruta a{position:relative;display:flex;align-items:center;min-height:40px;padding:6px 0 3px 36px;line-height:1.25;font-weight:600;color:var(--mu);text-decoration:none;transition:color .2s ease}
+.ruta a::before{content:"";position:absolute;left:0;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--bg);border:4px solid var(--linea2);background-clip:padding-box;box-shadow:0 0 0 0 var(--bg);transition:border-color .3s ease}
+.ruta a::after{content:"";position:absolute;left:0;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--bg);z-index:0}
+.ruta a::before{z-index:1}
+.ruta a.pasa::before{border-color:var(--hd)}
+.ruta a[aria-current]{color:var(--hd)}.ruta a[aria-current]::before{border-color:var(--rojo)}
+.cuerpo>p:first-child{font-size:1.2rem;line-height:1.55;color:var(--hd)}
+.cuerpo h2{font-size:clamp(1.45rem,2.2vw,1.8rem);line-height:1.18;letter-spacing:-.018em;margin:44px 0 12px;scroll-margin-top:calc(var(--nav) + 28px)}
+.comparte{display:flex;align-items:center;gap:14px;margin-top:28px;font-weight:700;color:var(--hd)}
+.llama{margin-top:36px;padding:clamp(26px,3.4vw,40px);border-radius:var(--r);background:var(--senal);color:#e4f3ea;box-shadow:inset 0 0 0 8px var(--senal),inset 0 0 0 10px rgba(255,255,255,.9)}
+.llama h2{color:#fff;font-size:clamp(1.55rem,2.6vw,2.1rem);line-height:1.1;margin:0}
+.llama p{margin:10px 0 22px;max-width:46ch}
+.gx-ad{margin-top:22px}
+.mas-s{background:var(--bg2);padding-block:clamp(56px,7vw,100px)}
+.mas-s h2{font-size:clamp(1.7rem,3.2vw,2.6rem)}
+.mas{display:grid;gap:36px clamp(28px,4vw,56px);margin-top:clamp(24px,3vw,40px)}
+.vuelve{margin-top:clamp(36px,4vw,56px)}
+@media (hover:hover) and (pointer:fine){.migas a:hover,.ruta a:hover{color:var(--hd)}}
+@media (max-width:999px){.ruta{border-radius:var(--r);background:var(--bg2);padding:20px 22px 14px;--bg:var(--bg2)}.ruta a{min-height:36px}}
+@media (min-width:700px){.mas{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.mas .nota{max-width:640px}}
+@media (min-width:1000px){.ficha__in{grid-template-columns:minmax(0,300px) minmax(0,68ch);gap:clamp(56px,8vw,130px)}.ruta{position:sticky;top:calc(var(--nav) + 34px);align-self:start}}
+@media (prefers-reduced-motion:reduce){.ruta i{transition:none}}
+"""
+
+JS_ARTICULO = """(function(){
+  "use strict";
+  var doc = document.documentElement, quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var $ = function(s, c){ return (c || document).querySelector(s); }, $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  function guardar(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function alVer(el, fn, op){ var o = new IntersectionObserver(function(x){ x.forEach(function(e){ fn(e.isIntersecting, e); }); }, op || {}); [].concat(el).forEach(function(n){ o.observe(n); }); }
+  $("#anio").textContent = new Date().getFullYear();
+
+  // Idioma y modo de color (mismas preferencias que la landing)
+  $$("[data-lang]").forEach(function(a){ a.addEventListener("click", function(){ guardar("mark-idioma", a.getAttribute("data-lang")); }); });
+  function pintarBarra(){ $('meta[name="theme-color"]').content = doc.getAttribute("data-theme") === "light" ? "#e6eaed" : "#10161c"; }
+  pintarBarra();
+  $$("[data-tema]").forEach(function(b){ b.addEventListener("click", function(){
+    var claro = doc.getAttribute("data-theme") !== "light";
+    if(!quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
+    doc.setAttribute("data-theme", claro ? "light" : "dark"); guardar("mark-tema", claro ? "light" : "dark"); pintarBarra();
+  }); });
+
+  // Menú del celular
+  var menu = $("#menu");
+  $("#abre-menu").addEventListener("click", function(){ menu.showModal(); doc.style.overflow = "hidden"; });
+  menu.addEventListener("close", function(){ doc.style.overflow = ""; });
+  menu.addEventListener("click", function(e){ if(e.target.closest("[data-cerrar],a")) menu.close(); });
+
+  // Menú superior y botón para subir
+  function marca(alto, fn){ var i = document.createElement("i"); i.style.cssText = "position:absolute;top:0;width:1px;pointer-events:none;height:" + alto + "px"; document.body.appendChild(i); alVer(i, fn); }
+  marca(24, function(ve){ $("#nav").classList.toggle("fija", !ve); });
+  marca(700, function(ve){ $("#sube").classList.toggle("ve", !ve); });
+  $("#sube").addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: quieto.matches ? "auto" : "smooth" }); });
+
+  // Índice: la ruta se pinta hasta la parte del artículo que se está leyendo
+  var ruta = $(".ruta"), paradas = $$(".ruta a"), titulos = paradas.map(function(a){ return document.getElementById(a.hash.slice(1)); });
+  if(ruta) alVer(titulos, function(){
+    var n = -1; titulos.forEach(function(t, i){ if(t.getBoundingClientRect().top < window.innerHeight * .45) n = i; });
+    paradas.forEach(function(a, i){ a.classList.toggle("pasa", i < n); if(i === n) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    var linea = $("i", ruta), a = paradas[Math.max(0, n)], y = a.getBoundingClientRect();
+    linea.style.setProperty("--p", n < 0 ? "0%" : Math.max(0, Math.min(100, (y.top + y.height / 2 - linea.getBoundingClientRect().top) / linea.offsetHeight * 100)) + "%");
+  }, { rootMargin: "0px 0px -55% 0px", threshold: [0, 1] });
+})();"""
+
+
+def con_ids(cuerpo):
+    """Los subtítulos (h3 en el modal) pasan a h2 con id, y con ellos se arma el índice."""
+    indice = []
+
+    def titulo(m):
+        texto = gi.sin_etiquetas(m.group(1))
+        i = re.sub(r"[^a-z0-9]+", "-", sin_tildes(texto)).strip("-")[:48].strip("-")
+        indice.append((i, texto))
+        return '<h2 id="%s">%s</h2>' % (i, m.group(1))
+    return re.sub(r"<h3>(.*?)</h3>", titulo, cuerpo, flags=re.S), indice
+
+
+def sin_tildes(t):
+    return unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+
+
+def tarjeta(a, arriba):
+    webp = re.sub(r"\.jpg$", "-700.webp", a["cover"])
+    fuentes = '%s%s 700w, ' % (arriba, webp) if (RAIZ / webp).exists() else ""
+    return ('<article class="nota"><a href="{slug}.html"><img src="{r}{cover}" srcset="{f}{r}{cover} 1400w" sizes="(max-width:699px) 92vw, 600px" '
+            'width="1400" height="735" loading="lazy" decoding="async" alt="{alt}"><p class="nota__meta"><span>{cat}</span>'
+            '<time datetime="{fecha}">{txt}</time></p><h3>{t}</h3></a></article>').format(
+        slug=a["slug"], r=arriba, f=fuentes, cover=a["cover"], alt=E(a["alt"]), cat=E(a["cat"]), fecha=a["fecha"], txt=E(a["fecha_txt"]), t=E(a["title"]))
+
+
+def pagina(codigo, clave, todos, landing, es):
+    """Un artículo en un idioma. landing = index.html de ese idioma; es = index.html en español."""
+    d, a = dic(codigo), todos[codigo][clave]
+    b, js = d["blog"], todos["js"][codigo]
+    arriba = "../" if codigo == "es" else "../../"          # raíz del sitio; "../" es la portada del idioma
+    url = "%s/%sblog/%s.html" % (SITIO, carpeta(codigo), a["slug"])
+    og = "%s/og/blog/%s.jpg" % (SITIO, todos["es"][clave]["slug"])
+    numero = re.search(r'var WHATSAPP = "(\d+)"', es).group(1)
+    numero_gx = re.search(r'var GX_WHATSAPP = "(\d+)"', es).group(1)
+
+    # Menú, pie y botones flotantes de la landing, con los enlaces apuntando a la portada de este idioma
+    def enlazar(t):
+        t = re.sub(r'<a href="[^"]*" data-lang="(\w+)"', lambda m: '<a href="%s%sblog/%s.html" data-lang="%s"' % (
+            arriba, carpeta(m.group(1)), todos[m.group(1)][clave]["slug"], m.group(1)), t)
+        t = re.sub(r'href="#" data-wa="(\w+)"', lambda m: 'href="%s"' % E(wa(numero, js["wa_" + m.group(1)])), t)
+        t = re.sub(r'href="#inicio"', 'href="../"', t)
+        t = re.sub(r'(<a\b[^>]*? href=")#(?=[\w-])', r'\1../#', t)
+        return re.sub(r' data-(?:i|ia|pp|servicio)(?:="[^"]*")?(?=[\s>])', "", t)
+    cabecera = enlazar(pieza(landing, r'<header class="nav" id="nav">.*?</header>'))
+    menu = enlazar(pieza(landing, r'<dialog class="menu".*?</dialog>'))
+    pie = enlazar(re.sub(r'<span id="pref-cookies".*?</button></span>', "", pieza(landing, r'<footer class="pie">.*?</footer>'), flags=re.S))
+    flotantes = enlazar(pieza(landing, r'<aside class="flotantes".*?</aside>'))
+
+    cuerpo, indice = con_ids(a["html"].strip())
+    tipo = a.get("cta") or "wa"
+    cta = b["ctas"][tipo]
+    destino = {"personal": "../?servicio=personal#cotizar", "conductor": "../#conductores",
+               "viaje": wa(numero, js["wa_mendoza"])}.get(tipo) or wa(numero, js["wa_articulo"].replace("{t}", a["title"]))
+    fuera = destino.startswith("http")
+    llama = ('<section class="llama" aria-labelledby="llama-t"><h2 id="llama-t">%s</h2><p>%s</p><a class="btn btn--blanco" href="%s"%s>%s%s%s</a></section>' % (
+        E(cta["t"]), E(cta["p"]), E(destino), ' target="_blank" rel="noopener"' if fuera else "",
+        '<svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>' if fuera else "", E(cta["b"]),
+        "" if fuera else '<svg class="ic ic--va" aria-hidden="true"><use href="#i-flecha"/></svg>'))
+    publicidad = ('<aside class="gx-ad" aria-label="{p}"><span class="gx-pub">{p}</span><span class="gx-logo"><span>Gestix<b>Pro</b></span><small>{s}</small></span>'
+                  '<span class="gx-btns"><a class="gx-btn gx-btn-web" href="https://gestixpro.cl" target="_blank" rel="noopener sponsored">{w}</a>'
+                  '<a class="gx-btn" href="{u}" target="_blank" rel="noopener sponsored">{a}</a></span></aside>').format(
+        p=E(js["gx_pub"]), s=E(js["gx_sub"]), w=E(js["gx_web"]), a=E(js["gx_wa"]), u=E(wa(numero_gx, js["gx_msg"])))
+    boton = ('<button type="button" class="gx-share-btn" data-gx-compartir data-url="%s" data-titulo="%s" aria-label="%s" title="%s">%s</button>' % (
+        url, E(a["title"]), E(b["comparte"]), E(b["compartir"]),
+        pieza(pieza(landing, r'<button type="button" class="gx-share-btn".*?</button>'), r"<svg.*?</svg>")))
+    ruta = ""
+    if len(indice) >= 3:
+        ruta = '<nav class="ruta" aria-label="%s"><strong>%s</strong><div><i></i><ol>%s</ol></div></nav>' % (
+            E(b["contenido"]), E(b["contenido"]), "".join('<li><a href="#%s">%s</a></li>' % (i, E(t)) for i, t in indice))
+    otros = [x for k, x in todos[codigo].items() if k != clave][:2]
+    mas = ('<section class="mas-s" aria-labelledby="mas-t"><div class="wrap"><h2 id="mas-t">%s</h2><div class="mas" style="--n:%d">%s</div>'
+           '<a class="btn btn--linea vuelve" href="../#blog"><svg class="ic" aria-hidden="true"><use href="#i-volver"/></svg>%s</a></div></section>' % (
+               E(b["mas"]), len(otros), "".join(tarjeta(x, arriba) for x in otros), E(b["volver"]))) if otros else ""
+    contenido = f"""<a class="salta" href="#contenido">{E(todos['saltar'][codigo])}</a>
+{cabecera}
+{menu}
+<main id="contenido">
+<article class="ficha">
+  <svg class="cinta" viewBox="0 0 520 366" aria-hidden="true"><use href="#cinta"/></svg>
+  <header class="wrap">
+    <nav class="migas" aria-label="{E(b['ruta'])}"><a href="../">{E(b['inicio'])}</a><span aria-hidden="true">/</span><a href="../#blog">Blog</a><span aria-hidden="true">/</span><span>{E(a['cat'])}</span></nav>
+    <h1>{E(a['title'])}</h1>
+    <p class="sub">{E(a['resumen'])}</p>
+    <div class="ficha__meta">{boton}<span><time datetime="{a['fecha']}">{E(a['fecha_txt'])}</time><br>{E(b['min'].replace('{n}', str(a['lectura'])))}</span></div>
+  </header>
+  <figure class="ficha__portada wrap"><img src="{arriba}{a['cover']}" width="1400" height="735" fetchpriority="high" alt="{E(a['alt'])}"></figure>
+  <div class="wrap ficha__in">
+    {ruta}
+    <div>
+      <div class="art cuerpo">
+{cuerpo}
+      </div>
+      <div class="comparte"><span>{E(b['comparte'])}</span>{boton}</div>
+      {llama}
+      {publicidad}
+    </div>
+  </div>
+</article>
+{mas}
+</main>
+{pie}
+{flotantes}"""
+
+    empresa = {"@type": "Organization", "@id": SITIO + "/#empresa", "name": CFG["nombre"], "url": SITIO + "/",
+               "logo": {"@type": "ImageObject", "url": SITIO + "/img/favicon-512.png"}}
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BlogPosting", "headline": a["title"], "description": a["resumen"], "image": og, "datePublished": a["fecha"],
+         "dateModified": a["fecha"], "inLanguage": d["meta"]["lang"], "mainEntityOfPage": url, "articleSection": a["cat"],
+         "author": empresa, "publisher": empresa},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": b["inicio"], "item": "%s/%s" % (SITIO, carpeta(codigo))},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": "%s/%s#blog" % (SITIO, carpeta(codigo))},
+            {"@type": "ListItem", "position": 3, "name": a["title"], "item": url}]}]}
+    alternas = "".join('<link rel="alternate" hreflang="%s" href="%s/%sblog/%s.html">\n' % (
+        c, SITIO, carpeta(c), todos[c][clave]["slug"]) for c in CODIGOS)
+    alternas += '<link rel="alternate" hreflang="x-default" href="%s/blog/%s.html">\n' % (SITIO, todos["es"][clave]["slug"])
+    css = gi.subir("<style>\n" + pieza(es, r'@font-face\{font-family:"Overpass".*?\n') + estilos(es) + CSS_ARTICULO + "</style>", arriba)
+    anuncio_css = gi.subir(pieza(es, r'<style id="gx-anuncio-css">.*?</style>'), arriba)
+    compartir = pieza(landing, r'<style id="gx-compartir-tema">.*?</style>') + "\n" + pieza(landing, r"<style id=\"gx-compartir-css\">.*?<!-- ═══ fin GestixPro · Compartir ═══ -->")
+    return f"""<!DOCTYPE html>
+<html lang="{d['meta']['lang']}" data-theme="dark" class="sin-js">
+<head>
+<meta charset="UTF-8">
+<!-- Página generada por tools/blog_estatico.py a partir de index.html y tools/idiomas/. No editar a mano. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{E(a['title'])} | {E(CFG['nombre'])}</title>
+<meta name="description" content="{E(a['resumen'])}">
+<link rel="canonical" href="{url}">
+{alternas}<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#10161c">
+<script>
+(function(d){{ var t = null; d.classList.remove("sin-js"); try{{ t = localStorage.getItem("mark-tema"); }}catch(e){{}} if(t === "light") d.setAttribute("data-theme", "light"); }})(document.documentElement);
+</script>
+<meta property="og:type" content="article">
+<meta property="og:locale" content="{d['meta']['og']}">
+<meta property="og:site_name" content="{E(CFG['nombre'])}">
+<meta property="og:title" content="{E(a['title'])}">
+<meta property="og:description" content="{E(a['resumen'])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{E(a['alt'])}">
+<meta property="article:published_time" content="{a['fecha']}">
+<meta property="article:section" content="{E(a['cat'])}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(a['title'])}">
+<meta name="twitter:description" content="{E(a['resumen'])}">
+<meta name="twitter:image" content="{og}">
+<link rel="icon" href="{arriba}favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="{arriba}img/favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="{arriba}apple-touch-icon.png">
+<link rel="preload" href="{arriba}assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+{pieza(es, r"<script>/[*] Sin menú contextual.*?</script>")}
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{css}
+{anuncio_css}
+</head>
+<body>
+{simbolos(es, contenido)}
+{contenido}
+{compartir}
+<script>
+{JS_ARTICULO}
+</script>
+</body>
+</html>
+"""
+
+
+# ── 404 ──────────────────────────────────────────────────────────────────────
+def pagina_404(es):
+    """GitHub Pages la muestra en cualquier dirección, por eso todas sus rutas parten desde la raíz del sitio."""
+    base = urlparse(SITIO).path + "/"
+    css = gi.subir(pieza(es, r'@font-face\{font-family:"Overpass".*?\n') + estilos(es).split("/* ============ Menú superior")[0], base)
+    dibujo = '<svg class="logo" viewBox="0 0 1000 436" role="img" aria-label="Mark Travels"><use href="#logo"/></svg>'
+    fondo = '<svg class="m m--i" viewBox="0 0 1200 481"><use href="#monte"/></svg><svg class="m m--d" viewBox="0 0 1200 481"><use href="#monte"/></svg>'
+    return f"""<!DOCTYPE html>
+<html lang="es-CL" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<!-- Página generada por tools/blog_estatico.py. No editar a mano. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Esta ruta no existe | Mark Travels</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10161c">
+<link rel="icon" href="{base}favicon.ico" sizes="48x48">
+<script>try{{ if(localStorage.getItem("mark-tema") === "light") document.documentElement.setAttribute("data-theme", "light"); }}catch(e){{}}</script>
+{pieza(es, r"<script>/[*] Sin menú contextual.*?</script>")}
+<style>
+{css}main{{position:relative;isolation:isolate;overflow:hidden;min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:22px;text-align:center;padding:40px var(--px) 26vh;background:var(--cielo)}}
+.logo{{width:clamp(170px,24vw,250px);color:var(--logo-ar)}}
+h1{{font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:1.02;letter-spacing:-.034em}}
+main p{{max-width:44ch;color:var(--tx);font-size:1.14rem}}
+.m{{position:absolute;bottom:-1px;width:clamp(560px,62vw,1100px);overflow:visible;z-index:-1}}.m--i{{right:calc(50% + 6vw);--m-c:var(--m2-c)}}.m--d{{left:calc(50% - 4vw)}}
+</style>
+</head>
+<body>
+{simbolos(es, dibujo + fondo)}
+<main>
+  {fondo}
+  {dibujo}
+  <h1 id="t">Esta ruta no existe</h1>
+  <p id="p">La página que buscas cambió de lugar o ya no está.</p>
+  <a class="btn btn--rojo" id="a" href="{base}">Volver al inicio</a>
+</main>
+<script>
+(function(){{
+  var m = /\\/(en|pt)\\//.exec(location.pathname), t = {{
+    en: ["This route does not exist", "The page you are looking for has moved or is no longer here.", "Back to the home page"],
+    pt: ["Esta rota não existe", "A página que você procura mudou de lugar ou não existe mais.", "Voltar ao início"]
+  }}[m && m[1]];
+  if(!t) return;
+  document.documentElement.lang = m[1]; document.title = t[0] + " | Mark Travels";
+  ["t", "p", "a"].forEach(function(i, n){{ document.getElementById(i).textContent = t[n]; }});
+  document.getElementById("a").href += m[1] + "/";
+}})();
+</script>
+</body>
+</html>
+"""
+
+
+# ── sitemap, robots, llms ────────────────────────────────────────────────────
+def sitemap(todos):
+    hoy = dt.date.today().isoformat()
+    grupos = [({c: "%s/%s" % (SITIO, carpeta(c)) for c in CODIGOS}, hoy)]
+    grupos += [({c: "%s/%sblog/%s.html" % (SITIO, carpeta(c), todos[c][k]["slug"]) for c in CODIGOS}, a["fecha"]) for k, a in todos["es"].items()]
+    filas = []
+    for urls, fecha in grupos:
+        alternas = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (c, u) for c, u in list(urls.items()) + [("x-default", urls["es"])])
+        filas += ["  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>%s\n  </url>" % (u, fecha, alternas) for u in urls.values()]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(filas) + "\n</urlset>\n")
+
+
+BOTS = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "Bingbot")
+
+
+def robots():
+    return ("User-agent: *\nAllow: /\n\n# Buscadores y asistentes de IA\n" + "".join("User-agent: %s\nAllow: /\n" % b for b in BOTS)
+            + "\nSitemap: %s/sitemap.xml\n" % SITIO)
+
+
+def llms(todos):
+    L = CFG["llms"]
+    s = ["# " + CFG["nombre"], "", "> " + L["resumen"], ""] + ["- " + x for x in L["datos"]]
+    s += ["", "## Páginas principales", ""] + ["- [%s](%s/%s): %s" % (n, SITIO, r, t) for n, r, t in L["paginas"]]
+    for c, titulo in (("es", "Blog"), ("en", "Blog in English"), ("pt", "Blog em português")):
+        s += ["", "## " + titulo, ""] + ["- [%s](%s/%sblog/%s.html): %s" % (a["title"], SITIO, carpeta(c), a["slug"], a["resumen"]) for a in todos[c].values()]
+    return "\n".join(s) + "\n"
+
+
+# ── Imágenes para compartir ──────────────────────────────────────────────────
+def og_articulos(arts):
+    """Recorta cada portada a 1200x630. Solo rehace la imagen si la portada cambió (og/blog/huellas.json)."""
+    registro = RAIZ / "og/blog/huellas.json"
+    antes = json.loads(registro.read_text()) if registro.exists() else {}
+    ahora, nuevas = {}, 0
+    for a in arts.values():
+        salida, portada = RAIZ / ("og/blog/%s.jpg" % a["slug"]), RAIZ / a["cover"]
+        ahora[a["slug"]] = hashlib.sha1(portada.read_bytes()).hexdigest()
+        if salida.exists() and antes.get(a["slug"]) == ahora[a["slug"]]:
+            continue
+        from PIL import Image, ImageOps
+        salida.parent.mkdir(parents=True, exist_ok=True)
+        ImageOps.fit(Image.open(portada).convert("RGB"), (1200, 630), Image.LANCZOS).save(salida, quality=84, optimize=True, progressive=True)
+        nuevas += 1
+    registro.write_text(json.dumps(ahora, indent=0) + "\n")
+    return nuevas
+
+
+def og_inicio():
+    """og-image.jpg de cada idioma: la escena del inicio (montañas, camino, van y emblema) a 1200x630."""
+    import functools
+    import http.server
+    import threading
+    from playwright.sync_api import sync_playwright
+
+    class Mudo(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Mudo, directory=str(RAIZ)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    with sync_playwright() as p:
+        try:
+            b = p.chromium.launch()
+        except Exception:
+            b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-sandbox"])
+        for c in CODIGOS:
+            pg = b.new_page(viewport={"width": 1200, "height": 630})
+            pg.goto("http://127.0.0.1:%d/%sindex.html" % (srv.server_address[1], carpeta(c)))
+            pg.add_style_tag(content="""
+              .nav,.flotantes,.hero__cta,.letrero,.bus{display:none!important}
+              .hero{min-height:630px!important;height:630px;--calz:112px!important;--vw:500px!important;--sw:1080px!important}
+              .hero__in{width:auto!important;max-width:none!important;margin:0!important;padding:54px 64px 0!important;grid-template-columns:minmax(0,1fr) 330px!important;gap:40px!important;align-items:start!important}
+              .hero h1{font-size:62px!important}.hero .sub{font-size:23px!important;max-width:34ch!important;margin-top:18px!important}
+              .sello{font-size:22px!important;margin-bottom:18px!important}.sello .ic{width:28px!important;height:28px!important}
+              .emblema{max-width:330px!important}.van{left:300px!important}""")
+            pg.wait_for_timeout(5200)
+            pg.screenshot(path=str(RAIZ / carpeta(c) / "og-image.jpg"), type="jpeg", quality=88)
+            pg.close()
+        b.close()
+    srv.shutdown()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--og-home", action="store_true", help="rehace og-image.jpg")
+    args = ap.parse_args()
+    gi.main()
+    es = (RAIZ / "index.html").read_text(encoding="utf-8")
+    base = gi.leer_js(es, "const ARTICLES = ")
+    todos = {c: gi.articulos(c, base) for c in CODIGOS}
+    todos["js"] = {"es": gi.leer_js(es, "var T = "), **{c: dic(c)["js"] for c in gi.IDIOMAS}}
+    todos["saltar"] = {"es": "Saltar al contenido", **{c: dic(c)["textos"]["saltar"] for c in gi.IDIOMAS}}
+    for c in CODIGOS:
+        fichas = {} if c == "es" else dic(c)["articulos"]
+        for k, a in todos[c].items():
+            a["fecha_txt"] = fecha_larga(a["fecha"]) if c == "es" else fichas[k]["fecha_txt"]
+    n = 0
+    for c in CODIGOS:
+        landing = (RAIZ / carpeta(c) / "index.html").read_text(encoding="utf-8")
+        destino = RAIZ / carpeta(c) / "blog"
+        destino.mkdir(parents=True, exist_ok=True)
+        vigentes = set()
+        for k, a in todos[c].items():
+            (destino / (a["slug"] + ".html")).write_text(pagina(c, k, todos, landing, es), encoding="utf-8")
+            vigentes.add(a["slug"] + ".html")
+            n += 1
+        for f in destino.glob("*.html"):     # páginas de artículos que ya no existen
+            if f.name not in vigentes:
+                f.unlink()
+    imagenes = og_articulos(todos["es"])
+    if args.og_home or not all((RAIZ / carpeta(c) / "og-image.jpg").exists() for c in CODIGOS):
+        og_inicio()
+    (RAIZ / "404.html").write_text(pagina_404(es), encoding="utf-8")
+    (RAIZ / "sitemap.xml").write_text(sitemap(todos), encoding="utf-8")
+    (RAIZ / "robots.txt").write_text(robots(), encoding="utf-8")
+    (RAIZ / "llms.txt").write_text(llms(todos), encoding="utf-8")
+    print("%d páginas de artículo, %d imágenes nuevas; 404, sitemap, robots y llms actualizados" % (n, imagenes))
+
+
+if __name__ == "__main__":
+    main()

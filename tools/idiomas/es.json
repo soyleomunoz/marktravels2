@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "lang": "es-CL",
+    "og": "es_CL"
+  },
+  "blog": {
+    "inicio": "Inicio",
+    "min": "Lectura de {n} min",
+    "contenido": "En este artículo",
+    "comparte": "Comparte este artículo",
+    "compartir": "Compartir",
+    "mas": "Más artículos",
+    "volver": "Volver al blog",
+    "ruta": "Ruta de navegación",
+    "ctas": {
+      "viaje": {
+        "t": "¿Planeamos tu viaje?",
+        "p": "Escríbenos por WhatsApp y te contamos cuándo es la próxima salida a Mendoza.",
+        "b": "Consultar próxima salida"
+      },
+      "personal": {
+        "t": "¿Ordenamos el transporte de tu equipo?",
+        "p": "Cuéntanos cuántas personas son, desde dónde salen y a qué hora entran.",
+        "b": "Cotizar servicio"
+      },
+      "conductor": {
+        "t": "¿Quieres manejar con nosotros?",
+        "p": "Postula con tu propio vehículo o para manejar uno de la empresa.",
+        "b": "Postular como conductor"
+      },
+      "wa": {
+        "t": "¿Tienes una consulta?",
+        "p": "Escríbenos por WhatsApp y seguimos la conversación por ahí.",
+        "b": "Escribir por WhatsApp"
+      }
+    }
+  }
+}

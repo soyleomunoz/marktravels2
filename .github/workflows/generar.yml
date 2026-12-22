@@ -1,0 +1,41 @@
+# Mantiene al día todo lo que sale de index.html: /en/, /pt/, las páginas del blog en los tres
+# idiomas, 404.html, sitemap.xml, robots.txt y llms.txt. Si alguien cambia index.html o las
+# traducciones y olvida correr tools/blog_estatico.py, esta acción lo hace y sube el resultado.
+name: Generar idiomas y blog
+
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "tools/**", "img/blog/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generar
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generar páginas
+        run: |
+          pip install --quiet pillow
+          python3 tools/blog_estatico.py
+      - name: Subir cambios si los hay
+        run: |
+          git add -A en pt blog og 404.html sitemap.xml robots.txt llms.txt
+          if git diff --cached --quiet; then
+            echo "Todo estaba al día."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualiza idiomas, blog y archivos SEO desde index.html"
+          git push
