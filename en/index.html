@@ -221,7 +221,7 @@ var IDIOMA_PAGINA = "en";
   --bruma:rgba(28,41,53,.92);
   --ruta-a:#151b21;--ruta-b:#0c1014;--ruta-l:rgba(240,243,245,.82);--poste:#5b6976;
   --vidrio:rgba(18,25,32,.72);--campo:#111920;
-  --van:url(../img/van-noche.webp);--rin:url(../img/rin-van-noche.webp);--bus-f:none;--luz:1;
+  --van:url(../img/van-noche.webp);--rin:url(../img/rin-van-noche.webp);--bus:url(../img/bus.webp);--bus-f:none;--luz:1;
   --sombra:0 30px 70px -34px rgba(0,0,0,.75);
 }
 [data-theme="light"]{
@@ -237,7 +237,7 @@ var IDIOMA_PAGINA = "en";
   --bruma:rgba(240,226,213,.9);
   --ruta-a:#59646e;--ruta-b:#3f4951;--ruta-l:rgba(255,255,255,.92);--poste:#7b8893;
   --vidrio:rgba(241,244,246,.78);--campo:#fafbfc;
-  --van:url(../img/van-dia.webp);--rin:url(../img/rin-van-dia.webp);--bus-f:brightness(1.12) saturate(.95);--luz:0;
+  --van:url(../img/van-dia.webp);--rin:url(../img/rin-van-dia.webp);--bus:url(../img/bus-dia.webp);--bus-f:brightness(1.12) saturate(.95);--luz:0;
   --sombra:0 30px 60px -36px rgba(24,38,50,.5);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -365,7 +365,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .estela{position:absolute;right:96%;top:50%;width:min(96vw,1200px);height:30%;overflow:hidden;-webkit-mask-image:linear-gradient(270deg,#000 0,rgba(0,0,0,.75) 26%,transparent 92%);mask-image:linear-gradient(270deg,#000 0,rgba(0,0,0,.75) 26%,transparent 92%)}
 .estela svg{position:absolute;right:-480px;top:0;height:100%;width:2400px;animation:ola 2.6s linear infinite;will-change:transform}
 @keyframes ola{to{transform:translate3d(-480px,0,0)}}
-.bus{z-index:4;width:calc(var(--vw)*1.52);aspect-ratio:3.4316;left:100%;bottom:calc(var(--calz)*.64);background-image:url(../img/bus.webp);filter:var(--bus-f);animation:cruza 21s linear 5s infinite;will-change:transform}
+.bus{z-index:4;width:calc(var(--vw)*1.52);aspect-ratio:3.4316;left:100%;bottom:calc(var(--calz)*.64);background-image:var(--bus);filter:var(--bus-f);animation:cruza 21s linear 5s infinite;will-change:transform}
 .bus .rin{background-image:url(../img/rin-bus.webp);animation-direction:reverse;animation-duration:.4s}
 @keyframes cruza{0%{transform:none}15%,100%{transform:translate3d(calc(-100vw - 110%),0,0)}}
 .hero.quieta *{animation-play-state:paused}
