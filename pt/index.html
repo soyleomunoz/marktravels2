@@ -1573,11 +1573,12 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
   });
 
   /* ================= PERFIL SANTIAGO - MENDOZA =================
-     La van avanza por el perfil de altura a medida que la sección pasa por la pantalla. */
+     La van avanza por el perfil de altura a medida que la sección pasa por la pantalla.
+     Al bajar va hacia Mendoza; al subir gira y vuelve hacia Santiago (rumbo: 1 o -1; giro: su valor animado). */
   (function(){
     var caja = $("#perfil"), svg = $(".perfil__svg", caja), area = $(".perfil__area", caja), base = $(".perfil__base", caja), linea = $(".perfil__linea", caja), guias = $(".perfil__guias", caja), van = $(".perfil__van", caja), img = $("i", van), alt = $("#altitud"), hitos = $$(".perfil__hitos li", caja);
     var P = [[0,570],[34,690],[55,1050],[66,760],[80,820],[102,1230],[121,1880],[138,2590],[155,3200],[172,2900],[196,2430],[240,2000],[284,1500],[312,1250],[338,900],[360,750]];
-    var W = 0, H = 0, X, Y, largo = 0, prog = 0, meta = 0, corre = false, pausa = 0;
+    var W = 0, H = 0, X, Y, largo = 0, prog = 0, meta = 0, corre = false, pausa = 0, rumbo = 1, giro = 1;
     function trazar(){
       W = caja.clientWidth; H = caja.clientHeight; var m = Math.max(18, (window.innerWidth - 1240) / 2 * .9), pie = 84, arriba = 92;
       m = Math.min(m, W * .16);
@@ -1600,7 +1601,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       linea.style.strokeDashoffset = largo - s;
       var cx = Math.min(W - w * .5 - 8, Math.max(w * .5 + 8, q.x));
       van.style.transform = "translate3d(" + (cx - w / 2) + "px," + (q.y - van.offsetHeight - 3) + "px,0)";
-      img.style.transform = "rotate(" + Math.max(-38, Math.min(38, ang)).toFixed(2) + "deg)";
+      img.style.transform = "rotate(" + Math.max(-38, Math.min(38, ang)).toFixed(2) + "deg) scaleX(" + giro.toFixed(3) + ")";
       var alto = Math.round((400 + (H - 84 - q.y) / (H - 84 - 92) * 2800) / 10) * 10; alt.textContent = alto.toLocaleString(T.local) + " m";
     }
     function cuadro(){
@@ -1608,7 +1609,10 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       var r = caja.getBoundingClientRect(), v = window.innerHeight;
       meta = Math.min(1, Math.max(0, (v * .82 - r.top) / (v * .62 + r.height * .35)));
       var d = meta - prog;
-      if(Math.abs(d) > .0004){ prog += d * .09; pintar(); }
+      if(Math.abs(d) > .003) rumbo = d > 0 ? 1 : -1;
+      var gira = giro !== rumbo; if(gira) giro = Math.abs(rumbo - giro) < .02 ? rumbo : giro + (rumbo - giro) * .16;
+      if(Math.abs(d) > .0004) prog += d * .09; else if(!gira){ requestAnimationFrame(cuadro); return; }
+      pintar();
       requestAnimationFrame(cuadro);
     }
     trazar(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(trazar);

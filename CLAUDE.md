@@ -55,7 +55,7 @@ Necesita Node.js (y Pillow para portadas nuevas; Playwright solo para `--og-home
 - Formas: botones redondeados completos, tarjetas 22px, campos 12px, señales 10px.
 - Inicio: van en marcha con ruedas, luces y estela; montañas y barandas a distintas velocidades; bus que cruza y letrero.
   Se detiene fuera de pantalla y queda quieto con `prefers-reduced-motion`.
-- `#mendoza`: la van recorre el perfil de altura según el scroll (`P` = kilómetro y altitud aproximada).
+- `#mendoza`: la van recorre el perfil de altura según el scroll y gira hacia Santiago cuando se sube (`P` = kilómetro y altitud aproximada).
 - Sin listeners de scroll: todo con IntersectionObserver. Los hover solo con mouse. Sin guiones largos en los textos.
 - El punto medio va como `<span class="pto">·</span>`: en Overpass ese signo no tiene ancho propio.
 
