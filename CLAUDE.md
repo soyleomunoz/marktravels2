@@ -56,6 +56,10 @@ Necesita Node.js (y Pillow para portadas nuevas; Playwright solo para `--og-home
 - Inicio: van en marcha con ruedas, luces y estela; montañas y barandas a distintas velocidades; bus que cruza y letrero.
   Se detiene fuera de pantalla y queda quieto con `prefers-reduced-motion`.
 - `#mendoza`: la van recorre el perfil de altura según el scroll y gira hacia Santiago cuando se sube (`P` = kilómetro y altitud aproximada).
+- Celular (760 px o menos, pedido de Leonardo, 23 dic 2026): WhatsApp, "Desarrollado por GestixPro" y subir no se ven en el
+  inicio (clase `en-inicio` en <html>, puesta en el <head>); aparecen cuando `#servicios` llega al 65 % de la pantalla y se
+  ocultan al volver arriba. El botón de modo claro u oscuro va en el menú superior también en celular (bajo 380 px se achican
+  logo, idiomas y botones para que quepan).
 - Sin listeners de scroll: todo con IntersectionObserver. Los hover solo con mouse. Sin guiones largos en los textos.
 - El punto medio va como `<span class="pto">·</span>`: en Overpass ese signo no tiene ancho propio.
 

@@ -19,6 +19,7 @@
 var IDIOMA_PAGINA = "en";
 (function(d){
   d.classList.remove("sin-js");
+  d.classList.add("en-inicio");
   var g = null, t = null;
   try{ g = localStorage.getItem("mark-idioma"); t = localStorage.getItem("mark-tema"); }catch(e){}
   /* Quien ya eligió otro idioma vuelve a su versión. Por defecto, español. */
@@ -314,10 +315,11 @@ button{cursor:pointer;background:none;border:0;padding:0}
   .idiomas a:not([aria-current]):hover{color:var(--hd)}.redondo:hover{border-color:var(--hd)}
 }
 @media (max-width:1160px){
-  .nav__links,.nav .btn,.nav__tema{display:none}
+  .nav__links,.nav .btn{display:none}
   .nav__der{margin-left:auto}
   .abre-menu{display:block;position:relative}
 }
+@media (max-width:380px){.nav__in{gap:8px;padding:0 12px}.nav__der{gap:6px}.nav__logo svg{height:34px}.idiomas a{min-width:30px}.redondo{width:38px;height:38px}} /* celulares angostos: logo, idiomas, modo y menú caben juntos */
 .menu{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:12px var(--px) 28px;background:var(--bg);color:var(--tx);opacity:0;transform:translateY(-10px);transition:opacity .2s ease,transform .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
 .menu[open]{display:flex;flex-direction:column;opacity:1;transform:none;transition-duration:.32s;transition-timing-function:var(--sale)}
 @starting-style{.menu[open]{opacity:0;transform:translateY(-10px)}}
@@ -640,6 +642,8 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
 @media (hover:hover) and (pointer:fine){.flota-gx:hover{transform:translateY(-3px);box-shadow:0 18px 30px -12px rgba(0,0,0,.75)}.flota-sube:hover{background:var(--rojo);color:#fff}}
 @media (prefers-reduced-motion:reduce){.flota-wa,.flota-wa::before{animation:none}}
 @media (max-width:700px){.flota-sube.aparta{opacity:0;visibility:hidden;transform:translateY(10px)}} /* no tapar los campos de los formularios */
+.flota-wa{transition:transform .16s var(--sale),opacity .3s var(--sale),visibility .3s}
+@media (max-width:760px){html.en-inicio .flota-wa,html.en-inicio .flota-gx,html.en-inicio .flota-sube{opacity:0!important;visibility:hidden!important;pointer-events:none;transform:translateY(14px)!important}html.en-inicio .flota-wa::before{animation:none}} /* celular: nada flotante sobre la escena del inicio */
 @media (max-width:620px){.flota-gx{font-size:.74rem;padding:8px 12px 5px;gap:6px}.flota-gx .ic{width:14px;height:14px}}
 
 /* ============ Artículos ============ */
@@ -1554,6 +1558,9 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
   alVer($("#inicio"), function(ve, e){ e.target.classList.toggle("quieta", !ve); });
   var marca = document.createElement("i"); marca.style.cssText = "position:absolute;top:0;height:24px;width:1px;pointer-events:none"; document.body.appendChild(marca);
   alVer(marca, function(ve){ $("#nav").classList.toggle("fija", !ve); });
+  // Celular: los botones flotantes aparecen cuando Servicios llega al 65 % de la pantalla (y se vuelven a ocultar al subir).
+  if($("#servicios")) alVer($("#servicios"), function(ve, e){ document.documentElement.classList.toggle("en-inicio", !(ve || e.boundingClientRect.top < 0)); }, { rootMargin: "0px 0px -35% 0px" });
+  else document.documentElement.classList.remove("en-inicio");
   var marca2 = marca.cloneNode(); marca2.style.height = "700px"; document.body.appendChild(marca2);
   alVer(marca2, function(ve){ $("#sube").classList.toggle("ve", !ve); });
   // Los botones flotantes se apartan: el sello de GestixPro del botón de envío y, en el celular, el de subir de los formularios
