@@ -1584,7 +1584,10 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
   }
   $$("[data-tema]").forEach(function(b){
     b.addEventListener("click", function(){
-      if(window.PRUEBA_FIJADA){ try{ document.dispatchEvent(new CustomEvent("mt-volver-real")); }catch(x){} return; } /* con pruebas aplicadas, el botón vuelve a lo real */
+      if(window.PRUEBA_FIJADA){ /* con pruebas aplicadas, el botón vuelve a lo real */
+        try{ localStorage.removeItem("mark-tema"); document.dispatchEvent(new CustomEvent("mt-volver-real")); }catch(x){}
+        TEMA_APLICAR(doc); pintarBarra(); rotularTema(); avisoTema(TXT_MODO.av.real); return;
+      }
       var sig = sigModo(doc.getAttribute("data-modo") || "real"), antes = doc.getAttribute("data-theme");
       try{ if(sig === "real") localStorage.removeItem("mark-tema"); else localStorage.setItem("mark-tema", sig === "claro" ? "light" : "dark"); }catch(e){}
       window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false;
@@ -1723,7 +1726,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
         if(panelEl){ cerrarPanel(); aviso("Modo clima desactivado"); } else { guardar("mark-pruebas", "1"); panelPruebas(); aviso("Modo clima activado"); }
       });
     })();
-    document.addEventListener("mt-volver-real", function(){ cerrarPanel(); aviso("Clima real"); });
+    document.addEventListener("mt-volver-real", function(){ cerrarPanel(); });
     function aviso(txt){
       var a = $(".aviso-pruebas"); if(!a){ a = document.createElement("div"); a.className = "aviso-pruebas"; a.setAttribute("role", "status"); document.body.appendChild(a); }
       a.textContent = txt; a.classList.remove("ve"); void a.offsetWidth; a.classList.add("ve");
