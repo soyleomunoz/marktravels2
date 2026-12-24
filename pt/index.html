@@ -384,7 +384,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .aviso-pruebas{position:fixed;z-index:46;left:50%;top:calc(var(--nav) + 26px);transform:translate(-50%,-8px);padding:10px 16px 8px;border-radius:999px;background:var(--hd);color:var(--bg);font-weight:700;font-size:.86rem;box-shadow:var(--sombra);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--sale)}
 .aviso-pruebas.ve{opacity:1;transform:translate(-50%,0)}
 
-.pruebas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(clamp(14px,2vw,24px) + 74px + env(safe-area-inset-bottom));display:flex;gap:6px;align-items:center;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;padding:6px;border-radius:999px;background:var(--vidrio);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--linea2);box-shadow:var(--sombra);font-size:.8rem;line-height:1}
+.pruebas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(clamp(14px,2vw,24px) + 74px + env(safe-area-inset-bottom));display:flex;gap:6px;align-items:center;max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center;width:max-content;overflow:visible;padding:6px;border-radius:22px;background:var(--vidrio);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--linea2);box-shadow:var(--sombra);font-size:.8rem;line-height:1}
 .pruebas::-webkit-scrollbar{display:none}
 .pruebas__t{padding:0 6px 0 8px;font-weight:700;color:var(--mu);flex:none}
 .pruebas button{flex:none;border:1px solid var(--linea2);background:transparent;color:var(--hd);border-radius:999px;padding:8px 11px 6px;font:inherit;font-weight:600;cursor:pointer}
@@ -397,6 +397,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .cuenta-hora small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.02em;opacity:.85;margin-bottom:4px}
 .cuenta-hora b{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums}
 @media (max-width:620px){.cuenta-hora{min-width:84px;padding:6px 12px 6px}.cuenta-hora b{font-size:1.05rem}}
+/* celular en horizontal: el panel completo en varias filas, sin carrusel */
+@media (max-height:500px) and (pointer:coarse){.pruebas{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));border-radius:18px;overflow:visible;gap:4px;padding:5px;font-size:.72rem;bottom:calc(8px + env(safe-area-inset-bottom))}.pruebas button{padding:5px 8px 3px}.pruebas__t,.pruebas__sep{display:none}}
 @media (max-width:620px){.pruebas{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 16px);border-radius:20px;overflow:visible;gap:4px;padding:5px;font-size:.72rem;bottom:calc(10px + env(safe-area-inset-bottom))}.pruebas button{padding:6px 8px 4px}.pruebas__t{display:none}.pruebas__sep{display:none}}
 /* Cielo: luz de amanecer y atardecer (30 min alrededor de la salida y la puesta del sol de Santiago) */
 .cielo-hora{position:absolute;inset:0;opacity:0;pointer-events:none}
@@ -741,7 +743,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
 @media (prefers-reduced-motion:reduce){.flota-wa,.flota-wa::before{animation:none}}
 @media (max-width:700px){.flota-sube.aparta{opacity:0;visibility:hidden;transform:translateY(10px)}} /* no tapar los campos de los formularios */
 .flota-wa{transition:transform .16s var(--sale),opacity .3s var(--sale),visibility .3s}
-@media (max-width:760px){html.en-inicio .flota-wa,html.en-inicio .flota-gx,html.en-inicio .flota-sube{opacity:0!important;visibility:hidden!important;pointer-events:none;transform:translateY(14px)!important}html.en-inicio .flota-wa::before{animation:none}} /* celular: nada flotante sobre la escena del inicio */
+@media (max-width:760px),(max-height:500px) and (pointer:coarse){html.en-inicio .flota-wa,html.en-inicio .flota-gx,html.en-inicio .flota-sube{opacity:0!important;visibility:hidden!important;pointer-events:none;transform:translateY(14px)!important}html.en-inicio .flota-wa::before{animation:none}} /* celular: nada flotante sobre la escena del inicio */
 @media (max-width:620px){.flota-gx{font-size:.74rem;padding:8px 12px 5px;gap:6px}.flota-gx .ic{width:14px;height:14px}}
 
 /* ============ Artículos ============ */

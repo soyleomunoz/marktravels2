@@ -242,7 +242,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 @media (prefers-reduced-motion:reduce){.flota-wa,.flota-wa::before{animation:none}}
 @media (max-width:700px){.flota-sube.aparta{opacity:0;visibility:hidden;transform:translateY(10px)}} /* no tapar los campos de los formularios */
 .flota-wa{transition:transform .16s var(--sale),opacity .3s var(--sale),visibility .3s}
-@media (max-width:760px){html.en-inicio .flota-wa,html.en-inicio .flota-gx,html.en-inicio .flota-sube{opacity:0!important;visibility:hidden!important;pointer-events:none;transform:translateY(14px)!important}html.en-inicio .flota-wa::before{animation:none}} /* celular: nada flotante sobre la escena del inicio */
+@media (max-width:760px),(max-height:500px) and (pointer:coarse){html.en-inicio .flota-wa,html.en-inicio .flota-gx,html.en-inicio .flota-sube{opacity:0!important;visibility:hidden!important;pointer-events:none;transform:translateY(14px)!important}html.en-inicio .flota-wa::before{animation:none}} /* celular: nada flotante sobre la escena del inicio */
 @media (max-width:620px){.flota-gx{font-size:.74rem;padding:8px 12px 5px;gap:6px}.flota-gx .ic{width:14px;height:14px}}
 
 /* ============ Página de artículo ============ */
