@@ -350,12 +350,13 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .escena[data-luz="atardecer"] .luz-horizonte{opacity:calc(var(--brillo,1) * .9)}
 [data-theme="dark"] .escena[data-luz] .luz-horizonte{opacity:calc(var(--brillo,1) * .62)}
 /* Luna: solo de noche, con su fase real */
-.luna{position:absolute;z-index:1;top:calc(var(--nav) + 6vh);left:54%;width:clamp(40px,3.6vw,58px);aspect-ratio:1;overflow:visible;pointer-events:none;transition:opacity .6s ease;filter:drop-shadow(0 0 12px rgba(240,238,220,.32))}
+.luna{position:absolute;z-index:2;top:calc(var(--nav) + 6vh);left:54%;width:clamp(54px,4.9vw,78px);aspect-ratio:1;overflow:visible;pointer-events:none;transition:opacity .6s ease;filter:drop-shadow(0 0 12px rgba(240,238,220,.32))}
 .luna__sombra{fill:rgba(244,245,243,.07)}
 .luna{opacity:calc(var(--noche,1) * var(--velo,1))}
 [data-theme="light"] .luna{display:none}
 .escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]) .luna{--velo:.25}
-@media (max-width:899px){.luna{left:auto;right:14%;top:calc(var(--nav) + 4vh);width:34px}}
+@media (max-width:899px){.luna{left:auto;right:14%;top:calc(var(--nav) + 4vh);width:46px}}
+@media (max-height:500px) and (pointer:coarse){.luna{right:38%;top:calc(var(--nav) + 6px)}} /* en horizontal, lejos de la cinta y de las aves */
 /* Tormenta eléctrica real (Open-Meteo 95 a 99): destellos y rayos de vez en cuando */
 .relampago{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:rgba(235,240,255,.22)}
 .relampago svg{position:absolute;top:4%;left:var(--rx,62%);width:clamp(26px,3vw,46px);height:42%;fill:#f4f7ff;filter:drop-shadow(0 0 10px rgba(200,215,255,.9));opacity:0}
@@ -448,7 +449,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .hero[data-rafaga] .aves-cielo use{animation:aves-viento calc(3.2s / var(--viento,1)) ease-in-out infinite alternate}
 html:not([data-modo="real"]) .hero[data-rafaga] .aves-cielo use{animation:planea 5s ease-in-out infinite alternate}
 @media (max-width:860px),(max-height:500px) and (pointer:coarse){.aves-cielo{display:block}}
-@media (max-width:860px) and (min-height:501px){.aves-cielo{bottom:auto;top:calc(var(--nav,64px) + 10px + 8vh - 22px);right:12%;width:clamp(74px,22vw,104px)}} /* junto al emblema, lejos del bus */
+@media (max-width:860px) and (min-height:501px){.aves-cielo{bottom:auto;top:calc(var(--nav,64px) + 10px + 8vh - 18px);right:calc(14% + 62px);width:clamp(72px,21vw,96px)}} /* junto al emblema, lejos del bus */
 @media (max-height:500px) and (pointer:coarse){.aves-cielo{right:9%;bottom:auto;top:calc(var(--nav,64px) + 30vh);width:clamp(80px,13vw,120px)}}
 @media (prefers-reduced-motion:reduce){.aves-cielo use,.hero[data-rafaga] .aves-cielo use{animation:none}}
 @keyframes planea{to{transform:translate(-14px,-9px)}}
