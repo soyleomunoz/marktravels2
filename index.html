@@ -1388,7 +1388,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     });
   });
   // El modo sigue al sol de Santiago: claro desde el amanecer, oscuro desde el atardecer. Si el visitante elige otro con el botón, dura hasta el próximo cambio de luz.
-  function temaSegunSol(){ var e = TEMA_ELEGIDO("mark-tema"); if(e.tema === doc.getAttribute("data-theme")) return; if(!quieto.matches && !document.hidden){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); } doc.setAttribute("data-theme", e.tema); pintarBarra(); }
+  function temaSegunSol(){ if(window.TEMA_PRUEBA) return; var e = TEMA_ELEGIDO("mark-tema"); if(e.tema === doc.getAttribute("data-theme")) return; if(!quieto.matches && !document.hidden){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); } doc.setAttribute("data-theme", e.tema); pintarBarra(); }
   setInterval(temaSegunSol, 30000); document.addEventListener("visibilitychange", function(){ if(!document.hidden) temaSegunSol(); }); window.addEventListener("pageshow", temaSegunSol);
 
   /* ================= CLIMA REAL DE SANTIAGO ================= */
@@ -1454,8 +1454,19 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       a.textContent = txt; a.classList.remove("ve"); void a.offsetWidth; a.classList.add("ve");
       clearTimeout(a._t); a._t = setTimeout(function(){ a.classList.remove("ve"); }, 2200);
     }
+    function temaPrueba(t){
+      window.TEMA_PRUEBA = t;
+      if(!quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
+      doc.setAttribute("data-theme", t); pintarBarra();
+    }
     function cerrarPanel(){
-      guardar("mark-pruebas", ""); if(panelEl){ panelEl.remove(); panelEl = null; }
+      try{ localStorage.removeItem("mark-pruebas"); localStorage.removeItem("mark-tema"); }catch(x){}
+      window.TEMA_PRUEBA = null; temaSegunSol();
+      if(PORPARAM || /[?&]clima=/.test(location.search)){
+        try{ var u = new URL(location.href); u.searchParams.delete("pruebas"); u.searchParams.delete("clima"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }catch(x){}
+        PORPARAM = false;
+      }
+      if(panelEl){ panelEl.remove(); panelEl = null; }
       // vuelve todo a lo real
       aMano = ""; vientoMano = false; luzMano = null; faseMano = null;
       viento(null); luzHorizonte(); dibujarLuna(faseReal()); poner("despejado");
@@ -1495,12 +1506,12 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       }
       p.addEventListener("click", function(e){
         var b = e.target.closest("button[data-p]"); if(!b) return; var v = b.getAttribute("data-p");
-        if(v === "tema"){ var t = $("[data-tema]"); if(t) t.click(); return; }
+        if(v === "tema"){ temaPrueba(doc.getAttribute("data-theme") === "light" ? "dark" : "light"); return; }
         if(v === "viento"){ vientoMano = !vientoMano; viento(vientoMano ? 45 : null); marcar(); return; }
         if(v === "amanecer" || v === "atardecer"){ luzMano = esc.dataset.luz === v ? null : v; luzHorizonte(); marcar(); return; }
         if(v === "luna"){
           iFase = (iFase + 1) % FASES.length; faseMano = FASES[iFase][0]; dibujarLuna(faseMano === null ? faseReal() : faseMano); b.textContent = FASES[iFase][1];
-          if(faseMano !== null && document.documentElement.getAttribute("data-theme") !== "dark"){ var tt = $("[data-tema]"); if(tt) tt.click(); }
+          if(faseMano !== null && doc.getAttribute("data-theme") !== "dark") temaPrueba("dark");
           marcar(); return;
         }
         if(v === "real"){
@@ -1512,7 +1523,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       });
       // Los enlaces internos conservan ?pruebas=1, para seguir probando en otras páginas del sitio
       if(PORPARAM) document.addEventListener("click", function(e){
-        var a = e.target.closest("a[href]"); if(!a || a.target === "_blank") return;
+        var a = e.target.closest("a[href]"); if(!a || a.target === "_blank" || !PORPARAM) return;
         try{
           var u = new URL(a.href, location.href);
           if(u.origin !== location.origin || (u.hash && u.pathname === location.pathname)) return;

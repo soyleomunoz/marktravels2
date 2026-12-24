@@ -66,6 +66,8 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
   los enlaces internos conservan ?pruebas=1. Sin ese parámetro nadie lo ve (lo crea el JavaScript, no está en el HTML).
   También se abre y se cierra con 5 toques o clics en el logo del menú en menos de 2 s (en la portada); muestra el aviso
   "Modo clima activado/desactivado" y queda recordado en localStorage `mark-pruebas`. Al cerrarlo todo vuelve al clima real.
+  Día / noche y Luna del panel cambian el modo solo en pantalla (window.TEMA_PRUEBA), sin guardar mark-tema. Al cerrar el panel se borran
+  mark-pruebas y mark-tema, se quitan ?pruebas y ?clima de la dirección y vuelven el modo de la hora real, el clima, el viento, la luz y la luna reales.
 - Cielo completo (pedido de Leonardo, 24 dic 2026): luna de noche con su fase real (cálculo local, iluminada a la izquierda al
   crecer, como se ve en Santiago); luz de amanecer y de atardecer 30 min antes y después de la salida y la puesta del sol
   (`data-luz` en `.escena`, usa `TEMA_SOL(t).ev`); relámpagos solo con tormenta eléctrica real (Open-Meteo 95 a 99 →
