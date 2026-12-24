@@ -1729,8 +1729,11 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       var FASES = [[.5, "Luna llena"], [.25, "Cuarto creciente"], [.75, "Cuarto menguante"], [.1, "Luna creciente"], [null, "Luna real"]], iFase = -1;
       var p = document.createElement("div"); p.className = "pruebas"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Pruebas de clima");
       var html = '<span class="pruebas__t">Clima</span>';
-      TIPOS.forEach(function(t){ html += '<button type="button" data-p="' + t + '">' + NOMBRES[t] + '</button>'; });
-      html += '<button type="button" data-p="real">Real</button><span class="pruebas__sep"></span><button type="button" data-p="viento">Viento</button><button type="button" data-p="amanecer">Amanecer</button><button type="button" data-p="atardecer">Atardecer</button><button type="button" data-p="luna">Luna</button><button type="button" data-p="tema">Día / noche</button>';
+      // orden pedido por Leonardo: Real, Despejado, Amanecer, Atardecer, nubes y lluvias, Tormenta, Nieve, Viento, Luna, Día / noche
+      var EXTRA = { real: "Real", amanecer: "Amanecer", atardecer: "Atardecer", viento: "Viento", luna: "Luna", tema: "Día / noche" };
+      ["real", "despejado", "amanecer", "atardecer", "pocas", "nubes", "nublado", "llovizna", "lluvia", "tormenta", "nieve", "viento", "luna", "tema"].forEach(function(t){
+        html += '<button type="button" data-p="' + t + '">' + (NOMBRES[t] || EXTRA[t]) + '</button>';
+      });
       p.innerHTML = html; document.body.appendChild(p); panelEl = p;
       window.MODO_PRUEBA = true; temaSegunSol(); cuentaRayo();
       function marcar(){
