@@ -73,7 +73,8 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
   Amanecer y atardecer (de -30 a +30 min de la salida o la puesta real): `.cielo-hora` pinta el cielo cada 20 s, de noche al naranjo
   más fuerte justo a la salida o la puesta y de ahí al cielo del otro tema (pintarHora). Estrellas y luna se apagan o aparecen con --noche;
   `.velo-texto` (color del tema, según --brillo) mantiene legible el texto en los tonos medios. En el panel, Amanecer y Atardecer
-  reproducen la hora completa en 20 s (con movimiento reducido, solo el momento de la salida o la puesta).
+  reproducen la hora completa en 20 s (con movimiento reducido, solo el momento de la salida o la puesta), con cuenta regresiva de 20 a 0
+  justo arriba del panel; otro botón detiene la reproducción y quita la cuenta.
   Día / noche y Luna del panel cambian el modo solo en pantalla (window.TEMA_PRUEBA), sin guardar mark-tema. Al cerrar el panel se borran
   mark-pruebas y mark-tema, se quitan ?pruebas y ?clima de la dirección y vuelven el modo de la hora real, el clima, el viento, la luz y la luna reales.
 - Cielo completo (pedido de Leonardo, 24 dic 2026): luna de noche con su fase real (cálculo local, iluminada a la izquierda al

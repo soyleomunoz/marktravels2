@@ -391,6 +391,10 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .pruebas button[aria-pressed="true"]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
 .pruebas button:active{transform:scale(.96)}
 .pruebas__sep{flex:none;width:1px;align-self:stretch;margin:4px 2px;background:var(--linea2)}
+/* cuenta regresiva de la hora acelerada, justo arriba del panel */
+.cuenta-hora{position:fixed;z-index:45;left:50%;transform:translateX(-50%);min-width:64px;padding:8px 16px 6px;border-radius:999px;background:var(--hd);color:var(--bg);font-weight:800;font-size:1.15rem;line-height:1;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 10px 30px rgba(0,0,0,.22);pointer-events:none}
+.cuenta-hora small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.02em;opacity:.75;margin-top:3px}
+@media (max-width:620px){.cuenta-hora{font-size:1rem;padding:6px 14px 5px}}
 @media (max-width:620px){.pruebas{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 16px);border-radius:20px;overflow:visible;gap:4px;padding:5px;font-size:.72rem;bottom:calc(10px + env(safe-area-inset-bottom))}.pruebas button{padding:6px 8px 4px}.pruebas__t{display:none}.pruebas__sep{display:none}}
 /* Cielo: luz de amanecer y atardecer (30 min alrededor de la salida y la puesta del sol de Santiago) */
 .cielo-hora{position:absolute;inset:0;opacity:0;pointer-events:none}
@@ -1613,19 +1617,28 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     luzHorizonte(); setInterval(luzHorizonte, 20000); document.addEventListener("visibilitychange", function(){ if(!document.hidden) luzHorizonte(); });
     // Panel de pruebas: la hora completa acelerada en 20 s (con movimiento reducido, solo el momento de la salida o la puesta)
     var reproduce = 0;
+    var cuenta = null;
+    function mostrarCuenta(seg, tipo){
+      if(seg === null){ if(cuenta){ cuenta.remove(); cuenta = null; } return; }
+      if(!cuenta){ cuenta = document.createElement("div"); cuenta.className = "cuenta-hora"; cuenta.setAttribute("aria-live", "off"); document.body.appendChild(cuenta); }
+      var r = panelEl ? panelEl.getBoundingClientRect() : null;
+      cuenta.style.bottom = (r ? Math.round(window.innerHeight - r.top + 8) : 140) + "px";
+      cuenta.innerHTML = seg + '<small>' + (tipo === "amanecer" ? "Amanecer" : "Atardecer") + '</small>';
+    }
     function reproducirHora(tipo, alTerminar){
       cancelAnimationFrame(reproduce); luzMano = tipo;
       var antesT = tipo === "amanecer" ? "dark" : "light", despuesT = tipo === "amanecer" ? "light" : "dark";
       if(quieto.matches){ temaPrueba(despuesT); pintarHora(tipo, 0); return; }
-      var t0 = performance.now(), cambio = false; temaPrueba(antesT);
+      var t0 = performance.now(), cambio = false, ultimo = -1; temaPrueba(antesT);
       (function paso(t){
         var k = Math.min(1, (t - t0) / 20000), m = -30 + 60 * k;
         if(!cambio && m >= 0){ cambio = true; temaPrueba(despuesT); }
         pintarHora(tipo, k >= 1 ? null : m);
-        if(k < 1) reproduce = requestAnimationFrame(paso); else { luzMano = null; if(alTerminar) alTerminar(); }
+        var seg = Math.ceil(20 * (1 - k)); if(seg !== ultimo){ ultimo = seg; mostrarCuenta(seg, tipo); }
+        if(k < 1) reproduce = requestAnimationFrame(paso); else { luzMano = null; setTimeout(function(){ if(luzMano === null) mostrarCuenta(null); }, 400); if(alTerminar) alTerminar(); }
       })(t0);
     }
-    function pararHora(){ cancelAnimationFrame(reproduce); luzMano = null; luzHorizonte(); }
+    function pararHora(){ cancelAnimationFrame(reproduce); luzMano = null; mostrarCuenta(null); luzHorizonte(); }
     var aMano = (/[?&]clima=([a-z]+)/.exec(location.search) || [])[1], vientoMano = false;
     var PORPARAM = /[?&]pruebas=1(&|$)/.test(location.search), panelEl = null;
     if(PORPARAM || leer("mark-pruebas") === "1") panelPruebas();
@@ -1697,6 +1710,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       }
       p.addEventListener("click", function(e){
         var b = e.target.closest("button[data-p]"); if(!b) return; var v = b.getAttribute("data-p");
+        if(v !== "amanecer" && v !== "atardecer" && luzMano){ pararHora(); marcar(); }
         if(v === "tema"){ temaPrueba(doc.getAttribute("data-theme") === "light" ? "dark" : "light"); return; }
         if(v === "viento"){ vientoMano = !vientoMano; viento(vientoMano ? 45 : null); marcar(); return; }
         if(v === "amanecer" || v === "atardecer"){
