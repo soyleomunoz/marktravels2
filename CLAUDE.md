@@ -62,6 +62,8 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
   pone nada). Nubes (símbolo `#nube`, detrás de las montañas) y lluvia (capa `.lluvia`, detrás del texto). Se guarda 15 min
   en sessionStorage `mark-clima`. Si la API falla, el inicio queda como siempre. Con movimiento reducido, todo queda quieto.
   Para revisar un clima a mano: `?clima=lluvia` (o despejado, pocas, nubes, nublado, llovizna).
+  Con `?pruebas=1` aparece un panel de pruebas (abajo al centro) con un botón por clima, Real (vuelve a Open-Meteo) y Día / noche;
+  los enlaces internos conservan ?pruebas=1. Sin ese parámetro nadie lo ve (lo crea el JavaScript, no está en el HTML).
 - Noche (pedido de Leonardo, 24 dic 2026): en modo oscuro, `svg.estrellas` (110 puntos en tres grupos que titilan a
   distinto ritmo) en la parte alta del cielo, detrás de nubes, montañas y texto; más tenues detrás del texto y con cielo
   cubierto. Quietas con movimiento reducido. No existe en modo claro.
