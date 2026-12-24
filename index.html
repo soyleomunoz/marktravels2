@@ -1456,7 +1456,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       clearTimeout(rayoT); if(!on || !relampago || quieto.matches) return;
       (function uno(){ rayoT = setTimeout(function(){
         if(!document.hidden && !$("#inicio").classList.contains("quieta")){ relampago.style.setProperty("--rx", (50 + Math.random() * 40).toFixed(0) + "%"); relampago.classList.remove("ve"); void relampago.offsetWidth; relampago.classList.add("ve"); }
-        uno(); }, 6000 + Math.random() * 10000); })();
+        uno(); }, 4000 + Math.random() * 6000); })();
     }
     // Luna con su fase real (0 nueva, .5 llena). En Santiago (hemisferio sur) la parte iluminada al crecer queda a la izquierda.
     var luna = $(".luna__luz", esc);
