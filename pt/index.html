@@ -1568,11 +1568,22 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     function viento(kmh){ var f = typeof kmh === "number" ? Math.min(3.5, 1 + Math.max(0, kmh - 5) / 12) : 1; esc.style.setProperty("--viento", f.toFixed(2)); esc.dataset.viento = f > 1.6 ? "fuerte" : ""; }
     // Relámpagos solo con tormenta eléctrica: un destello cada 6 a 16 s, nunca con movimiento reducido ni con la pestaña oculta.
     var rayoT = 0, relampago = $(".relampago", esc);
+    var rayoCuenta, rayoProx;
+    function cuentaRayo(){
+      clearInterval(rayoCuenta);
+      function pinta(){
+        if(!panelEl || !rayoProx){ clearInterval(rayoCuenta); if(!luzMano) mostrarCuenta(null); return; }
+        if(!luzMano) mostrarCuenta(Math.max(0, Math.ceil((rayoProx - Date.now()) / 1000)), "Próximo rayo");
+      }
+      pinta(); rayoCuenta = setInterval(pinta, 250);
+    }
     function rayos(on){
-      clearTimeout(rayoT); if(!on || !relampago || quieto.matches) return;
-      (function uno(){ rayoT = setTimeout(function(){
+      clearTimeout(rayoT); rayoProx = 0;
+      if(!on || !relampago || quieto.matches){ cuentaRayo(); return; }
+      (function uno(){ var d = 6000 + Math.random() * 10000; rayoProx = Date.now() + d; rayoT = setTimeout(function(){
         if(!document.hidden && !$("#inicio").classList.contains("quieta")){ relampago.style.setProperty("--rx", (50 + Math.random() * 40).toFixed(0) + "%"); relampago.classList.remove("ve"); void relampago.offsetWidth; relampago.classList.add("ve"); }
-        uno(); }, 4000 + Math.random() * 6000); })();
+        uno(); }, d); })();
+      cuentaRayo();
     }
     // Luna con su fase real (0 nueva, .5 llena). En Santiago (hemisferio sur) la parte iluminada al crecer queda a la izquierda.
     var luna = $(".luna__luz", esc);
@@ -1623,7 +1634,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       if(!cuenta){ cuenta = document.createElement("div"); cuenta.className = "cuenta-hora"; cuenta.setAttribute("aria-live", "off"); document.body.appendChild(cuenta); }
       var r = panelEl ? panelEl.getBoundingClientRect() : null;
       cuenta.style.bottom = (r ? Math.round(window.innerHeight - r.top + 8) : 140) + "px";
-      cuenta.innerHTML = seg + '<small>' + (tipo === "amanecer" ? "Amanecer" : "Atardecer") + '</small>';
+      cuenta.innerHTML = seg + '<small>' + (tipo === "amanecer" ? "Amanecer" : tipo === "atardecer" ? "Atardecer" : tipo) + '</small>';
     }
     function reproducirHora(tipo, alTerminar){
       cancelAnimationFrame(reproduce); luzMano = tipo;
@@ -1635,10 +1646,10 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
         if(!cambio && m >= 0){ cambio = true; temaPrueba(despuesT); }
         pintarHora(tipo, k >= 1 ? null : m);
         var seg = Math.ceil(20 * (1 - k)); if(seg !== ultimo){ ultimo = seg; mostrarCuenta(seg, tipo); }
-        if(k < 1) reproduce = requestAnimationFrame(paso); else { luzMano = null; setTimeout(function(){ if(luzMano === null) mostrarCuenta(null); }, 400); if(alTerminar) alTerminar(); }
+        if(k < 1) reproduce = requestAnimationFrame(paso); else { luzMano = null; setTimeout(function(){ if(luzMano === null){ mostrarCuenta(null); if(rayoProx) cuentaRayo(); } }, 400); if(alTerminar) alTerminar(); }
       })(t0);
     }
-    function pararHora(){ cancelAnimationFrame(reproduce); luzMano = null; mostrarCuenta(null); luzHorizonte(); }
+    function pararHora(){ cancelAnimationFrame(reproduce); luzMano = null; mostrarCuenta(null); luzHorizonte(); if(rayoProx) cuentaRayo(); }
     var aMano = (/[?&]clima=([a-z]+)/.exec(location.search) || [])[1], vientoMano = false;
     var PORPARAM = /[?&]pruebas=1(&|$)/.test(location.search), panelEl = null;
     if(PORPARAM || leer("mark-pruebas") === "1") panelPruebas();
@@ -1669,7 +1680,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
         try{ var u = new URL(location.href); u.searchParams.delete("pruebas"); u.searchParams.delete("clima"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }catch(x){}
         PORPARAM = false;
       }
-      if(panelEl){ panelEl.remove(); panelEl = null; }
+      if(panelEl){ panelEl.remove(); panelEl = null; } cuentaRayo();
       // vuelve todo a lo real
       aMano = ""; vientoMano = false; faseMano = null;
       viento(null); pararHora(); dibujarLuna(faseReal()); poner("despejado");
@@ -1699,7 +1710,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       TIPOS.forEach(function(t){ html += '<button type="button" data-p="' + t + '">' + NOMBRES[t] + '</button>'; });
       html += '<button type="button" data-p="real">Real</button><span class="pruebas__sep"></span><button type="button" data-p="viento">Viento</button><button type="button" data-p="amanecer">Amanecer</button><button type="button" data-p="atardecer">Atardecer</button><button type="button" data-p="luna">Luna</button><button type="button" data-p="tema">Día / noche</button>';
       p.innerHTML = html; document.body.appendChild(p); panelEl = p;
-      window.MODO_PRUEBA = true; temaSegunSol();
+      window.MODO_PRUEBA = true; temaSegunSol(); cuentaRayo();
       function marcar(){
         var c = esc.getAttribute("data-clima") || "despejado", real = !!p.dataset.real;
         $$("button[data-p]", p).forEach(function(b){

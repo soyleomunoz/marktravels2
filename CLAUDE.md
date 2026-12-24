@@ -80,7 +80,8 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
 - Cielo completo (pedido de Leonardo, 24 dic 2026): luna de noche con su fase real (cálculo local, iluminada a la izquierda al
   crecer, como se ve en Santiago); luz de amanecer y de atardecer 30 min antes y después de la salida y la puesta del sol
   (`data-luz` en `.escena`, usa `TEMA_SOL(t).ev`); relámpagos solo con tormenta eléctrica real (Open-Meteo 95 a 99 →
-  `data-clima="tormenta"`, un destello cada 4 a 10 s, nunca con movimiento reducido); viento real (`wind_speed_10m`) en
+  `data-clima="tormenta"`, un destello cada 6 a 16 s al azar, nunca con movimiento reducido; con el panel de pruebas abierto, cuenta regresiva
+  hasta el próximo rayo arriba del panel); viento real (`wind_speed_10m`) en
   `--viento`, que acelera las nubes e inclina la lluvia. El panel de pruebas suma Tormenta, Viento, Amanecer, Atardecer y Luna
   (va pasando por las fases y vuelve a la real).
 - Noche (pedido de Leonardo, 24 dic 2026): en modo oscuro, `svg.estrellas` (190 puntos en tres grupos que titilan a
