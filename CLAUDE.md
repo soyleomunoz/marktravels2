@@ -130,3 +130,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Viento visible con cielo despejado (pedido de Leonardo, 24 dic 2026): desde un factor de 1,3 (unos 9 km/h) el hero lleva `data-rafaga`:
   hojas y polvo (`.rafagas`) cruzan sobre la carretera, más rápido con más viento, y las aves del emblema se mecen (aves-viento).
   Sin efecto en Claro u Oscuro fijos ni con movimiento reducido.
+- Panel de pruebas con Real activo: además de Real, marca con contorno verde y un punto (`.es-real`) el clima, el viento y la luz reales del
+  momento, cuando el dato ya llegó; se actualiza cada 2 s y al llegar el clima.

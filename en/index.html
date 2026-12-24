@@ -389,6 +389,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .pruebas__t{padding:0 6px 0 8px;font-weight:700;color:var(--mu);flex:none}
 .pruebas button{flex:none;border:1px solid var(--linea2);background:transparent;color:var(--hd);border-radius:999px;padding:8px 11px 6px;font:inherit;font-weight:600;cursor:pointer}
 .pruebas button[aria-pressed="true"]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
+.pruebas button.es-real{border-color:var(--verde-tx);box-shadow:inset 0 0 0 1px var(--verde-tx)}
+.pruebas button.es-real::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--verde-tx);margin:-2px 5px 0 0;vertical-align:middle}
 .pruebas button:active{transform:scale(.96)}
 .pruebas__sep{flex:none;width:1px;align-self:stretch;margin:4px 2px;background:var(--linea2)}
 /* cuenta regresiva de la hora acelerada, justo arriba del panel */
@@ -1729,15 +1731,16 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       viento(null); pararHora(); dibujarLuna(faseReal()); poner("despejado");
       try{ sessionStorage.setItem(KEY, "null"); }catch(x){} pedir();
     }
+    var climaListo;
     if(aMano){ poner(aMano); return; }
     function pedir(){
       if(document.hidden || aMano) return;
-      try{ var g = JSON.parse(sessionStorage.getItem(KEY) || "null"); if(g && Date.now() - g.t < 15 * 60000){ poner(g.c); if(!vientoMano) viento(g.v); return; } }catch(e){}
+      try{ var g = JSON.parse(sessionStorage.getItem(KEY) || "null"); if(g && Date.now() - g.t < 15 * 60000){ poner(g.c); if(!vientoMano) viento(g.v); climaListo = true; if(panelEl && panelEl._marcar) panelEl._marcar(); return; } }catch(e){}
       if(!window.fetch) return;
       var ctl = window.AbortController ? new AbortController() : null; if(ctl) setTimeout(function(){ ctl.abort(); }, 7000);
       fetch(URL_CLIMA, ctl ? { signal: ctl.signal } : {}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
         var t = tipo(d && d.current && d.current.weather_code); if(!t) return;
-        var v = d.current.wind_speed_10m; poner(t); if(!vientoMano) viento(v);
+        var v = d.current.wind_speed_10m; if(aMano) return; poner(t); if(!vientoMano) viento(v); climaListo = true; if(panelEl && panelEl._marcar) panelEl._marcar();
         try{ sessionStorage.setItem(KEY, JSON.stringify({ c: t, v: v, t: Date.now() })); }catch(e){}
       }).catch(function(){});
     }
@@ -1757,14 +1760,24 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       });
       p.innerHTML = html; document.body.appendChild(p); panelEl = p;
       window.MODO_PRUEBA = true; temaSegunSol(); cuentaRayo();
+      if(!aMano) p.dataset.real = "1";
       function marcar(){
-        var c = esc.getAttribute("data-clima") || "despejado", real = !!p.dataset.real;
+        if(!p.isConnected) return;
+        var c = esc.getAttribute("data-clima") || "despejado", real = !!p.dataset.real, h = esc.closest(".hero") || esc;
         $$("button[data-p]", p).forEach(function(b){
-          var v = b.getAttribute("data-p"), on = v === "real" ? real : (!real && v === c);
+          var v = b.getAttribute("data-p"), on = v === "real" ? real : (!real && v === c), esReal = false;
           if(v === "viento") on = vientoMano; if(v === "amanecer" || v === "atardecer") on = luzMano === v; if(v === "luna") on = faseMano !== null;
+          if(real){
+            if(TIPOS.indexOf(v) >= 0) esReal = !!climaListo && v === c;
+            if(v === "viento") esReal = !vientoMano && h.hasAttribute("data-rafaga");
+            if(v === "amanecer" || v === "atardecer") esReal = luzMano === null && esc.dataset.luz === v;
+          }
+          b.classList.toggle("es-real", esReal && !on);
+          if(esReal && !on) b.title = "Así está ahora en Santiago"; else b.removeAttribute("title");
           b.setAttribute("aria-pressed", v === "tema" ? "false" : (on ? "true" : "false"));
         });
       }
+      p._marcar = marcar; var marcaT = setInterval(function(){ if(!p.isConnected) clearInterval(marcaT); else marcar(); }, 2000);
       p.addEventListener("click", function(e){
         var b = e.target.closest("button[data-p]"); if(!b) return; var v = b.getAttribute("data-p");
         if((v === "tema" || v === "luna" || v === "real") && luzMano){ pararHora(); marcar(); }
