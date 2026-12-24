@@ -949,15 +949,15 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
   <div class="wrap">
     <h2 id="h-blog" class="rv" data-i="blog_h">Guías para la ruta</h2>
     <div class="blog" id="blog-grid">
-      <article class="nota nota--g rv"><a href="blog/santiago-mendoza-por-tierra-ruta-documentos.html" data-articulo="mendoza" data-ia="href:art.mendoza.url">
-        <img src="img/blog/santiago-mendoza-por-tierra-ruta-documentos.jpg" srcset="img/blog/santiago-mendoza-por-tierra-ruta-documentos-700.webp 700w, img/blog/santiago-mendoza-por-tierra-ruta-documentos.jpg 1400w" sizes="(max-width:899px) 92vw, 700px" width="1400" height="735" loading="lazy" decoding="async" alt="Camino de curvas en la cordillera con una estela de luz roja, blanca y verde" data-ia="alt:art.mendoza.alt">
+      <article class="nota nota--g rv"><a href="blog/traspasos-entre-locales-como-ordenarlos.html" data-articulo="traspasos" data-ia="href:art.traspasos.url">
+        <img src="img/blog/traspasos-entre-locales-como-ordenarlos.jpg" srcset="img/blog/traspasos-entre-locales-como-ordenarlos-700.webp 700w, img/blog/traspasos-entre-locales-como-ordenarlos.jpg 1400w" sizes="(max-width:899px) 92vw, 700px" width="1400" height="735" loading="lazy" decoding="async" alt="Puertas traseras de una van abiertas con cajas y cajones listos para un traspaso entre locales" data-ia="alt:art.traspasos.alt">
+        <p class="nota__meta"><span data-i="art.traspasos.cat">Encomiendas</span><time datetime="2026-12-24" data-i="art.traspasos.fecha_txt">24 de diciembre de 2026</time></p><h3 data-i="art.traspasos.titulo">Traspasos entre locales: cómo ordenarlos y qué pide hoy la guía de despacho</h3><p data-i="art.traspasos.resumen">Mover mercadería entre sucursales parece simple hasta que algo no llega. Te contamos cómo coordinar un traspaso y qué pide hoy la guía de despacho.</p></a></article>
+      <article class="nota rv" style="--d:1"><a href="blog/santiago-mendoza-por-tierra-ruta-documentos.html" data-articulo="mendoza" data-ia="href:art.mendoza.url">
+        <img src="img/blog/santiago-mendoza-por-tierra-ruta-documentos.jpg" srcset="img/blog/santiago-mendoza-por-tierra-ruta-documentos-700.webp 700w, img/blog/santiago-mendoza-por-tierra-ruta-documentos.jpg 1400w" sizes="(max-width:899px) 92vw, 460px" width="1400" height="735" loading="lazy" decoding="async" alt="Camino de curvas en la cordillera con una estela de luz roja, blanca y verde" data-ia="alt:art.mendoza.alt">
         <p class="nota__meta"><span data-i="art.mendoza.cat">Turismo</span><time datetime="2026-12-22" data-i="art.mendoza.fecha_txt">22 de diciembre de 2026</time></p><h3 data-i="art.mendoza.titulo">De Santiago a Mendoza por tierra: ruta, documentos y consejos</h3><p data-i="art.mendoza.resumen">Cruzar los Andes es parte del paseo. Revisa la ruta, los papeles y lo que conviene llevar antes de salir.</p></a></article>
-      <article class="nota rv" style="--d:1"><a href="blog/traslado-de-personal-por-turnos.html" data-articulo="turnos" data-ia="href:art.turnos.url">
+      <article class="nota rv" style="--d:2"><a href="blog/traslado-de-personal-por-turnos.html" data-articulo="turnos" data-ia="href:art.turnos.url">
         <img src="img/blog/traslado-de-personal-por-turnos.jpg" srcset="img/blog/traslado-de-personal-por-turnos-700.webp 700w, img/blog/traslado-de-personal-por-turnos.jpg 1400w" sizes="(max-width:899px) 92vw, 460px" width="1400" height="735" loading="lazy" decoding="async" alt="Estela de luz de una van que recorre un barrio de noche hasta un centro de distribución" data-ia="alt:art.turnos.alt">
         <p class="nota__meta"><span data-i="art.turnos.cat">Empresas</span><time datetime="2026-12-21" data-i="art.turnos.fecha_txt">21 de diciembre de 2026</time></p><h3 data-i="art.turnos.titulo">Traslado de personal por turnos: cómo organizarlo bien</h3></a></article>
-      <article class="nota rv" style="--d:2"><a href="blog/licencia-para-conducir-van-chile.html" data-articulo="licencias" data-ia="href:art.licencias.url">
-        <img src="img/blog/licencia-para-conducir-van-chile.jpg" srcset="img/blog/licencia-para-conducir-van-chile-700.webp 700w, img/blog/licencia-para-conducir-van-chile.jpg 1400w" sizes="(max-width:899px) 92vw, 460px" width="1400" height="735" loading="lazy" decoding="async" alt="Llaves, guantes, termo, mapa y teléfono de un conductor sobre cuero verde" data-ia="alt:art.licencias.alt">
-        <p class="nota__meta"><span data-i="art.licencias.cat">Conductores</span><time datetime="2026-12-20" data-i="art.licencias.fecha_txt">20 de diciembre de 2026</time></p><h3 data-i="art.licencias.titulo">Licencia para conducir una van en Chile: cuál necesitas</h3></a></article>
     </div>
   </div>
 </section>
@@ -1442,6 +1442,62 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
      og/blog/<slug>.jpg, sitemap.xml, robots.txt y llms.txt. Las traducciones están en tools/idiomas/.
      Artículo nuevo: agregarlo AL INICIO, con su tarjeta en #blog-grid y su portada en img/blog/<slug>.jpg. */
   const ARTICLES = {
+    traspasos: {
+      slug: 'traspasos-entre-locales-como-ordenarlos',
+      fecha: '2026-12-24',
+      lectura: 4,
+      cat: 'Encomiendas',
+      cover: 'img/blog/traspasos-entre-locales-como-ordenarlos.jpg',
+      alt: 'Puertas traseras de una van abiertas con cajas y cajones listos para un traspaso entre locales',
+      title: 'Traspasos entre locales: cómo ordenarlos y qué pide hoy la guía de despacho',
+      resumen: 'Mover mercadería entre sucursales parece simple hasta que algo no llega. Te contamos cómo coordinar un traspaso y qué pide hoy la guía de despacho.',
+      html: `
+<p>Si tu empresa tiene más de un local, sabes que la mercadería no siempre está donde se necesita. Un local se queda sin stock de algo que en otro sobra, una sucursal recibe un pedido grande y otra tiene el espacio, o hay que redistribuir antes de un fin de semana largo. Ese movimiento de productos entre locales de la misma empresa es lo que en el comercio se llama traspaso.</p>
+<p>En Mark Travels hacemos traspasos todos los días: uno de nuestros principales clientes es Supermercados Líder, y además de trasladar personas movemos encomiendas y mercadería entre sus locales. Te contamos qué hace que un traspaso salga bien y qué pide hoy la guía de despacho.</p>
+<h3>Por qué un traspaso se complica</h3>
+<p>En el papel es simple: algo sale de un local y llega a otro. En la práctica participan varias personas. Alguien lo pide, alguien lo prepara, alguien lo transporta y alguien lo recibe. Si en cualquiera de esos pasos falta información, aparecen los problemas de siempre: cajas en el local equivocado, productos que nadie sabe quién recibió o diferencias entre lo que salió y lo que llegó. Más que la distancia, lo que define un buen traspaso es la coordinación.</p>
+<h3>Antes de que salga el vehículo</h3>
+<p>La mayoría de los errores se evitan antes de cargar:</p>
+<ul>
+<li><strong>Origen y destino exactos:</strong> no basta con el nombre del local. Ten la dirección y el punto de entrega (andén, bodega, acceso de proveedores).</li>
+<li><strong>Quién entrega y quién recibe:</strong> un nombre y un teléfono en cada punta. Si el encargado cambia de turno, que el reemplazo lo sepa.</li>
+<li><strong>Qué viaja:</strong> cantidad de bultos y una descripción clara. Si hay productos frágiles, refrigerados o de valor, dilo desde el inicio.</li>
+<li><strong>Horario de recepción:</strong> muchos locales reciben solo en ciertas franjas. Llegar fuera de horario significa esperar o volver.</li>
+<li><strong>Documentación lista:</strong> la guía de despacho emitida antes de salir, con los datos del traslado.</li>
+</ul>
+<h3>Durante el traslado</h3>
+<p>Cada viaje sale con el vehículo asignado y el conductor coordinado, y avisamos el inicio y el término del recorrido al encargado de cada local. Así, quien espera la mercadería sabe cuándo salió y cuándo llega, sin tener que llamar para preguntar.</p>
+<p>Ese registro queda en nuestro software propio de gestión de transporte: si hay una duda sobre un traspaso, hay dónde revisarlo. También importa el vehículo. Nuestras vans propias permiten mover más bultos en un solo viaje y cuidar mejor la carga, algo que se nota cuando el traspaso es urgente o voluminoso.</p>
+<h3>Al llegar al local de destino</h3>
+<p>La entrega es el momento en que el traspaso se cierra. Para que no queden cabos sueltos:</p>
+<ul>
+<li>Cuenta los bultos frente a quien recibe y compáralos con la guía.</li>
+<li>Si algo llega dañado o falta, anótalo en el momento, no al día siguiente.</li>
+<li>Pide que la recepción quede firmada o registrada por la persona responsable.</li>
+<li>Avisa al local de origen que la entrega se completó.</li>
+</ul>
+<h3>Qué pide hoy la guía de despacho</h3>
+<p>Los traspasos entre locales se documentan con guía de despacho electrónica. El 23 de octubre de 2026 el Servicio de Impuestos Internos (SII) publicó la Resolución Exenta N° 144, que reúne y actualiza lo que deben informar las guías y facturas sobre el traslado de bienes, y que deja sin efecto la Resolución Exenta N° 154 de 2025.</p>
+<p>Según el SII, los documentos deben incluir:</p>
+<ul>
+<li>El origen y el destino efectivo de los bienes.</li>
+<li>La identificación del conductor y del transportista.</li>
+<li>La patente del vehículo.</li>
+<li>La descripción de la carga.</li>
+</ul>
+<p>Quienes ya cuentan con esos datos al emitir el documento deben aplicarlo desde el 1 de noviembre de 2026. Quienes no los tienen en ese momento tienen plazo hasta el 1 de mayo de 2027 para ajustarse. La norma distingue entre el transporte que hace la propia empresa y el que hace un tercero, y permite completar después, de forma electrónica, los datos que no estaban disponibles al emitir la guía.</p>
+<p>En la práctica, el transporte y la documentación tienen que conversar: quien emite la guía necesita saber qué vehículo y qué conductor harán el viaje. Cada empresa tiene su propia situación tributaria, así que revisa los detalles con tu contador o en el sitio del SII.</p>
+<h3>Cuándo conviene externalizar los traspasos</h3>
+<p>Si tus traspasos son esporádicos, quizás los resuelvas con tu propio equipo. Cuando se vuelven diarios, entre varios locales y con horarios ajustados, un servicio dedicado ayuda a que la operación no dependa de quién esté disponible ese día. Tres preguntas para decidir:</p>
+<ul>
+<li>¿Cuántos traspasos hacen a la semana y entre cuántos locales?</li>
+<li>¿Quién los hace hoy, y qué deja de hacer mientras maneja?</li>
+<li>¿Saben siempre dónde va cada traspaso y quién lo recibió?</li>
+</ul>
+<p>Si quieres ordenar los traspasos o encomiendas entre tus locales en Santiago, escríbenos y te contamos cómo lo coordinamos.</p>
+<p class="fuentes">Fuentes: Servicio de Impuestos Internos, <a href="https://www.sii.cl/noticias/2026/231026noti03sss.htm" target="_blank" rel="noopener">SII actualiza exigencias para facturas y guías de despacho</a> y <a href="https://www.sii.cl/normativa_legislacion/resoluciones/2026/reso144.pdf" target="_blank" rel="noopener">Resolución Exenta N° 144 de 2026</a>.</p>
+`
+    },
     mendoza: {
       slug: 'santiago-mendoza-por-tierra-ruta-documentos',
       fecha: '2026-12-22',

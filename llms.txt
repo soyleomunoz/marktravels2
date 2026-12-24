@@ -23,18 +23,21 @@
 
 ## Blog
 
+- [Traspasos entre locales: cómo ordenarlos y qué pide hoy la guía de despacho](https://soyleomunoz.github.io/marktravels2/blog/traspasos-entre-locales-como-ordenarlos.html): Mover mercadería entre sucursales parece simple hasta que algo no llega. Te contamos cómo coordinar un traspaso y qué pide hoy la guía de despacho.
 - [De Santiago a Mendoza por tierra: ruta, documentos y consejos](https://soyleomunoz.github.io/marktravels2/blog/santiago-mendoza-por-tierra-ruta-documentos.html): Cruzar los Andes es parte del paseo. Revisa la ruta, los papeles y lo que conviene llevar antes de salir.
 - [Traslado de personal por turnos: cómo organizarlo bien](https://soyleomunoz.github.io/marktravels2/blog/traslado-de-personal-por-turnos.html): Recorridos cortos, vehículos en regla y avisos a tiempo. Esta es la lista para ordenar el transporte de tu equipo.
 - [Licencia para conducir una van en Chile: cuál necesitas](https://soyleomunoz.github.io/marktravels2/blog/licencia-para-conducir-van-chile.html): La clase B alcanza para carga liviana, pero llevar pasajeros como trabajo pide una licencia profesional. Aquí está la diferencia.
 
 ## Blog in English
 
+- [Store-to-store transfers: how to organise them and what the dispatch guide asks for today](https://soyleomunoz.github.io/marktravels2/en/blog/store-to-store-transfers.html): Moving goods between branches looks simple until something does not arrive. Here is how to coordinate a transfer and what the dispatch guide asks for today.
 - [Santiago to Mendoza by road: route, documents and tips](https://soyleomunoz.github.io/marktravels2/en/blog/santiago-to-mendoza-by-road.html): Crossing the Andes is part of the fun. Check the route, the paperwork and what to pack before you leave.
 - [Staff transport for shift work: how to organise it well](https://soyleomunoz.github.io/marktravels2/en/blog/staff-transport-for-shift-work.html): Short routes, compliant vehicles and timely notices. This is the checklist to put your team's transport in order.
 - [Which licence do you need to drive a van in Chile?](https://soyleomunoz.github.io/marktravels2/en/blog/licence-to-drive-a-van-in-chile.html): Class B is enough for light cargo, but carrying passengers for work requires a professional licence. Here is the difference.
 
 ## Blog em português
 
+- [Transferências entre lojas: como organizá-las e o que a guia de despacho exige hoje](https://soyleomunoz.github.io/marktravels2/pt/blog/transferencias-entre-lojas.html): Levar mercadoria entre filiais parece simples até que algo não chega. Contamos como coordenar uma transferência e o que a guia de despacho exige hoje.
 - [De Santiago a Mendoza por terra: rota, documentos e dicas](https://soyleomunoz.github.io/marktravels2/pt/blog/santiago-a-mendoza-por-terra.html): Cruzar os Andes faz parte do passeio. Confira a rota, os documentos e o que levar antes de sair.
 - [Transporte de equipes por turnos: como organizar bem](https://soyleomunoz.github.io/marktravels2/pt/blog/transporte-de-equipes-por-turnos.html): Trajetos curtos, veículos em ordem e avisos a tempo. Esta é a lista para organizar o transporte da sua equipe.
 - [Carteira para dirigir van no Chile: qual você precisa](https://soyleomunoz.github.io/marktravels2/pt/blog/carteira-para-dirigir-van-no-chile.html): A classe B serve para carga leve, mas levar passageiros como trabalho exige uma carteira profissional. Veja a diferença.

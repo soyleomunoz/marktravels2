@@ -210,6 +210,14 @@
     "cta_conductor": "Quero ser motorista"
   },
   "articulos": {
+    "traspasos": {
+      "slug": "transferencias-entre-lojas",
+      "cat": "Encomendas",
+      "fecha_txt": "24 de dezembro de 2026",
+      "titulo": "Transferências entre lojas: como organizá-las e o que a guia de despacho exige hoje",
+      "resumen": "Levar mercadoria entre filiais parece simples até que algo não chega. Contamos como coordenar uma transferência e o que a guia de despacho exige hoje.",
+      "alt": "Portas traseiras de uma van abertas com caixas e engradados prontos para uma transferência entre lojas"
+    },
     "mendoza": {
       "slug": "santiago-a-mendoza-por-terra",
       "cat": "Turismo",

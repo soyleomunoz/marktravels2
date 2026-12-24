@@ -210,6 +210,14 @@
     "cta_conductor": "Apply as a driver"
   },
   "articulos": {
+    "traspasos": {
+      "slug": "store-to-store-transfers",
+      "cat": "Parcels",
+      "fecha_txt": "24 December 2026",
+      "titulo": "Store-to-store transfers: how to organise them and what the dispatch guide asks for today",
+      "resumen": "Moving goods between branches looks simple until something does not arrive. Here is how to coordinate a transfer and what the dispatch guide asks for today.",
+      "alt": "Open rear doors of a van with boxes and crates ready for a transfer between stores"
+    },
     "mendoza": {
       "slug": "santiago-to-mendoza-by-road",
       "cat": "Tours",
