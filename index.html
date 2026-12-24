@@ -1588,7 +1588,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
         var k = Math.min(1, (t - t0) / 20000), m = -30 + 60 * k;
         if(!cambio && m >= 0){ cambio = true; temaPrueba(despuesT); }
         pintarHora(tipo, k >= 1 ? null : m);
-        var seg = Math.ceil(20 * (1 - k)); if(seg !== ultimo){ ultimo = seg; mostrarCuenta("hora", seg, tipo === "amanecer" ? "Amanecer" : "Atardecer"); }
+        var seg = Math.ceil(20 * (1 - k)); if(seg !== ultimo){ ultimo = seg; mostrarCuenta("hora", seg, tipo === "amanecer" ? "Amanecer" : "Anochecer"); }
         if(k < 1) reproduce = requestAnimationFrame(paso); else { luzMano = null; setTimeout(function(){ if(luzMano === null) mostrarCuenta("hora", null); }, 400); if(alTerminar) alTerminar(); }
       })(t0);
     }
@@ -1651,8 +1651,8 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       var FASES = [[.5, "Luna llena"], [.25, "Cuarto creciente"], [.75, "Cuarto menguante"], [.1, "Luna creciente"], [null, "Luna real"]], iFase = -1;
       var p = document.createElement("div"); p.className = "pruebas"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Pruebas de clima");
       var html = '<span class="pruebas__t">Clima</span>';
-      // orden pedido por Leonardo: Real, Despejado, Amanecer, Atardecer, nubes y lluvias, Tormenta, Nieve, Viento, Luna, Día / noche
-      var EXTRA = { real: "Real", amanecer: "Amanecer", atardecer: "Atardecer", viento: "Viento", luna: "Luna", tema: "Día / noche" };
+      // orden pedido por Leonardo: Real, Despejado, Amanecer, Anochecer, nubes y lluvias, Tormenta, Nieve, Viento, Luna, Día / noche
+      var EXTRA = { real: "Real", amanecer: "Amanecer", atardecer: "Anochecer", viento: "Viento", luna: "Luna", tema: "Día / noche" };
       ["real", "despejado", "amanecer", "atardecer", "pocas", "nubes", "nublado", "llovizna", "lluvia", "tormenta", "nieve", "viento", "luna", "tema"].forEach(function(t){
         html += '<button type="button" data-p="' + t + '">' + (NOMBRES[t] || EXTRA[t]) + '</button>';
       });
