@@ -1465,10 +1465,24 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     var m = doc.getAttribute("data-modo") || "real", t = TXT_MODO.tema + ": " + TXT_MODO[m] + ". " + TXT_MODO.cambiar + " " + TXT_MODO[sigModo(m)];
     $$("[data-tema]").forEach(function(b){ b.setAttribute("aria-label", t); b.title = t; });
   }
+  // Con el tema real, el mismo aviso pasa enseguida a decir a qué hora anochece (de día) o amanece (de noche) en Santiago.
+  function horaSol(){
+    try{
+      var s = window.TEMA_SOL && TEMA_SOL(Date.now()); if(!s || !s.prox) return "";
+      var l = (doc.getAttribute("lang") || "es").slice(0, 2), dia = s.tema === "light";
+      var h = new Date(s.prox).toLocaleTimeString(l === "en" ? "en-US" : (l === "pt" ? "pt-BR" : "es-CL"), { timeZone: "America/Santiago", hour: "numeric", minute: "2-digit", hour12: l === "en" });
+      return ({ es: [dia ? "Anochece a las " : "Amanece a las ", ""], en: [dia ? "Sunset at " : "Sunrise at ", ""], pt: [dia ? "Anoitece às " : "Amanhece às ", ""] }[l] || [dia ? "Anochece a las " : "Amanece a las ", ""])[0] + h;
+    }catch(e){ return ""; }
+  }
   function avisoTema(txt){
     var a = $(".aviso-tema"); if(!a){ a = document.createElement("div"); a.className = "aviso-tema"; a.setAttribute("role", "status"); document.body.appendChild(a); }
     a.textContent = txt; a.classList.remove("ve"); void a.offsetWidth; a.classList.add("ve");
-    clearTimeout(a._t); a._t = setTimeout(function(){ a.classList.remove("ve"); }, 2200);
+    clearTimeout(a._t); clearTimeout(a._t2);
+    var sig = txt === TXT_MODO.av.real ? horaSol() : "";
+    if(sig){
+      a._t2 = setTimeout(function(){ a.textContent = sig; }, 1500);
+      a._t = setTimeout(function(){ a.classList.remove("ve"); }, 3400);
+    } else a._t = setTimeout(function(){ a.classList.remove("ve"); }, 2200);
   }
   $$("[data-tema]").forEach(function(b){
     b.addEventListener("click", function(){

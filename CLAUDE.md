@@ -142,3 +142,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Panel de pruebas, botón Aplicar con visto (pedido de Leonardo, 24 dic 2026): a la derecha, a la altura de los contadores. Oculta el panel y deja
   aplicado lo elegido (window.PRUEBA_FIJADA). Con eso activo, el botón de tema del menú no rota el modo: vuelve todo a lo real (evento
   mt-volver-real). Reabrir el panel con 5 toques en el logo también sirve, y ahí Real vuelve a lo real. Recargar la página vuelve a lo real.
+- Aviso de tema (pedido de Leonardo, 24 dic 2026): al elegir Real, el mismo aviso muestra 1,5 s "Tema real: según la hora y el clima" y luego,
+  en el mismo lugar, "Anochece a las HH:MM" de día o "Amanece a las HH:MM" de noche (hora real de Santiago, TEMA_SOL). También en el blog.
