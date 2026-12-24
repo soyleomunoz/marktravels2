@@ -1788,7 +1788,11 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       p.addEventListener("click", function(e){
         var b = e.target.closest("button[data-p]"); if(!b) return; var v = b.getAttribute("data-p");
         if((v === "tema" || v === "luna" || v === "real") && luzMano){ pararHora(); marcar(); }
-        if(v === "tema"){ temaPrueba(doc.getAttribute("data-theme") === "light" ? "dark" : "light"); return; }
+        if(v === "tema"){
+          var aDia = doc.getAttribute("data-theme") !== "light"; temaPrueba(aDia ? "light" : "dark");
+          if(aDia && faseMano !== null){ faseMano = null; iFase = -1; dibujarLuna(faseReal()); var bl = $("button[data-p=\"luna\"]", p); if(bl) bl.textContent = EXTRA.luna; } /* la luna solo de noche */
+          marcar(); return;
+        }
         if(v === "viento"){ vientoMano = !vientoMano; viento(vientoMano ? 45 : null); marcar(); return; }
         if(v === "amanecer" || v === "atardecer"){
           if(luzMano === v){ pararHora(); marcar(); return; }

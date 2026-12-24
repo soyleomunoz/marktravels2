@@ -136,3 +136,4 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Aves (pedido de Leonardo, 24 dic 2026): en claro las aves del emblema van oscuras (--emb-ave) para verse sobre el disco claro. En celular
   (vertical y horizontal) hay además un par de aves más grandes (`.aves-cielo`, color --ave-cielo), que se mecen con el viento. En vertical van junto
   al emblema, arriba, porque en pantallas bajas el bus azul pasa a la altura de los botones; en horizontal, a la derecha del título.
+- Panel: la luna manual solo existe de noche. Al pasar a día con Día / noche o con Real, Luna se desmarca y vuelve la luna real; Luna de día pasa a noche.
