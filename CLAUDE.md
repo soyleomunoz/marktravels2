@@ -130,5 +130,8 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Viento visible con cielo despejado (pedido de Leonardo, 24 dic 2026): desde un factor de 1,3 (unos 9 km/h) el hero lleva `data-rafaga`:
   hojas y polvo (`.rafagas`) cruzan sobre la carretera, más rápido con más viento, y las aves del emblema se mecen (aves-viento).
   Sin efecto en Claro u Oscuro fijos ni con movimiento reducido.
-- Panel de pruebas con Real activo: además de Real, marca con contorno verde y un punto (`.es-real`) el clima, el viento y la luz reales del
-  momento, cuando el dato ya llegó; se actualiza cada 2 s y al llegar el clima.
+- Panel de pruebas con Real activo: además de Real quedan marcados, con el relleno normal, el clima, el viento y la luz reales del momento,
+  cuando el dato ya llegó; se actualiza cada 2 s y al llegar el clima. Apretar Real borra toda elección manual (tema, luz, clima, viento,
+  luna), detiene reproducciones y contadores y aplica la hora real (tema de día o de noche según el sol).
+- Aves (pedido de Leonardo, 24 dic 2026): en claro las aves del emblema van oscuras (--emb-ave) para verse sobre el disco claro. En celular
+  (vertical y horizontal) hay además un par de aves más grandes sobre la cordillera (`.aves-cielo`, color --ave-cielo), que se mecen con el viento.

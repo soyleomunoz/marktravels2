@@ -236,7 +236,7 @@ var IDIOMA_PAGINA = "en";
   --rojo:#cf121b;--rojo-h:#b70d15;--rojo-tx:#b60e17;
   --verde:#0a7239;--verde-tx:#07663a;
   --tinta:#17212a;--logo-ar:#ffffff;--logo-borde:#141c23;--logo-bw:16;
-  --disco:url(#g-disco-claro);--emb-ar:#ffffff;--emb-frase:#17212a;
+  --disco:url(#g-disco-claro);--emb-ar:#ffffff;--emb-frase:#17212a;--emb-ave:#17212a;--ave-cielo:#2c3a46;
   --cielo:linear-gradient(180deg,#d5dee5 0%,#e3e8eb 45%,#f3e9df 82%,#f0dccb 100%);
   --m-c:#ccd6dd;--m-t:#aebac4;--m2-c:#d6dfe5;--m2-t:#c1ccd4;
   --bruma:rgba(240,226,213,.9);
@@ -389,8 +389,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .pruebas__t{padding:0 6px 0 8px;font-weight:700;color:var(--mu);flex:none}
 .pruebas button{flex:none;border:1px solid var(--linea2);background:transparent;color:var(--hd);border-radius:999px;padding:8px 11px 6px;font:inherit;font-weight:600;cursor:pointer}
 .pruebas button[aria-pressed="true"]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
-.pruebas button.es-real{border-color:var(--verde-tx);box-shadow:inset 0 0 0 1px var(--verde-tx)}
-.pruebas button.es-real::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--verde-tx);margin:-2px 5px 0 0;vertical-align:middle}
+
 .pruebas button:active{transform:scale(.96)}
 .pruebas__sep{flex:none;width:1px;align-self:stretch;margin:4px 2px;background:var(--linea2)}
 /* cuenta regresiva de la hora acelerada, justo arriba del panel */
@@ -508,7 +507,15 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .emblema .e-letra{animation:sube 0.7s var(--sale) backwards;animation-delay:calc(var(--k)*70ms + .75s)}
 .emblema .e-frase{animation:escribe 1.1s var(--mueve) 1.2s backwards}
 @keyframes escribe{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -2% -10% 0)}}
-.emblema .e-ave{animation:planea 5s ease-in-out infinite alternate}
+.emblema .e-ave{color:var(--emb-ave,#f4f5f3);animation:planea 5s ease-in-out infinite alternate}
+/* aves sobre la cordillera, solo en celular, donde las del emblema quedan muy chicas */
+.aves-cielo{display:none;position:absolute;z-index:2;right:8%;bottom:calc(var(--calz) + 10vh);width:clamp(74px,24vw,118px);color:var(--ave-cielo,#e9eef2);opacity:.9;pointer-events:none;overflow:visible}
+.aves-cielo use{transform-box:fill-box;transform-origin:center;animation:planea 5s ease-in-out infinite alternate}
+.hero[data-rafaga] .aves-cielo use{animation:aves-viento calc(3.2s / var(--viento,1)) ease-in-out infinite alternate}
+html:not([data-modo="real"]) .hero[data-rafaga] .aves-cielo use{animation:planea 5s ease-in-out infinite alternate}
+@media (max-width:860px),(max-height:500px) and (pointer:coarse){.aves-cielo{display:block}}
+@media (max-height:500px) and (pointer:coarse){.aves-cielo{right:9%;bottom:auto;top:calc(var(--nav,64px) + 30vh);width:clamp(80px,13vw,120px)}}
+@media (prefers-reduced-motion:reduce){.aves-cielo use,.hero[data-rafaga] .aves-cielo use{animation:none}}
 @keyframes planea{to{transform:translate(-14px,-9px)}}
 
 @media (max-width:860px){
@@ -877,6 +884,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     <svg class="cinta" viewBox="0 0 520 366"><use href="#cinta"/></svg>
     <div class="sierra sierra--lejos"><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg></div>
     <div class="sierra sierra--cerca"><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg></div>
+    <svg class="aves-cielo" viewBox="800 36 188 96"><use href="#l-aves"/></svg>
     <div class="bruma"></div>
     <div class="letrero"><span class="senal"><span>Los Andes</span><b>80</b><span>Mendoza</span><b>360</b></span></div>
     <div class="baranda"></div>
@@ -1772,9 +1780,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
             if(v === "viento") esReal = !vientoMano && h.hasAttribute("data-rafaga");
             if(v === "amanecer" || v === "atardecer") esReal = luzMano === null && esc.dataset.luz === v;
           }
-          b.classList.toggle("es-real", esReal && !on);
-          if(esReal && !on) b.title = "Así está ahora en Santiago"; else b.removeAttribute("title");
-          b.setAttribute("aria-pressed", v === "tema" ? "false" : (on ? "true" : "false"));
+          b.setAttribute("aria-pressed", v === "tema" ? "false" : ((on || esReal) ? "true" : "false"));
         });
       }
       p._marcar = marcar; var marcaT = setInterval(function(){ if(!p.isConnected) clearInterval(marcaT); else marcar(); }, 2000);
@@ -1793,7 +1799,11 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
           marcar(); return;
         }
         if(v === "real"){
-          p.dataset.real = "1"; aMano = ""; poner("despejado");
+          p.dataset.real = "1"; aMano = ""; climaListo = false;
+          pararHora(); window.TEMA_PRUEBA = null; temaSegunSol();
+          vientoMano = false; viento(null);
+          faseMano = null; iFase = -1; dibujarLuna(faseReal()); var bl = $("button[data-p=\"luna\"]", p); if(bl) bl.textContent = EXTRA.luna;
+          poner("despejado");
           try{ sessionStorage.setItem(KEY, "null"); }catch(x){}
           pedir(); marcar(); setTimeout(marcar, 1500); setTimeout(marcar, 6000); return;
         }
