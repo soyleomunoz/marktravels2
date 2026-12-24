@@ -123,3 +123,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 2. Correr `python3 tools/blog_estatico.py` y subir.
 3. IndexNow (`tools/indexnow.py`, su acción y la clave `<32 hex>.txt` de la raíz) queda en pausa hasta que exista el CNAME.
    No borrar la clave. Dar de alta el sitio en Google Search Console y Bing con el `sitemap.xml`.
+- Nieve (pedido de Leonardo, 24 dic 2026): `data-clima="nieve"` con Open-Meteo 71 a 77, 85 y 86; copos que caen inclinados según el
+  viento, con cielo cubierto; botón Nieve en el panel y ?clima=nieve.

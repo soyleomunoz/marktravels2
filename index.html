@@ -335,7 +335,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 /* Cielo: luz de amanecer y atardecer (30 min alrededor de la salida y la puesta del sol de Santiago) */
 .cielo-hora{position:absolute;inset:0;opacity:0;pointer-events:none}
 /* Claro y Oscuro fijos: como antes del clima. Sin nubes, lluvia, relámpagos ni luz de amanecer o atardecer; en oscuro, estrellas y luna enteras */
-html:not([data-modo="real"]) .escena :is(.nubes,.lluvia,.relampago,.luz-horizonte,.velo-texto,.cielo-hora){display:none}
+html:not([data-modo="real"]) .escena :is(.nubes,.lluvia,.nieve,.relampago,.luz-horizonte,.velo-texto,.cielo-hora){display:none}
 html:not([data-modo="real"]) .escena .cielo::after{display:none}
 html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 /* En el amanecer y el atardecer el cielo pasa por tonos medios: un velo suave del color del tema detrás del texto y del menú lo mantiene legible */
@@ -351,7 +351,7 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .luna__sombra{fill:rgba(244,245,243,.07)}
 .luna{opacity:calc(var(--noche,1) * var(--velo,1))}
 [data-theme="light"] .luna{display:none}
-.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .luna{--velo:.25}
+.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]) .luna{--velo:.25}
 @media (max-width:899px){.luna{left:auto;right:14%;top:calc(var(--nav) + 4vh);width:34px}}
 /* Tormenta eléctrica real (Open-Meteo 95 a 99): destellos y rayos de vez en cuando */
 .relampago{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:rgba(235,240,255,.22)}
@@ -369,7 +369,7 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .estrellas .tt1{--tt:2.6s;opacity:.9}.estrellas .tt2{--tt:3.8s;animation-delay:-1.4s;opacity:.6}.estrellas .tt3{--tt:5.2s;animation-delay:-2.9s;opacity:.75}
 @keyframes titila{0%{opacity:.18}100%{opacity:.95}}
 .estrellas{opacity:calc(var(--noche,1) * var(--velo,1))}
-.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .estrellas{--velo:.35}
+.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]) .estrellas{--velo:.35}
 @media (prefers-reduced-motion:reduce){.estrellas g{animation:none}}
 /* Clima real de Santiago (Open-Meteo): data-clima en .escena; sin dato, el inicio queda como siempre */
 .nubes,.lluvia{display:none;position:absolute;pointer-events:none}
@@ -377,8 +377,8 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .nube{position:absolute;left:0;top:calc(var(--y)*1%);width:calc(var(--s)*clamp(190px,25vw,420px));aspect-ratio:2.5;opacity:var(--nube-o);animation:nube calc(var(--t) / var(--viento,1)) linear calc(var(--d) / var(--viento,1)) infinite;will-change:transform;display:none}
 @keyframes nube{from{transform:translate3d(105vw,0,0)}to{transform:translate3d(-110%,0,0)}}
 .escena[data-clima] .nubes{display:block}
-.escena[data-clima="pocas"] .nube:nth-child(-n+2),.escena[data-clima="nubes"] .nube:nth-child(-n+3),.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .nube{display:block}
-.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .cielo::after{content:"";position:absolute;inset:0;background:var(--gris-cielo)}
+.escena[data-clima="pocas"] .nube:nth-child(-n+2),.escena[data-clima="nubes"] .nube:nth-child(-n+3),.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]) .nube{display:block}
+.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]) .cielo::after{content:"";position:absolute;inset:0;background:var(--gris-cielo)}
 .escena:is([data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .nube{filter:brightness(.88)}
 .escena:is([data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .lluvia{display:block}
 .lluvia{inset:0;z-index:5;overflow:hidden}
@@ -388,6 +388,18 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .lluvia i:last-child{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='180'%3E%3Cg stroke='%23fff' stroke-linecap='round' stroke-width='1.4'%3E%3Cpath d='M20 14v26M92 84v24M54 132v28'/%3E%3C/g%3E%3C/svg%3E");--gw:130px;--gh:180px;--gt:.55s;--ga:cae}
 .escena[data-clima="llovizna"] .lluvia i:last-child{display:none}
 .escena[data-clima="llovizna"] .lluvia{opacity:.65}
+/* Nieve: copos suaves que caen, inclinados según el viento */
+.nieve{display:none;position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.escena[data-clima="nieve"] .nieve{display:block}
+.nieve i{position:absolute;left:-25%;right:-25%;top:-30%;bottom:-30%;rotate:calc(var(--viento,1) * 7deg - 5deg);animation:copo-vaiven 7s ease-in-out infinite alternate}
+.nieve i::before{content:"";position:absolute;inset:-220px 0 0;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22160%22%20height=%22220%22%3E%3Cg%20fill=%22%23fff%22%20stroke=%22rgba%2870,90,110,.28%29%22%20stroke-width=%22.6%22%3E%3Ccircle%20cx=%2218%22%20cy=%2220%22%20r=%222.6%22/%3E%3Ccircle%20cx=%2296%22%20cy=%2246%22%20r=%223.1%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22104%22%20r=%222.4%22/%3E%3Ccircle%20cx=%22138%22%20cy=%22132%22%20r=%222.9%22/%3E%3Ccircle%20cx=%2230%22%20cy=%22176%22%20r=%223.2%22/%3E%3Ccircle%20cx=%22112%22%20cy=%22204%22%20r=%222.2%22/%3E%3C/g%3E%3C/svg%3E") 0 0/160px 220px;animation:cae-nieve calc(9s / var(--viento,1)) linear infinite;will-change:transform}
+.nieve i:last-child{opacity:.75;animation-duration:9s;animation-delay:-3s}
+.nieve i:last-child::before{inset:-180px 0 0;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22120%22%20height=%22180%22%3E%3Cg%20fill=%22%23fff%22%20stroke=%22rgba%2870,90,110,.28%29%22%20stroke-width=%22.6%22%3E%3Ccircle%20cx=%2214%22%20cy=%2212%22%20r=%221.5%22/%3E%3Ccircle%20cx=%2270%22%20cy=%2238%22%20r=%221.8%22/%3E%3Ccircle%20cx=%2240%22%20cy=%2286%22%20r=%221.4%22/%3E%3Ccircle%20cx=%22102%22%20cy=%22112%22%20r=%221.7%22/%3E%3Ccircle%20cx=%2222%22%20cy=%22150%22%20r=%221.6%22/%3E%3Ccircle%20cx=%2286%22%20cy=%22168%22%20r=%221.3%22/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 180px;animation:cae-nieve-lejos calc(13s / var(--viento,1)) linear infinite}
+@keyframes cae-nieve{to{transform:translate3d(0,220px,0)}}
+@keyframes cae-nieve-lejos{to{transform:translate3d(0,180px,0)}}
+@keyframes copo-vaiven{from{transform:translate3d(-14px,0,0)}to{transform:translate3d(14px,0,0)}}
+.escena[data-clima="nieve"] .nube{filter:brightness(1.06)}
+@media (prefers-reduced-motion:reduce){.nieve i,.nieve i::before{animation:none}}
 @keyframes cae{to{transform:translate3d(0,180px,0)}}
 @keyframes cae-lejos{to{transform:translate3d(0,140px,0)}}
 @media (prefers-reduced-motion:reduce){.nube{animation:none;transform:translate3d(calc(var(--x)*1vw),0,0)}.lluvia i::before{animation:none}}
@@ -791,6 +803,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       <i class="rin" style="--x:19.94;--y:84.9;--dm:7.9"></i><i class="rin" style="--x:85.49;--y:84.95;--dm:7.9"></i>
     </div></div>
     <div class="lluvia"><i></i><i></i></div>
+    <div class="nieve"><i></i><i></i></div>
   </div>
   <div class="hero__in wrap">
     <div class="hero__txt">
@@ -1444,13 +1457,14 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
   (function(){
     var esc = $(".escena"), KEY = "mark-clima", URL_CLIMA = "https://api.open-meteo.com/v1/forecast?latitude=-33.45&longitude=-70.66&current=weather_code,wind_speed_10m&timezone=America%2FSantiago";
     if(!esc) return;
-    var TIPOS = ["despejado", "pocas", "nubes", "nublado", "llovizna", "lluvia", "tormenta"];
+    var TIPOS = ["despejado", "pocas", "nubes", "nublado", "llovizna", "lluvia", "nieve", "tormenta"];
     function tipo(c){
       if(typeof c !== "number") return "";
       if(c === 61 || c === 80 || (c >= 51 && c <= 57)) return "llovizna";
       if(c >= 95) return "tormenta";
       if((c >= 62 && c <= 67) || (c >= 81 && c <= 82)) return "lluvia";
-      if(c === 3 || c === 45 || c === 48 || (c >= 71 && c <= 77) || c === 85 || c === 86) return "nublado";
+      if((c >= 71 && c <= 77) || c === 85 || c === 86) return "nieve";
+      if(c === 3 || c === 45 || c === 48) return "nublado";
       if(c === 2) return "nubes"; if(c === 1) return "pocas"; return "despejado";
     }
     function poner(t){ if(TIPOS.indexOf(t) < 0) return; if(t === "despejado") esc.removeAttribute("data-clima"); else esc.setAttribute("data-clima", t); rayos(t === "tormenta"); }
@@ -1597,7 +1611,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
 
     // Panel de pruebas: solo con ?pruebas=1 en la dirección. Los visitantes nunca lo ven.
     function panelPruebas(){
-      var NOMBRES = { despejado: "Despejado", pocas: "Pocas nubes", nubes: "Nubes", nublado: "Nublado", llovizna: "Llovizna", lluvia: "Lluvia", tormenta: "Tormenta" };
+      var NOMBRES = { despejado: "Despejado", pocas: "Pocas nubes", nubes: "Nubes", nublado: "Nublado", llovizna: "Llovizna", lluvia: "Lluvia", nieve: "Nieve", tormenta: "Tormenta" };
       var FASES = [[.5, "Luna llena"], [.25, "Cuarto creciente"], [.75, "Cuarto menguante"], [.1, "Luna creciente"], [null, "Luna real"]], iFase = -1;
       var p = document.createElement("div"); p.className = "pruebas"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Pruebas de clima");
       var html = '<span class="pruebas__t">Clima</span>';
