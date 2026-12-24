@@ -127,3 +127,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   viento, con cielo cubierto; botón Nieve en el panel y ?clima=nieve.
 - Celular en horizontal (pedido de Leonardo, 24 dic 2026): `(max-height:500px) and (pointer:coarse)` cuenta como celular: flotantes
   ocultos en el inicio y panel de pruebas completo en varias filas. El panel nunca es un carrusel de una línea, tampoco en computador.
+- Viento visible con cielo despejado (pedido de Leonardo, 24 dic 2026): desde un factor de 1,3 (unos 9 km/h) el hero lleva `data-rafaga`:
+  hojas y polvo (`.rafagas`) cruzan sobre la carretera, más rápido con más viento, y las aves del emblema se mecen (aves-viento).
+  Sin efecto en Claro u Oscuro fijos ni con movimiento reducido.
