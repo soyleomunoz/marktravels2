@@ -1513,7 +1513,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       esc.style.setProperty("--viento", f.toFixed(2)); esc.dataset.viento = f > 1.6 ? "fuerte" : "";
       h.style.setProperty("--viento", f.toFixed(2)); if(f >= 1.3) h.setAttribute("data-rafaga", ""); else h.removeAttribute("data-rafaga");
     }
-    // Relámpagos solo con tormenta eléctrica: un destello cada 6 a 16 s, nunca con movimiento reducido ni con la pestaña oculta.
+    // Relámpagos solo con tormenta eléctrica: un destello cada 5 a 12 s, nunca con movimiento reducido ni con la pestaña oculta.
     var rayoT = 0, relampago = $(".relampago", esc);
     var rayoCuenta, rayoProx;
     function cuentaRayo(){
@@ -1527,7 +1527,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     function rayos(on){
       clearTimeout(rayoT); rayoProx = 0;
       if(!on || !relampago || quieto.matches){ cuentaRayo(); return; }
-      (function uno(){ var d = 6000 + Math.random() * 10000; rayoProx = Date.now() + d; rayoT = setTimeout(function(){
+      (function uno(){ var d = 5000 + Math.random() * 7000; rayoProx = Date.now() + d; rayoT = setTimeout(function(){
         if(!document.hidden && !$("#inicio").classList.contains("quieta")){ relampago.style.setProperty("--rx", (50 + Math.random() * 40).toFixed(0) + "%"); relampago.classList.remove("ve"); void relampago.offsetWidth; relampago.classList.add("ve"); }
         uno(); }, d); })();
       cuentaRayo();
