@@ -37,9 +37,12 @@ Necesita Node.js (y Pillow para portadas nuevas; Playwright solo para `--og-home
 
 ## Artículo nuevo del blog
 
+Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue `tools/blog-semanal.md`.
+
 1. En `const ARTICLES` de index.html, agregarlo AL INICIO (slug, fecha, lectura, cat, cta, cover, alt, title, resumen, html con
    subtítulos `<h3>` y las fuentes al final). `cta`: `viaje`, `personal`, `conductor` o nada (WhatsApp).
 2. Su tarjeta en `#blog-grid`: la más reciente va como `nota nota--g` (la grande) y la anterior pasa a tarjeta normal.
+   La grilla muestra 3 notas: la más antigua sale de la grilla (su página sigue publicada).
 3. Portada propia de 1400x735 en `img/blog/<slug>.jpg` y otra de 700 px en `img/blog/<slug>-700.webp`. Nada genérico: las
    actuales usan la estela roja, blanca y verde de la marca. Diseño editable en Canva: "Portadas del blog – Mark Travels".
 4. Traducción: ficha en `articulos` de en.json y pt.json, y cuerpo en `tools/idiomas/en/<clave>.html` y `pt/<clave>.html`.
