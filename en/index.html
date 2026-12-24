@@ -17,7 +17,7 @@
 /* Cada idioma tiene su dirección: ./ (español), en/ (inglés) y pt/ (portugués).
    en/ y pt/ se generan desde este archivo con tools/generar_idiomas.py. */
 /* Amanecer y atardecer reales de Santiago, calculados en el navegador (sin API ni ubicación del visitante). */
-window.TEMA_SOL=function(t){var r=Math.PI/180,f=-33.45*r,g=-70.66,e=[],n0=Math.round(t/864e5+2440587.5-2451545);for(var n=n0-1;n<=n0+1;n++){var J=n-g/360,M=(357.5291+.98560028*J)%360*r,C=1.9148*Math.sin(M)+.02*Math.sin(2*M)+.0003*Math.sin(3*M),L=(M/r+C+282.9372)%360*r,T=2451545+J+.0053*Math.sin(M)-.0069*Math.sin(2*L),s=Math.sin(L)*Math.sin(23.4397*r),w=Math.acos((Math.sin(-.833*r)-Math.sin(f)*s)/(Math.cos(f)*Math.cos(Math.asin(s))))/(2*Math.PI);e.push([(T-w-2440587.5)*864e5,"light"],[(T+w-2440587.5)*864e5,"dark"])}e.sort(function(a,b){return a[0]-b[0]});var o={tema:"dark",prox:t+36e5};for(var i=0;i<e.length;i++){if(e[i][0]<=t)o.tema=e[i][1];else{o.prox=e[i][0];break}}return o};window.TEMA_ELEGIDO=function(k){var a=TEMA_SOL(Date.now()),s=null;try{s=localStorage.getItem(k)}catch(x){}if(s){var p=s.split("@");if(p[1]&&+p[1]>Date.now()&&+p[1]-Date.now()<1728e5)return{tema:p[0],prox:+p[1],manual:1}}return a};
+window.TEMA_SOL=function(t){var r=Math.PI/180,f=-33.45*r,g=-70.66,e=[],n0=Math.round(t/864e5+2440587.5-2451545);for(var n=n0-1;n<=n0+1;n++){var J=n-g/360,M=(357.5291+.98560028*J)%360*r,C=1.9148*Math.sin(M)+.02*Math.sin(2*M)+.0003*Math.sin(3*M),L=(M/r+C+282.9372)%360*r,T=2451545+J+.0053*Math.sin(M)-.0069*Math.sin(2*L),s=Math.sin(L)*Math.sin(23.4397*r),w=Math.acos((Math.sin(-.833*r)-Math.sin(f)*s)/(Math.cos(f)*Math.cos(Math.asin(s))))/(2*Math.PI);e.push([(T-w-2440587.5)*864e5,"light"],[(T+w-2440587.5)*864e5,"dark"])}e.sort(function(a,b){return a[0]-b[0]});var o={tema:"dark",prox:t+36e5,ev:e};for(var i=0;i<e.length;i++){if(e[i][0]<=t)o.tema=e[i][1];else{o.prox=e[i][0];break}}return o};window.TEMA_ELEGIDO=function(k){var a=TEMA_SOL(Date.now()),s=null;try{s=localStorage.getItem(k)}catch(x){}if(s){var p=s.split("@");if(p[1]&&+p[1]>Date.now()&&+p[1]-Date.now()<1728e5)return{tema:p[0],prox:+p[1],manual:1}}return a};
 var IDIOMA_PAGINA = "en";
 (function(d){
   d.classList.remove("sin-js");
@@ -382,7 +382,27 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .pruebas button{flex:none;border:1px solid var(--linea2);background:transparent;color:var(--hd);border-radius:999px;padding:8px 11px 6px;font:inherit;font-weight:600;cursor:pointer}
 .pruebas button[aria-pressed="true"]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
 .pruebas button:active{transform:scale(.96)}
+.pruebas__sep{flex:none;width:1px;align-self:stretch;margin:4px 2px;background:var(--linea2)}
 @media (max-width:620px){.pruebas{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 24px);border-radius:22px;overflow:visible}.pruebas__t{width:100%;text-align:center;padding:2px 0 0}}
+/* Cielo: luz de amanecer y atardecer (30 min alrededor de la salida y la puesta del sol de Santiago) */
+.luz-horizonte{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 2s ease;background:radial-gradient(120% 70% at 50% 86%,rgba(255,160,92,.75),rgba(240,104,96,.42) 34%,rgba(158,96,150,.18) 58%,transparent 76%)}
+.escena[data-luz="amanecer"] .luz-horizonte{opacity:.85;background:radial-gradient(120% 70% at 30% 88%,rgba(255,200,120,.8),rgba(255,150,120,.4) 36%,rgba(170,140,200,.16) 60%,transparent 78%)}
+.escena[data-luz="atardecer"] .luz-horizonte{opacity:.9}
+[data-theme="dark"] .escena[data-luz] .luz-horizonte{opacity:.55}
+/* Luna: solo de noche, con su fase real */
+.luna{position:absolute;z-index:1;top:calc(var(--nav) + 6vh);left:54%;width:clamp(40px,3.6vw,58px);aspect-ratio:1;overflow:visible;pointer-events:none;transition:opacity .6s ease;filter:drop-shadow(0 0 12px rgba(240,238,220,.32))}
+.luna__sombra{fill:rgba(244,245,243,.07)}
+[data-theme="light"] .luna{opacity:0}
+.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="tormenta"]) .luna{opacity:.25}
+@media (max-width:899px){.luna{left:auto;right:14%;top:calc(var(--nav) + 4vh);width:34px}}
+/* Tormenta eléctrica real (Open-Meteo 95 a 99): destellos y rayos de vez en cuando */
+.relampago{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:rgba(235,240,255,.22)}
+.relampago svg{position:absolute;top:4%;left:var(--rx,62%);width:clamp(26px,3vw,46px);height:42%;fill:#f4f7ff;filter:drop-shadow(0 0 10px rgba(200,215,255,.9));opacity:0}
+.relampago.ve{animation:destello .7s ease-out}
+.relampago.ve svg{animation:rayo .7s ease-out}
+@keyframes destello{0%,100%{opacity:0}8%{opacity:1}16%{opacity:.15}26%{opacity:.8}60%{opacity:.1}}
+@keyframes rayo{0%,100%{opacity:0}8%,30%{opacity:1}55%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.relampago{display:none}}
 /* Noche: estrellas titilando en el cielo (solo en modo oscuro), detrás de nubes, montañas y texto */
 .estrellas{position:absolute;inset:0 0 auto;width:100%;height:64%;z-index:1;fill:#f4f5f3;pointer-events:none;--m1:linear-gradient(180deg,#000 55%,transparent);--m2:linear-gradient(180deg,#000 0 26%,rgba(0,0,0,.22) 36%);-webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-composite:intersect;transition:opacity .45s ease}
 @media (min-width:900px){.estrellas{--m2:linear-gradient(90deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.2) 48%,#000 60%)}} /* menos estrellas detrás del texto */
@@ -390,20 +410,20 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .estrellas g{animation:titila var(--tt) ease-in-out infinite alternate}
 .estrellas .tt1{--tt:2.6s;opacity:.9}.estrellas .tt2{--tt:3.8s;animation-delay:-1.4s;opacity:.6}.estrellas .tt3{--tt:5.2s;animation-delay:-2.9s;opacity:.75}
 @keyframes titila{0%{opacity:.18}100%{opacity:.95}}
-.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"]) .estrellas{opacity:.35}
+.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .estrellas{opacity:.35}
 @media (prefers-reduced-motion:reduce){.estrellas g{animation:none}}
 /* Clima real de Santiago (Open-Meteo): data-clima en .escena; sin dato, el inicio queda como siempre */
 .nubes,.lluvia{display:none;position:absolute;pointer-events:none}
 .nubes{inset:0 0 auto;height:62%;z-index:1;color:var(--nube)}
-.nube{position:absolute;left:0;top:calc(var(--y)*1%);width:calc(var(--s)*clamp(150px,20vw,330px));aspect-ratio:2.5;opacity:var(--nube-o);animation:nube var(--t) linear var(--d) infinite;will-change:transform;display:none}
+.nube{position:absolute;left:0;top:calc(var(--y)*1%);width:calc(var(--s)*clamp(190px,25vw,420px));aspect-ratio:2.5;opacity:var(--nube-o);animation:nube calc(var(--t) / var(--viento,1)) linear calc(var(--d) / var(--viento,1)) infinite;will-change:transform;display:none}
 @keyframes nube{from{transform:translate3d(105vw,0,0)}to{transform:translate3d(-110%,0,0)}}
 .escena[data-clima] .nubes{display:block}
-.escena[data-clima="pocas"] .nube:nth-child(-n+2),.escena[data-clima="nubes"] .nube:nth-child(-n+3),.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"]) .nube{display:block}
-.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"]) .cielo::after{content:"";position:absolute;inset:0;background:var(--gris-cielo)}
-.escena:is([data-clima="llovizna"],[data-clima="lluvia"]) .nube{filter:brightness(.88)}
-.escena:is([data-clima="llovizna"],[data-clima="lluvia"]) .lluvia{display:block}
+.escena[data-clima="pocas"] .nube:nth-child(-n+2),.escena[data-clima="nubes"] .nube:nth-child(-n+3),.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .nube{display:block}
+.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .cielo::after{content:"";position:absolute;inset:0;background:var(--gris-cielo)}
+.escena:is([data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .nube{filter:brightness(.88)}
+.escena:is([data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .lluvia{display:block}
 .lluvia{inset:0;z-index:5;overflow:hidden}
-.lluvia i{position:absolute;left:-20%;right:-20%;top:-30%;bottom:-30%;rotate:12deg}
+.lluvia i{position:absolute;left:-20%;right:-20%;top:-30%;bottom:-30%;rotate:calc(8deg + var(--viento,1) * 4deg)}
 .lluvia i::before{content:"";position:absolute;inset:-180px 0 0;background-color:var(--gota);-webkit-mask:var(--g) 0 0/var(--gw) var(--gh);mask:var(--g) 0 0/var(--gw) var(--gh);animation:var(--ga) var(--gt) linear infinite;will-change:transform}
 .lluvia i:first-child{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='140'%3E%3Cg stroke='%23fff' stroke-linecap='round' stroke-width='1.4'%3E%3Cpath d='M12 8v16M58 54v14M34 98v16M80 120v12'/%3E%3C/g%3E%3C/svg%3E");--gw:90px;--gh:140px;--gt:.85s;--ga:cae-lejos;opacity:.7}
 .lluvia i:last-child{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='180'%3E%3Cg stroke='%23fff' stroke-linecap='round' stroke-width='1.4'%3E%3Cpath d='M20 14v26M92 84v24M54 132v28'/%3E%3C/g%3E%3C/svg%3E");--gw:130px;--gh:180px;--gt:.55s;--ga:cae}
@@ -789,7 +809,10 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
 <section class="hero" id="inicio" aria-labelledby="h1">
   <div class="escena" aria-hidden="true">
     <div class="cielo"></div>
-    <svg class="estrellas" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMin slice"><g class="tt1"><circle cx="827" cy="172" r="1.3"/><circle cx="661" cy="372" r="1.3"/><circle cx="138" cy="129" r="1.6"/><circle cx="375" cy="165" r="1.3"/><circle cx="1361" cy="405" r="0.8"/><circle cx="261" cy="190" r="0.9"/><circle cx="282" cy="474" r="1.6"/><circle cx="1493" cy="303" r="2"/><circle cx="793" cy="340" r="0.7"/><circle cx="828" cy="376" r="2"/><circle cx="848" cy="483" r="1"/><circle cx="1598" cy="372" r="1"/><circle cx="28" cy="83" r="0.9"/><circle cx="131" cy="99" r="0.7"/><circle cx="1273" cy="495" r="0.9"/><circle cx="1231" cy="174" r="0.8"/><circle cx="1040" cy="143" r="0.7"/><circle cx="1348" cy="127" r="2"/><circle cx="984" cy="349" r="2"/><circle cx="422" cy="431" r="1"/><circle cx="802" cy="476" r="0.8"/><circle cx="1011" cy="83" r="2"/><circle cx="1214" cy="441" r="1.3"/><circle cx="1434" cy="449" r="1.3"/><circle cx="105" cy="244" r="0.8"/><circle cx="1310" cy="485" r="2"/><circle cx="962" cy="483" r="0.9"/><circle cx="390" cy="335" r="1.6"/><circle cx="607" cy="293" r="1.1"/></g><g class="tt2"><circle cx="166" cy="373" r="1.6"/><circle cx="512" cy="423" r="0.9"/><circle cx="777" cy="327" r="1.6"/><circle cx="733" cy="217" r="1.3"/><circle cx="1190" cy="378" r="2"/><circle cx="1152" cy="231" r="1"/><circle cx="683" cy="322" r="1.6"/><circle cx="476" cy="122" r="0.7"/><circle cx="294" cy="460" r="1.6"/><circle cx="1126" cy="302" r="0.8"/><circle cx="781" cy="221" r="1.3"/><circle cx="526" cy="465" r="1.3"/><circle cx="644" cy="114" r="1.6"/><circle cx="993" cy="76" r="1.3"/><circle cx="591" cy="256" r="0.7"/><circle cx="115" cy="381" r="2"/><circle cx="958" cy="227" r="1.1"/><circle cx="758" cy="259" r="2"/><circle cx="1177" cy="342" r="0.7"/><circle cx="663" cy="509" r="1.6"/><circle cx="959" cy="149" r="1.3"/><circle cx="162" cy="473" r="2"/><circle cx="330" cy="484" r="2"/><circle cx="151" cy="298" r="1.1"/><circle cx="781" cy="367" r="1.1"/><circle cx="554" cy="436" r="0.9"/><circle cx="85" cy="157" r="1.6"/><circle cx="74" cy="234" r="0.7"/><circle cx="811" cy="100" r="1.1"/><circle cx="1312" cy="162" r="1"/><circle cx="1032" cy="216" r="2"/><circle cx="651" cy="397" r="0.9"/><circle cx="1164" cy="487" r="0.9"/><circle cx="125" cy="451" r="0.8"/><circle cx="188" cy="128" r="1.6"/></g><g class="tt3"><circle cx="687" cy="372" r="2"/><circle cx="142" cy="122" r="1.6"/><circle cx="13" cy="233" r="1.1"/><circle cx="956" cy="263" r="0.9"/><circle cx="1236" cy="312" r="0.8"/><circle cx="656" cy="180" r="1"/><circle cx="562" cy="279" r="0.9"/><circle cx="1179" cy="481" r="1.1"/><circle cx="1243" cy="309" r="1.6"/><circle cx="1208" cy="481" r="2"/><circle cx="770" cy="157" r="1.3"/><circle cx="530" cy="264" r="1.1"/><circle cx="525" cy="231" r="1.6"/><circle cx="415" cy="101" r="2"/><circle cx="857" cy="466" r="1"/><circle cx="69" cy="155" r="1"/><circle cx="928" cy="318" r="0.8"/><circle cx="1362" cy="156" r="1.6"/><circle cx="1558" cy="97" r="0.8"/><circle cx="917" cy="100" r="2"/><circle cx="400" cy="88" r="2"/><circle cx="1459" cy="71" r="1"/><circle cx="429" cy="517" r="0.8"/><circle cx="817" cy="367" r="1.3"/><circle cx="854" cy="439" r="1.3"/><circle cx="927" cy="477" r="0.8"/><circle cx="268" cy="77" r="0.9"/><circle cx="1428" cy="243" r="0.9"/><circle cx="54" cy="453" r="0.9"/><circle cx="380" cy="231" r="1.3"/><circle cx="1352" cy="295" r="0.8"/><circle cx="1341" cy="364" r="0.8"/><circle cx="1149" cy="353" r="0.9"/><circle cx="1494" cy="504" r="0.8"/><circle cx="564" cy="100" r="1.6"/><circle cx="957" cy="470" r="0.7"/><circle cx="670" cy="148" r="1"/><circle cx="590" cy="106" r="2"/><circle cx="1410" cy="89" r="0.9"/><circle cx="1171" cy="78" r="1.1"/><circle cx="528" cy="457" r="1.1"/><circle cx="591" cy="92" r="0.9"/><circle cx="1310" cy="236" r="0.8"/><circle cx="1185" cy="125" r="1.6"/><circle cx="822" cy="107" r="1.3"/><circle cx="646" cy="124" r="0.9"/></g></svg>
+    <div class="luz-horizonte"></div>
+    <svg class="luna" viewBox="-24 -24 48 48"><defs><radialGradient id="g-luna" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fbfaf3"/><stop offset="1" stop-color="#d9dcd4"/></radialGradient></defs><circle class="luna__sombra" r="20"/><path class="luna__luz" fill="url(#g-luna)" d="M0-20A20 20 0 1 1 0 20A20 20 0 1 1 0-20Z"/><g class="luna__mares" fill="#000" opacity=".06"><circle cx="-6" cy="-5" r="5"/><circle cx="6" cy="3" r="4"/><circle cx="-3" cy="8" r="3"/></g></svg>
+    <div class="relampago"><svg viewBox="0 0 60 200" preserveAspectRatio="none"><path d="M34 0 14 92h18L8 200 50 78H30L44 0z"/></svg></div>
+    <svg class="estrellas" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMin slice"><g class="tt1"><circle cx="924" cy="214" r="1.1"/><circle cx="1297" cy="338" r="0.7"/><circle cx="932" cy="508" r="0.9"/><circle cx="679" cy="93" r="1.6"/><circle cx="1239" cy="285" r="1.3"/><circle cx="542" cy="316" r="1.1"/><circle cx="1433" cy="452" r="0.6"/><circle cx="1163" cy="210" r="1.6"/><circle cx="1417" cy="92" r="0.7"/><circle cx="1493" cy="303" r="2"/><circle cx="1200" cy="365" r="1"/><circle cx="1326" cy="138" r="1.1"/><circle cx="595" cy="201" r="1"/><circle cx="1061" cy="193" r="1"/><circle cx="1515" cy="391" r="0.9"/><circle cx="1242" cy="296" r="1.3"/><circle cx="668" cy="312" r="1.6"/><circle cx="180" cy="401" r="0.7"/><circle cx="170" cy="500" r="2"/><circle cx="125" cy="188" r="0.8"/><circle cx="1087" cy="336" r="1.1"/><circle cx="1231" cy="174" r="0.9"/><circle cx="1040" cy="143" r="0.7"/><circle cx="1153" cy="389" r="1.3"/><circle cx="1029" cy="335" r="0.6"/><circle cx="290" cy="427" r="0.8"/><circle cx="422" cy="431" r="1.6"/><circle cx="802" cy="476" r="0.9"/><circle cx="1011" cy="83" r="2"/><circle cx="105" cy="244" r="0.9"/><circle cx="1310" cy="485" r="2"/><circle cx="962" cy="483" r="1.1"/><circle cx="1020" cy="116" r="0.7"/><circle cx="1260" cy="116" r="1.6"/><circle cx="1125" cy="513" r="0.9"/><circle cx="1123" cy="172" r="1.3"/><circle cx="290" cy="236" r="1.6"/><circle cx="100" cy="217" r="0.9"/><circle cx="1373" cy="142" r="0.6"/><circle cx="1438" cy="242" r="1.3"/><circle cx="113" cy="375" r="1.1"/><circle cx="151" cy="110" r="1.3"/><circle cx="228" cy="288" r="0.8"/><circle cx="1352" cy="131" r="1.3"/><circle cx="962" cy="419" r="0.8"/><circle cx="1184" cy="282" r="0.7"/><circle cx="37" cy="476" r="0.7"/><circle cx="1052" cy="206" r="0.7"/><circle cx="1334" cy="267" r="0.9"/><circle cx="1443" cy="156" r="1.1"/><circle cx="1018" cy="193" r="0.6"/><circle cx="1100" cy="281" r="2"/><circle cx="1347" cy="326" r="0.8"/><circle cx="191" cy="155" r="2"/><circle cx="1482" cy="206" r="0.8"/><circle cx="1318" cy="501" r="1.3"/><circle cx="839" cy="342" r="0.7"/><circle cx="1166" cy="232" r="0.9"/><circle cx="344" cy="475" r="2"/><circle cx="150" cy="77" r="1.1"/><circle cx="1001" cy="262" r="1"/><circle cx="17" cy="445" r="0.8"/><circle cx="732" cy="79" r="2"/><circle cx="368" cy="256" r="1"/></g><g class="tt2"><circle cx="166" cy="373" r="1.3"/><circle cx="1032" cy="250" r="1.3"/><circle cx="1586" cy="254" r="0.6"/><circle cx="95" cy="174" r="0.6"/><circle cx="198" cy="102" r="1.3"/><circle cx="1286" cy="242" r="2"/><circle cx="138" cy="129" r="0.9"/><circle cx="1481" cy="169" r="1.3"/><circle cx="1168" cy="134" r="0.6"/><circle cx="1479" cy="131" r="0.6"/><circle cx="1278" cy="395" r="1.3"/><circle cx="1418" cy="403" r="1.1"/><circle cx="425" cy="231" r="1.1"/><circle cx="849" cy="481" r="1.1"/><circle cx="290" cy="378" r="1.6"/><circle cx="416" cy="246" r="1"/><circle cx="1371" cy="82" r="0.9"/><circle cx="958" cy="227" r="1.3"/><circle cx="717" cy="329" r="1.1"/><circle cx="732" cy="210" r="1"/><circle cx="757" cy="74" r="2"/><circle cx="993" cy="290" r="1.1"/><circle cx="1199" cy="150" r="0.6"/><circle cx="811" cy="100" r="1"/><circle cx="740" cy="311" r="0.8"/><circle cx="998" cy="71" r="1.3"/><circle cx="1032" cy="216" r="2"/><circle cx="651" cy="397" r="1.1"/><circle cx="1164" cy="487" r="1.1"/><circle cx="102" cy="480" r="0.6"/><circle cx="41" cy="408" r="0.6"/><circle cx="330" cy="111" r="0.8"/><circle cx="925" cy="358" r="2"/><circle cx="611" cy="405" r="0.8"/><circle cx="359" cy="241" r="0.9"/><circle cx="611" cy="514" r="0.7"/><circle cx="759" cy="389" r="2"/><circle cx="1307" cy="292" r="0.8"/><circle cx="1168" cy="118" r="1.3"/><circle cx="1270" cy="254" r="0.8"/><circle cx="481" cy="105" r="1"/><circle cx="51" cy="372" r="0.8"/><circle cx="918" cy="424" r="1.6"/><circle cx="1176" cy="80" r="0.9"/><circle cx="453" cy="185" r="1.1"/><circle cx="1558" cy="315" r="0.8"/><circle cx="1028" cy="285" r="0.6"/><circle cx="1166" cy="433" r="1.1"/><circle cx="604" cy="464" r="0.9"/><circle cx="67" cy="475" r="1"/><circle cx="982" cy="215" r="1.3"/><circle cx="1289" cy="173" r="0.6"/><circle cx="684" cy="265" r="0.7"/><circle cx="948" cy="469" r="0.7"/><circle cx="225" cy="387" r="0.7"/><circle cx="619" cy="358" r="0.8"/><circle cx="547" cy="239" r="0.8"/><circle cx="1542" cy="228" r="0.8"/><circle cx="1275" cy="120" r="1.3"/><circle cx="815" cy="115" r="1.1"/><circle cx="1270" cy="375" r="0.6"/><circle cx="672" cy="246" r="1.1"/><circle cx="288" cy="295" r="1"/><circle cx="1207" cy="490" r="1.1"/></g><g class="tt3"><circle cx="577" cy="87" r="0.6"/><circle cx="1196" cy="182" r="1"/><circle cx="1059" cy="210" r="0.7"/><circle cx="967" cy="399" r="1.1"/><circle cx="778" cy="516" r="1.3"/><circle cx="1271" cy="244" r="1"/><circle cx="1022" cy="383" r="1"/><circle cx="154" cy="82" r="0.7"/><circle cx="550" cy="208" r="0.9"/><circle cx="700" cy="264" r="0.7"/><circle cx="1558" cy="97" r="0.9"/><circle cx="1494" cy="337" r="1.3"/><circle cx="525" cy="233" r="0.8"/><circle cx="1187" cy="179" r="1.6"/><circle cx="140" cy="238" r="0.6"/><circle cx="603" cy="298" r="1.6"/><circle cx="1015" cy="298" r="1.6"/><circle cx="1113" cy="310" r="0.9"/><circle cx="1568" cy="419" r="0.6"/><circle cx="1580" cy="236" r="1"/><circle cx="642" cy="409" r="1"/><circle cx="112" cy="176" r="0.8"/><circle cx="1106" cy="376" r="0.8"/><circle cx="328" cy="371" r="0.7"/><circle cx="670" cy="148" r="1.6"/><circle cx="590" cy="106" r="2"/><circle cx="1214" cy="441" r="0.6"/><circle cx="368" cy="291" r="0.6"/><circle cx="886" cy="319" r="0.8"/><circle cx="1185" cy="125" r="0.9"/><circle cx="166" cy="87" r="0.8"/><circle cx="1089" cy="403" r="1.3"/><circle cx="527" cy="208" r="1"/><circle cx="1158" cy="374" r="1.6"/><circle cx="1012" cy="458" r="0.7"/><circle cx="252" cy="483" r="2"/><circle cx="611" cy="377" r="1.6"/><circle cx="845" cy="326" r="1"/><circle cx="295" cy="296" r="0.7"/><circle cx="807" cy="430" r="1.3"/><circle cx="375" cy="317" r="0.8"/><circle cx="629" cy="413" r="1.3"/><circle cx="358" cy="134" r="1.1"/><circle cx="1110" cy="341" r="1"/><circle cx="945" cy="190" r="0.8"/><circle cx="872" cy="170" r="1.3"/><circle cx="1007" cy="190" r="1.1"/><circle cx="594" cy="209" r="2"/><circle cx="912" cy="107" r="0.7"/><circle cx="585" cy="219" r="0.8"/><circle cx="984" cy="381" r="1.3"/><circle cx="1019" cy="102" r="2"/><circle cx="635" cy="70" r="0.7"/><circle cx="832" cy="476" r="1.3"/><circle cx="314" cy="493" r="0.6"/><circle cx="1340" cy="154" r="0.7"/><circle cx="819" cy="167" r="1.3"/><circle cx="15" cy="319" r="1.1"/><circle cx="15" cy="132" r="1"/><circle cx="317" cy="326" r="1.3"/><circle cx="1036" cy="364" r="0.9"/><circle cx="1507" cy="74" r="0.8"/></g></svg>
     <div class="nubes"><svg class="nube" style="--y:7;--s:1.15;--t:210s;--d:-30s;--x:62"><use href="#nube"/></svg><svg class="nube" style="--y:20;--s:.7;--t:260s;--d:-150s;--x:18"><use href="#nube"/></svg><svg class="nube" style="--y:4;--s:.85;--t:240s;--d:-95s;--x:38"><use href="#nube"/></svg><svg class="nube" style="--y:27;--s:1.3;--t:300s;--d:-220s;--x:76"><use href="#nube"/></svg><svg class="nube" style="--y:15;--s:1;--t:280s;--d:-260s;--x:4"><use href="#nube"/></svg></div>
     <svg class="cinta" viewBox="0 0 520 366"><use href="#cinta"/></svg>
     <div class="sierra sierra--lejos"><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg></div>
@@ -1480,28 +1503,59 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
   // Open-Meteo (gratis, sin clave) con las coordenadas de Santiago: no se pide la ubicación del visitante.
   // Para ver un clima a mano: ?clima=despejado | pocas | nubes | nublado | llovizna | lluvia
   (function(){
-    var esc = $(".escena"), KEY = "mark-clima", URL_CLIMA = "https://api.open-meteo.com/v1/forecast?latitude=-33.45&longitude=-70.66&current=weather_code&timezone=America%2FSantiago";
+    var esc = $(".escena"), KEY = "mark-clima", URL_CLIMA = "https://api.open-meteo.com/v1/forecast?latitude=-33.45&longitude=-70.66&current=weather_code,wind_speed_10m&timezone=America%2FSantiago";
     if(!esc) return;
-    var TIPOS = ["despejado", "pocas", "nubes", "nublado", "llovizna", "lluvia"];
+    var TIPOS = ["despejado", "pocas", "nubes", "nublado", "llovizna", "lluvia", "tormenta"];
     function tipo(c){
       if(typeof c !== "number") return "";
       if(c === 61 || c === 80 || (c >= 51 && c <= 57)) return "llovizna";
-      if(c >= 95 || (c >= 62 && c <= 67) || (c >= 81 && c <= 82)) return "lluvia";
+      if(c >= 95) return "tormenta";
+      if((c >= 62 && c <= 67) || (c >= 81 && c <= 82)) return "lluvia";
       if(c === 3 || c === 45 || c === 48 || (c >= 71 && c <= 77) || c === 85 || c === 86) return "nublado";
       if(c === 2) return "nubes"; if(c === 1) return "pocas"; return "despejado";
     }
-    function poner(t){ if(TIPOS.indexOf(t) < 0) return; if(t === "despejado") esc.removeAttribute("data-clima"); else esc.setAttribute("data-clima", t); }
-    var aMano = (/[?&]clima=([a-z]+)/.exec(location.search) || [])[1];
+    function poner(t){ if(TIPOS.indexOf(t) < 0) return; if(t === "despejado") esc.removeAttribute("data-clima"); else esc.setAttribute("data-clima", t); rayos(t === "tormenta"); }
+    // Viento real (km/h): las nubes avanzan más rápido y la lluvia se inclina más. 1 = calma; tope 3,5.
+    function viento(kmh){ var f = typeof kmh === "number" ? Math.min(3.5, 1 + Math.max(0, kmh - 5) / 12) : 1; esc.style.setProperty("--viento", f.toFixed(2)); esc.dataset.viento = f > 1.6 ? "fuerte" : ""; }
+    // Relámpagos solo con tormenta eléctrica: un destello cada 6 a 16 s, nunca con movimiento reducido ni con la pestaña oculta.
+    var rayoT = 0, relampago = $(".relampago", esc);
+    function rayos(on){
+      clearTimeout(rayoT); if(!on || !relampago || quieto.matches) return;
+      (function uno(){ rayoT = setTimeout(function(){
+        if(!document.hidden && !$("#inicio").classList.contains("quieta")){ relampago.style.setProperty("--rx", (50 + Math.random() * 40).toFixed(0) + "%"); relampago.classList.remove("ve"); void relampago.offsetWidth; relampago.classList.add("ve"); }
+        uno(); }, 6000 + Math.random() * 10000); })();
+    }
+    // Luna con su fase real (0 nueva, .5 llena). En Santiago (hemisferio sur) la parte iluminada al crecer queda a la izquierda.
+    var luna = $(".luna__luz", esc);
+    function dibujarLuna(f){
+      if(!luna) return; var r = 20, k = Math.cos(2 * Math.PI * f) * r, creciente = f < .5;
+      var lado = creciente ? 0 : 1, rx = Math.abs(k), barrido = (f < .25 || f > .75) ? 1 - lado : lado;
+      luna.setAttribute("d", "M0 -20A20 20 0 0 " + lado + " 0 20A" + rx.toFixed(2) + " 20 0 0 " + barrido + " 0 -20Z");
+      $(".luna__mares", esc).style.opacity = f > .3 && f < .7 ? "" : "0";
+    }
+    function faseReal(){ var d = (Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5; return ((d / 29.530588853) % 1 + 1) % 1; }
+    var faseMano = null; dibujarLuna(faseReal()); setInterval(function(){ if(faseMano === null) dibujarLuna(faseReal()); }, 36e5);
+    // Amanecer y atardecer: 30 min antes y después de la salida y la puesta del sol (TEMA_SOL, en el <head>)
+    var luzMano = null;
+    function luzHorizonte(){
+      if(luzMano !== null){ if(luzMano) esc.dataset.luz = luzMano; else delete esc.dataset.luz; return; }
+      var ahora = Date.now(), ev = (TEMA_SOL(ahora).ev || []), luz = "";
+      ev.forEach(function(x){ if(Math.abs(x[0] - ahora) <= 30 * 60000) luz = x[1] === "light" ? "amanecer" : "atardecer"; });
+      if(luz) esc.dataset.luz = luz; else delete esc.dataset.luz;
+    }
+    luzHorizonte(); setInterval(luzHorizonte, 60000);
+    var aMano = (/[?&]clima=([a-z]+)/.exec(location.search) || [])[1], vientoMano = false;
     if(/[?&]pruebas=1(&|$)/.test(location.search)) panelPruebas();
     if(aMano){ poner(aMano); return; }
     function pedir(){
       if(document.hidden || aMano) return;
-      try{ var g = JSON.parse(sessionStorage.getItem(KEY) || "null"); if(g && Date.now() - g.t < 15 * 60000){ poner(g.c); return; } }catch(e){}
+      try{ var g = JSON.parse(sessionStorage.getItem(KEY) || "null"); if(g && Date.now() - g.t < 15 * 60000){ poner(g.c); if(!vientoMano) viento(g.v); return; } }catch(e){}
       if(!window.fetch) return;
       var ctl = window.AbortController ? new AbortController() : null; if(ctl) setTimeout(function(){ ctl.abort(); }, 7000);
       fetch(URL_CLIMA, ctl ? { signal: ctl.signal } : {}).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
         var t = tipo(d && d.current && d.current.weather_code); if(!t) return;
-        poner(t); try{ sessionStorage.setItem(KEY, JSON.stringify({ c: t, t: Date.now() })); }catch(e){}
+        var v = d.current.wind_speed_10m; poner(t); if(!vientoMano) viento(v);
+        try{ sessionStorage.setItem(KEY, JSON.stringify({ c: t, v: v, t: Date.now() })); }catch(e){}
       }).catch(function(){});
     }
     pedir(); setInterval(pedir, 15 * 60000);
@@ -1509,22 +1563,31 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
 
     // Panel de pruebas: solo con ?pruebas=1 en la dirección. Los visitantes nunca lo ven.
     function panelPruebas(){
-      var NOMBRES = { despejado: "Despejado", pocas: "Pocas nubes", nubes: "Nubes", nublado: "Nublado", llovizna: "Llovizna", lluvia: "Lluvia" };
+      var NOMBRES = { despejado: "Despejado", pocas: "Pocas nubes", nubes: "Nubes", nublado: "Nublado", llovizna: "Llovizna", lluvia: "Lluvia", tormenta: "Tormenta" };
+      var FASES = [[.5, "Luna llena"], [.25, "Cuarto creciente"], [.75, "Cuarto menguante"], [.1, "Luna creciente"], [null, "Luna real"]], iFase = -1;
       var p = document.createElement("div"); p.className = "pruebas"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Pruebas de clima");
       var html = '<span class="pruebas__t">Clima</span>';
       TIPOS.forEach(function(t){ html += '<button type="button" data-p="' + t + '">' + NOMBRES[t] + '</button>'; });
-      html += '<button type="button" data-p="real">Real</button><button type="button" data-p="tema">Día / noche</button>';
+      html += '<button type="button" data-p="real">Real</button><span class="pruebas__sep"></span><button type="button" data-p="viento">Viento</button><button type="button" data-p="amanecer">Amanecer</button><button type="button" data-p="atardecer">Atardecer</button><button type="button" data-p="luna">Luna</button><button type="button" data-p="tema">Día / noche</button>';
       p.innerHTML = html; document.body.appendChild(p);
       function marcar(){
         var c = esc.getAttribute("data-clima") || "despejado", real = !!p.dataset.real;
         $$("button[data-p]", p).forEach(function(b){
           var v = b.getAttribute("data-p"), on = v === "real" ? real : (!real && v === c);
+          if(v === "viento") on = vientoMano; if(v === "amanecer" || v === "atardecer") on = esc.dataset.luz === v; if(v === "luna") on = faseMano !== null;
           b.setAttribute("aria-pressed", v === "tema" ? "false" : (on ? "true" : "false"));
         });
       }
       p.addEventListener("click", function(e){
         var b = e.target.closest("button[data-p]"); if(!b) return; var v = b.getAttribute("data-p");
         if(v === "tema"){ var t = $("[data-tema]"); if(t) t.click(); return; }
+        if(v === "viento"){ vientoMano = !vientoMano; viento(vientoMano ? 45 : null); marcar(); return; }
+        if(v === "amanecer" || v === "atardecer"){ luzMano = esc.dataset.luz === v ? null : v; luzHorizonte(); marcar(); return; }
+        if(v === "luna"){
+          iFase = (iFase + 1) % FASES.length; faseMano = FASES[iFase][0]; dibujarLuna(faseMano === null ? faseReal() : faseMano); b.textContent = FASES[iFase][1];
+          if(faseMano !== null && document.documentElement.getAttribute("data-theme") !== "dark"){ var tt = $("[data-tema]"); if(tt) tt.click(); }
+          marcar(); return;
+        }
         if(v === "real"){
           p.dataset.real = "1"; aMano = ""; poner("despejado");
           try{ sessionStorage.setItem(KEY, "null"); }catch(x){}
