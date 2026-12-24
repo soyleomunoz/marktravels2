@@ -15,6 +15,8 @@
 <script>
 /* Cada idioma tiene su dirección: ./ (español), en/ (inglés) y pt/ (portugués).
    en/ y pt/ se generan desde este archivo con tools/generar_idiomas.py. */
+/* Amanecer y atardecer reales de Santiago, calculados en el navegador (sin API ni ubicación del visitante). */
+window.TEMA_SOL=function(t){var r=Math.PI/180,f=-33.45*r,g=-70.66,e=[],n0=Math.round(t/864e5+2440587.5-2451545);for(var n=n0-1;n<=n0+1;n++){var J=n-g/360,M=(357.5291+.98560028*J)%360*r,C=1.9148*Math.sin(M)+.02*Math.sin(2*M)+.0003*Math.sin(3*M),L=(M/r+C+282.9372)%360*r,T=2451545+J+.0053*Math.sin(M)-.0069*Math.sin(2*L),s=Math.sin(L)*Math.sin(23.4397*r),w=Math.acos((Math.sin(-.833*r)-Math.sin(f)*s)/(Math.cos(f)*Math.cos(Math.asin(s))))/(2*Math.PI);e.push([(T-w-2440587.5)*864e5,"light"],[(T+w-2440587.5)*864e5,"dark"])}e.sort(function(a,b){return a[0]-b[0]});var o={tema:"dark",prox:t+36e5};for(var i=0;i<e.length;i++){if(e[i][0]<=t)o.tema=e[i][1];else{o.prox=e[i][0];break}}return o};window.TEMA_ELEGIDO=function(k){var a=TEMA_SOL(Date.now()),s=null;try{s=localStorage.getItem(k)}catch(x){}if(s){var p=s.split("@");if(p[1]&&+p[1]>Date.now()&&+p[1]-Date.now()<1728e5)return{tema:p[0],prox:+p[1],manual:1}}return a};
 var IDIOMA_PAGINA = "es";
 (function(d){
   d.classList.remove("sin-js");
@@ -23,8 +25,8 @@ var IDIOMA_PAGINA = "es";
   try{ g = localStorage.getItem("mark-idioma"); t = localStorage.getItem("mark-tema"); }catch(e){}
   /* Quien ya eligió otro idioma vuelve a su versión. Por defecto, español. */
   if(IDIOMA_PAGINA === "es" && (g === "en" || g === "pt")) location.replace(g + "/" + location.search + location.hash);
-  /* Modo oscuro por defecto (colores del banner de la marca). */
-  if(t === "light") d.setAttribute("data-theme", "light");
+  /* Modo según el sol de Santiago (TEMA_SOL, más arriba): claro de día, oscuro de noche. */
+  d.setAttribute("data-theme", TEMA_ELEGIDO("mark-tema").tema);
 })(document.documentElement);
 </script>
 <meta property="og:type" content="website">
@@ -1312,9 +1314,12 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     b.addEventListener("click", function(){
       var claro = doc.getAttribute("data-theme") !== "light";
       if(!quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
-      doc.setAttribute("data-theme", claro ? "light" : "dark"); guardar("mark-tema", claro ? "light" : "dark"); pintarBarra();
+      doc.setAttribute("data-theme", claro ? "light" : "dark"); guardar("mark-tema", (claro ? "light" : "dark") + "@" + TEMA_SOL(Date.now()).prox); pintarBarra();
     });
   });
+  // El modo sigue al sol de Santiago: claro desde el amanecer, oscuro desde el atardecer. Si el visitante elige otro con el botón, dura hasta el próximo cambio de luz.
+  function temaSegunSol(){ var e = TEMA_ELEGIDO("mark-tema"); if(e.tema === doc.getAttribute("data-theme")) return; if(!quieto.matches && !document.hidden){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); } doc.setAttribute("data-theme", e.tema); pintarBarra(); }
+  setInterval(temaSegunSol, 30000); document.addEventListener("visibilitychange", function(){ if(!document.hidden) temaSegunSol(); }); window.addEventListener("pageshow", temaSegunSol);
 
   /* ================= MODALES ================= */
   var volverA = null;

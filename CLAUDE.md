@@ -50,7 +50,12 @@ Necesita Node.js (y Pillow para portadas nuevas; Playwright solo para `--og-home
 - Referencia: el banner de la marca (emblema MARK, montañas, cintas roja, blanca y verde sobre negro azulado). El logo, las
   montañas y las cintas están trazados como SVG al inicio del body; no editar sus puntos a mano.
 - Tipografía Overpass (basada en la letra de las señales de carretera), alojada en assets/fonts. Íconos: Phosphor (MIT).
-- Colores por modo en `[data-theme="dark"]` (por defecto) y `[data-theme="light"]`. Rojo solo para acciones; verde de señal
+- Modo según el sol (pedido de Leonardo, 24 dic 2026): `TEMA_SOL` en el <head> calcula el amanecer y el atardecer reales de
+  Santiago en el navegador (sin API ni ubicación del visitante): claro desde el amanecer, oscuro desde el atardecer, y se
+  revisa cada 30 s y al volver a la pestaña. El botón guarda `mark-tema` = "light@<ms>" o "dark@<ms>", que vale hasta el
+  próximo amanecer o atardecer. Las páginas de artículo y el 404 usan la misma función (`TEMA_SOL_JS` en blog_estatico.py).
+  El clima real (nubes, lluvia) fue solo una consulta: no está hecho.
+- Colores por modo en `[data-theme="dark"]` y `[data-theme="light"]`. Rojo solo para acciones; verde de señal
   (`--senal`) para la "señal de ruta", que se repite en el sitio. Contraste AA en los dos modos.
 - Formas: botones redondeados completos, tarjetas 22px, campos 12px, señales 10px.
 - Inicio: van en marcha con ruedas, luces y estela; montañas y barandas a distintas velocidades; bus que cruza y letrero.
