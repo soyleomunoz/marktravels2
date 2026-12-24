@@ -375,7 +375,11 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .bus .rin{background-image:url(../img/rin-bus.webp);animation-direction:reverse;animation-duration:.4s}
 @keyframes cruza{0%{transform:none}15%,100%{transform:translate3d(calc(-100vw - 110%),0,0)}}
 .hero.quieta *{animation-play-state:paused}
-/* Panel de pruebas de clima (solo con ?pruebas=1) */
+/* Panel de pruebas de clima (con ?pruebas=1 o 5 toques en el logo del menú) */
+.nav .nav__logo{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.aviso-pruebas{position:fixed;z-index:46;left:50%;top:calc(var(--nav) + 26px);transform:translate(-50%,-8px);padding:10px 16px 8px;border-radius:999px;background:var(--hd);color:var(--bg);font-weight:700;font-size:.86rem;box-shadow:var(--sombra);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--sale)}
+.aviso-pruebas.ve{opacity:1;transform:translate(-50%,0)}
+
 .pruebas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(clamp(14px,2vw,24px) + 74px + env(safe-area-inset-bottom));display:flex;gap:6px;align-items:center;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;padding:6px;border-radius:999px;background:var(--vidrio);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--linea2);box-shadow:var(--sombra);font-size:.8rem;line-height:1}
 .pruebas::-webkit-scrollbar{display:none}
 .pruebas__t{padding:0 6px 0 8px;font-weight:700;color:var(--mu);flex:none}
@@ -383,7 +387,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .pruebas button[aria-pressed="true"]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
 .pruebas button:active{transform:scale(.96)}
 .pruebas__sep{flex:none;width:1px;align-self:stretch;margin:4px 2px;background:var(--linea2)}
-@media (max-width:620px){.pruebas{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 24px);border-radius:22px;overflow:visible}.pruebas__t{width:100%;text-align:center;padding:2px 0 0}}
+@media (max-width:620px){.pruebas{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 16px);border-radius:20px;overflow:visible;gap:4px;padding:5px;font-size:.72rem;bottom:calc(10px + env(safe-area-inset-bottom))}.pruebas button{padding:6px 8px 4px}.pruebas__t{display:none}.pruebas__sep{display:none}}
 /* Cielo: luz de amanecer y atardecer (30 min alrededor de la salida y la puesta del sol de Santiago) */
 .luz-horizonte{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 2s ease;background:radial-gradient(120% 70% at 50% 86%,rgba(255,160,92,.75),rgba(240,104,96,.42) 34%,rgba(158,96,150,.18) 58%,transparent 76%)}
 .escena[data-luz="amanecer"] .luz-horizonte{opacity:.85;background:radial-gradient(120% 70% at 30% 88%,rgba(255,200,120,.8),rgba(255,150,120,.4) 36%,rgba(170,140,200,.16) 60%,transparent 78%)}
@@ -1545,7 +1549,30 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     }
     luzHorizonte(); setInterval(luzHorizonte, 60000);
     var aMano = (/[?&]clima=([a-z]+)/.exec(location.search) || [])[1], vientoMano = false;
-    if(/[?&]pruebas=1(&|$)/.test(location.search)) panelPruebas();
+    var PORPARAM = /[?&]pruebas=1(&|$)/.test(location.search), panelEl = null;
+    if(PORPARAM || leer("mark-pruebas") === "1") panelPruebas();
+    // Gesto escondido: 5 toques o clics en el logo del menú en menos de 2 s abren o cierran el panel. Un toque normal sigue llevando al inicio.
+    (function(){
+      var logo = $(".nav .nav__logo"), toques = [];
+      if(!logo) return;
+      logo.addEventListener("click", function(){
+        var t = Date.now(); toques = toques.filter(function(x){ return t - x < 2000; }); toques.push(t);
+        if(toques.length < 5) return; toques = [];
+        if(panelEl){ cerrarPanel(); aviso("Modo clima desactivado"); } else { guardar("mark-pruebas", "1"); panelPruebas(); aviso("Modo clima activado"); }
+      });
+    })();
+    function aviso(txt){
+      var a = $(".aviso-pruebas"); if(!a){ a = document.createElement("div"); a.className = "aviso-pruebas"; a.setAttribute("role", "status"); document.body.appendChild(a); }
+      a.textContent = txt; a.classList.remove("ve"); void a.offsetWidth; a.classList.add("ve");
+      clearTimeout(a._t); a._t = setTimeout(function(){ a.classList.remove("ve"); }, 2200);
+    }
+    function cerrarPanel(){
+      guardar("mark-pruebas", ""); if(panelEl){ panelEl.remove(); panelEl = null; }
+      // vuelve todo a lo real
+      aMano = ""; vientoMano = false; luzMano = null; faseMano = null;
+      viento(null); luzHorizonte(); dibujarLuna(faseReal()); poner("despejado");
+      try{ sessionStorage.setItem(KEY, "null"); }catch(x){} pedir();
+    }
     if(aMano){ poner(aMano); return; }
     function pedir(){
       if(document.hidden || aMano) return;
@@ -1569,7 +1596,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       var html = '<span class="pruebas__t">Clima</span>';
       TIPOS.forEach(function(t){ html += '<button type="button" data-p="' + t + '">' + NOMBRES[t] + '</button>'; });
       html += '<button type="button" data-p="real">Real</button><span class="pruebas__sep"></span><button type="button" data-p="viento">Viento</button><button type="button" data-p="amanecer">Amanecer</button><button type="button" data-p="atardecer">Atardecer</button><button type="button" data-p="luna">Luna</button><button type="button" data-p="tema">Día / noche</button>';
-      p.innerHTML = html; document.body.appendChild(p);
+      p.innerHTML = html; document.body.appendChild(p); panelEl = p;
       function marcar(){
         var c = esc.getAttribute("data-clima") || "despejado", real = !!p.dataset.real;
         $$("button[data-p]", p).forEach(function(b){
@@ -1596,7 +1623,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
         p.dataset.real = ""; aMano = v; poner(v); marcar();
       });
       // Los enlaces internos conservan ?pruebas=1, para seguir probando en otras páginas del sitio
-      document.addEventListener("click", function(e){
+      if(PORPARAM) document.addEventListener("click", function(e){
         var a = e.target.closest("a[href]"); if(!a || a.target === "_blank") return;
         try{
           var u = new URL(a.href, location.href);

@@ -64,6 +64,8 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
   Para revisar un clima a mano: `?clima=lluvia` (o despejado, pocas, nubes, nublado, llovizna).
   Con `?pruebas=1` aparece un panel de pruebas (abajo al centro) con un botón por clima, Real (vuelve a Open-Meteo) y Día / noche;
   los enlaces internos conservan ?pruebas=1. Sin ese parámetro nadie lo ve (lo crea el JavaScript, no está en el HTML).
+  También se abre y se cierra con 5 toques o clics en el logo del menú en menos de 2 s (en la portada); muestra el aviso
+  "Modo clima activado/desactivado" y queda recordado en localStorage `mark-pruebas`. Al cerrarlo todo vuelve al clima real.
 - Cielo completo (pedido de Leonardo, 24 dic 2026): luna de noche con su fase real (cálculo local, iluminada a la izquierda al
   crecer, como se ve en Santiago); luz de amanecer y de atardecer 30 min antes y después de la salida y la puesta del sol
   (`data-luz` en `.escena`, usa `TEMA_SOL(t).ev`); relámpagos solo con tormenta eléctrica real (Open-Meteo 95 a 99 →
