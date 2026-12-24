@@ -54,7 +54,11 @@ Necesita Node.js (y Pillow para portadas nuevas; Playwright solo para `--og-home
   Santiago en el navegador (sin API ni ubicación del visitante): claro desde el amanecer, oscuro desde el atardecer, y se
   revisa cada 30 s y al volver a la pestaña. El botón guarda `mark-tema` = "light@<ms>" o "dark@<ms>", que vale hasta el
   próximo amanecer o atardecer. Las páginas de artículo y el 404 usan la misma función (`TEMA_SOL_JS` en blog_estatico.py).
-  El clima real (nubes, lluvia) fue solo una consulta: no está hecho.
+- Clima real (pedido de Leonardo, 24 dic 2026): el inicio consulta Open-Meteo (gratis, sin clave) con las coordenadas de
+  Santiago, sin pedir ubicación, y pone `data-clima` en `.escena`: pocas, nubes, nublado, llovizna o lluvia (despejado no
+  pone nada). Nubes (símbolo `#nube`, detrás de las montañas) y lluvia (capa `.lluvia`, detrás del texto). Se guarda 15 min
+  en sessionStorage `mark-clima`. Si la API falla, el inicio queda como siempre. Con movimiento reducido, todo queda quieto.
+  Para revisar un clima a mano: `?clima=lluvia` (o despejado, pocas, nubes, nublado, llovizna).
 - Colores por modo en `[data-theme="dark"]` y `[data-theme="light"]`. Rojo solo para acciones; verde de señal
   (`--senal`) para la "señal de ruta", que se repite en el sitio. Contraste AA en los dos modos.
 - Formas: botones redondeados completos, tarjetas 22px, campos 12px, señales 10px.
