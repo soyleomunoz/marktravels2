@@ -139,3 +139,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Panel: la luna manual solo existe de noche. Al pasar a día con Día / noche o con Real, Luna se desmarca y vuelve la luna real; Luna de día pasa a noche.
 - Luna (pedido de Leonardo, 24 dic 2026): un 35% más grande (computador clamp(54px,4.9vw,78px), celular 46px) y z-index 2, sobre las nubes. En celular
   vertical va arriba a la derecha y las aves a su izquierda; en horizontal va al 38% desde la derecha, lejos de la cinta. Nada del contenido debe taparlas.
+- Panel de pruebas, botón Aplicar con visto (pedido de Leonardo, 24 dic 2026): a la derecha, a la altura de los contadores. Oculta el panel y deja
+  aplicado lo elegido (window.PRUEBA_FIJADA). Con eso activo, el botón de tema del menú no rota el modo: vuelve todo a lo real (evento
+  mt-volver-real). Reabrir el panel con 5 toques en el logo también sirve, y ahí Real vuelve a lo real. Recargar la página vuelve a lo real.

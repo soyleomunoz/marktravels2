@@ -327,6 +327,10 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .pruebas button:active{transform:scale(.96)}
 .pruebas__sep{flex:none;width:1px;align-self:stretch;margin:4px 2px;background:var(--linea2)}
 /* cuenta regresiva de la hora acelerada, justo arriba del panel */
+.pruebas-ok{position:fixed;z-index:46;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:var(--verde,#0a7239);color:#fff;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .16s ease-out}
+.pruebas-ok svg{width:18px;height:18px;flex:none}
+.pruebas-ok:active{transform:scale(.96)}
+@media (max-width:620px){.pruebas-ok{padding:6px 11px 6px 8px;font-size:.76rem}}
 .cuentas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:calc(100vw - 16px);pointer-events:none}
 .cuenta-hora{min-width:96px;padding:8px 14px 7px;border-radius:16px;background:rgba(14,19,24,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#fff;text-align:center;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .cuenta-hora small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.02em;opacity:.85;margin-bottom:4px}
@@ -1468,6 +1472,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
   }
   $$("[data-tema]").forEach(function(b){
     b.addEventListener("click", function(){
+      if(window.PRUEBA_FIJADA){ try{ document.dispatchEvent(new CustomEvent("mt-volver-real")); }catch(x){} return; } /* con pruebas aplicadas, el botón vuelve a lo real */
       var sig = sigModo(doc.getAttribute("data-modo") || "real"), antes = doc.getAttribute("data-theme");
       try{ if(sig === "real") localStorage.removeItem("mark-tema"); else localStorage.setItem("mark-tema", sig === "claro" ? "light" : "dark"); }catch(e){}
       window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false;
@@ -1588,7 +1593,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
         var k = Math.min(1, (t - t0) / 20000), m = -30 + 60 * k;
         if(!cambio && m >= 0){ cambio = true; temaPrueba(despuesT); }
         pintarHora(tipo, k >= 1 ? null : m);
-        var seg = Math.ceil(20 * (1 - k)); if(seg !== ultimo){ ultimo = seg; mostrarCuenta("hora", seg, tipo === "amanecer" ? "Amanecer" : "Anochecer"); }
+        var seg = Math.ceil(20 * (1 - k)); if(seg !== ultimo && panelEl){ ultimo = seg; mostrarCuenta("hora", seg, tipo === "amanecer" ? "Amanecer" : "Anochecer"); }
         if(k < 1) reproduce = requestAnimationFrame(paso); else { luzMano = null; setTimeout(function(){ if(luzMano === null) mostrarCuenta("hora", null); }, 400); if(alTerminar) alTerminar(); }
       })(t0);
     }
@@ -1606,6 +1611,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
         if(panelEl){ cerrarPanel(); aviso("Modo clima desactivado"); } else { guardar("mark-pruebas", "1"); panelPruebas(); aviso("Modo clima activado"); }
       });
     })();
+    document.addEventListener("mt-volver-real", function(){ cerrarPanel(); aviso("Clima real"); });
     function aviso(txt){
       var a = $(".aviso-pruebas"); if(!a){ a = document.createElement("div"); a.className = "aviso-pruebas"; a.setAttribute("role", "status"); document.body.appendChild(a); }
       a.textContent = txt; a.classList.remove("ve"); void a.offsetWidth; a.classList.add("ve");
@@ -1623,7 +1629,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
         try{ var u = new URL(location.href); u.searchParams.delete("pruebas"); u.searchParams.delete("clima"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }catch(x){}
         PORPARAM = false;
       }
-      if(panelEl){ panelEl.remove(); panelEl = null; } cuentaRayo();
+      if(panelEl){ if(panelEl._ok) panelEl._ok.remove(); panelEl.remove(); panelEl = null; } cuentaRayo(); window.PRUEBA_FIJADA = false;
       // vuelve todo a lo real
       aMano = ""; vientoMano = false; faseMano = null;
       viento(null); pararHora(); dibujarLuna(faseReal()); poner("despejado");
@@ -1656,7 +1662,19 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       ["real", "despejado", "amanecer", "atardecer", "pocas", "nubes", "nublado", "llovizna", "lluvia", "tormenta", "nieve", "viento", "luna", "tema"].forEach(function(t){
         html += '<button type="button" data-p="' + t + '">' + (NOMBRES[t] || EXTRA[t]) + '</button>';
       });
-      p.innerHTML = html; document.body.appendChild(p); panelEl = p;
+      p.innerHTML = html; document.body.appendChild(p); panelEl = p; window.PRUEBA_FIJADA = false;
+      var ok = document.createElement("button"); ok.type = "button"; ok.className = "pruebas-ok"; ok.setAttribute("aria-label", "Dejar aplicado lo elegido y ocultar el panel");
+      ok.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aplicar';
+      document.body.appendChild(ok); p._ok = ok;
+      function ubicarOk(){ if(!p.isConnected){ window.removeEventListener("resize", ubicarOk); return; } var r = p.getBoundingClientRect(); ok.style.bottom = Math.round(window.innerHeight - r.top + 8) + "px"; ok.style.right = Math.max(8, Math.round(window.innerWidth - r.right)) + "px"; }
+      ubicarOk(); setTimeout(ubicarOk, 60); window.addEventListener("resize", ubicarOk);
+      ok.addEventListener("click", function(){
+        // deja aplicado lo elegido: tema, clima, viento, luna y luz se quedan como están
+        window.PRUEBA_FIJADA = true;
+        try{ localStorage.removeItem("mark-pruebas"); }catch(x){}
+        ok.remove(); p.remove(); panelEl = null; cuentaRayo(); mostrarCuenta("hora", null);
+        aviso("Listo. Para volver a lo real, toca el botón de tema de arriba");
+      });
       window.MODO_PRUEBA = true; temaSegunSol(); cuentaRayo();
       if(!aMano) p.dataset.real = "1";
       function marcar(){
