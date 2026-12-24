@@ -397,6 +397,10 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .pruebas-ok svg{width:18px;height:18px;flex:none}
 .pruebas-ok:active{transform:scale(.96)}
 @media (max-width:620px){.pruebas-ok{padding:6px 11px 6px 8px;font-size:.76rem}}
+.btn-incl{position:fixed;z-index:44;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;align-items:center;gap:6px;padding:7px 13px 6px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(14,19,24,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:inherit;font-size:.76rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn-incl svg{width:15px;height:15px;flex:none}
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference){html.en-inicio[data-modo="real"]:has(.escena:is([data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"])) .btn-incl:not([hidden]){display:inline-flex}}
+body:has(.pruebas) .btn-incl{display:none!important}
 .cuentas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:calc(100vw - 16px);pointer-events:none}
 .cuenta-hora{min-width:96px;padding:8px 14px 7px;border-radius:16px;background:rgba(14,19,24,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#fff;text-align:center;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .cuenta-hora small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.02em;opacity:.85;margin-bottom:4px}
@@ -456,7 +460,7 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .escena:is([data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .nube{filter:brightness(.88)}
 .escena:is([data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"]) .lluvia{display:block}
 .lluvia{inset:0;z-index:5;overflow:hidden}
-.lluvia i{position:absolute;left:-20%;right:-20%;top:-30%;bottom:-30%;rotate:calc(8deg + var(--viento,1) * 4deg)}
+.lluvia i{position:absolute;left:-20%;right:-20%;top:-30%;bottom:-30%;rotate:calc(8deg + var(--viento,1) * 4deg + var(--incl,0deg))}
 .lluvia i::before{content:"";position:absolute;inset:-180px 0 0;background-color:var(--gota);-webkit-mask:var(--g) 0 0/var(--gw) var(--gh);mask:var(--g) 0 0/var(--gw) var(--gh);animation:var(--ga) var(--gt) linear infinite;will-change:transform}
 .lluvia i:first-child{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='140'%3E%3Cg stroke='%23fff' stroke-linecap='round' stroke-width='1.4'%3E%3Cpath d='M12 8v16M58 54v14M34 98v16M80 120v12'/%3E%3C/g%3E%3C/svg%3E");--gw:90px;--gh:140px;--gt:.85s;--ga:cae-lejos;opacity:.7}
 .lluvia i:last-child{--g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='180'%3E%3Cg stroke='%23fff' stroke-linecap='round' stroke-width='1.4'%3E%3Cpath d='M20 14v26M92 84v24M54 132v28'/%3E%3C/g%3E%3C/svg%3E");--gw:130px;--gh:180px;--gt:.55s;--ga:cae}
@@ -481,7 +485,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 /* Nieve: copos suaves que caen, inclinados según el viento */
 .nieve{display:none;position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
 .escena[data-clima="nieve"] .nieve{display:block}
-.nieve i{position:absolute;left:-25%;right:-25%;top:-30%;bottom:-30%;rotate:calc(var(--viento,1) * 7deg - 5deg);animation:copo-vaiven 7s ease-in-out infinite alternate}
+.nieve i{position:absolute;left:-25%;right:-25%;top:-30%;bottom:-30%;rotate:calc(var(--viento,1) * 7deg - 5deg + var(--incl,0deg));animation:copo-vaiven 7s ease-in-out infinite alternate}
 .nieve i::before{content:"";position:absolute;inset:-220px 0 0;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22160%22%20height=%22220%22%3E%3Cg%20fill=%22%23fff%22%20stroke=%22rgba%2870,90,110,.28%29%22%20stroke-width=%22.6%22%3E%3Ccircle%20cx=%2218%22%20cy=%2220%22%20r=%222.6%22/%3E%3Ccircle%20cx=%2296%22%20cy=%2246%22%20r=%223.1%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22104%22%20r=%222.4%22/%3E%3Ccircle%20cx=%22138%22%20cy=%22132%22%20r=%222.9%22/%3E%3Ccircle%20cx=%2230%22%20cy=%22176%22%20r=%223.2%22/%3E%3Ccircle%20cx=%22112%22%20cy=%22204%22%20r=%222.2%22/%3E%3C/g%3E%3C/svg%3E") 0 0/160px 220px;animation:cae-nieve calc(9s / var(--viento,1)) linear infinite;will-change:transform}
 .nieve i:last-child{opacity:.75;animation-duration:9s;animation-delay:-3s}
 .nieve i:last-child::before{inset:-180px 0 0;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22120%22%20height=%22180%22%3E%3Cg%20fill=%22%23fff%22%20stroke=%22rgba%2870,90,110,.28%29%22%20stroke-width=%22.6%22%3E%3Ccircle%20cx=%2214%22%20cy=%2212%22%20r=%221.5%22/%3E%3Ccircle%20cx=%2270%22%20cy=%2238%22%20r=%221.8%22/%3E%3Ccircle%20cx=%2240%22%20cy=%2286%22%20r=%221.4%22/%3E%3Ccircle%20cx=%22102%22%20cy=%22112%22%20r=%221.7%22/%3E%3Ccircle%20cx=%2222%22%20cy=%22150%22%20r=%221.6%22/%3E%3Ccircle%20cx=%2286%22%20cy=%22168%22%20r=%221.3%22/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 180px;animation:cae-nieve-lejos calc(13s / var(--viento,1)) linear infinite}
@@ -1741,6 +1745,45 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       });
     })();
     document.addEventListener("mt-volver-real", function(){ cerrarPanel(); });
+    // Inclinación del celular: girar a la izquierda inclina más la lluvia y la nieve a la izquierda, y a la derecha hacia la derecha.
+    // En iPhone se pide permiso tras un toque. Sin sensor, sin permiso o con movimiento reducido, todo sigue como antes.
+    var inclOn = false, inclObj = 0, inclVal = 0, inclRaf = 0, inclLlego = false;
+    function lateral(e){
+      var a = (screen.orientation && typeof screen.orientation.angle === "number") ? screen.orientation.angle : (window.orientation || 0);
+      a = ((a % 360) + 360) % 360;
+      if(a === 90) return e.beta; if(a === 270) return -e.beta; if(a === 180) return -e.gamma; return e.gamma;
+    }
+    function alInclinar(e){
+      if(e.gamma === null && e.beta === null) return; inclLlego = true;
+      var g = lateral(e) || 0; inclObj = Math.max(-28, Math.min(28, -g * .7));
+      if(!inclRaf) inclRaf = requestAnimationFrame(suaviza);
+    }
+    function suaviza(){
+      inclVal += (inclObj - inclVal) * .12; esc.style.setProperty("--incl", inclVal.toFixed(2) + "deg");
+      inclRaf = Math.abs(inclObj - inclVal) > .05 ? requestAnimationFrame(suaviza) : 0;
+    }
+    function apagarIncl(){ inclOn = false; window.removeEventListener("deviceorientation", alInclinar); inclObj = 0; if(!inclRaf) inclRaf = requestAnimationFrame(suaviza); }
+    function encenderIncl(alListo){
+      if(quieto.matches || !window.DeviceOrientationEvent){ aviso("Este equipo no tiene sensor de inclinación"); return; }
+      function sigue(){
+        inclOn = true; inclLlego = false; window.addEventListener("deviceorientation", alInclinar);
+        setTimeout(function(){ if(inclOn && !inclLlego){ apagarIncl(); aviso("Este equipo no tiene sensor de inclinación"); if(alListo) alListo(); } }, 1500);
+        if(alListo) alListo();
+      }
+      if(typeof DeviceOrientationEvent.requestPermission === "function"){
+        DeviceOrientationEvent.requestPermission().then(function(r){ if(r === "granted") sigue(); else aviso("Sin permiso para usar el movimiento"); }).catch(function(){ aviso("Sin permiso para usar el movimiento"); });
+      } else sigue();
+    }
+    (function(){
+      var l = (doc.getAttribute("lang") || "es").slice(0, 2);
+      var T = { es: ["Mover la lluvia con el celular", "Mover la nieve con el celular"], en: ["Tilt your phone to move the rain", "Tilt your phone to move the snow"], pt: ["Mover a chuva com o celular", "Mover a neve com o celular"] }[l] || ["Mover la lluvia con el celular", "Mover la nieve con el celular"];
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn-incl";
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5" transform="rotate(-14 12 12)"/><path d="M3 8c-1 2-1 6 0 8M21 8c1 2 1 6 0 8"/></svg><span></span>';
+      document.body.appendChild(b);
+      function rotulo(){ b.lastChild.textContent = esc.getAttribute("data-clima") === "nieve" ? T[1] : T[0]; }
+      rotulo(); new MutationObserver(rotulo).observe(esc, { attributes: true, attributeFilter: ["data-clima"] });
+      b.addEventListener("click", function(){ encenderIncl(function(){ if(inclOn) b.hidden = true; }); });
+    })();
     function aviso(txt){
       var a = $(".aviso-pruebas"); if(!a){ a = document.createElement("div"); a.className = "aviso-pruebas"; a.setAttribute("role", "status"); document.body.appendChild(a); }
       a.textContent = txt; a.classList.remove("ve"); void a.offsetWidth; a.classList.add("ve");
@@ -1787,8 +1830,8 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       var p = document.createElement("div"); p.className = "pruebas"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Pruebas de clima");
       var html = '<span class="pruebas__t">Clima</span>';
       // orden pedido por Leonardo: Real, Despejado, Amanecer, Anochecer, nubes y lluvias, Tormenta, Nieve, Viento, Luna, Día / noche
-      var EXTRA = { real: "Real", amanecer: "Amanecer", atardecer: "Anochecer", viento: "Viento", luna: "Luna", tema: "Día / noche" };
-      ["real", "despejado", "amanecer", "atardecer", "pocas", "nubes", "nublado", "llovizna", "lluvia", "tormenta", "nieve", "viento", "luna", "tema"].forEach(function(t){
+      var EXTRA = { real: "Real", amanecer: "Amanecer", atardecer: "Anochecer", viento: "Viento", inclinar: "Inclinar celular", luna: "Luna", tema: "Día / noche" };
+      ["real", "despejado", "amanecer", "atardecer", "pocas", "nubes", "nublado", "llovizna", "lluvia", "tormenta", "nieve", "viento", "inclinar", "luna", "tema"].forEach(function(t){
         html += '<button type="button" data-p="' + t + '">' + (NOMBRES[t] || EXTRA[t]) + '</button>';
       });
       p.innerHTML = html; document.body.appendChild(p); panelEl = p; window.PRUEBA_FIJADA = false;
@@ -1810,7 +1853,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
         var c = esc.getAttribute("data-clima") || "despejado", real = !!p.dataset.real, h = esc.closest(".hero") || esc;
         $$("button[data-p]", p).forEach(function(b){
           var v = b.getAttribute("data-p"), on = v === "real" ? real : (!real && v === c), esReal = false;
-          if(v === "viento") on = vientoMano; if(v === "amanecer" || v === "atardecer") on = luzMano === v; if(v === "luna") on = faseMano !== null;
+          if(v === "viento") on = vientoMano; if(v === "inclinar") on = inclOn; if(v === "amanecer" || v === "atardecer") on = luzMano === v; if(v === "luna") on = faseMano !== null;
           if(real){
             if(TIPOS.indexOf(v) >= 0) esReal = !!climaListo && v === c;
             if(v === "viento") esReal = !vientoMano && h.hasAttribute("data-rafaga");
@@ -1829,6 +1872,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
           marcar(); return;
         }
         if(v === "viento"){ vientoMano = !vientoMano; viento(vientoMano ? 45 : null); marcar(); return; }
+        if(v === "inclinar"){ if(inclOn) apagarIncl(); else encenderIncl(marcar); marcar(); setTimeout(marcar, 1600); return; }
         if(v === "amanecer" || v === "atardecer"){
           if(luzMano === v){ pararHora(); marcar(); return; }
           reproducirHora(v, marcar); marcar(); return;
