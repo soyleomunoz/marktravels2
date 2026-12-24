@@ -70,6 +70,9 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
 - Formas: botones redondeados completos, tarjetas 22px, campos 12px, señales 10px.
 - Inicio: van en marcha con ruedas, luces y estela; montañas y barandas a distintas velocidades; bus que cruza y letrero.
   Se detiene fuera de pantalla y queda quieto con `prefers-reduced-motion`.
+- `#flota` en celular (pedido de Leonardo, 24 dic 2026): la foto, más ancha que la pantalla, se recorre sola de izquierda a
+  derecha y vuelve (34 px/s, pausa de 1,8 s en cada extremo) solo mientras se ve (IntersectionObserver + requestAnimationFrame).
+  Si la persona la arrastra, se pausa y sigue 3 s después. Con movimiento reducido queda centrada. En computador no se mueve.
 - `#mendoza`: la van recorre el perfil de altura según el scroll y gira hacia Santiago cuando se sube (`P` = kilómetro y altitud aproximada).
 - Celular (760 px o menos, pedido de Leonardo, 23 dic 2026): WhatsApp, "Desarrollado por GestixPro" y subir no se ven en el
   inicio (clase `en-inicio` en <html>, puesta en el <head>); aparecen cuando `#servicios` llega al 65 % de la pantalla y se

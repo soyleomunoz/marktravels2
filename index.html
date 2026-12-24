@@ -1654,6 +1654,30 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
   function alVer(el, fn, op){ var o = new IntersectionObserver(function(x){ x.forEach(function(e){ fn(e.isIntersecting, e, o); }); }, op || {}); [].concat(el).forEach(function(n){ o.observe(n); }); return o; }
   alVer($$(".rv"), function(ve, e, o){ if(ve){ e.target.classList.add("ve"); o.unobserve(e.target); } }, { rootMargin: "0px 0px -9% 0px", threshold: .08 });
   alVer($("#flota"), function(ve, e, o){ if(ve){ e.target.classList.add("ve"); o.disconnect(); } }, { threshold: .55 });
+  // Celular: la foto de la flota, más ancha que la pantalla, se recorre sola de izquierda a derecha y vuelve (ida y vuelta)
+  // mientras se ve. Si la persona la arrastra, se pausa y sigue 3 s después desde donde la dejó. Con movimiento reducido queda centrada.
+  (function(){
+    var caja = $("#flota-foto"); if(!caja) return;
+    var visible = false, dir = 1, pausa = 0, ultimo = 0, pos = 0, id = 0, VEL = 34; // px por segundo
+    function sobra(){ return caja.scrollWidth - caja.clientWidth; }
+    function paso(t){
+      id = 0; if(!visible) return;
+      var dt = ultimo ? Math.min(t - ultimo, 64) : 0; ultimo = t;
+      var max = sobra();
+      if(max > 4 && t > pausa){
+        pos += dir * VEL * dt / 1000;
+        if(pos >= max){ pos = max; dir = -1; pausa = t + 1800; } else if(pos <= 0){ pos = 0; dir = 1; pausa = t + 1800; }
+        caja.scrollLeft = pos;
+      }
+      id = requestAnimationFrame(paso);
+    }
+    function soltar(){ pos = caja.scrollLeft; pausa = performance.now() + 3000; }
+    ["touchstart", "pointerdown", "wheel"].forEach(function(ev){ caja.addEventListener(ev, function(){ pausa = Infinity; }, { passive: true }); });
+    ["touchend", "pointerup", "pointercancel"].forEach(function(ev){ caja.addEventListener(ev, soltar, { passive: true }); });
+    caja.addEventListener("wheel", function(){ clearTimeout(caja._r); caja._r = setTimeout(soltar, 200); }, { passive: true });
+    if(quieto.matches){ requestAnimationFrame(function(){ caja.scrollLeft = sobra() / 2; }); return; }
+    alVer(caja, function(ve){ visible = ve; ultimo = 0; if(ve){ pos = caja.scrollLeft; if(!id) id = requestAnimationFrame(paso); } }, { threshold: .35 });
+  })();
   alVer($("#inicio"), function(ve, e){ e.target.classList.toggle("quieta", !ve); });
   var marca = document.createElement("i"); marca.style.cssText = "position:absolute;top:0;height:24px;width:1px;pointer-events:none"; document.body.appendChild(marca);
   alVer(marca, function(ve){ $("#nav").classList.toggle("fija", !ve); });
