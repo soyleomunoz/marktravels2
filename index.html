@@ -448,6 +448,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .hero[data-rafaga] .aves-cielo use{animation:aves-viento calc(3.2s / var(--viento,1)) ease-in-out infinite alternate}
 html:not([data-modo="real"]) .hero[data-rafaga] .aves-cielo use{animation:planea 5s ease-in-out infinite alternate}
 @media (max-width:860px),(max-height:500px) and (pointer:coarse){.aves-cielo{display:block}}
+@media (max-width:860px) and (min-height:501px){.aves-cielo{bottom:auto;top:calc(var(--nav,64px) + 10px + 8vh - 22px);right:12%;width:clamp(74px,22vw,104px)}} /* junto al emblema, lejos del bus */
 @media (max-height:500px) and (pointer:coarse){.aves-cielo{right:9%;bottom:auto;top:calc(var(--nav,64px) + 30vh);width:clamp(80px,13vw,120px)}}
 @media (prefers-reduced-motion:reduce){.aves-cielo use,.hero[data-rafaga] .aves-cielo use{animation:none}}
 @keyframes planea{to{transform:translate(-14px,-9px)}}

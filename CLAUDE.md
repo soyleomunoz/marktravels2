@@ -134,4 +134,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   cuando el dato ya llegó; se actualiza cada 2 s y al llegar el clima. Apretar Real borra toda elección manual (tema, luz, clima, viento,
   luna), detiene reproducciones y contadores y aplica la hora real (tema de día o de noche según el sol).
 - Aves (pedido de Leonardo, 24 dic 2026): en claro las aves del emblema van oscuras (--emb-ave) para verse sobre el disco claro. En celular
-  (vertical y horizontal) hay además un par de aves más grandes sobre la cordillera (`.aves-cielo`, color --ave-cielo), que se mecen con el viento.
+  (vertical y horizontal) hay además un par de aves más grandes (`.aves-cielo`, color --ave-cielo), que se mecen con el viento. En vertical van junto
+  al emblema, arriba, porque en pantallas bajas el bus azul pasa a la altura de los botones; en horizontal, a la derecha del título.
