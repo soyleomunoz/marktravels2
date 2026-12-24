@@ -53,10 +53,14 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
 - Referencia: el banner de la marca (emblema MARK, montañas, cintas roja, blanca y verde sobre negro azulado). El logo, las
   montañas y las cintas están trazados como SVG al inicio del body; no editar sus puntos a mano.
 - Tipografía Overpass (basada en la letra de las señales de carretera), alojada en assets/fonts. Íconos: Phosphor (MIT).
-- Modo según el sol (pedido de Leonardo, 24 dic 2026): `TEMA_SOL` en el <head> calcula el amanecer y el atardecer reales de
-  Santiago en el navegador (sin API ni ubicación del visitante): claro desde el amanecer, oscuro desde el atardecer, y se
-  revisa cada 30 s y al volver a la pestaña. El botón guarda `mark-tema` = "light@<ms>" o "dark@<ms>", que vale hasta el
-  próximo amanecer o atardecer. Las páginas de artículo y el 404 usan la misma función (`TEMA_SOL_JS` en blog_estatico.py).
+- Tema con 3 opciones (pedido de Leonardo, 24 dic 2026). El botón de tema rota Real -> Claro -> Oscuro y muestra el activo
+  (sol con nube, sol o luna); aviso breve al cambiar. Real (por defecto) sigue al sol de Santiago (`TEMA_SOL` en el <head>,
+  sin API ni ubicación) con clima, luna y luz de amanecer/atardecer. Claro y Oscuro son fijos, como antes del clima (sin nubes,
+  lluvia, relámpagos ni luz de la hora; en oscuro, estrellas y luna enteras). `mark-tema` = "light" o "dark" guarda la elección
+  fija; sin valor es Real. `TEMA_APLICAR` pone data-theme y data-modo (real|claro|oscuro) en el <html>. Las páginas de artículo
+  y el 404 usan la misma función (`TEMA_SOL_JS` en blog_estatico.py) y el mismo botón.
+- Logo por modo: en oscuro, letras AR blancas y disco del emblema oscuro; en claro, la versión para fondo blanco: AR blancas con
+  borde oscuro (--logo-borde) y disco claro con la frase en oscuro (--disco, --emb-frase).
 - Clima real (pedido de Leonardo, 24 dic 2026): el inicio consulta Open-Meteo (gratis, sin clave) con las coordenadas de
   Santiago, sin pedir ubicación, y pone `data-clima` en `.escena`: pocas, nubes, nublado, llovizna o lluvia (despejado no
   pone nada). Nubes (símbolo `#nube`, detrás de las montañas) y lluvia (capa `.lluvia`, detrás del texto). Se guarda 15 min
