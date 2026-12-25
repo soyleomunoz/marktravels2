@@ -153,4 +153,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   pagos/worker/ (Cloudflare Worker con las llaves de Flow; prueba: node pagos/worker/test.mjs). Las páginas de pago están solo en español.
 - Información de pago con Flow (pedido de Leonardo, 25 dic 2026): pregunta frecuente q7 y bloque `.pago-flow` bajo el formulario de cotización,
   en ES/EN/PT. Interruptor único: `data-pago-flow="si"` en la etiqueta <html> de index.html; con "no" se oculta en todo el sitio.
-  El recuadro muestra "Flow" en texto: cuando Leonardo entregue el logo oficial de Flow, va en img/flow/ como <img> dentro de .pago-flow__logo, sin alterarlo.
+  Logo: img/flow/flow-logo.png, el que entregó Leonardo (25 dic) con el fondo verde quitado (letras blancas sobre transparente, forma sin cambios).
+  Se muestra como máscara CSS en .pago-flow__logo con background var(--hd): blanco en oscuro y tinta oscura en claro.

@@ -692,8 +692,8 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
 .btn--envia{justify-self:start;min-height:58px;padding-inline:32px;font-size:1.08rem}
 html:not([data-pago-flow="si"]) :is(.pago-flow,.pago-flow-faq){display:none!important}
 .pago-flow{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border:1px solid var(--linea2);border-radius:16px;max-width:58ch}
-.pago-flow__logo{flex:none;display:grid;place-items:center;min-width:76px;height:40px;padding:0 12px;border-radius:10px;background:var(--bg2,rgba(255,255,255,.06));border:1px solid var(--linea2);color:var(--hd);font-weight:800;letter-spacing:.01em}
-.pago-flow__logo img{display:block;height:22px;width:auto}
+.pago-flow__logo{flex:none;display:block;width:72px;aspect-ratio:312/144;background:var(--hd);-webkit-mask:url(../img/flow/flow-logo.png) center/contain no-repeat;mask:url(../img/flow/flow-logo.png) center/contain no-repeat}
+.pago-flow-faq .pago-flow__logo{width:58px;margin:4px 0 22px}
 .pago-flow p{margin:0;font-size:.95rem;line-height:1.45;color:var(--mu)}.pago-flow b{color:var(--hd)}
 .legal{font-size:.95rem;color:var(--mu);max-width:58ch}.legal a{color:var(--hd);text-underline-offset:3px}
 .listo{display:flex;gap:10px;align-items:flex-start;color:var(--verde-tx);font-weight:600;line-height:1.45}.listo .ic{width:24px;height:24px;margin-top:-1px}.listo a{color:inherit}
@@ -1093,7 +1093,7 @@ html:not([data-pago-flow="si"]) :is(.pago-flow,.pago-flow-faq){display:none!impo
         <p class="listo" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><span></span></p>
       </form>
       <div class="pago-flow" data-pago-flow-bloque>
-        <span class="pago-flow__logo" aria-hidden="true">Flow</span>
+        <span class="pago-flow__logo" role="img" aria-label="Flow"></span>
         <p><b data-i="pf_t">Pagamento on-line com Flow.</b> <span data-i="pf_p">Quando você aceitar o orçamento, enviamos pelo WhatsApp um link para pagar no Flow com os meios que ele oferece, como cartões e transferência.</span></p>
       </div>
     </div>
@@ -1166,7 +1166,7 @@ html:not([data-pago-flow="si"]) :is(.pago-flow,.pago-flow-faq){display:none!impo
       <details name="faq"><summary><span data-i="q3">Vocês têm registro no Sernatur?</span><i></i></summary><div><p data-i="a3">Sim. A Mark Travels tem o registro N° 110049 no Sernatur, o serviço nacional de turismo do Chile. Você pode conferir no buscador de serviços turísticos do Sernatur.</p></div></details>
       <details name="faq"><summary><span data-i="q4">Os veículos são da empresa?</span><i></i></summary><div><p data-i="a4">Sim, temos frota própria, com ônibus e vans. Também trabalhamos com motoristas que usam o próprio veículo.</p></div></details>
       <details name="faq"><summary><span data-i="q5">Como peço um orçamento?</span><i></i></summary><div><p data-i="a5">Preencha o formulário com a origem, o destino e a data. O WhatsApp abre com a mensagem pronta e você envia pelo celular ou computador.</p></div></details>
-      <details name="faq" class="pago-flow-faq"><summary><span data-i="q7">Como pago um serviço?</span><i></i></summary><div><p data-i="a7">Com o Flow, uma plataforma chilena de pagamentos on-line. Primeiro você pede um orçamento pelo WhatsApp. Quando aceita, enviamos um link de pagamento e você paga no Flow com os meios que ele oferece, como cartões e transferência. O Flow envia o comprovante por e-mail.</p></div></details>
+      <details name="faq" class="pago-flow-faq"><summary><span data-i="q7">Como pago um serviço?</span><i></i></summary><div><p data-i="a7">Com o Flow, uma plataforma chilena de pagamentos on-line. Primeiro você pede um orçamento pelo WhatsApp. Quando aceita, enviamos um link de pagamento e você paga no Flow com os meios que ele oferece, como cartões e transferência. O Flow envia o comprovante por e-mail.</p><span class="pago-flow__logo" role="img" aria-label="Flow"></span></div></details>
       <details name="faq"><summary><span data-i="q6">Como posso trabalhar como motorista?</span><i></i></summary><div><p data-i="a6">Inscreva-se na seção Motoristas. Você pode se candidatar com seu próprio veículo ou para dirigir um da empresa, informando quais carteiras tem válidas.</p></div></details>
     </div>
   </div>
