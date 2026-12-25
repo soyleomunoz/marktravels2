@@ -155,3 +155,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   en ES/EN/PT. Interruptor único: `data-pago-flow="si"` en la etiqueta <html> de index.html; con "no" se oculta en todo el sitio.
   Logo: img/flow/flow-logo.png, el que entregó Leonardo (25 dic) con el fondo verde quitado (letras blancas sobre transparente, forma sin cambios).
   Se muestra como máscara CSS en .pago-flow__logo con background var(--hd): blanco en oscuro y tinta oscura en claro.
+- Pie de página, franja "Medios de pago" (pedido de Leonardo, 25 dic 2026): `.pie__medios` entre las columnas y la línea final. Para sumar otra pasarela,
+  agregar otro `<li class="pie__medio">` con su logo (en img/<pasarela>/). Flow es `.pie__medio--flow`, sigue data-pago-flow, y la franja se oculta si queda vacía.
+  El pie es oscuro en ambos temas, así que el logo va blanco (#f4f5f3).

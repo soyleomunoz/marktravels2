@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-CL" data-theme="dark" class="sin-js">
+<html lang="es-CL" data-theme="dark" class="sin-js" data-pago-flow="si">
 <head>
 <meta charset="UTF-8">
 <!-- Página generada por tools/blog_estatico.py a partir de index.html y tools/idiomas/. No editar a mano. -->
@@ -218,7 +218,15 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .pie li a{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding-top:3px}
 .pie .senal{margin-top:20px;font-size:.95rem}
 .pie__enl{columns:2;column-gap:28px;display:block!important}.pie__enl li{break-inside:avoid}
-.pie__fin{margin-top:clamp(40px,5vw,64px);border-top:1px solid rgba(255,255,255,.12);padding-block:22px 96px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:.93rem;color:#97a4b0}
+.pie__medios{margin-top:clamp(32px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.pie__medios h3{margin:0;font-size:.95rem}
+.pie__medios ul{display:flex!important;flex-wrap:wrap;align-items:center;gap:12px}
+.pie__medio{display:grid;place-items:center;height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px}
+.pie__medio .pago-flow__logo{display:block;width:62px;aspect-ratio:312/144;background:#f4f5f3;-webkit-mask:url(../img/flow/flow-logo.png) center/contain no-repeat;mask:url(../img/flow/flow-logo.png) center/contain no-repeat}
+/* cada pasarela es un <li class="pie__medio">; Flow sigue el interruptor data-pago-flow y la franja se oculta si queda vacía */
+html:not([data-pago-flow="si"]) .pie__medio--flow{display:none}
+html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medio--flow))){display:none}
+.pie__fin{margin-top:clamp(28px,4vw,44px);border-top:1px solid rgba(255,255,255,.12);padding-block:22px 96px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:.93rem;color:#97a4b0}
 .pie__fin button{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .pie__fin a[data-pp]{text-decoration:underline;text-underline-offset:3px}
 @media (hover:hover) and (pointer:fine){.pie li a:hover{color:#fff}}
@@ -426,6 +434,12 @@ button{cursor:pointer;background:none;border:0;padding:0}
           <li><span style="display:inline-flex;align-items:center;gap:10px;min-height:36px;padding-top:3px"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Santiago, Chile</span></li>
         </ul>
       </div>
+    </div>
+    <div class="pie__medios">
+      <h3>Medios de pago</h3>
+      <ul aria-label="Medios de pago">
+        <li class="pie__medio pie__medio--flow"><span class="pago-flow__logo" role="img" aria-label="Flow"></span></li>
+      </ul>
     </div>
     <div class="pie__fin">
       <span>© <span id="anio">2026</span> <span style="color:#ff4d55">M</span><span style="color:#f4f5f3">AR</span><span style="color:#2fb870">K</span> <span style="color:#f4f5f3">Travels</span>. <span>Todos los derechos reservados.</span></span>

@@ -149,7 +149,8 @@
     "pf_t": "Online payment with Flow.",
     "pf_p": "Once you accept the quote, we send you a link on WhatsApp to pay on Flow with the methods it offers, such as cards and bank transfer.",
     "q7": "How do I pay for a service?",
-    "a7": "With Flow, a Chilean online payment platform. First you get a quote on WhatsApp. Once you accept it, we send you a payment link and you pay on Flow with the methods it offers, such as cards and bank transfer. Flow emails you the receipt."
+    "a7": "With Flow, a Chilean online payment platform. First you get a quote on WhatsApp. Once you accept it, we send you a payment link and you pay on Flow with the methods it offers, such as cards and bank transfer. Flow emails you the receipt.",
+    "pie_pagos": "Payment methods"
   },
   "js": {
     "local": "en-GB",

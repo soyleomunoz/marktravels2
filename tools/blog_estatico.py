@@ -337,11 +337,13 @@ def pagina(codigo, clave, todos, landing, es):
     alternas = "".join('<link rel="alternate" hreflang="%s" href="%s/%sblog/%s.html">\n' % (
         c, SITIO, carpeta(c), todos[c][clave]["slug"]) for c in CODIGOS)
     alternas += '<link rel="alternate" hreflang="x-default" href="%s/blog/%s.html">\n' % (SITIO, todos["es"][clave]["slug"])
+    pf = re.search(r'<html[^>]*?( data-pago-flow="\w+")', es)  # mismo interruptor de Flow que la portada
+    pf = pf.group(1) if pf else ""
     css = gi.subir("<style>\n" + pieza(es, r'@font-face\{font-family:"Overpass".*?\n') + estilos(es) + CSS_ARTICULO + "</style>", arriba)
     anuncio_css = gi.subir(pieza(es, r'<style id="gx-anuncio-css">.*?</style>'), arriba)
     compartir = pieza(landing, r'<style id="gx-compartir-tema">.*?</style>') + "\n" + pieza(landing, r"<style id=\"gx-compartir-css\">.*?<!-- ═══ fin GestixPro · Compartir ═══ -->")
     return f"""<!DOCTYPE html>
-<html lang="{d['meta']['lang']}" data-theme="dark" class="sin-js">
+<html lang="{d['meta']['lang']}" data-theme="dark" class="sin-js"{pf}>
 <head>
 <meta charset="UTF-8">
 <!-- Página generada por tools/blog_estatico.py a partir de index.html y tools/idiomas/. No editar a mano. -->

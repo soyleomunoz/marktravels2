@@ -149,7 +149,8 @@
     "pf_t": "Pagamento on-line com Flow.",
     "pf_p": "Quando você aceitar o orçamento, enviamos pelo WhatsApp um link para pagar no Flow com os meios que ele oferece, como cartões e transferência.",
     "q7": "Como pago um serviço?",
-    "a7": "Com o Flow, uma plataforma chilena de pagamentos on-line. Primeiro você pede um orçamento pelo WhatsApp. Quando aceita, enviamos um link de pagamento e você paga no Flow com os meios que ele oferece, como cartões e transferência. O Flow envia o comprovante por e-mail."
+    "a7": "Com o Flow, uma plataforma chilena de pagamentos on-line. Primeiro você pede um orçamento pelo WhatsApp. Quando aceita, enviamos um link de pagamento e você paga no Flow com os meios que ele oferece, como cartões e transferência. O Flow envia o comprovante por e-mail.",
+    "pie_pagos": "Formas de pagamento"
   },
   "js": {
     "local": "pt-BR",
