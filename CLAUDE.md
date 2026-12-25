@@ -159,3 +159,4 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   agregar otro `<li class="pie__medio">` con su logo (en img/<pasarela>/). Flow es `.pie__medio--flow`, sigue data-pago-flow, y la franja se oculta si queda vacía.
   El pie es oscuro en ambos temas, así que el logo va blanco (#f4f5f3).
 - Panel de pruebas en escritorio (mouse, pedido de Leonardo 25 dic 2026): sin la palabra "Clima" ni el botón "Inclinar celular". En celular y tablet siguen.
+- Nieve acumulada en las cimas (pedido de Leonardo, 25 dic 2026): con clima nieve (real o del panel) las dos cordilleras muestran nieve en las puntas, que aparece y se va en 2,4 s. Son dos capas del símbolo #monte (nieve y sombra) generadas por tools/nieve_cimas.py desde la silueta, sin cambiarla; colores --m-nieve y --m-nieve-s por tema.
