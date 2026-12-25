@@ -395,6 +395,7 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .pruebas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(clamp(14px,2vw,24px) + 74px + env(safe-area-inset-bottom));display:flex;gap:6px;align-items:center;max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center;width:max-content;overflow:visible;padding:6px;border-radius:22px;background:var(--vidrio);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--linea2);box-shadow:var(--sombra);font-size:.8rem;line-height:1}
 .pruebas::-webkit-scrollbar{display:none}
 .pruebas__t{padding:0 6px 0 8px;font-weight:700;color:var(--mu);flex:none}
+@media (hover:hover) and (pointer:fine){.pruebas__t,.pruebas button[data-p="inclinar"]{display:none}} /* escritorio: sin la palabra Clima ni Inclinar celular */
 .pruebas button{flex:none;border:1px solid var(--linea2);background:transparent;color:var(--hd);border-radius:999px;padding:8px 11px 6px;font:inherit;font-weight:600;cursor:pointer}
 .pruebas button[aria-pressed="true"]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
 

@@ -158,3 +158,4 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Pie de página, franja "Medios de pago" (pedido de Leonardo, 25 dic 2026): `.pie__medios` entre las columnas y la línea final. Para sumar otra pasarela,
   agregar otro `<li class="pie__medio">` con su logo (en img/<pasarela>/). Flow es `.pie__medio--flow`, sigue data-pago-flow, y la franja se oculta si queda vacía.
   El pie es oscuro en ambos temas, así que el logo va blanco (#f4f5f3).
+- Panel de pruebas en escritorio (mouse, pedido de Leonardo 25 dic 2026): sin la palabra "Clima" ni el botón "Inclinar celular". En celular y tablet siguen.
