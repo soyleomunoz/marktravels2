@@ -53,8 +53,12 @@ cada llamada a Flow y consulta el estado real de cada pago.
 
 ## Revisar al crear la cuenta
 
-- La firma, las rutas `payment/create` y `payment/getStatus` y los estados (1 pendiente, 2 pagado, 3 rechazado, 4 anulado)
-  siguen la API de Flow v3. Conviene confirmarlos con la documentación que entrega Flow al abrir la cuenta.
+- La firma (todos los parámetros con apiKey, ordenados, nombre+valor, HMAC-SHA256 en hex como `s`), `payment/create` por POST,
+  `payment/getStatus` por GET y el `token` que Flow envía por POST a urlConfirmation y urlReturn coinciden con el cliente PHP
+  oficial de Flow (github.com/flowcl/php-api-client). Los estados (1 pendiente, 2 pagado, 3 rechazado, 4 anulado) conviene
+  confirmarlos con la documentación que entrega Flow al abrir la cuenta.
+- El sitio ya dice que se paga con Flow (pregunta frecuente y recuadro bajo el formulario de cotización). Para ocultarlo, cambiar
+  `data-pago-flow="si"` por `data-pago-flow="no"` en la etiqueta <html> de index.html.
 - El puente rechaza montos bajo $350. Revisar el mínimo que pida Flow.
 - La comisión de Flow la paga hoy Mark Travels (el cliente paga el monto del link). Si se quiere traspasar, se suma al monto.
 

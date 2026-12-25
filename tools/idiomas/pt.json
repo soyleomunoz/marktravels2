@@ -145,7 +145,11 @@
     "mza_alt2": "2.000 m",
     "pie_sern": "N° 110049",
     "flotantes": "Atalhos",
-    "compartir_t": "Compartilhar"
+    "compartir_t": "Compartilhar",
+    "pf_t": "Pagamento on-line com Flow.",
+    "pf_p": "Quando você aceitar o orçamento, enviamos pelo WhatsApp um link para pagar no Flow com os meios que ele oferece, como cartões e transferência.",
+    "q7": "Como pago um serviço?",
+    "a7": "Com o Flow, uma plataforma chilena de pagamentos on-line. Primeiro você pede um orçamento pelo WhatsApp. Quando aceita, enviamos um link de pagamento e você paga no Flow com os meios que ele oferece, como cartões e transferência. O Flow envia o comprovante por e-mail."
   },
   "js": {
     "local": "pt-BR",

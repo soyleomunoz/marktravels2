@@ -151,3 +151,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Pagos con Flow (pedido de Leonardo, 25 dic 2026): apagados hasta tener cuenta. Guía en pagos/README.md. Piezas: assets/pagos.js (dirección del
   puente, vacía = apagado), pagar/ (cliente abre su link), pagar/crear/ (interna, crea links firmados con clave), pago/ (resultado) y
   pagos/worker/ (Cloudflare Worker con las llaves de Flow; prueba: node pagos/worker/test.mjs). Las páginas de pago están solo en español.
+- Información de pago con Flow (pedido de Leonardo, 25 dic 2026): pregunta frecuente q7 y bloque `.pago-flow` bajo el formulario de cotización,
+  en ES/EN/PT. Interruptor único: `data-pago-flow="si"` en la etiqueta <html> de index.html; con "no" se oculta en todo el sitio.
+  El recuadro muestra "Flow" en texto: cuando Leonardo entregue el logo oficial de Flow, va en img/flow/ como <img> dentro de .pago-flow__logo, sin alterarlo.

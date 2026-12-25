@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="sin-js">
+<html lang="en" data-theme="dark" class="sin-js" data-pago-flow="si">
 <head>
 <meta charset="UTF-8">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
@@ -189,6 +189,14 @@ var IDIOMA_PAGINA = "en";
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Sign up in the Drivers section. You can apply with your own vehicle or to drive a company one, stating which licences you hold."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I pay for a service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With Flow, a Chilean online payment platform. First you get a quote on WhatsApp. Once you accept it, we send you a payment link and you pay on Flow with the methods it offers, such as cards and bank transfer. Flow emails you the receipt."
           }
         }
       ]
@@ -682,6 +690,11 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
 .check input{width:24px;height:24px;margin:0;accent-color:var(--rojo);flex:none}
 .check span{padding-top:3px;line-height:1.3}
 .btn--envia{justify-self:start;min-height:58px;padding-inline:32px;font-size:1.08rem}
+html:not([data-pago-flow="si"]) :is(.pago-flow,.pago-flow-faq){display:none!important}
+.pago-flow{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border:1px solid var(--linea2);border-radius:16px;max-width:58ch}
+.pago-flow__logo{flex:none;display:grid;place-items:center;min-width:76px;height:40px;padding:0 12px;border-radius:10px;background:var(--bg2,rgba(255,255,255,.06));border:1px solid var(--linea2);color:var(--hd);font-weight:800;letter-spacing:.01em}
+.pago-flow__logo img{display:block;height:22px;width:auto}
+.pago-flow p{margin:0;font-size:.95rem;line-height:1.45;color:var(--mu)}.pago-flow b{color:var(--hd)}
 .legal{font-size:.95rem;color:var(--mu);max-width:58ch}.legal a{color:var(--hd);text-underline-offset:3px}
 .listo{display:flex;gap:10px;align-items:flex-start;color:var(--verde-tx);font-weight:600;line-height:1.45}.listo .ic{width:24px;height:24px;margin-top:-1px}.listo a{color:inherit}
 .cot__vista>p{font-weight:700;color:var(--hd);margin-bottom:12px}
@@ -1079,6 +1092,10 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
         <p class="legal" data-i="f_legal">Nothing is stored on this site: the message is sent from your own WhatsApp. Read the <a href="#politica-de-privacidad" data-pp>privacy policy</a>.</p>
         <p class="listo" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><span></span></p>
       </form>
+      <div class="pago-flow" data-pago-flow-bloque>
+        <span class="pago-flow__logo" aria-hidden="true">Flow</span>
+        <p><b data-i="pf_t">Online payment with Flow.</b> <span data-i="pf_p">Once you accept the quote, we send you a link on WhatsApp to pay on Flow with the methods it offers, such as cards and bank transfer.</span></p>
+      </div>
     </div>
     <aside class="cot__vista rv" aria-label="Message preview" data-ia="aria-label:f_vista">
       <p data-i="f_vista">Message preview</p>
@@ -1149,6 +1166,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       <details name="faq"><summary><span data-i="q3">Are you registered with Sernatur?</span><i></i></summary><div><p data-i="a3">Yes. Mark Travels holds registration No. 110049 with Sernatur, Chile's national tourism service. You can check it in Sernatur's search tool for tourism services.</p></div></details>
       <details name="faq"><summary><span data-i="q4">Do the vehicles belong to the company?</span><i></i></summary><div><p data-i="a4">Yes, we have our own fleet, with a coach and vans. We also work with drivers who use their own vehicle.</p></div></details>
       <details name="faq"><summary><span data-i="q5">How do I get a quote?</span><i></i></summary><div><p data-i="a5">Fill in the form with the origin, destination and date. WhatsApp opens with the message ready and you send it from your phone or computer.</p></div></details>
+      <details name="faq" class="pago-flow-faq"><summary><span data-i="q7">How do I pay for a service?</span><i></i></summary><div><p data-i="a7">With Flow, a Chilean online payment platform. First you get a quote on WhatsApp. Once you accept it, we send you a payment link and you pay on Flow with the methods it offers, such as cards and bank transfer. Flow emails you the receipt.</p></div></details>
       <details name="faq"><summary><span data-i="q6">How can I work as a driver?</span><i></i></summary><div><p data-i="a6">Sign up in the Drivers section. You can apply with your own vehicle or to drive a company one, stating which licences you hold.</p></div></details>
     </div>
   </div>

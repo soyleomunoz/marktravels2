@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-CL" data-theme="dark" class="sin-js">
+<html lang="es-CL" data-theme="dark" class="sin-js" data-pago-flow="si">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -616,6 +616,11 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
 .check input{width:24px;height:24px;margin:0;accent-color:var(--rojo);flex:none}
 .check span{padding-top:3px;line-height:1.3}
 .btn--envia{justify-self:start;min-height:58px;padding-inline:32px;font-size:1.08rem}
+html:not([data-pago-flow="si"]) :is(.pago-flow,.pago-flow-faq){display:none!important}
+.pago-flow{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border:1px solid var(--linea2);border-radius:16px;max-width:58ch}
+.pago-flow__logo{flex:none;display:grid;place-items:center;min-width:76px;height:40px;padding:0 12px;border-radius:10px;background:var(--bg2,rgba(255,255,255,.06));border:1px solid var(--linea2);color:var(--hd);font-weight:800;letter-spacing:.01em}
+.pago-flow__logo img{display:block;height:22px;width:auto}
+.pago-flow p{margin:0;font-size:.95rem;line-height:1.45;color:var(--mu)}.pago-flow b{color:var(--hd)}
 .legal{font-size:.95rem;color:var(--mu);max-width:58ch}.legal a{color:var(--hd);text-underline-offset:3px}
 .listo{display:flex;gap:10px;align-items:flex-start;color:var(--verde-tx);font-weight:600;line-height:1.45}.listo .ic{width:24px;height:24px;margin-top:-1px}.listo a{color:inherit}
 .cot__vista>p{font-weight:700;color:var(--hd);margin-bottom:12px}
@@ -1013,6 +1018,10 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
         <p class="legal" data-i="f_legal">Nada se guarda en este sitio: el mensaje sale desde tu WhatsApp. Revisa la <a href="#politica-de-privacidad" data-pp>política de privacidad</a>.</p>
         <p class="listo" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><span></span></p>
       </form>
+      <div class="pago-flow" data-pago-flow-bloque>
+        <span class="pago-flow__logo" aria-hidden="true">Flow</span>
+        <p><b data-i="pf_t">Pago en línea con Flow.</b> <span data-i="pf_p">Cuando aceptes la cotización, te enviamos por WhatsApp un link para pagar en Flow con los medios que ofrece, como tarjetas y transferencia.</span></p>
+      </div>
     </div>
     <aside class="cot__vista rv" aria-label="Vista previa del mensaje" data-ia="aria-label:f_vista">
       <p data-i="f_vista">Vista previa del mensaje</p>
@@ -1083,6 +1092,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       <details name="faq"><summary><span data-i="q3">¿Están registrados en Sernatur?</span><i></i></summary><div><p data-i="a3">Sí. Mark Travels tiene el registro Sernatur N° 110049. Puedes comprobarlo en el buscador de servicios turísticos de Sernatur.</p></div></details>
       <details name="faq"><summary><span data-i="q4">¿Los vehículos son de la empresa?</span><i></i></summary><div><p data-i="a4">Sí, tenemos flota propia, con bus y vans. También sumamos conductores que trabajan con su propio vehículo.</p></div></details>
       <details name="faq"><summary><span data-i="q5">¿Cómo cotizo un servicio?</span><i></i></summary><div><p data-i="a5">Completa el formulario con el origen, el destino y la fecha. Se abre WhatsApp con el mensaje listo y lo envías desde tu teléfono o computador.</p></div></details>
+      <details name="faq" class="pago-flow-faq"><summary><span data-i="q7">¿Cómo se paga un servicio?</span><i></i></summary><div><p data-i="a7">Con Flow, una plataforma chilena de pagos en línea. Primero cotizas por WhatsApp. Cuando aceptas la cotización, te enviamos un link de pago y pagas en Flow con los medios que ofrece, como tarjetas y transferencia. Flow te envía el comprobante por correo.</p></div></details>
       <details name="faq"><summary><span data-i="q6">¿Cómo puedo trabajar como conductor?</span><i></i></summary><div><p data-i="a6">Inscríbete en la sección Conductores. Puedes postular con tu propio vehículo o para manejar uno de la empresa, indicando qué licencias tienes vigentes.</p></div></details>
     </div>
   </div>
