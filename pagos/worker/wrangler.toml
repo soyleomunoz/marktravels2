@@ -1,0 +1,18 @@
+# Puente de pagos Flow para Mark Travels (Cloudflare Worker). Ver pagos/README.md.
+name = "marktravels-pagos"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Sandbox de Flow por defecto. Para cobrar de verdad, cambiar a https://www.flow.cl/api
+FLOW_API_URL = "https://sandbox.flow.cl/api"
+# Dirección del sitio, sin barra final. Cambiarla cuando haya dominio propio.
+SITIO_URL = "https://soyleomunoz.github.io/marktravels2"
+# Orígenes que pueden llamar al puente desde el navegador, separados por coma.
+ORIGENES = "https://soyleomunoz.github.io"
+
+# Opcional, recomendado: KV para que cada link se pague una sola vez y para guardar el estado de las órdenes.
+# Crear con: npx wrangler kv namespace create PAGOS  y pegar aquí el id que entrega.
+# [[kv_namespaces]]
+# binding = "PAGOS"
+# id = "PEGAR_ID_AQUI"

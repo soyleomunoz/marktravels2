@@ -148,3 +148,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   a la izquierda y a la derecha hacia la derecha (--incl en .escena, tope de 28°, suavizado). En iPhone pide permiso tras un toque.
   Visitantes: botón chico `.btn-incl` abajo al centro, solo en pantallas táctiles, en la portada, en modo Real y con lluvia o nieve.
   Panel de pruebas: botón "Inclinar celular". Sin sensor o sin permiso avisa y no cambia nada; con movimiento reducido no aparece.
+- Pagos con Flow (pedido de Leonardo, 25 dic 2026): apagados hasta tener cuenta. Guía en pagos/README.md. Piezas: assets/pagos.js (dirección del
+  puente, vacía = apagado), pagar/ (cliente abre su link), pagar/crear/ (interna, crea links firmados con clave), pago/ (resultado) y
+  pagos/worker/ (Cloudflare Worker con las llaves de Flow; prueba: node pagos/worker/test.mjs). Las páginas de pago están solo en español.

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Pagar cotización | Mark Travels</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/pagos.css">
+<script src="../assets/pagos.js"></script>
+</head>
+<body>
+<main class="caja">
+  <a class="marca" href="../"><img src="../img/favicon-192.png" alt="" width="44" height="44">Mark Travels</a>
+
+  <section id="cargando"><p class="mu">Cargando tu cotización…</p></section>
+
+  <section id="pronto" hidden>
+    <h1>Pago en línea muy pronto</h1>
+    <p>Estamos preparando el pago con Flow. Mientras tanto, coordina el pago de tu servicio con Mark Travels por WhatsApp.</p>
+    <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </section>
+
+  <section id="invalido" hidden>
+    <h1>No pudimos leer este link</h1>
+    <p id="invalido-txt">El link de pago está incompleto o no es válido. Pide uno nuevo a Mark Travels.</p>
+    <a class="btn btn--sec" id="wa2" href="#" target="_blank" rel="noopener">Pedir un link nuevo</a>
+  </section>
+
+  <section id="cobro" hidden>
+    <span class="sandbox" id="sandbox" hidden>Modo de prueba: no se cobra dinero real</span>
+    <h1>Pagar tu servicio</h1>
+    <p class="mu" id="glosa"></p>
+    <div class="monto" id="monto"></div>
+    <div class="fila" id="fila-ref"><span>Cotización</span><b id="ref"></b></div>
+    <div class="fila"><span>Válido hasta</span><b id="vence"></b></div>
+    <form id="form" novalidate>
+      <div id="campo-email">
+        <label for="email">Tu correo, para el comprobante</label>
+        <input id="email" type="email" autocomplete="email" inputmode="email" required>
+      </div>
+      <button class="btn" id="pagar" type="submit">Pagar con Flow</button>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+    <p class="pie">El pago se hace en Flow, con tarjetas, transferencia y otros medios. Mark Travels no ve ni guarda los datos de tu tarjeta.</p>
+  </section>
+</main>
+<script>
+(function(){
+  var C = window.MT_PAGOS || {}, $ = function(id){ return document.getElementById(id); };
+  var wa = "https://wa.me/" + (C.whatsapp || "56986695299") + "?text=";
+  $("wa").href = wa + encodeURIComponent("Hola Mark Travels, quiero pagar mi cotización.");
+  $("wa2").href = wa + encodeURIComponent("Hola Mark Travels, el link de pago no me funciona. ¿Me pueden enviar uno nuevo?");
+  function ver(id){ ["cargando", "pronto", "invalido", "cobro"].forEach(function(s){ $(s).hidden = s !== id; }); }
+  var c = new URLSearchParams(location.search).get("c") || "", datos = null;
+  try{ var b = c.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"); datos = JSON.parse(decodeURIComponent(escape(atob(b)))); }catch(e){}
+  if(!C.api){ ver("pronto"); return; }
+  if(!datos || !datos.m){ ver("invalido"); return; }
+  if(Date.now() > datos.x){ $("invalido-txt").textContent = "Este link de pago venció. Pide uno nuevo a Mark Travels."; ver("invalido"); return; }
+  fetch(C.api + "/estado").then(function(r){ return r.json(); }).then(function(e){
+    if(!e.listo){ ver("pronto"); return; }
+    $("sandbox").hidden = !e.sandbox;
+    $("glosa").textContent = datos.g;
+    $("monto").textContent = "$" + Number(datos.m).toLocaleString("es-CL");
+    if(datos.r) $("ref").textContent = datos.r; else $("fila-ref").hidden = true;
+    $("vence").textContent = new Date(datos.x).toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" });
+    if(datos.e) $("campo-email").hidden = true;
+    ver("cobro");
+  }).catch(function(){ ver("pronto"); });
+  $("form").addEventListener("submit", function(ev){
+    ev.preventDefault(); $("error").textContent = "";
+    var email = datos.e || $("email").value.trim();
+    if(!datos.e && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("error").textContent = "Escribe un correo válido para recibir el comprobante."; $("email").focus(); return; }
+    var btn = $("pagar"); btn.disabled = true; btn.textContent = "Abriendo Flow…";
+    fetch(C.api + "/pagar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: c, email: email }) })
+      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(x){ if(x.ok && x.d.url){ location.href = x.d.url; return; } throw new Error(x.d.error || ""); })
+      .catch(function(e){ btn.disabled = false; btn.textContent = "Pagar con Flow"; $("error").textContent = e.message || "No pudimos abrir el pago. Inténtalo de nuevo en unos minutos."; });
+  });
+})();
+</script>
+</body>
+</html>

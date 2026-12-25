@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Estado del pago | Mark Travels</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/pagos.css">
+<script src="../assets/pagos.js"></script>
+</head>
+<body>
+<main class="caja">
+  <a class="marca" href="../"><img src="../img/favicon-192.png" alt="" width="44" height="44">Mark Travels</a>
+  <div class="estado" id="estado"><i></i><span id="titulo"></span></div>
+  <h1 id="h"></h1>
+  <p id="txt"></p>
+  <div class="fila" id="fila-orden" hidden><span>Número de orden</span><b id="orden"></b></div>
+  <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Escribir a Mark Travels</a>
+  <a class="btn btn--sec" href="../">Volver al sitio</a>
+</main>
+<script>
+(function(){
+  var C = window.MT_PAGOS || {}, $ = function(id){ return document.getElementById(id); };
+  var q = new URLSearchParams(location.search), e = q.get("estado") || "pendiente", o = (q.get("orden") || "").slice(0, 60);
+  var T = {
+    pagado: ["ok", "Pago recibido", "¡Listo, tu pago está confirmado!", "Flow te enviará el comprobante a tu correo. Mark Travels te contactará para coordinar los detalles del servicio."],
+    pendiente: ["esp", "Pago pendiente", "Tu pago todavía se está procesando", "Algunos medios, como la transferencia, tardan unos minutos en confirmarse. Te avisaremos por correo cuando esté listo."],
+    rechazado: ["mal", "Pago rechazado", "El pago no se pudo completar", "No se hizo ningún cobro. Puedes volver a intentarlo con el mismo link o con otro medio de pago."],
+    anulado: ["mal", "Pago anulado", "El pago se canceló", "No se hizo ningún cobro. Si quieres, vuelve a abrir el link de pago o escríbenos."]
+  }[e] || null;
+  if(!T) T = ["esp", "Estado desconocido", "No pudimos saber el estado de tu pago", "Escríbenos con tu número de orden y lo revisamos."];
+  $("estado").className = "estado " + T[0]; $("titulo").textContent = T[1]; $("h").textContent = T[2]; $("txt").textContent = T[3];
+  if(o){ $("orden").textContent = o; $("fila-orden").hidden = false; }
+  $("wa").href = "https://wa.me/" + (C.whatsapp || "56986695299") + "?text=" + encodeURIComponent("Hola Mark Travels, les escribo por mi pago" + (o ? " (orden " + o + ")" : "") + ".");
+})();
+</script>
+</body>
+</html>

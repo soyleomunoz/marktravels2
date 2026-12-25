@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Crear link de pago | Mark Travels</title>
+<link rel="icon" href="../../favicon.ico">
+<link rel="stylesheet" href="../../assets/pagos.css">
+<script src="../../assets/pagos.js"></script>
+</head>
+<body>
+<main class="caja">
+  <a class="marca" href="../../"><img src="../../img/favicon-192.png" alt="" width="44" height="44">Mark Travels</a>
+  <h1>Crear link de pago</h1>
+  <p class="mu">Para uso interno. Crea un link con el monto de una cotización y envíaselo al cliente.</p>
+  <p id="pronto" hidden>Los pagos con Flow todavía no están configurados. Sigue la guía de pagos del repositorio y vuelve aquí.</p>
+  <form id="form" novalidate hidden>
+    <label for="glosa">Servicio</label>
+    <input id="glosa" maxlength="120" placeholder="Traslado Santiago a Viña, 12 pasajeros, 10 de enero" required>
+    <label for="monto">Monto total en pesos</label>
+    <input id="monto" type="number" inputmode="numeric" min="350" step="1" placeholder="85000" required>
+    <label for="ref">N° de cotización (opcional)</label>
+    <input id="ref" maxlength="40" placeholder="COT-104">
+    <label for="email">Correo del cliente (opcional)</label>
+    <input id="email" type="email" inputmode="email" placeholder="Si lo dejas vacío, el cliente lo escribe al pagar">
+    <label for="dias">Días de validez</label>
+    <input id="dias" type="number" inputmode="numeric" min="1" max="60" value="7">
+    <label for="clave">Clave de administración</label>
+    <input id="clave" type="password" autocomplete="current-password" required>
+    <button class="btn" id="crear" type="submit">Crear link</button>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+  <section id="hecho" hidden>
+    <label for="link">Link de pago</label>
+    <textarea id="link" rows="4" readonly></textarea>
+    <p class="mu" id="vence"></p>
+    <button class="btn" id="copiar" type="button">Copiar link</button>
+    <a class="btn btn--sec" id="enviar" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <button class="btn btn--sec" id="otro" type="button">Crear otro</button>
+  </section>
+</main>
+<script>
+(function(){
+  var C = window.MT_PAGOS || {}, $ = function(id){ return document.getElementById(id); };
+  if(!C.api){ $("pronto").hidden = false; return; }
+  $("form").hidden = false;
+  $("form").addEventListener("submit", function(ev){
+    ev.preventDefault(); $("error").textContent = "";
+    var btn = $("crear"); btn.disabled = true;
+    fetch(C.api + "/cobro", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      glosa: $("glosa").value, monto: $("monto").value, ref: $("ref").value, email: $("email").value.trim(), dias: $("dias").value, clave: $("clave").value
+    }) }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); }).then(function(x){
+      btn.disabled = false;
+      if(!x.ok){ $("error").textContent = x.d.error || "No se pudo crear el link."; return; }
+      $("link").value = x.d.link;
+      $("vence").textContent = "Vence el " + new Date(x.d.vence).toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" }) + ".";
+      $("enviar").href = "https://wa.me/?text=" + encodeURIComponent("Hola, este es el link para pagar tu servicio con Mark Travels: " + x.d.link);
+      $("form").hidden = true; $("hecho").hidden = false;
+    }).catch(function(){ btn.disabled = false; $("error").textContent = "No hubo respuesta del sistema de pagos."; });
+  });
+  $("copiar").addEventListener("click", function(){
+    var t = $("link"); t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(function(){ $("copiar").textContent = "Copiado"; }, function(){ document.execCommand("copy"); $("copiar").textContent = "Copiado"; });
+  });
+  $("otro").addEventListener("click", function(){ $("hecho").hidden = true; $("form").hidden = false; $("copiar").textContent = "Copiar link"; ["glosa", "monto", "ref", "email"].forEach(function(i){ $(i).value = ""; }); });
+})();
+</script>
+</body>
+</html>
