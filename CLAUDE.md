@@ -68,7 +68,7 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
   Para revisar un clima a mano: `?clima=lluvia` (o despejado, pocas, nubes, nublado, llovizna).
   Con `?pruebas=1` aparece un panel de pruebas (abajo al centro) con un botón por clima, Real (vuelve a Open-Meteo) y Día / noche;
   los enlaces internos conservan ?pruebas=1. Sin ese parámetro nadie lo ve (lo crea el JavaScript, no está en el HTML).
-  También se abre y se cierra con 5 toques o clics en el logo del menú en menos de 2 s (en la portada); muestra el aviso
+  También se abre y se cierra con 3 toques o clics en el logo del menú en menos de 2 s (en la portada; eran 5 hasta el 25 dic 2026); muestra el aviso
   "Modo clima activado/desactivado" y queda recordado en localStorage `mark-pruebas`. Al cerrarlo todo vuelve al clima real.
   Amanecer y atardecer (de -30 a +30 min de la salida o la puesta real): `.cielo-hora` pinta el cielo cada 20 s, de noche al naranjo
   más fuerte justo a la salida o la puesta y de ahí al cielo del otro tema (pintarHora). Estrellas y luna se apagan o aparecen con --noche;
@@ -145,7 +145,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   vertical va arriba a la derecha y las aves a su izquierda; en horizontal va al 38% desde la derecha, lejos de la cinta. Nada del contenido debe taparlas.
 - Panel de pruebas, botón Aplicar con visto (pedido de Leonardo, 24 dic 2026): a la derecha, a la altura de los contadores. Oculta el panel y deja
   aplicado lo elegido (window.PRUEBA_FIJADA). Con eso activo, el botón de tema del menú no rota el modo: vuelve todo a lo real (evento
-  mt-volver-real). Reabrir el panel con 5 toques en el logo también sirve, y ahí Real vuelve a lo real. Recargar la página vuelve a lo real.
+  mt-volver-real). Reabrir el panel con 3 toques en el logo también sirve, y ahí Real vuelve a lo real. Recargar la página vuelve a lo real.
 - Aviso de tema (pedido de Leonardo, 24 dic 2026): al elegir Real, el mismo aviso muestra 1,5 s "Tema real: según la hora y el clima" y luego,
   en el mismo lugar, "Anochece a las HH:MM" de día o "Amanece a las HH:MM" de noche (hora real de Santiago, TEMA_SOL). También en el blog.
 - Inclinación del celular (pedido de Leonardo, 24 dic 2026): con DeviceOrientation, girar a la izquierda inclina más la lluvia y la nieve

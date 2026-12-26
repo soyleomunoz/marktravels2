@@ -329,7 +329,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .bus .rin{background-image:url(img/rin-bus.webp);animation-direction:reverse;animation-duration:.4s}
 @keyframes cruza{0%{transform:none}15%,100%{transform:translate3d(calc(-100vw - 110%),0,0)}}
 .hero.quieta *{animation-play-state:paused}
-/* Panel de pruebas de clima (con ?pruebas=1 o 5 toques en el logo del menú) */
+/* Panel de pruebas de clima (con ?pruebas=1 o 3 toques en el logo del menú) */
 .nav .nav__logo{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .aviso-pruebas{position:fixed;z-index:46;left:50%;top:calc(var(--nav) + 26px);transform:translate(-50%,-8px);padding:10px 16px 8px;border-radius:999px;background:var(--hd);color:var(--bg);font-weight:700;font-size:.86rem;box-shadow:var(--sombra);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--sale)}
 .aviso-pruebas.ve{opacity:1;transform:translate(-50%,0)}
@@ -1678,13 +1678,13 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     var aMano = (/[?&]clima=([a-z]+)/.exec(location.search) || [])[1], vientoMano = false;
     var PORPARAM = /[?&]pruebas=1(&|$)/.test(location.search), panelEl = null;
     if(PORPARAM || leer("mark-pruebas") === "1") panelPruebas();
-    // Gesto escondido: 5 toques o clics en el logo del menú en menos de 2 s abren o cierran el panel. Un toque normal sigue llevando al inicio.
+    // Gesto escondido: 3 toques o clics en el logo del menú en menos de 2 s abren o cierran el panel. Un toque normal sigue llevando al inicio.
     (function(){
       var logo = $(".nav .nav__logo"), toques = [];
       if(!logo) return;
       logo.addEventListener("click", function(){
         var t = Date.now(); toques = toques.filter(function(x){ return t - x < 2000; }); toques.push(t);
-        if(toques.length < 5) return; toques = [];
+        if(toques.length < 3) return; toques = [];
         if(panelEl){ cerrarPanel(); aviso("Modo clima desactivado"); } else { guardar("mark-pruebas", "1"); panelPruebas(); aviso("Modo clima activado"); }
       });
     })();
