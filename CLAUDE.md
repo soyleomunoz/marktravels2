@@ -74,6 +74,7 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
   más fuerte justo a la salida o la puesta y de ahí al cielo del otro tema (pintarHora). Estrellas y luna se apagan o aparecen con --noche;
   El paso entre oscuro y claro dura 6 s (pedido de Leonardo, 25 dic 2026), centrado en la salida o la puesta: `temaLento()` pone
   `.tema-lento` en el <html>, que anima los colores registrados con @property y funde las imágenes de día y noche de van y bus.
+  La barra de desplazamiento acompaña con --barra y --barra-f (scrollbar-color).
   Color nuevo en los dos temas: sumarlo a esa lista. Los botones de tema y del panel (Día / noche, Real) siguen con el cambio corto.
   `.velo-texto` (color del tema, según --brillo) mantiene legible el texto en los tonos medios. En el panel, Amanecer y Atardecer
   reproducen la hora completa en 20 s (con movimiento reducido, solo el momento de la salida o la puesta), con cuenta regresiva de 20 a 0
