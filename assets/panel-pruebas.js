@@ -3,7 +3,7 @@
 window.PANEL_PRUEBAS = function(K){
   var NOMBRES = { despejado: "Despejado", pocas: "Pocas nubes", nubes: "Nubes", nublado: "Nublado", llovizna: "Llovizna", lluvia: "Lluvia", nieve: "Nieve", tormenta: "Tormenta", aurora: "Aurora boreal" };
   var FASES = [["", "La de hoy"], [.5, "Llena"], [.1, "Creciente"], [.25, "Cuarto creciente"], [.75, "Cuarto menguante"]];
-  var p = document.createElement("div"); p.className = "pruebas"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Panel de pruebas");
+  var p = document.createElement("div"); p.className = "pruebas"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Easter Egg");
   // Cuatro botones fijos (pedido de Leonardo, 27 dic 2026): Real, Hora, Clima y Festividades. Los tres últimos abren su grupo encima, uno a la vez.
   // Festividad nueva: agregarla en FECHAS (mes y día en que parte, clave, nombre) y en ponerEvento(). Los botones se ordenan solos por fecha.
   var FECHAS = [[917, "patrias", "Fiestas Patrias"], [1224, "navidad", "Navidad"], [1231, "nuevo", "Año nuevo"]], FIESTAS = {};
@@ -25,7 +25,7 @@ window.PANEL_PRUEBAS = function(K){
     + '<button type="button" class="pruebas__mover" aria-label="Mover el menú: arrástralo o usa las flechas del teclado" title="Mover"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M87.51,64.49a12,12,0,0,1,0-17l32-32a12,12,0,0,1,17,0l32,32a12,12,0,0,1-17,17L140,53V96a12,12,0,0,1-24,0V53L104.49,64.49A12,12,0,0,1,87.51,64.49Zm64,127L140,203V160a12,12,0,0,0-24,0v43l-11.51-11.52a12,12,0,0,0-17,17l32,32a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm89-72-32-32a12,12,0,0,0-17,17L203,116H160a12,12,0,0,0,0,24h43l-11.52,11.51a12,12,0,0,0,17,17l32-32A12,12,0,0,0,240.49,119.51ZM53,140H96a12,12,0,0,0,0-24H53l11.52-11.51a12,12,0,1,0-17-17l-32,32a12,12,0,0,0,0,17l32,32a12,12,0,1,0,17-17Z"/></svg></button>'
     + '<button type="button" class="pruebas__volver" aria-label="Volver el menú a su lugar" title="Volver a su lugar" hidden><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg></button></div>'
     + '<i class="pruebas__sep"></i><div class="pruebas__medio">' + boton("real", "Real") + abre("hora", "Hora") + abre("clima", "Clima") + abre("fiestas", "Festividades") + '</div>'
-    + '<i class="pruebas__sep"></i><div class="pruebas__lado"><button type="button" class="pruebas__cerrar" aria-label="Cerrar el panel de pruebas" title="Cerrar (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+    + '<i class="pruebas__sep"></i><div class="pruebas__lado"><button type="button" class="pruebas__cerrar" aria-label="Cerrar el Easter Egg" title="Cerrar (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
     + '<button type="button" class="pruebas__ok" aria-label="Aplicar: dejar puesto lo elegido y ocultar el menú" title="Aplicar (Enter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>';
   function abrirGrupo(id){
     K.$$("[data-grupo]", p).forEach(function(b){ var si = b.getAttribute("data-grupo") === id; b.setAttribute("aria-expanded", si ? "true" : "false"); K.$("#pr-" + b.getAttribute("data-grupo"), p).hidden = !si; });
@@ -81,7 +81,7 @@ window.PANEL_PRUEBAS = function(K){
   ubicar(); window.addEventListener("resize", function alAjustar(){ if(!p.isConnected){ window.removeEventListener("resize", alAjustar); return; } ubicar(); });
   // al abrir o cerrar un grupo cambia el alto y el ancho
   if(window.ResizeObserver) new ResizeObserver(function(){ if(p.isConnected && !arrastre) ubicar(); }).observe(p);
-  // Esc desactiva el modo clima y Enter confirma lo elegido (como el visto verde), solo con el menú a la vista.
+  // Esc desactiva el Easter Egg y Enter confirma lo elegido (como el visto verde), solo con el menú a la vista.
   // Si la persona llegó a un botón con Tab, Enter sigue apretando ese botón.
   var porTab = false;
   function alApuntar(){ porTab = false; }
@@ -91,7 +91,7 @@ window.PANEL_PRUEBAS = function(K){
     if((e.key !== "Escape" && e.key !== "Enter") || e.repeat || e.isComposing || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
     var a = document.activeElement;
     if(!K.doc.classList.contains("en-inicio") || K.$("dialog[open]") || (a && a.matches("input,textarea,select,[contenteditable]"))) return;
-    if(e.key === "Escape"){ e.preventDefault(); K.cerrarPanel(); K.aviso("Modo clima desactivado"); return; }
+    if(e.key === "Escape"){ e.preventDefault(); K.cerrarPanel(); K.aviso("Easter Egg Desactivado"); return; }
     if(porTab && a && a !== mover && a.matches("a,button,summary,[tabindex]")) return;
     e.preventDefault(); ok.click();
   }
@@ -185,7 +185,7 @@ window.PANEL_PRUEBAS = function(K){
   }
   p.addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b || b.disabled) return;
-    if(b.classList.contains("pruebas__cerrar")){ K.cerrarPanel(); K.aviso("Modo clima desactivado"); return; }
+    if(b.classList.contains("pruebas__cerrar")){ K.cerrarPanel(); K.aviso("Easter Egg Desactivado"); return; }
     if(b === ok || b === pincho || b === mover || b === volver) return;
     if(b.hasAttribute("data-grupo") && reabrio === b.getAttribute("data-grupo")){ reabrio = ""; return; }
     if(b.hasAttribute("data-grupo")){ abrirGrupo(b.getAttribute("aria-expanded") === "true" ? "" : b.getAttribute("data-grupo")); return; }

@@ -69,7 +69,7 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
   Con `?pruebas=1` aparece un panel de pruebas (abajo al centro) con un botón por clima, Real (vuelve al clima real) y Día / noche;
   los enlaces internos conservan ?pruebas=1. Sin ese parámetro nadie lo ve (lo crea el JavaScript, no está en el HTML).
   También se abre y se cierra con 5 toques o clics en el logo del menú en menos de 3 s (en la portada; pedido de Leonardo, 27 dic 2026); muestra el aviso
-  "Modo clima activado/desactivado" y queda recordado en localStorage `mark-pruebas`. Al cerrarlo todo vuelve al clima real.
+  "Easter Egg Activado" o "Easter Egg Desactivado" y queda recordado en localStorage `mark-pruebas`. Al cerrarlo todo vuelve al clima real.
   Amanecer y atardecer (de -30 a +30 min de la salida o la puesta real): `.cielo-hora` pinta el cielo cada 20 s, de noche al naranjo
   más fuerte justo a la salida o la puesta y de ahí al cielo del otro tema (pintarHora). Estrellas y luna se apagan o aparecen con --noche;
   El paso entre oscuro y claro dura 6 s (pedido de Leonardo, 25 dic 2026), centrado en la salida o la puesta: `temaLento()` pone
@@ -250,5 +250,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   "Próxima lluvia de estrellas" y cuenta hasta la próxima ráfaga (`rafagaProx`): con el menú abierto, cada 18 a 30 s; para visitantes, cerca de una vez por minuto.
 - Rayos (pedido de Leonardo, 27 dic 2026): `destello()` los pone en cualquier parte del ancho del inicio, lejos del anterior, con inclinación y largo distintos, hacia un lado o hacia el otro.
 - Volantines (pedido de Leonardo, 27 dic 2026): siempre por delante de las montañas (z-index 3, justo antes de `.letrero`), detrás del camino, la van y el texto.
-- Teclado en el menú de prueba (pedido de Leonardo, 27 dic 2026): Esc desactiva el modo clima (antes solo cerraba el submenú) y Enter confirma lo elegido y cierra, igual que el visto verde. Solo con el menú a la vista;
+- Teclado en el menú de prueba (pedido de Leonardo, 27 dic 2026): Esc desactiva el Easter Egg (antes solo cerraba el submenú) y Enter confirma lo elegido y cierra, igual que el visto verde. Solo con el menú a la vista;
   no actúan al escribir en un campo ni con una ventana abierta. Si se llegó a un botón con Tab, Enter aprieta ese botón.
+- Nombre del menú (pedido de Leonardo, 27 dic 2026): el menú de prueba, panel de pruebas o modo clima de estas notas se llama **Easter Egg**. Usar siempre ese nombre al hablar con Leonardo y en los textos del sitio.
