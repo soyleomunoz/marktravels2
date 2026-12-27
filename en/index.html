@@ -1938,19 +1938,27 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       viento(null); pararHora(); dibujarLuna(faseReal()); poner("despejado");
       try{ sessionStorage.setItem(KEY, "null"); }catch(x){} pedir();
     }
-    /* ==== EVENTOS: Navidad (22 al 28 de diciembre) y Año nuevo (29 de diciembre al 2 de enero), todos los años, con la fecha de Chile ====
+    /* ==== EVENTOS: Navidad (noches del 24, 25 y 26 de diciembre) y Año nuevo (noches del 31, 1 y 2 de enero), todos los años, con la fecha de Chile ====
        Fechas en eventoPorFecha(). Con ?evento=navidad o ?evento=nuevo, o con los botones del panel, se ven en cualquier fecha. */
     var evento = "", eventoMano = (/[?&]evento=(navidad|nuevo)/.exec(location.search) || [])[1] || null, evNodos = [], cuentaT = 0, demoFin = 0, fuegos = null, fiesta = 0, fiestaT = 0;
     var EV_T = { es: { faltan: "Faltan para", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Navidad", desea: "Feliz Navidad te desea" },
                  en: { faltan: "Countdown to", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas", desea: "Merry Christmas from" },
                  pt: { faltan: "Faltam para", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal", desea: "Feliz Natal da" } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
     var senalEv = $(".letrero .senal", esc), senalBase = senalEv ? senalEv.innerHTML : "";
-    function fechaChile(){
-      var x; try{ x = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
-      catch(e){ x = new Date(Date.now() - 108e5).toISOString().slice(0, 10); }
+    function fechaChile(t){
+      var x; try{ x = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t || Date.now())); }
+      catch(e){ x = new Date((t || Date.now()) - 108e5).toISOString().slice(0, 10); }
       x = x.split("-"); return { a: +x[0], md: +x[1] * 100 + +x[2] };
     }
-    function eventoPorFecha(){ var m = fechaChile().md; return m >= 1222 && m <= 1228 ? "navidad" : (m >= 1229 || m <= 102 ? "nuevo" : ""); }
+    // La noche antes, durante y la noche después: parte cuando el cielo se pone rojizo la víspera (24 o 31) y termina con el amanecer que sigue a la última noche (27 o 3).
+    function eventoPorFecha(){
+      var ahora = Date.now(), m = fechaChile().md, v = m >= 1224 && m <= 1227 ? "navidad" : m === 1231 || m <= 103 ? "nuevo" : "";
+      if(!v) return "";
+      function sol(tipo){ var x = (TEMA_SOL(ahora).ev || []).filter(function(e){ return e[1] === tipo && fechaChile(e[0]).md === m; })[0]; return x ? x[0] : 0; }
+      if((m === 1224 || m === 1231) && ahora < sol("dark") - 18e5) return "";
+      if((m === 1227 || m === 103) && ahora > sol("light") + 18e5) return "";
+      return v;
+    }
     function anioNuevo(){ var f = fechaChile(); return f.md < 700 ? f.a : f.a + 1; }
     function evPon(padre, html, antes){ var d = document.createElement("div"); d.innerHTML = html; while(d.firstChild){ var n = d.firstChild; evNodos.push(n); padre.insertBefore(n, antes || null); } }
     // Guirnalda de luces del techo de la van (coordenadas de 1000 x 414, las de la imagen)
@@ -2012,7 +2020,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     // Contador: el 31 de diciembre hasta la medianoche de Chile; el 1 y 2 de enero, el saludo. Desde el panel, una muestra de 20 s.
     function contar(){
       clearTimeout(cuentaT); cuentaT = 0;
-      var caja = $(".cuenta-nuevo"), f = fechaChile(), fin = 0, a = anioNuevo(), feliz = f.md <= 102;
+      var caja = $(".cuenta-nuevo"), f = fechaChile(), fin = 0, a = anioNuevo(), feliz = f.md <= 103;
       if(evento !== "nuevo"){ if(caja) caja.remove(); return; }
       if(demoFin) fin = demoFin; else if(f.md === 1231) fin = Date.UTC(f.a + 1, 0, 1, 3);
       var falta = fin - Date.now(); if(fin && falta <= 0) feliz = true; else if(fin) feliz = false;
