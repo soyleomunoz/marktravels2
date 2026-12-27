@@ -150,7 +150,8 @@
     "pf_p": "Once you accept the quote, we send you a link on WhatsApp to pay on Flow with the methods it offers, such as cards and bank transfer.",
     "q7": "How do I pay for a service?",
     "a7": "With Flow, a Chilean online payment platform. First you get a quote on WhatsApp. Once you accept it, we send you a payment link and you pay on Flow with the methods it offers, such as cards and bank transfer. Flow emails you the receipt.",
-    "pie_pagos": "Payment methods"
+    "pie_pagos": "Payment methods",
+    "pausa": "Pause animations"
   },
   "js": {
     "local": "en-GB",
@@ -212,7 +213,21 @@
     "gx_msg": "Hello GestixPro, I come from the Mark Travels website. I would like a quote for a website.",
     "cta_salida": "Ask for the next departure",
     "cta_cotizar": "Get a quote",
-    "cta_conductor": "Apply as a driver"
+    "cta_conductor": "Apply as a driver",
+    "pausa": "Pause animations",
+    "sigue": "Resume animations",
+    "mza_ahora": "Mendoza right now: {t} °C, {c}.",
+    "mza_hoy": "Next 24 hours: between {b} and {a} °C.",
+    "climas": {
+      "despejado": "clear",
+      "pocas": "a few clouds",
+      "nubes": "partly cloudy",
+      "nublado": "cloudy",
+      "llovizna": "drizzle",
+      "lluvia": "rain",
+      "nieve": "snow",
+      "tormenta": "thunderstorm"
+    }
   },
   "articulos": {
     "traspasos": {

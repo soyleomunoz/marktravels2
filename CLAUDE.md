@@ -61,12 +61,12 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
   y el 404 usan la misma función (`TEMA_SOL_JS` en blog_estatico.py) y el mismo botón.
 - Logo por modo: en oscuro, letras AR blancas y disco del emblema oscuro; en claro, la versión para fondo blanco: AR blancas con
   borde oscuro (--logo-borde) y disco claro con la frase en oscuro (--disco, --emb-frase).
-- Clima real (pedido de Leonardo, 24 dic 2026): el inicio consulta Open-Meteo (gratis, sin clave) con las coordenadas de
+- Clima real (pedido de Leonardo, 24 dic 2026): el inicio consulta MET Norway (gratis, sin clave) con las coordenadas de
   Santiago, sin pedir ubicación, y pone `data-clima` en `.escena`: pocas, nubes, nublado, llovizna o lluvia (despejado no
-  pone nada). Nubes (símbolo `#nube`, detrás de las montañas) y lluvia (capa `.lluvia`, detrás del texto). Se guarda 15 min
-  en sessionStorage `mark-clima`. Si la API falla, el inicio queda como siempre. Con movimiento reducido, todo queda quieto.
+  pone nada). Nubes (símbolo `#nube`, detrás de las montañas) y lluvia (capa `.lluvia`, detrás del texto). Se guarda 3 horas
+  en localStorage `mark-clima`. Si la API falla, el inicio queda como siempre. Con movimiento reducido, todo queda quieto.
   Para revisar un clima a mano: `?clima=lluvia` (o despejado, pocas, nubes, nublado, llovizna).
-  Con `?pruebas=1` aparece un panel de pruebas (abajo al centro) con un botón por clima, Real (vuelve a Open-Meteo) y Día / noche;
+  Con `?pruebas=1` aparece un panel de pruebas (abajo al centro) con un botón por clima, Real (vuelve al clima real) y Día / noche;
   los enlaces internos conservan ?pruebas=1. Sin ese parámetro nadie lo ve (lo crea el JavaScript, no está en el HTML).
   También se abre y se cierra con 5 toques o clics en el logo del menú en menos de 3 s (en la portada; pedido de Leonardo, 27 dic 2026); muestra el aviso
   "Modo clima activado/desactivado" y queda recordado en localStorage `mark-pruebas`. Al cerrarlo todo vuelve al clima real.
@@ -84,7 +84,7 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
   mark-pruebas y mark-tema, se quitan ?pruebas y ?clima de la dirección y vuelven el modo de la hora real, el clima, el viento, la luz y la luna reales.
 - Cielo completo (pedido de Leonardo, 24 dic 2026): luna de noche con su fase real (cálculo local, iluminada a la izquierda al
   crecer, como se ve en Santiago); luz de amanecer y de atardecer 30 min antes y después de la salida y la puesta del sol
-  (`data-luz` en `.escena`, usa `TEMA_SOL(t).ev`); relámpagos solo con tormenta eléctrica real (Open-Meteo 95 a 99 →
+  (`data-luz` en `.escena`, usa `TEMA_SOL(t).ev`); relámpagos solo con tormenta eléctrica real (símbolo con "thunder" →
   `data-clima="tormenta"`, un destello cada 5 a 12 s al azar, nunca con movimiento reducido; con el panel de pruebas abierto, cuenta regresiva
   hasta el próximo rayo arriba del panel); viento real (`wind_speed_10m`) en
   `--viento`, que acelera las nubes e inclina la lluvia. El panel de pruebas suma Tormenta, Viento, Amanecer, Atardecer y Luna
@@ -126,7 +126,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Todas las URL absolutas salen del `<head>` de index.html y de `site` en tools/blog.config.json.
 - IndexNow (`tools/indexnow.py`, su acción y la clave `<32 hex>.txt` de la raíz) corre en cada push. No borrar la clave.
 
-- Nieve (pedido de Leonardo, 24 dic 2026): `data-clima="nieve"` con Open-Meteo 71 a 77, 85 y 86; copos que caen inclinados según el
+- Nieve (pedido de Leonardo, 24 dic 2026): `data-clima="nieve"` con símbolos "snow" o "sleet"; copos que caen inclinados según el
   viento, con cielo cubierto; botón Nieve en el panel y ?clima=nieve.
 - Celular en horizontal (pedido de Leonardo, 24 dic 2026): `(max-height:500px) and (pointer:coarse)` cuenta como celular: flotantes
   ocultos en el inicio y panel de pruebas completo en varias filas. El panel nunca es un carrusel de una línea, tampoco en computador.
@@ -215,3 +215,14 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Aurora boreal (pedido de Leonardo, 27 dic 2026): clima "Aurora boreal" solo en el menú de prueba (Clima), porque en Chile no se ven: el clima real nunca la pone. `aurora()` crea un lienzo
   chico con tres cortinas que ondulan (unos 30 cuadros por segundo, se detiene fuera de pantalla, quieta con movimiento reducido) sobre las estrellas y detrás de luna, montañas y texto; más suave
   detrás del titular. Elegirla de día pasa a la noche; pasar a Día la quita. Se combina con estrellas fugaces, lluvia de estrellas, viento y fases de la luna.
+- Fuente del clima: MET Norway, api.met.no (cambio del 27 dic 2026). Open-Meteo se quitó porque su plan gratis no permite uso comercial: no volver a usarlo. `pronostico()` guarda el pronóstico
+  hora por hora 3 horas en localStorage (mínimo que piden) y toma la hora actual. Hay que citar la fuente: enlace en `#mza-clima` y en la política de privacidad (es, en, pt).
+- Clima en Mendoza (pedido de Leonardo, 27 dic 2026): línea `#mza-clima` en `#mendoza`, se pide al acercarse a la sección; si falla, no aparece. Textos `mza_ahora`, `mza_hoy` y `climas` en T.
+- Botón de pausa `#pausa` (pedido de Leonardo, 27 dic 2026): sobre "Desarrollado por GestixPro". En celular, en el inicio, ocupa el lugar de ese sello (ahí está oculto). Clase `pausa` en <html>,
+  localStorage `mark-pausa`; el CSS detiene `.escena` y la van de Mendoza (menos `.van__llega`, la entrada de la van) y los lienzos, estrellas, rayos y foto de la flota preguntan con `parado()`.
+  Animación infinita nueva con JavaScript: preguntar también con `parado()`. No se muestra con movimiento reducido.
+- Festividades que venden (pedido de Leonardo, 27 dic 2026): línea `.ev-venta` con enlace a cotizar (EV_T.venta, ES/EN/PT); elige Especiales y deja el motivo en Detalles. En celular reemplaza
+  la bajada del inicio mientras dura. Festividad nueva: agregar también su texto en `venta`.
+- Menú de prueba en archivo aparte (pedido de Leonardo, 27 dic 2026): `assets/panel-pruebas.js` y `.css`, que descarga `abrirPanel()` solo al abrirlo. `panelPruebas()` ya no existe en index.html.
+  El panel usa las variables del clima con `K.` (lista en `abrirPanel()`); si necesita otra, sumarla ahí. Al cambiar esos archivos, subir `V` en `abrirPanel()`.
+- Rendimiento en celular (27 dic 2026): nieve con caída y vaivén en una sola animación (dos anidadas pasaban al procesador), fuegos a 30 cuadros por segundo con estela más simple, aurora a 20.

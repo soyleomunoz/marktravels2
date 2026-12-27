@@ -150,7 +150,8 @@
     "pf_p": "Quando você aceitar o orçamento, enviamos pelo WhatsApp um link para pagar no Flow com os meios que ele oferece, como cartões e transferência.",
     "q7": "Como pago um serviço?",
     "a7": "Com o Flow, uma plataforma chilena de pagamentos on-line. Primeiro você pede um orçamento pelo WhatsApp. Quando aceita, enviamos um link de pagamento e você paga no Flow com os meios que ele oferece, como cartões e transferência. O Flow envia o comprovante por e-mail.",
-    "pie_pagos": "Formas de pagamento"
+    "pie_pagos": "Formas de pagamento",
+    "pausa": "Pausar animações"
   },
   "js": {
     "local": "pt-BR",
@@ -212,7 +213,21 @@
     "gx_msg": "Olá, GestixPro! Vim pelo site da Mark Travels. Quero um orçamento para um site.",
     "cta_salida": "Consultar próxima saída",
     "cta_cotizar": "Pedir orçamento",
-    "cta_conductor": "Quero ser motorista"
+    "cta_conductor": "Quero ser motorista",
+    "pausa": "Pausar animações",
+    "sigue": "Retomar animações",
+    "mza_ahora": "Agora em Mendoza: {t} °C, {c}.",
+    "mza_hoy": "Próximas 24 horas: entre {b} e {a} °C.",
+    "climas": {
+      "despejado": "céu limpo",
+      "pocas": "algumas nuvens",
+      "nubes": "parcialmente nublado",
+      "nublado": "nublado",
+      "llovizna": "garoa",
+      "lluvia": "chuva",
+      "nieve": "neve",
+      "tormenta": "tempestade"
+    }
   },
   "articulos": {
     "traspasos": {
