@@ -181,5 +181,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Panel: Navidad enciende noche y nieve; Año nuevo, noche y despejado. Con uno encendido, los demás botones quedan bloqueados; otro toque vuelve a Real sin la
   festividad (`volverReal("")`). El botón Real vuelve al evento de la fecha. Anochecer permite ver la aparición gradual en 20 s.
   No correr `--og-home` en fechas de evento: la imagen para compartir saldría con los adornos.
-- Saludo de Navidad con el logo (pedido de Leonardo, 27 dic 2026): "Feliz Navidad te desea" seguido del logo circular del inicio (`EV_T.desea`; EN "Merry Christmas from",
+- Saludo con el logo (pedido de Leonardo, 27 dic 2026): "Feliz Navidad te desea" o "Feliz Año Nuevo te desea" (EN "Happy New Year from", PT "Feliz Ano Novo da") seguido del logo circular del inicio (`EV_T.desea`; EN "Merry Christmas from",
   PT "Feliz Natal da"). En escritorio va en arco sobre el disco (`.saludo-arco`, dentro del emblema); hasta 860 px, en una línea encima (`.saludo-linea`).

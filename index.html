@@ -1821,9 +1821,9 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     /* ==== EVENTOS: Navidad (noches del 24, 25 y 26 de diciembre) y Año nuevo (noches del 31, 1 y 2 de enero), todos los años, con la fecha de Chile ====
        Fechas en eventoPorFecha(). Con ?evento=navidad o ?evento=nuevo, o con los botones del panel, se ven en cualquier fecha. */
     var evento = "", eventoMano = (/[?&]evento=(navidad|nuevo)/.exec(location.search) || [])[1] || null, evNodos = [], cuentaT = 0, demoFin = 0, fuegos = null, fiesta = 0, fiestaT = 0;
-    var EV_T = { es: { faltan: "Faltan para", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Navidad", desea: "Feliz Navidad te desea" },
-                 en: { faltan: "Countdown to", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas", desea: "Merry Christmas from" },
-                 pt: { faltan: "Faltam para", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal", desea: "Feliz Natal da" } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
+    var EV_T = { es: { faltan: "Faltan para", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Navidad", desea: { navidad: "Feliz Navidad te desea", nuevo: "Feliz Año Nuevo te desea" } },
+                 en: { faltan: "Countdown to", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas", desea: { navidad: "Merry Christmas from", nuevo: "Happy New Year from" } },
+                 pt: { faltan: "Faltam para", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal", desea: { navidad: "Feliz Natal da", nuevo: "Feliz Ano Novo da" } } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
     var senalEv = $(".letrero .senal", esc), senalBase = senalEv ? senalEv.innerHTML : "";
     function fechaChile(t){
       var x; try{ x = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t || Date.now())); }
@@ -1884,14 +1884,16 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         evPon(esc, '<div class="ev trineo"><div class="trineo__x"><div class="trineo__t"><i class="t-polvo"></i>' + renos + '<i class="t-pascuero"></i></div></div></div>', $(".letrero", esc));
         evPon(esc, '<div class="ev pino" style="--dl:-9s"></div><div class="ev pino pino--2" style="--dl:-20s"></div>', $(".letrero", esc));
         evPon(caja, '<i class="ev v-carga"></i>' + guirnalda(["#ff3b3f", "#ffd36b", "#35d07f", "#f4f5f3"]) + '<i class="ev v-corona"></i>');
-        // "Feliz Navidad te desea" + el logo circular: en arco sobre el disco en escritorio, en una línea encima en el celular
-        var emb = $(".hero__logo .emblema");
-        emb.insertAdjacentHTML("beforeend", '<g class="ev saludo-arco"><path id="arco-saludo" d="M-22 300A322 322 0 0 1 622 300" fill="none"/><text text-anchor="middle"><textPath href="#arco-saludo" startOffset="50%">' + EV_T.desea + "</textPath></text></g>");
-        evNodos.push(emb.lastElementChild);
-        evPon(emb.parentNode, '<p class="ev saludo-linea">' + EV_T.desea + "</p>", emb);
       } else if(v === "nuevo"){
         evPon(caja, '<i class="ev v-globos"></i>' + guirnalda(["#ffd36b", "#fff3cf", "#f2b632"]));
         evPon(esc, '<canvas class="ev fuegos"></canvas>', $(".nubes", esc)); fuegos = lanzarFuegos(evNodos[evNodos.length - 1]);
+      }
+      if(v){
+        // Saludo ("Feliz Navidad te desea" o "Feliz Año Nuevo te desea") + el logo circular: en arco sobre el disco en escritorio, en una línea encima en el celular
+        var emb = $(".hero__logo .emblema");
+        emb.insertAdjacentHTML("beforeend", '<g class="ev saludo-arco"><path id="arco-saludo" d="M-22 300A322 322 0 0 1 622 300" fill="none"/><text text-anchor="middle"><textPath href="#arco-saludo" startOffset="50%">' + EV_T.desea[v] + "</textPath></text></g>");
+        evNodos.push(emb.lastElementChild);
+        evPon(emb.parentNode, '<p class="ev saludo-linea">' + EV_T.desea[v] + "</p>", emb);
       }
       if(v){ esc.style.setProperty("--fiesta", 0); esc.dataset.fiesta = "1"; void esc.offsetWidth; } // parte invisible, para que los adornos aparezcan de a poco
       actualizarFiesta(); contar();
