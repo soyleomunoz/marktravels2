@@ -2175,7 +2175,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       function marcar(){
         if(!p.isConnected) return;
         var c = esc.getAttribute("data-clima") || "despejado", real = !!p.dataset.real, h = esc.closest(".hero") || esc;
-        // Con la festividad encendida (con su botón o por la fecha), los demás botones no se pueden presionar
+        // Con la festividad encendida (con su botón o por la fecha), los demás botones no se pueden presionar, menos Navidad, Año nuevo y Real
         var traba = !!eventoMano || (real && !!evento && fiesta > 0 && !window.TEMA_PRUEBA && luzMano === null);
         $$("button[data-p]", p).forEach(function(b){
           var v = b.getAttribute("data-p"), on = v === "real" ? real && !(evento && fiesta > 0) : (!real && v === c), esReal = false;
@@ -2187,7 +2187,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
             if(v === "viento") esReal = !vientoMano && h.hasAttribute("data-rafaga");
             if(v === "amanecer" || v === "atardecer") esReal = luzMano === null && esc.dataset.luz === v;
           }
-          b.disabled = traba && v !== evento && v !== "real";
+          b.disabled = traba && v !== "navidad" && v !== "nuevo" && v !== "real";
           b.setAttribute("aria-pressed", v === "tema" ? "false" : ((on || esReal) ? "true" : "false"));
         });
       }
