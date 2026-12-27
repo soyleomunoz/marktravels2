@@ -187,3 +187,8 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   1,8 s con `transition` de display (`allow-discrete`) y `@starting-style`. Al quitar o cambiar un evento, sus elementos pasan a `.ev-sale`, se desvanecen y se borran a los 1,9 s (los fuegos
   dejan de lanzarse y terminan, el contador y la línea del saludo se pliegan). Desde el panel, encender o quitar un evento cambia entre día y noche con `temaLento` (6 s).
   El velo que baja las cimas nevadas detrás del texto es `.escena::before`. `data-nieve-evento` en `.escena` = nieve de Navidad: solo 2 nubes, luna y estrellas visibles.
+- Panel de pruebas agrupado (pedido de Leonardo, 27 dic 2026; reemplaza la fila única de botones que describen las notas anteriores): cuatro botones fijos, Real, Hora, Clima y
+  Festividades, más una X para cerrar. Los tres últimos muestran lo que está puesto ("Clima: Lluvia") y abren su grupo encima, uno a la vez; el grupo no se cierra al elegir.
+  Hora: Día, Noche, Amanecer, Anochecer y fases de la luna. Clima: una opción, y aparte los interruptores que se suman (Viento y, solo táctil, Inclinar celular).
+  Con una festividad encendida se bloquean Hora y Clima y muestran lo que ella fija; Real y Festividades siguen activos. Relleno en la barra = elegido a mano.
+  Festividad nueva: sumarla en `FIESTAS` (panelPruebas) y en `ponerEvento()`. Aplicar y los contadores se ubican solos sobre el panel (ResizeObserver).
