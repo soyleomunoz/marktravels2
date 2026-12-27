@@ -188,7 +188,8 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Festividades, más una X para cerrar. Los tres últimos muestran lo que está puesto ("Clima: Lluvia") y abren su grupo encima, uno a la vez; el grupo no se cierra al elegir.
   Hora: Día, Noche, Amanecer, Anochecer y fases de la luna. Clima: una opción, y aparte el interruptor que se suma (Viento).
   Con una festividad encendida se bloquean Hora y Clima y muestran lo que ella fija; Real y Festividades siguen activos. Relleno en la barra = elegido a mano.
-  Festividad nueva: sumarla en `FIESTAS` (panelPruebas) y en `ponerEvento()`. Aplicar y los contadores se ubican solos sobre el panel (ResizeObserver).
+  Festividad nueva: sumarla en `FECHAS` (panelPruebas: mes y día en que parte, clave y nombre) y en `ponerEvento()`. Los botones van siempre
+  por fecha del año y se ordenan solos: Fiestas Patrias, Navidad, Año nuevo (pedido de Leonardo, 27 dic 2026). Aplicar y los contadores se ubican solos sobre el panel (ResizeObserver).
 - Fiestas Patrias (pedido de Leonardo, 27 dic 2026): `evento = "patrias"`, todos los años del 17 al 20 de septiembre (18 y 19, más un día antes y uno después), días completos
   con la fecha de Chile, de día y de noche (`--fiesta` siempre en 1) y con cualquier clima. Solo en el tema Real; con Claro u Oscuro fijos no se muestra.
   Elementos: fonda, pareja de cueca (`.cueca`, dos imágenes que bailan; solo en computador, no en celular: pedido de Leonardo, 27 dic 2026) y dos banderas chilenas que flamean (`mastil()`, 16 franjas de un SVG; estrella y cuartel azul al lado del mástil)

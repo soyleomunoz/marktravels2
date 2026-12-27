@@ -2112,8 +2112,10 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       var FASES = [["", "La de hoy"], [.5, "Llena"], [.1, "Creciente"], [.25, "Cuarto creciente"], [.75, "Cuarto menguante"]];
       var p = document.createElement("div"); p.className = "pruebas"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Panel de pruebas");
       // Cuatro botones fijos (pedido de Leonardo, 27 dic 2026): Real, Hora, Clima y Festividades. Los tres últimos abren su grupo encima, uno a la vez.
-      // Festividad nueva: agregarla en FIESTAS y en ponerEvento().
-      var HORAS = { dia: "Día", noche: "Noche", amanecer: "Amanecer", atardecer: "Anochecer" }, FIESTAS = { navidad: "Navidad", nuevo: "Año nuevo", patrias: "Fiestas Patrias" };
+      // Festividad nueva: agregarla en FECHAS (mes y día en que parte, clave, nombre) y en ponerEvento(). Los botones se ordenan solos por fecha.
+      var FECHAS = [[917, "patrias", "Fiestas Patrias"], [1224, "navidad", "Navidad"], [1231, "nuevo", "Año nuevo"]], FIESTAS = {};
+      FECHAS.sort(function(a, b){ return a[0] - b[0]; }).forEach(function(f){ FIESTAS[f[1]] = f[2]; });
+      var HORAS = { dia: "Día", noche: "Noche", amanecer: "Amanecer", atardecer: "Anochecer" };
       function boton(v, txt, extra){ return '<button type="button" data-p="' + v + '"' + (extra || "") + '>' + txt + '</button>'; }
       function fila(o){ return '<div class="pruebas__fila">' + Object.keys(o).map(function(k){ return boton(k, o[k]); }).join("") + '</div>'; }
       function grupo(id, dentro){ return '<div class="pruebas__grupo" id="pr-' + id + '" hidden>' + dentro + '</div>'; }
