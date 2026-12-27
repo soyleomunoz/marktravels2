@@ -503,6 +503,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .emblema .e-frase{animation:escribe 1.1s var(--mueve) 1.2s backwards}
 @keyframes escribe{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -2% -10% 0)}}
 .emblema .e-ave{color:var(--emb-ave,#f4f5f3);animation:planea 5s ease-in-out infinite alternate}
+@keyframes planea{to{transform:translate(-14px,-9px)}}
 
 @media (max-width:860px){
   .hero{--calz:clamp(82px,13vh,120px);--sw:760px;--vw:min(74vw,400px)}
