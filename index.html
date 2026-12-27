@@ -420,6 +420,9 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .estrellas{opacity:calc(var(--noche,1) * var(--velo,1))}
 .escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]:not([data-nieve-evento])) .estrellas{--velo:.35}
 @media (prefers-reduced-motion:reduce){.estrellas g{animation:none}}
+/* Estrella fugaz: solo tema real, de noche y despejado. Cruza de derecha a izquierda; la cabeza va a la izquierda y la estela queda atrás */
+.fugaz{position:absolute;z-index:1;left:100%;top:0;width:clamp(130px,18vw,280px);height:2.5px;border-radius:2px;background:linear-gradient(90deg,#f7f8f4,rgba(226,234,246,.55) 16%,rgba(210,222,240,0));transform-origin:0 50%;opacity:0;pointer-events:none}
+.fugaz::before{content:"";position:absolute;left:-6px;top:-4.75px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#fbfbf7 0 22%,rgba(226,234,246,.42) 36%,rgba(210,222,240,0) 70%)}
 /* Clima real de Santiago (Open-Meteo): data-clima en .escena; sin dato, el inicio queda como siempre */
 /* Todo cambio de clima es gradual: cada capa se funde en 1,8 s, también al salir (display con allow-discrete; sin soporte, cambia de una vez) */
 .nubes,.lluvia{display:none;position:absolute;pointer-events:none}
@@ -994,6 +997,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     <div class="velo-texto"></div>
     <svg class="luna" viewBox="-24 -24 48 48"><defs><radialGradient id="g-luna" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fbfaf3"/><stop offset="1" stop-color="#d9dcd4"/></radialGradient></defs><circle class="luna__sombra" r="20"/><path class="luna__luz" fill="url(#g-luna)" d="M0-20A20 20 0 1 1 0 20A20 20 0 1 1 0-20Z"/><g class="luna__mares" fill="#000" opacity=".06"><circle cx="-6" cy="-5" r="5"/><circle cx="6" cy="3" r="4"/><circle cx="-3" cy="8" r="3"/></g></svg>
     <div class="relampago"><svg viewBox="0 0 60 200" preserveAspectRatio="none"><path d="M34 0 14 92h18L8 200 50 78H30L44 0z"/></svg></div>
+    <div class="fugaz"></div>
     <svg class="estrellas" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMin slice"><g class="tt1"><circle cx="924" cy="214" r="1.1"/><circle cx="1297" cy="338" r="0.7"/><circle cx="932" cy="508" r="0.9"/><circle cx="679" cy="93" r="1.6"/><circle cx="1239" cy="285" r="1.3"/><circle cx="542" cy="316" r="1.1"/><circle cx="1433" cy="452" r="0.6"/><circle cx="1163" cy="210" r="1.6"/><circle cx="1417" cy="92" r="0.7"/><circle cx="1493" cy="303" r="2"/><circle cx="1200" cy="365" r="1"/><circle cx="1326" cy="138" r="1.1"/><circle cx="595" cy="201" r="1"/><circle cx="1061" cy="193" r="1"/><circle cx="1515" cy="391" r="0.9"/><circle cx="1242" cy="296" r="1.3"/><circle cx="668" cy="312" r="1.6"/><circle cx="180" cy="401" r="0.7"/><circle cx="170" cy="500" r="2"/><circle cx="125" cy="188" r="0.8"/><circle cx="1087" cy="336" r="1.1"/><circle cx="1231" cy="174" r="0.9"/><circle cx="1040" cy="143" r="0.7"/><circle cx="1153" cy="389" r="1.3"/><circle cx="1029" cy="335" r="0.6"/><circle cx="290" cy="427" r="0.8"/><circle cx="422" cy="431" r="1.6"/><circle cx="802" cy="476" r="0.9"/><circle cx="1011" cy="83" r="2"/><circle cx="105" cy="244" r="0.9"/><circle cx="1310" cy="485" r="2"/><circle cx="962" cy="483" r="1.1"/><circle cx="1020" cy="116" r="0.7"/><circle cx="1260" cy="116" r="1.6"/><circle cx="1125" cy="513" r="0.9"/><circle cx="1123" cy="172" r="1.3"/><circle cx="290" cy="236" r="1.6"/><circle cx="100" cy="217" r="0.9"/><circle cx="1373" cy="142" r="0.6"/><circle cx="1438" cy="242" r="1.3"/><circle cx="113" cy="375" r="1.1"/><circle cx="151" cy="110" r="1.3"/><circle cx="228" cy="288" r="0.8"/><circle cx="1352" cy="131" r="1.3"/><circle cx="962" cy="419" r="0.8"/><circle cx="1184" cy="282" r="0.7"/><circle cx="37" cy="476" r="0.7"/><circle cx="1052" cy="206" r="0.7"/><circle cx="1334" cy="267" r="0.9"/><circle cx="1443" cy="156" r="1.1"/><circle cx="1018" cy="193" r="0.6"/><circle cx="1100" cy="281" r="2"/><circle cx="1347" cy="326" r="0.8"/><circle cx="191" cy="155" r="2"/><circle cx="1482" cy="206" r="0.8"/><circle cx="1318" cy="501" r="1.3"/><circle cx="839" cy="342" r="0.7"/><circle cx="1166" cy="232" r="0.9"/><circle cx="344" cy="475" r="2"/><circle cx="150" cy="77" r="1.1"/><circle cx="1001" cy="262" r="1"/><circle cx="17" cy="445" r="0.8"/><circle cx="732" cy="79" r="2"/><circle cx="368" cy="256" r="1"/></g><g class="tt2"><circle cx="166" cy="373" r="1.3"/><circle cx="1032" cy="250" r="1.3"/><circle cx="1586" cy="254" r="0.6"/><circle cx="95" cy="174" r="0.6"/><circle cx="198" cy="102" r="1.3"/><circle cx="1286" cy="242" r="2"/><circle cx="138" cy="129" r="0.9"/><circle cx="1481" cy="169" r="1.3"/><circle cx="1168" cy="134" r="0.6"/><circle cx="1479" cy="131" r="0.6"/><circle cx="1278" cy="395" r="1.3"/><circle cx="1418" cy="403" r="1.1"/><circle cx="425" cy="231" r="1.1"/><circle cx="849" cy="481" r="1.1"/><circle cx="290" cy="378" r="1.6"/><circle cx="416" cy="246" r="1"/><circle cx="1371" cy="82" r="0.9"/><circle cx="958" cy="227" r="1.3"/><circle cx="717" cy="329" r="1.1"/><circle cx="732" cy="210" r="1"/><circle cx="757" cy="74" r="2"/><circle cx="993" cy="290" r="1.1"/><circle cx="1199" cy="150" r="0.6"/><circle cx="811" cy="100" r="1"/><circle cx="740" cy="311" r="0.8"/><circle cx="998" cy="71" r="1.3"/><circle cx="1032" cy="216" r="2"/><circle cx="651" cy="397" r="1.1"/><circle cx="1164" cy="487" r="1.1"/><circle cx="102" cy="480" r="0.6"/><circle cx="41" cy="408" r="0.6"/><circle cx="330" cy="111" r="0.8"/><circle cx="925" cy="358" r="2"/><circle cx="611" cy="405" r="0.8"/><circle cx="359" cy="241" r="0.9"/><circle cx="611" cy="514" r="0.7"/><circle cx="759" cy="389" r="2"/><circle cx="1307" cy="292" r="0.8"/><circle cx="1168" cy="118" r="1.3"/><circle cx="1270" cy="254" r="0.8"/><circle cx="481" cy="105" r="1"/><circle cx="51" cy="372" r="0.8"/><circle cx="918" cy="424" r="1.6"/><circle cx="1176" cy="80" r="0.9"/><circle cx="453" cy="185" r="1.1"/><circle cx="1558" cy="315" r="0.8"/><circle cx="1028" cy="285" r="0.6"/><circle cx="1166" cy="433" r="1.1"/><circle cx="604" cy="464" r="0.9"/><circle cx="67" cy="475" r="1"/><circle cx="982" cy="215" r="1.3"/><circle cx="1289" cy="173" r="0.6"/><circle cx="684" cy="265" r="0.7"/><circle cx="948" cy="469" r="0.7"/><circle cx="225" cy="387" r="0.7"/><circle cx="619" cy="358" r="0.8"/><circle cx="547" cy="239" r="0.8"/><circle cx="1542" cy="228" r="0.8"/><circle cx="1275" cy="120" r="1.3"/><circle cx="815" cy="115" r="1.1"/><circle cx="1270" cy="375" r="0.6"/><circle cx="672" cy="246" r="1.1"/><circle cx="288" cy="295" r="1"/><circle cx="1207" cy="490" r="1.1"/></g><g class="tt3"><circle cx="577" cy="87" r="0.6"/><circle cx="1196" cy="182" r="1"/><circle cx="1059" cy="210" r="0.7"/><circle cx="967" cy="399" r="1.1"/><circle cx="778" cy="516" r="1.3"/><circle cx="1271" cy="244" r="1"/><circle cx="1022" cy="383" r="1"/><circle cx="154" cy="82" r="0.7"/><circle cx="550" cy="208" r="0.9"/><circle cx="700" cy="264" r="0.7"/><circle cx="1558" cy="97" r="0.9"/><circle cx="1494" cy="337" r="1.3"/><circle cx="525" cy="233" r="0.8"/><circle cx="1187" cy="179" r="1.6"/><circle cx="140" cy="238" r="0.6"/><circle cx="603" cy="298" r="1.6"/><circle cx="1015" cy="298" r="1.6"/><circle cx="1113" cy="310" r="0.9"/><circle cx="1568" cy="419" r="0.6"/><circle cx="1580" cy="236" r="1"/><circle cx="642" cy="409" r="1"/><circle cx="112" cy="176" r="0.8"/><circle cx="1106" cy="376" r="0.8"/><circle cx="328" cy="371" r="0.7"/><circle cx="670" cy="148" r="1.6"/><circle cx="590" cy="106" r="2"/><circle cx="1214" cy="441" r="0.6"/><circle cx="368" cy="291" r="0.6"/><circle cx="886" cy="319" r="0.8"/><circle cx="1185" cy="125" r="0.9"/><circle cx="166" cy="87" r="0.8"/><circle cx="1089" cy="403" r="1.3"/><circle cx="527" cy="208" r="1"/><circle cx="1158" cy="374" r="1.6"/><circle cx="1012" cy="458" r="0.7"/><circle cx="252" cy="483" r="2"/><circle cx="611" cy="377" r="1.6"/><circle cx="845" cy="326" r="1"/><circle cx="295" cy="296" r="0.7"/><circle cx="807" cy="430" r="1.3"/><circle cx="375" cy="317" r="0.8"/><circle cx="629" cy="413" r="1.3"/><circle cx="358" cy="134" r="1.1"/><circle cx="1110" cy="341" r="1"/><circle cx="945" cy="190" r="0.8"/><circle cx="872" cy="170" r="1.3"/><circle cx="1007" cy="190" r="1.1"/><circle cx="594" cy="209" r="2"/><circle cx="912" cy="107" r="0.7"/><circle cx="585" cy="219" r="0.8"/><circle cx="984" cy="381" r="1.3"/><circle cx="1019" cy="102" r="2"/><circle cx="635" cy="70" r="0.7"/><circle cx="832" cy="476" r="1.3"/><circle cx="314" cy="493" r="0.6"/><circle cx="1340" cy="154" r="0.7"/><circle cx="819" cy="167" r="1.3"/><circle cx="15" cy="319" r="1.1"/><circle cx="15" cy="132" r="1"/><circle cx="317" cy="326" r="1.3"/><circle cx="1036" cy="364" r="0.9"/><circle cx="1507" cy="74" r="0.8"/></g></svg>
     <div class="nubes"><svg class="nube" style="--y:7;--s:1.15;--t:210s;--d:-30s;--x:62"><use href="#nube"/></svg><svg class="nube" style="--y:20;--s:.7;--t:260s;--d:-150s;--x:18"><use href="#nube"/></svg><svg class="nube" style="--y:4;--s:.85;--t:240s;--d:-95s;--x:38"><use href="#nube"/></svg><svg class="nube" style="--y:27;--s:1.3;--t:300s;--d:-220s;--x:76"><use href="#nube"/></svg><svg class="nube" style="--y:15;--s:1;--t:280s;--d:-260s;--x:4"><use href="#nube"/></svg></div>
     <svg class="cinta" viewBox="0 0 520 366"><use href="#cinta"/></svg>
@@ -1767,6 +1771,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         mostrarCuenta("rayo", Math.max(0, Math.ceil((rayoProx - Date.now()) / 1000)), "Próximo rayo");
       }
       pinta(); rayoCuenta = setInterval(pinta, 250);
+      cuentaFugaz();
     }
     function rayos(on){
       clearTimeout(rayoT); rayoProx = 0;
@@ -1776,6 +1781,35 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         uno(); }, d); })();
       cuentaRayo();
     }
+    // Estrella fugaz: con el tema real, de noche y despejado, una cada 8 a 20 s al azar. Con el panel abierto, contador hasta la próxima.
+    var fugaz = $(".fugaz", esc), fugazT = 0, fugazProx = 0, fugazCuenta, fugazAnim;
+    function cuentaFugaz(){
+      clearInterval(fugazCuenta);
+      function pinta(){
+        if(!panelEl || !fugazProx){ clearInterval(fugazCuenta); mostrarCuenta("fugaz", null); return; }
+        mostrarCuenta("fugaz", Math.max(0, Math.ceil((fugazProx - Date.now()) / 1000)), "Próxima estrella fugaz");
+      }
+      pinta(); if(panelEl && fugazProx) fugazCuenta = setInterval(pinta, 250);
+    }
+    function cruzarFugaz(){
+      var w = esc.clientWidth, h = esc.clientHeight, chico = w < 900, g = (chico ? 9 : 2.5) + Math.random() * (chico ? 6 : 2), a = g * Math.PI / 180;
+      fugaz.style.top = "calc(var(--nav) + " + Math.round(h * ((chico ? .01 : 0) + Math.random() * (chico ? .07 : .03))) + "px)"; // siempre bajo el menú
+      var d = (w + fugaz.offsetWidth + 20) / Math.cos(a), giro = "rotate(" + (-g).toFixed(2) + "deg) translateX(";
+      if(fugazAnim) fugazAnim.cancel();
+      fugazAnim = fugaz.animate([{ transform: giro + "0)", opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .72 }, { transform: giro + (-d).toFixed(0) + "px)", opacity: 0 }],
+        { duration: 900 + w * .5 + Math.random() * 300, easing: "linear" });
+    }
+    function revisarFugaz(){
+      var on = !!fugaz && !!fugaz.animate && !quieto.matches && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && !esc.dataset.clima && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6);
+      if(on === !!fugazProx) return;
+      clearTimeout(fugazT); fugazProx = 0;
+      if(on) (function una(){ var d = 8000 + Math.random() * 12000; fugazProx = Date.now() + d; fugazT = setTimeout(function(){
+        if(!document.hidden && !$("#inicio").classList.contains("quieta")) cruzarFugaz();
+        una(); }, d); })();
+      cuentaFugaz();
+    }
+    if(window.MutationObserver){ var ojoFugaz = new MutationObserver(revisarFugaz); ojoFugaz.observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] }); ojoFugaz.observe(esc, { attributes: true, attributeFilter: ["data-clima", "style"] }); }
+    setTimeout(revisarFugaz, 0);
     // Luna con su fase real (0 nueva, .5 llena). En Santiago (hemisferio sur) la parte iluminada al crecer queda a la izquierda.
     var luna = $(".luna__luz", esc);
     function dibujarLuna(f){
@@ -1823,7 +1857,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     // Panel de pruebas: la hora completa acelerada en 20 s (con movimiento reducido, solo el momento de la salida o la puesta)
     var reproduce = 0;
     var cuentas, chips;
-    // clave: "hora" (amanecer o atardecer) o "rayo"; seg null quita ese contador
+    // clave: "hora" (amanecer o atardecer), "rayo" o "fugaz"; seg null quita ese contador
     function mostrarCuenta(clave, seg, txt){
       chips = chips || {};
       if(seg === null){ if(chips[clave]){ chips[clave].remove(); delete chips[clave]; } if(cuentas && !cuentas.children.length){ cuentas.remove(); cuentas = null; } return; }

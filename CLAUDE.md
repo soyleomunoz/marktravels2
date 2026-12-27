@@ -201,3 +201,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Chrome en iPhone cuenta en vh y dvh lo que tapan sus barras, así que `AJUSTAR_INICIO()` (script justo después de `</section>` del inicio) mide el alto real, lo pone en `--alto`, elige
   `data-ajuste` en `.hero` (0 holgado a 4 pantallas muy bajas: emblema, textos y botones más compactos; los dos botones del inicio van siempre en una sola línea en celular) y calcula `--vw` para que la van quepa bajo los botones.
   Solo con ancho de hasta 860 px y pantalla vertical. No crece al esconderse las barras, para que nada salte. Se vuelve a llamar al cambiar la festividad o el contador. En celular no usar vh en el inicio: usar var(--alto).
+- Estrella fugaz (pedido de Leonardo, 27 dic 2026): `.fugaz` en `.escena`, solo con el tema Real, de noche y despejado (sin `data-clima`). Cruza toda la pantalla de derecha a
+  izquierda, detrás de montañas, logo y texto, cada 8 a 20 s al azar (`revisarFugaz()`, `cruzarFugaz()`). Con el panel de pruebas abierto, contador "Próxima estrella fugaz" en el
+  mismo lugar que el del rayo. Nunca con movimiento reducido, con Claro u Oscuro fijos ni con otro clima.
