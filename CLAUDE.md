@@ -234,7 +234,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Sin estrellas fugaces en Año nuevo (pedido de Leonardo, 27 dic 2026): `revisarFugaz()` las apaga con `evento === "nuevo"`.
 - Festividades sin mezclas (pedido de Leonardo, 27 dic 2026; cambia lo anterior): elegir una festividad quita todo lo que se estaba probando. Fiestas Patrias sigue de día o de noche, según lo que se
   estaba viendo (pedido de Leonardo, 27 dic 2026), con el clima real (después se pueden cambiar); Navidad, noche con nieve; Año nuevo, noche despejada. Aurora boreal y Lluvia de estrellas nunca van con una festividad: al elegirlas, la festividad se quita.
-- Viento en dos botones (pedido de Leonardo, 27 dic 2026): Viento suave (14 km/h) y Viento fuerte (45), uno a la vez; otro toque vuelve al viento real. Siempre queda marcado el que está soplando:
+- Viento en dos botones (pedido de Leonardo, 27 dic 2026): Viento suave (14 km/h) y Viento fuerte (45), uno a la vez; tocar el que está marcado lo apaga y queda sin viento (vientoMano "nada"); Real devuelve el del momento. Siempre queda marcado el que está soplando:
   suave desde unos 9 km/h (cuando se empieza a ver) y fuerte desde 20; bajo eso, ninguno. `nivelViento()` en panel-pruebas.js.
 - Barra del menú de prueba en tres secciones (pedido de Leonardo, 27 dic 2026): pincho y mover | Real, Hora, Clima y Festividades | cerrar y aplicar, separadas por una línea vertical. Con Mover se arrastra
   (o con las flechas del teclado) y se recuerda en localStorage `mark-panel-pos`; aparece "Volver a su lugar" solo cuando no está en su posición original. En la mitad de arriba de la pantalla
@@ -246,3 +246,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   elegir un clima, Real o Lluvia de estrellas, o al cerrar el menú. La tormenta no lo lleva: siempre hay rayos.
 - Estrella fugaz y Lluvia de estrellas en Clima > Sumar (pedido de Leonardo, 27 dic 2026): una u otra, nunca juntas; otro toque la apaga. Solo de noche y despejado (o con aurora): si no, se ven atenuadas y al tocarlas
   aparece el aviso "Solo de noche y despejado". La estrella fugaz viene activada cuando se dan las condiciones y vuelve al elegir hora, clima o Real. `lluviaMano`: null = según la fecha.
+- Clima > Sumar, ajustes (pedido de Leonardo, 27 dic 2026): tocar cualquier opción activa la apaga. Con aurora boreal las estrellas vienen apagadas y se pueden sumar. Con Lluvia de estrellas el contador dice
+  "Próxima lluvia de estrellas" y cuenta hasta la próxima ráfaga (`rafagaProx`): con el menú abierto, cada 18 a 30 s; para visitantes, cerca de una vez por minuto.
+- Rayos (pedido de Leonardo, 27 dic 2026): `destello()` los pone en cualquier parte del ancho del inicio, lejos del anterior, con inclinación y largo distintos, hacia un lado o hacia el otro.

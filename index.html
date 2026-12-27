@@ -366,7 +366,7 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 @media (max-height:500px) and (pointer:coarse){.luna{right:38%;top:calc(var(--nav) + 6px)}} /* en horizontal, lejos de la cinta y de las aves */
 /* Tormenta eléctrica real: destellos y rayos de vez en cuando */
 .relampago{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:rgba(235,240,255,.22)}
-.relampago svg{position:absolute;top:4%;left:var(--rx,62%);width:clamp(26px,3vw,46px);height:42%;fill:#f4f7ff;filter:drop-shadow(0 0 10px rgba(200,215,255,.9));opacity:0}
+.relampago svg{position:absolute;top:4%;left:var(--rx,62%);width:clamp(26px,3vw,46px);height:var(--rh,42%);transform:scaleX(var(--rs,1)) rotate(var(--ra,0deg));transform-origin:50% 0;fill:#f4f7ff;filter:drop-shadow(0 0 10px rgba(200,215,255,.9));opacity:0}
 .relampago.ve{animation:destello .7s ease-out}
 .relampago.ve svg{animation:rayo .7s ease-out}
 @keyframes destello{0%,100%{opacity:0}8%{opacity:1}16%{opacity:.15}26%{opacity:.8}60%{opacity:.1}}
@@ -1833,7 +1833,14 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       cuentaFugaz();
     }
     var rayoFin = 0;
-    function destello(){ rayoFin = Date.now() + 750; relampago.style.setProperty("--rx", (50 + Math.random() * 40).toFixed(0) + "%"); relampago.classList.remove("ve"); void relampago.offsetWidth; relampago.classList.add("ve"); }
+    // Cada rayo cae en cualquier parte del ancho, lejos del anterior, inclinado a un lado o al otro (cerca de un borde, hacia adentro).
+    var rayoX = 62;
+    function destello(){
+      rayoFin = Date.now() + 750; var x; do { x = 3 + Math.random() * 91; } while(Math.abs(x - rayoX) < 18); rayoX = x;
+      var lado = x < 14 ? -1 : x > 86 ? 1 : Math.random() < .5 ? 1 : -1, q = relampago.style; // 1: baja hacia la izquierda; -1: hacia la derecha
+      q.setProperty("--rx", x.toFixed(1) + "%"); q.setProperty("--rs", lado); q.setProperty("--ra", (1 + Math.random() * 17).toFixed(1) + "deg"); q.setProperty("--rh", (34 + Math.random() * 14).toFixed(0) + "%");
+      relampago.classList.remove("ve"); void relampago.offsetWidth; relampago.classList.add("ve");
+    }
     function programarRayo(){
       clearTimeout(rayoT); var d = 5000 + Math.random() * 7000; rayoProx = Date.now() + d;
       rayoT = setTimeout(function(){ if(!document.hidden && !$("#inicio").classList.contains("quieta")) destello(); programarRayo(); }, d);
@@ -1896,7 +1903,8 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       fugazPanel = !!panelEl; clearInterval(fugazCuenta);
       function pinta(){
         if(!panelEl || !fugazProx){ clearInterval(fugazCuenta); mostrarCuenta("fugaz", null); return; }
-        mostrarCuenta("fugaz", Math.max(0, Math.ceil((fugazProx - Date.now()) / 1000)), "Próxima estrella fugaz", lanzarAhora, cancelarFugaz);
+        var ll = hayLluvia(); // con lluvia de estrellas cuenta hasta la próxima ráfaga; las estrellas sueltas siguen pasando entre medio
+        mostrarCuenta("fugaz", Math.max(0, Math.ceil(((ll ? rafagaProx : fugazProx) - Date.now()) / 1000)), ll ? "Próxima lluvia de estrellas" : "Próxima estrella fugaz", lanzarAhora, cancelarFugaz);
       }
       pinta(); if(panelEl && fugazProx) fugazCuenta = setInterval(pinta, 250);
     }
@@ -1919,17 +1927,21 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       e.lastChild.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(1)", opacity: 1, offset: k * .8 }, { transform: "scale(" + (grande ? 2.5 : 1.9) + ")", opacity: 1, offset: k }, { transform: "scale(.4)", opacity: 0, offset: Math.min(.98, k + .1) }, { transform: "scale(.4)", opacity: 0 }], total);
     }
     function rafagaFugaz(){
-      rafagaProx = Date.now() + 50000 + Math.random() * 20000; rafagaFin = Date.now() + 2600; // de a una ráfaga
+      rafagaProx = Date.now() + (panelEl ? 18000 + Math.random() * 12000 : 50000 + Math.random() * 20000); rafagaFin = Date.now() + 2600; // de a una ráfaga
       for(var i = 0, n = Math.random() < .5 ? 4 : 5, t = 0; i < n; i++, t += 260 + Math.random() * 340) setTimeout(function(una){ if(fugazProx) lanzarFugaz(una, true); }, t, i === 1);
     }
     function programarFugaz(){
       clearTimeout(fugazT); var ll = hayLluvia(), d = !fugazVista ? 5000 : ll ? 4000 + Math.random() * 5000 : panelEl ? 8000 + Math.random() * 12000 : 20000 + Math.random() * 25000;
+      if(ll){ // la ráfaga sale justo cuando su contador llega a cero
+        var ya = Date.now(); if(panelEl && rafagaProx > ya + 30000) rafagaProx = ya + 18000 + Math.random() * 12000;
+        if(rafagaProx < ya + 1500) rafagaProx = ya + d; else if(ya + d > rafagaProx - 1500) d = rafagaProx - ya;
+      }
       fugazProx = Date.now() + d;
       fugazT = setTimeout(function(){
         if(!document.hidden && !$("#inicio").classList.contains("quieta")){
           fugazVista = true;
-          if(ll && Date.now() >= rafagaProx) rafagaFugaz(); else lanzarFugaz();
-          if(ll && Date.now() < rafagaProx - 48000) ll = false; // recién salió una ráfaga: sin pareja
+          if(ll && Date.now() >= rafagaProx - 60) rafagaFugaz(); else lanzarFugaz();
+          if(Date.now() < rafagaFin) ll = false; // recién salió una ráfaga: sin pareja
           if(ll && Math.random() < .4) setTimeout(function(){ if(fugazProx) lanzarFugaz(); }, 200 + Math.random() * 600);
         }
         programarFugaz(); }, d);
@@ -1940,9 +1952,10 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     function claveClima(){ return esc.dataset.clima || "despejado"; }
     function puedeFugaz(){ return !!esc.animate && !quieto.matches && !parado() && evento !== "nuevo" && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && (!esc.dataset.clima || esc.dataset.clima === "aurora") && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6); }
     function apagarFugaz(){ fugazNo = claveClima(); lluviaMano = null; revisarFugaz(); }
-    function cancelarFugaz(){ apagarFugaz(); aviso("Estrella fugaz cancelada"); }
+    function cancelarFugaz(){ var ll = hayLluvia(); apagarFugaz(); aviso(ll ? "Lluvia de estrellas cancelada" : "Estrella fugaz cancelada"); }
     function revisarFugaz(){
-      var on = fugazNo !== claveClima() && puedeFugaz();
+      // Con aurora boreal vienen apagadas: solo si se eligen en el menú (lluviaMano deja de ser null)
+      var on = puedeFugaz() && (claveClima() === "aurora" ? lluviaMano !== null : fugazNo !== claveClima());
       if(on === !!fugazProx) return;
       clearTimeout(fugazT); fugazProx = 0; if(on) programarFugaz();
       cuentaFugaz(); if(panelEl && panelEl._marcar) panelEl._marcar();
@@ -2022,7 +2035,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       })(t0);
     }
     function pararHora(){ cancelAnimationFrame(reproduce); luzMano = null; mostrarCuenta("hora", null); luzHorizonte(); }
-    var aMano = (/[?&]clima=([a-z]+)/.exec(location.search) || [])[1], vientoMano = false, vientoReal = null; // vientoMano: "suave", "fuerte" o false
+    var aMano = (/[?&]clima=([a-z]+)/.exec(location.search) || [])[1], vientoMano = false, vientoReal = null; // vientoMano: "suave", "fuerte", "nada" o false (el real)
     var PORPARAM = /[?&]pruebas=1(&|$)/.test(location.search), panelEl = null, cargandoPanel = false;
     if(PORPARAM || leer("mark-pruebas") === "1") abrirPanel();
     // Gesto escondido: 5 toques o clics en el logo del menú en menos de 3 s abren o cierran el panel. Un toque normal sigue llevando al inicio.
@@ -2330,7 +2343,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=8"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=9"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }

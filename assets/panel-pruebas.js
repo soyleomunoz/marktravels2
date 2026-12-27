@@ -181,7 +181,8 @@ window.PANEL_PRUEBAS = function(K){
     var esEstrella = v === "estrellas" || v === "fugaz";
     if(esEstrella && !K.puedeFugaz()){ K.aviso(K.doc.classList.contains("pausa") ? "Animaciones en pausa" : "Solo de noche y despejado"); return; }
     if(v) usado = true;
-    if(v && !esEstrella && !VIENTOS[v] && !FIESTAS[v]) estrellasPorDefecto(); // al elegir hora o clima vuelve la estrella fugaz, si se dan las condiciones
+    var sigue = K.aMano === "aurora" && (v === "noche" || v === "luna"); // con aurora, cambiar la luna no quita las estrellas elegidas
+    if(v && !esEstrella && !VIENTOS[v] && !FIESTAS[v] && !sigue) estrellasPorDefecto(); // al elegir hora o clima vuelve la estrella fugaz, si se dan las condiciones
     if(v && !VIENTOS[v] && !esEstrella){ abrirGrupo(""); if(e.detail === 0 && abierto && v !== "real") abierto.focus(); }
     if((v === "dia" || v === "noche" || v === "luna" || v === "real") && K.luzMano){ K.pararHora(); marcar(); }
     if(v === "dia" || v === "noche"){
@@ -212,7 +213,7 @@ window.PANEL_PRUEBAS = function(K){
       if(estaba) K.apagarFugaz(); else { K.fugazNo = null; K.lluviaMano = v === "estrellas"; K.rafagaProx = 0; K.revisarFugaz(); if(K.fugazProx) K.programarFugaz(); }
       marcar(); return;
     }
-    if(VIENTOS[v]){ p.dataset.real = ""; K.vientoMano = K.vientoMano === v ? false : v; K.viento(K.vientoMano ? VIENTOS[v] : K.vientoReal); marcar(); return; } // otro toque: vuelve el viento real
+    if(VIENTOS[v]){ p.dataset.real = ""; K.vientoMano = nivelViento() === v ? "nada" : v; K.viento(VIENTOS[K.vientoMano] || 0); marcar(); return; } // otro toque: sin viento; Real devuelve el del momento
     if(v === "amanecer" || v === "atardecer"){
       if(K.luzMano === v){ K.pararHora(); marcar(); return; }
       p.dataset.real = ""; K.reproducirHora(v, marcar); marcar(); return;
