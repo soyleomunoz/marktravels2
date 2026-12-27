@@ -202,5 +202,12 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   `data-ajuste` en `.hero` (0 holgado a 4 pantallas muy bajas: emblema, textos y botones más compactos; los dos botones del inicio van siempre en una sola línea en celular) y calcula `--vw` para que la van quepa bajo los botones.
   Solo con ancho de hasta 860 px y pantalla vertical. No crece al esconderse las barras, para que nada salte. Se vuelve a llamar al cambiar la festividad o el contador. En celular no usar vh en el inicio: usar var(--alto).
 - Estrella fugaz (pedido de Leonardo, 27 dic 2026): `.fugaz` en `.escena`, solo con el tema Real, de noche y despejado (sin `data-clima`). Cruza toda la pantalla de derecha a
-  izquierda, detrás de montañas, logo y texto, cada 8 a 20 s al azar (`revisarFugaz()`, `cruzarFugaz()`). Con el panel de pruebas abierto, contador "Próxima estrella fugaz" en el
+  izquierda, detrás de montañas, logo y texto (`revisarFugaz()`, `lanzarFugaz()`). Con el panel de pruebas abierto, contador "Próxima estrella fugaz" en el
   mismo lugar que el del rayo. Nunca con movimiento reducido, con Claro u Oscuro fijos ni con otro clima.
+- Estrella fugaz, mejoras (pedido de Leonardo, 27 dic 2026; reemplaza el ritmo de la nota anterior): `lanzarFugaz()` crea cada estrella (tenue, mediana o grande, estela verdosa o celeste,
+  siempre de derecha a izquierda; un tercio de las tenues y medianas es corta e inclinada), con destello final y la estela que queda un instante. Visitantes: la primera a los 5 s y
+  después cada 20 a 45 s. Con el panel abierto, cada 8 a 20 s. Lluvia de estrellas todos los años (`hayLluvia()`: 4 al 7 de mayo y 12 al 15 de diciembre): cada 4 a 9 s, a veces de a dos;
+  se prueba en Clima > Sumar > Lluvia de estrellas (solo de noche y despejado).
+- Contadores del rayo y de la estrella: botón "Lanzar ahora" (pedido de Leonardo, 27 dic 2026); la estrella sale mediana o grande y el contador parte de nuevo. Los rayos, de a uno.
+- Menú de prueba semitransparente (pedido de Leonardo, 27 dic 2026): con el mouse fuera (clase `tenue`) baja la opacidad del menú, Aplicar y los contadores; encima, completo. En celular, al tocar
+  fuera o 5 s después del último toque. El pincho (Phosphor push-pin), al lado de la X, lo fija siempre visible y queda en localStorage `mark-panel-fijo`.
