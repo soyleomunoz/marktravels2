@@ -151,7 +151,8 @@
     "q7": "How do I pay for a service?",
     "a7": "With Flow, a Chilean online payment platform. First you get a quote on WhatsApp. Once you accept it, we send you a payment link and you pay on Flow with the methods it offers, such as cards and bank transfer. Flow emails you the receipt.",
     "pie_pagos": "Payment methods",
-    "pausa": "Pause animations"
+    "pausa": "Pause animations",
+    "mza_clima": "Weather in Mendoza"
   },
   "js": {
     "local": "en-GB",
@@ -216,8 +217,6 @@
     "cta_conductor": "Apply as a driver",
     "pausa": "Pause animations",
     "sigue": "Resume animations",
-    "mza_ahora": "Mendoza right now: {t} °C, {c}.",
-    "mza_hoy": "Next 24 hours: between {b} and {a} °C.",
     "climas": {
       "despejado": "clear",
       "pocas": "a few clouds",
@@ -227,7 +226,9 @@
       "lluvia": "rain",
       "nieve": "snow",
       "tormenta": "thunderstorm"
-    }
+    },
+    "ahora": "Now",
+    "mza_rango": "H {a}°  L {b}°"
   },
   "articulos": {
     "traspasos": {

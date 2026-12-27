@@ -217,7 +217,9 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   detrás del titular. Elegirla de día pasa a la noche; pasar a Día la quita. Se combina con estrellas fugaces, lluvia de estrellas, viento y fases de la luna.
 - Fuente del clima: MET Norway, api.met.no (cambio del 27 dic 2026). Open-Meteo se quitó porque su plan gratis no permite uso comercial: no volver a usarlo. `pronostico()` guarda el pronóstico
   hora por hora 3 horas en localStorage (mínimo que piden) y toma la hora actual. Hay que citar la fuente: enlace en `#mza-clima` y en la política de privacidad (es, en, pt).
-- Clima en Mendoza (pedido de Leonardo, 27 dic 2026): línea `#mza-clima` en `#mendoza`, se pide al acercarse a la sección; si falla, no aparece. Textos `mza_ahora`, `mza_hoy` y `climas` en T.
+- Clima en Mendoza (pedido de Leonardo, 27 dic 2026): tarjeta `#mza-clima` (`.clima`) al costado derecho del texto y sobre el gráfico; en celular, bajo el botón. Temperatura y estado de ahora,
+  máxima y mínima de las próximas 24 horas y pronóstico cada 3 horas. El fondo cambia (`data-cielo`: vacío = día, noche, gris, gris-noche). Íconos a color Meteocons (MIT) en `img/clima/`, solo los del
+  estado del tiempo que muestra. Se pide al acercarse a la sección; si falla, no aparece. Textos `ahora`, `mza_rango` y `climas` en T.
 - Botón de pausa `#pausa` (pedido de Leonardo, 27 dic 2026): sobre "Desarrollado por GestixPro". En celular, en el inicio, ocupa el lugar de ese sello (ahí está oculto). Clase `pausa` en <html>,
   localStorage `mark-pausa`; el CSS detiene `.escena` y la van de Mendoza (menos `.van__llega`, la entrada de la van) y los lienzos, estrellas, rayos y foto de la flota preguntan con `parado()`.
   Animación infinita nueva con JavaScript: preguntar también con `parado()`. No se muestra con movimiento reducido.

@@ -769,8 +769,26 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .mza{padding-bottom:clamp(50px,6vw,90px)}
 .mza h2{max-width:21ch}
 .mza .btn{margin-top:28px}
-.mza__clima{margin-top:18px;max-width:62ch;line-height:1.5;color:var(--hd);font-weight:600}.mza__clima[hidden]{display:none}
-.mza__clima .ic{display:inline-block;vertical-align:-.32em;width:1.45em;height:1.45em;margin-right:.35em}.mza__clima a{color:var(--mu);font-size:.8rem;font-weight:500}
+/* Tarjeta del clima en Mendoza: cielo según la hora y el estado del tiempo. Íconos: Meteocons (MIT), en img/clima */
+.clima{--c1:#1f5fa8;--c2:#2a74bd;position:relative;width:100%;max-width:440px;margin-top:30px;padding:20px 20px 14px;border-radius:22px;background:linear-gradient(180deg,var(--c1),var(--c2));color:#f7f9fb;box-shadow:0 24px 44px -28px rgba(8,24,44,.75);animation:sube .6s var(--sale) backwards}
+.clima[hidden]{display:none}
+.clima[data-cielo="noche"]{--c1:#0f1c38;--c2:#29406e}.clima[data-cielo="gris"]{--c1:#465869;--c2:#566a7c}.clima[data-cielo="gris-noche"]{--c1:#1b2631;--c2:#35444f}
+.clima p{margin:0;color:inherit}
+.clima__ya{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:10px}
+.clima__lugar{grid-column:1/3;font-size:1.18rem;font-weight:700;line-height:1.2}
+.clima__temp{grid-column:1;font-size:3.5rem;font-weight:300;line-height:1;letter-spacing:-.03em;padding-top:.12em}
+.clima__ico{grid-column:3;grid-row:1/3;width:104px;height:104px;margin:-12px -8px -10px 0}
+.clima__estado{grid-column:1/3;font-weight:600;line-height:1.3}
+.clima__rango{grid-column:3;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:pre}
+.clima__horas{display:grid;grid-template-columns:repeat(8,1fr);margin:14px 0 0;padding:13px 0 0;border-top:1px solid rgba(255,255,255,.24);list-style:none;text-align:center;font-variant-numeric:tabular-nums}
+.clima__horas li{display:grid;justify-items:center;margin:0;padding:0;min-width:0;font-size:.95rem;font-weight:700;line-height:1.2}
+.clima__horas li::before{content:none}
+.clima__horas small{font-size:.74rem;font-weight:600;white-space:nowrap}
+.clima__horas img{width:40px;height:40px;margin:1px 0}
+.clima__fuente{display:block;width:max-content;margin:8px 0 0 auto;color:#f7f9fb;font-size:.72rem;font-weight:500;text-underline-offset:.2em}
+@media (min-width:900px){.mza__cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:center}.clima{margin-top:0;justify-self:end}}
+@media (max-width:420px){.clima{padding-inline:14px}.clima__horas small{font-size:.68rem}.clima__horas li{font-size:.88rem}.clima__horas img{width:36px;height:36px}}
+@media (max-width:359px){.clima__horas{grid-template-columns:repeat(6,1fr)}.clima__horas li:nth-child(n+7){display:none}.clima__rango{font-size:.82rem}}
 .perfil{position:relative;height:clamp(320px,31vw,450px);margin-top:clamp(0px,2vw,20px)}
 .perfil__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .perfil__area{opacity:.72}
@@ -1006,10 +1024,6 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
 <symbol id="i-sello" viewBox="0 0 256 256"><path d="M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-52.2,6.84-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-flecha" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol><symbol id="i-wa" viewBox="0 0 256 256"><path d="M152.58,145.23l23,11.48A24,24,0,0,1,152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155ZM232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-40,24a8,8,0,0,0-4.42-7.16l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88A40,40,0,0,0,192,152Z"/></symbol><symbol id="i-ig" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,152ZM176,20H80A60.07,60.07,0,0,0,20,80v96a60.07,60.07,0,0,0,60,60h96a60.07,60.07,0,0,0,60-60V80A60.07,60.07,0,0,0,176,20Zm36,156a36,36,0,0,1-36,36H80a36,36,0,0,1-36-36V80A36,36,0,0,1,80,44h96a36,36,0,0,1,36,36ZM196,76a16,16,0,1,1-16-16A16,16,0,0,1,196,76Z"/></symbol><symbol id="i-pasajeros" viewBox="0 0 256 256"><path d="M164.38,181.1a52,52,0,1,0-72.76,0,75.89,75.89,0,0,0-30,28.89,12,12,0,0,0,20.78,12,53,53,0,0,1,91.22,0,12,12,0,1,0,20.78-12A75.89,75.89,0,0,0,164.38,181.1ZM100,144a28,28,0,1,1,28,28A28,28,0,0,1,100,144Zm147.21,9.59a12,12,0,0,1-16.81-2.39c-8.33-11.09-19.85-19.59-29.33-21.64a12,12,0,0,1-1.82-22.91,20,20,0,1,0-24.78-28.3,12,12,0,1,1-21-11.6,44,44,0,1,1,73.28,48.35,92.18,92.18,0,0,1,22.85,21.69A12,12,0,0,1,247.21,153.59Zm-192.28-24c-9.48,2.05-21,10.55-29.33,21.65A12,12,0,0,1,6.41,136.79,92.37,92.37,0,0,1,29.26,115.1a44,44,0,1,1,73.28-48.35,12,12,0,1,1-21,11.6,20,20,0,1,0-24.78,28.3,12,12,0,0,1-1.82,22.91Z"/></symbol><symbol id="i-personal" viewBox="0 0 256 256"><path d="M200,20H56A20,20,0,0,0,36,40V216a20,20,0,0,0,20,20H200a20,20,0,0,0,20-20V40A20,20,0,0,0,200,20Zm-4,192H60V44H196ZM84,68A12,12,0,0,1,96,56h64a12,12,0,0,1,0,24H96A12,12,0,0,1,84,68Zm8.8,127.37a48,48,0,0,1,70.4,0,12,12,0,0,0,17.6-16.32,72,72,0,0,0-19.21-14.68,44,44,0,1,0-67.19,0,72.12,72.12,0,0,0-19.2,14.68,12,12,0,0,0,17.6,16.32ZM128,116a20,20,0,1,1-20,20A20,20,0,0,1,128,116Z"/></symbol><symbol id="i-encomiendas" viewBox="0 0 256 256"><path d="M225.6,62.64l-88-48.17a19.91,19.91,0,0,0-19.2,0l-88,48.17A20,20,0,0,0,20,80.19v95.62a20,20,0,0,0,10.4,17.55l88,48.17a19.89,19.89,0,0,0,19.2,0l88-48.17A20,20,0,0,0,236,175.81V80.19A20,20,0,0,0,225.6,62.64ZM128,36.57,200,76,178.57,87.73l-72-39.42Zm0,78.83L56,76,81.56,62l72,39.41ZM44,96.79l72,39.4v76.67L44,173.44Zm96,116.07V136.19l24-13.13V152a12,12,0,0,0,24,0V109.92l24-13.13v76.65Z"/></symbol><symbol id="i-turismo" viewBox="0 0 256 256"><path d="M160,80a32,32,0,1,0-32-32A32,32,0,0,0,160,80Zm0-40a8,8,0,1,1-8,8A8,8,0,0,1,160,40Zm94.32,153.88L199.76,101.8A19.85,19.85,0,0,0,182.55,92h0a19.83,19.83,0,0,0-17.2,9.8l-18.7,31.55-37.42-63.5a20,20,0,0,0-34.46,0L1.66,193.91A12,12,0,0,0,12,212H244a12,12,0,0,0,10.32-18.12ZM92,87.87,108.57,116H75.43ZM33,188l28.28-48h61.44L151,188Zm145.86,0L160.56,157l22-37.1L222.94,188Z"/></symbol><symbol id="i-especiales" viewBox="0 0 256 256"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212ZM163.27,77l-56,24a12,12,0,0,0-6.3,6.3l-24,56A12,12,0,0,0,92.73,179l56-24a12,12,0,0,0,6.3-6.3l24-56A12,12,0,0,0,163.27,77Zm-28.41,57.89-24,10.29,10.29-24,24-10.29Z"/></symbol><symbol id="i-real" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="96" r="34"/><path d="M100 34V22M38 96H26M56 52l-9-9M144 52l9-9M56 140l-9 9"/><path d="M92 216h92a42 42 0 1 0-10-82.8A58 58 0 0 0 64 152a32 32 0 0 0 28 64Z" style="fill:var(--bg)"/></g></symbol>
 <symbol id="i-pausa" viewBox="0 0 256 256"><path d="M200,28H160a20,20,0,0,0-20,20V208a20,20,0,0,0,20,20h40a20,20,0,0,0,20-20V48A20,20,0,0,0,200,28Zm-4,176H164V52h32ZM96,28H56A20,20,0,0,0,36,48V208a20,20,0,0,0,20,20H96a20,20,0,0,0,20-20V48A20,20,0,0,0,96,28ZM92,204H60V52H92Z"/></symbol>
 <symbol id="i-sigue" viewBox="0 0 256 256"><path d="M234.49,111.07,90.41,22.94A20,20,0,0,0,60,39.87V216.13a20,20,0,0,0,30.41,16.93l144.08-88.13a19.82,19.82,0,0,0,0-33.86ZM84,208.85V47.15L216.16,128Z"/></symbol>
-<symbol id="i-nublado" viewBox="0 0 256 256"><path d="M160,36A92.09,92.09,0,0,0,79,84.36,68,68,0,1,0,72,220h88a92,92,0,0,0,0-184Zm0,160H72a44,44,0,0,1-1.82-88A91.86,91.86,0,0,0,68,128a12,12,0,0,0,24,0,68,68,0,1,1,68,68Z"/></symbol>
-<symbol id="i-llueve" viewBox="0 0 256 256"><path d="M156,12A80.22,80.22,0,0,0,82.39,60.36,56.76,56.76,0,0,0,76,60a56,56,0,0,0,0,112h29.58L86,201.34a12,12,0,1,0,20,13.32L134.42,172H156a80,80,0,0,0,0-160Zm0,136H76a32,32,0,0,1,0-64h.28c-.11,1.1-.2,2.2-.26,3.3a12,12,0,1,0,24,1.39A56.06,56.06,0,1,1,156,148Zm.65,58.66-26.67,40a12,12,0,1,1-20-13.32l26.66-40a12,12,0,1,1,20,13.32Z"/></symbol>
-<symbol id="i-rayos" viewBox="0 0 256 256"><path d="M156,12A80.22,80.22,0,0,0,82.39,60.36,56.76,56.76,0,0,0,76,60a56,56,0,0,0,0,112h30.81l-13.1,21.82A12,12,0,0,0,104,212h18.81l-13.1,21.82a12,12,0,1,0,20.58,12.35l24-40A12,12,0,0,0,144,188H125.19l9.6-16H156a80,80,0,0,0,0-160Zm0,136H76a32,32,0,0,1,0-64h.28c-.11,1.1-.2,2.2-.26,3.3a12,12,0,1,0,24,1.39A56.06,56.06,0,1,1,156,148Z"/></symbol>
-<symbol id="i-nieva" viewBox="0 0 256 256"><path d="M184,208a16,16,0,1,1-16-16A16,16,0,0,1,184,208Zm-64-16a16,16,0,1,0,16,16A16,16,0,0,0,120,192Zm-48,0a16,16,0,1,0,16,16A16,16,0,0,0,72,192ZM236,92a80.09,80.09,0,0,1-80,80H76A56,56,0,0,1,76,60a56.76,56.76,0,0,1,6.39.36A80.08,80.08,0,0,1,236,92Zm-24,0a56.06,56.06,0,0,0-112-3.31,12,12,0,1,1-24-1.38c.06-1.11.15-2.21.26-3.31H76a32,32,0,0,0,0,64h80A56.06,56.06,0,0,0,212,92Z"/></symbol>
 <symbol id="i-sol" viewBox="0 0 256 256"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></symbol><symbol id="i-luna" viewBox="0 0 256 256"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol><symbol id="i-mas" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-menos" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-web" viewBox="0 0 256 256"><path d="M208,36H48A28,28,0,0,0,20,64V172a28,28,0,0,0,28,28h68v12H96a12,12,0,0,0,0,24h64a12,12,0,0,0,0-24H140V200h68a28,28,0,0,0,28-28V64A28,28,0,0,0,208,36ZM48,60H208a4,4,0,0,1,4,4v72H44V64A4,4,0,0,1,48,60ZM208,176H48a4,4,0,0,1-4-4V160H212v12A4,4,0,0,1,208,176Z"/></symbol><symbol id="i-android" viewBox="0 0 256 256"><path d="M207.06,80.67c-.74-.74-1.49-1.46-2.24-2.17l24.84-24.84a8,8,0,0,0-11.32-11.32l-26,26a111.43,111.43,0,0,0-128.55.19L37.66,42.34A8,8,0,0,0,26.34,53.66L51.4,78.72A113.38,113.38,0,0,0,16,161.13V184a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160A111.25,111.25,0,0,0,207.06,80.67ZM92,160a12,12,0,1,1,12-12A12,12,0,0,1,92,160Zm72,0a12,12,0,1,1,12-12A12,12,0,0,1,164,160Z"/></symbol><symbol id="i-apple" viewBox="0 0 256 256"><path d="M128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4ZM223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.23,72.23,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127,127,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Z"/></symbol><symbol id="i-arriba" viewBox="0 0 256 256"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></symbol><symbol id="i-cambio" viewBox="0 0 256 256"><path d="M216.49,184.49l-32,32a12,12,0,0,1-17-17L179,188H48a12,12,0,0,1,0-24H179l-11.52-11.51a12,12,0,0,1,17-17l32,32A12,12,0,0,1,216.49,184.49Zm-145-64a12,12,0,0,0,17-17L77,92H208a12,12,0,0,0,0-24H77L88.49,56.49a12,12,0,0,0-17-17l-32,32a12,12,0,0,0,0,17Z"/></symbol><symbol id="i-ok" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-volante" viewBox="0 0 256 256"><path d="M144,144a16,16,0,1,1-16-16A16,16,0,0,1,144,144Zm92-16A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-70.45,28h41.63c.79-2.21,1.49-4.47,2.09-6.76a116,116,0,0,0-162.54,0q.9,3.44,2.09,6.76H90.45a20.07,20.07,0,0,1,18.73,13l16.06,42.93c.92,0,1.83.07,2.76.07s1.82,0,2.72-.07l16.1-43A20.09,20.09,0,0,1,165.55,156ZM44.41,119.73a139.85,139.85,0,0,1,167.18,0,84,84,0,0,0-167.18,0Zm53.08,86.51L87.68,180H62.1A84.46,84.46,0,0,0,97.49,206.24ZM193.9,180H168.32l-9.84,26.25A84.35,84.35,0,0,0,193.9,180Z"/></symbol><symbol id="i-van" viewBox="0 0 256 256"><path d="M253.11,104.18,207.54,51.09A19.94,19.94,0,0,0,192.26,44H32A20,20,0,0,0,12,64V176a20,20,0,0,0,20,20H46.06a36,36,0,0,0,67.88,0h40.12a36,36,0,0,0,67.88,0H236a20,20,0,0,0,20-20V112A12.05,12.05,0,0,0,253.11,104.18ZM217.89,100H176V68h14.42ZM104,100V68h48v32ZM80,68v32H36V68Zm0,128a12,12,0,1,1,12-12A12,12,0,0,1,80,196Zm108,0a12,12,0,1,1,12-12A12,12,0,0,1,188,196Zm33.94-24a36,36,0,0,0-67.88,0H113.94a36,36,0,0,0-67.88,0H36V124H232v48Z"/></symbol><symbol id="i-pin" viewBox="0 0 256 256"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></symbol><symbol id="i-avion" viewBox="0 0 256 256"><path d="M230.14,25.86a20,20,0,0,0-19.57-5.11l-.22.07L18.44,79a20,20,0,0,0-3.06,37.25L99,157l40.71,83.65a19.81,19.81,0,0,0,18,11.38c.57,0,1.15,0,1.73-.07A19.82,19.82,0,0,0,177,237.56L235.18,45.65a1.42,1.42,0,0,0,.07-.22A20,20,0,0,0,230.14,25.86ZM156.91,221.07l-34.37-70.64,46-45.95a12,12,0,0,0-17-17l-46,46L34.93,99.09,210,46Z"/></symbol><symbol id="i-volver" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-codigo" viewBox="0 0 256 256"><path d="M71.68,97.22,34.74,128l36.94,30.78a12,12,0,1,1-15.36,18.44l-48-40a12,12,0,0,1,0-18.44l48-40A12,12,0,0,1,71.68,97.22Zm176,21.56-48-40a12,12,0,1,0-15.36,18.44L221.26,128l-36.94,30.78a12,12,0,1,0,15.36,18.44l48-40a12,12,0,0,0,0-18.44ZM164.1,28.72a12,12,0,0,0-15.38,7.18l-64,176a12,12,0,0,0,7.18,15.37A11.79,11.79,0,0,0,96,228a12,12,0,0,0,11.28-7.9l64-176A12,12,0,0,0,164.1,28.72Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol>
 </defs></svg>
 <a class="salta" href="#contenido" data-i="saltar">Ir para o conteúdo</a>
@@ -1229,10 +1243,16 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
 <!-- ============ Mendoza ============ -->
 <section class="sec mza" id="mendoza" aria-labelledby="h-mza">
   <div class="wrap mza__cab">
-    <h2 id="h-mza" class="rv" data-i="mza_h">De Santiago a Mendoza, cruzando os Andes</h2>
-    <p class="sub rv" style="--d:1" data-i="mza_p">Estamos realizando viagens para Mendoza, Argentina: cerca de 360 quilômetros pelo passo Los Libertadores, a mais de 3.000 metros de altitude.</p>
-    <a class="btn btn--linea rv" style="--d:2" href="#" data-wa="mendoza" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="mza_cta">Consultar próxima saída</span></a>
-    <p class="mza__clima" id="mza-clima" hidden><svg class="ic" aria-hidden="true"><use href="#i-sol"/></svg><span></span> <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a></p>
+    <div class="mza__txt">
+      <h2 id="h-mza" class="rv" data-i="mza_h">De Santiago a Mendoza, cruzando os Andes</h2>
+      <p class="sub rv" style="--d:1" data-i="mza_p">Estamos realizando viagens para Mendoza, Argentina: cerca de 360 quilômetros pelo passo Los Libertadores, a mais de 3.000 metros de altitude.</p>
+      <a class="btn btn--linea rv" style="--d:2" href="#" data-wa="mendoza" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="mza_cta">Consultar próxima saída</span></a>
+    </div>
+    <aside class="clima" id="mza-clima" aria-label="Clima em Mendoza" data-ia="aria-label:mza_clima" hidden>
+      <div class="clima__ya"><p class="clima__lugar">Mendoza</p><p class="clima__temp"></p><img class="clima__ico" alt="" width="128" height="128"><p class="clima__estado"></p><p class="clima__rango"></p></div>
+      <ol class="clima__horas"></ol>
+      <a class="clima__fuente" href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a>
+    </aside>
   </div>
   <div class="perfil" id="perfil">
     <svg class="perfil__svg" aria-hidden="true"><defs>
@@ -1775,8 +1795,6 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   "cta_conductor": "Quero ser motorista",
   "pausa": "Pausar animações",
   "sigue": "Retomar animações",
-  "mza_ahora": "Agora em Mendoza: {t} °C, {c}.",
-  "mza_hoy": "Próximas 24 horas: entre {b} e {a} °C.",
   "climas": {
     "despejado": "céu limpo",
     "pocas": "algumas nuvens",
@@ -1786,7 +1804,9 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     "lluvia": "chuva",
     "nieve": "neve",
     "tormenta": "tempestade"
-  }
+  },
+  "ahora": "Agora",
+  "mza_rango": "Máx. {a}°  Mín. {b}°"
 };
 
   /* ================= UTILIDADES ================= */
@@ -1887,7 +1907,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         var a = Date.now(), h = g && g.h, k = -1; if(!h) return null; h.forEach(function(x, i){ if(x[0] <= a) k = i; }); if(k < 0) k = 0;
         if(!h[k] || Math.abs(a - h[k][0]) > 72e5) return null;
         var d = h.slice(k, k + 25).map(function(x){ return x[1]; });
-        return { tipo: tipo(h[k][3]), viento: h[k][2], temp: h[k][1], dia: !/night/.test(h[k][3]), min: Math.min.apply(null, d), max: Math.max.apply(null, d) };
+        return { horas: h.slice(k, k + 24).map(function(x){ return { t: x[0], temp: x[1], tipo: tipo(x[3]), dia: !/night/.test(x[3]) }; }), tipo: tipo(h[k][3]), viento: h[k][2], temp: h[k][1], dia: !/night/.test(h[k][3]), min: Math.min.apply(null, d), max: Math.max.apply(null, d) };
       }
       var g = null; try{ g = JSON.parse(localStorage.getItem(clave) || "null"); }catch(e){}
       var ya = hora(g); if(ya && Date.now() - g.t < 108e5){ listo(ya); return; }
@@ -1900,13 +1920,24 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     }
     // Clima de Mendoza, en su sección: se pide recién cuando la persona se acerca a ella. Si falla, la línea no aparece.
     (function(){
-      var p = $("#mza-clima"), ICO = { nublado: "nublado", nubes: "real", pocas: "real", llovizna: "llueve", lluvia: "llueve", nieve: "nieva", tormenta: "rayos" }; if(!p || !window.IntersectionObserver) return;
+      var p = $("#mza-clima"); if(!p || !window.IntersectionObserver) return;
+      var ICO = { despejado: "clear-", pocas: "mostly-clear-", nubes: "partly-cloudy-", nublado: "cloudy", llovizna: "drizzle", lluvia: "rain", nieve: "snow", tormenta: "thunderstorms-rain" };
+      function ico(x){ var n = ICO[x.tipo] || "cloudy"; return RAIZ + "img/clima/" + n + (/-$/.test(n) ? (x.dia ? "day" : "night") : "") + ".svg"; }
+      function hora(t, o){ o.timeZone = "America/Argentina/Mendoza"; return new Date(t).toLocaleTimeString(T.local, o); }
       var ojo = new IntersectionObserver(function(e){
         if(!e.some(function(x){ return x.isIntersecting; })) return; ojo.disconnect();
         pronostico("mark-mendoza", "-32.89", "-68.84", function(c){
           if(!c || !c.tipo) return;
-          $("use", p).setAttribute("href", "#i-" + (!c.dia && /despejado|pocas|nubes/.test(c.tipo) ? "luna" : ICO[c.tipo] || "sol"));
-          $("span", p).textContent = T.mza_ahora.replace("{t}", Math.round(c.temp)).replace("{c}", T.climas[c.tipo]) + " " + T.mza_hoy.replace("{b}", Math.round(c.min)).replace("{a}", Math.round(c.max));
+          // Con cielo cubierto, MET Norway no indica si es de noche: lo decide la hora de Mendoza
+          var h24 = +new Date().toLocaleString("en-GB", { timeZone: "America/Argentina/Mendoza", hour: "2-digit", hour12: false }), noche = /despejado|pocas|nubes/.test(c.tipo) ? !c.dia : (h24 < 7 || h24 >= 20);
+          p.dataset.cielo = (/despejado|pocas|nubes/.test(c.tipo) ? "" : "gris") + (noche ? (/despejado|pocas|nubes/.test(c.tipo) ? "noche" : "-noche") : "");
+          $(".clima__temp", p).textContent = Math.round(c.temp) + "°"; $(".clima__ico", p).src = ico(c);
+          var e = T.climas[c.tipo]; $(".clima__estado", p).textContent = e.charAt(0).toUpperCase() + e.slice(1);
+          $(".clima__rango", p).textContent = T.mza_rango.replace("{a}", Math.round(c.max)).replace("{b}", Math.round(c.min));
+          // Ahora y cada 3 horas, hasta completar 24
+          $(".clima__horas", p).innerHTML = c.horas.filter(function(x, i){ return i % 3 === 0; }).map(function(x, i){
+            return "<li><small>" + (i ? hora(x.t, T.local === "en-US" || T.local === "en" ? { hour: "numeric" } : { hour: "2-digit", minute: "2-digit", hour12: false }) : T.ahora) + '</small><img src="' + ico(x) + '" alt="' + T.climas[x.tipo] + '" width="40" height="40">' + Math.round(x.temp) + "°</li>";
+          }).join("");
           p.hidden = false;
         });
       }, { rootMargin: "600px 0px" }); ojo.observe($("#mendoza"));
