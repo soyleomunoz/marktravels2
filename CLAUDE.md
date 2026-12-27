@@ -241,3 +241,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   el submenú y los contadores se abren hacia abajo (`abajo`). En celular (560 px o menos) la barra va en dos filas.
 - Menú de prueba recién abierto (pedido de Leonardo, 27 dic 2026): queda visible siempre, aunque el mouse esté fuera, hasta elegir la primera opción (`usado`). Abrir un submenú, mover la barra
   o Lanzar ahora no cuentan. Vale cada vez que se abre.
+- Menú de prueba solo en la sección principal (pedido de Leonardo, 27 dic 2026): sin `en-inicio` en <html> (al llegar a Servicios) el menú y los contadores se esconden por completo; al volver aparecen como estaban.
+- Contadores (pedido de Leonardo, 27 dic 2026): el botón se llama "Lanzar". La estrella fugaz suma "Cancelar", que la apaga en el clima que se está viendo (`fugazNo`) y quita la Lluvia de estrellas; vuelve al
+  elegir un clima, Real o Lluvia de estrellas, o al cerrar el menú. La tormenta no lo lleva: siempre hay rayos.

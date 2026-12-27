@@ -1838,7 +1838,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       clearTimeout(rayoT); var d = 5000 + Math.random() * 7000; rayoProx = Date.now() + d;
       rayoT = setTimeout(function(){ if(!document.hidden && !$("#inicio").classList.contains("quieta")) destello(); programarRayo(); }, d);
     }
-    // Botón "Lanzar ahora" del contador. Uno a la vez, para que apretarlo seguido no haga parpadear la pantalla.
+    // Botón "Lanzar" del contador. Uno a la vez, para que apretarlo seguido no haga parpadear la pantalla.
     function lanzarRayo(){ if(!rayoProx || Date.now() < rayoFin) return; destello(); programarRayo(); }
     function rayos(on){
       clearTimeout(rayoT); rayoProx = 0;
@@ -1886,7 +1886,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       })(performance.now());
     }
     // Estrella fugaz: con el tema real, de noche y despejado. La primera a los 5 s y después una cada 20 a 45 s al azar
-    // (cada 8 a 20 s con el panel de pruebas abierto, que muestra el contador y el botón Lanzar ahora).
+    // (cada 8 a 20 s con el panel de pruebas abierto, que muestra el contador y el botones Lanzar y Cancelar).
     // Lluvia de estrellas, todos los años: Eta Acuáridas (4 al 7 de mayo) y Gemínidas (12 al 15 de diciembre): cada 4 a 9 s, a veces de a dos,
     // y una ráfaga de 4 o 5 seguidas más o menos una vez por minuto (rafagaProx: desde cuándo puede salir la próxima).
     var fugazT = 0, fugazProx = 0, fugazCuenta, fugazVista = false, fugazPanel = false, lluviaMano = false, rafagaProx = Date.now() + 12000, rafagaFin = 0;
@@ -1896,7 +1896,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       fugazPanel = !!panelEl; clearInterval(fugazCuenta);
       function pinta(){
         if(!panelEl || !fugazProx){ clearInterval(fugazCuenta); mostrarCuenta("fugaz", null); return; }
-        mostrarCuenta("fugaz", Math.max(0, Math.ceil((fugazProx - Date.now()) / 1000)), "Próxima estrella fugaz", lanzarAhora);
+        mostrarCuenta("fugaz", Math.max(0, Math.ceil((fugazProx - Date.now()) / 1000)), "Próxima estrella fugaz", lanzarAhora, cancelarFugaz);
       }
       pinta(); if(panelEl && fugazProx) fugazCuenta = setInterval(pinta, 250);
     }
@@ -1935,8 +1935,13 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         programarFugaz(); }, d);
     }
     function lanzarAhora(){ if(!fugazProx) return; fugazVista = true; if(!hayLluvia()) lanzarFugaz(true); else if(Date.now() > rafagaFin) rafagaFugaz(); else return; programarFugaz(); }
+    // Cancelar (contador del menú de prueba): apaga las estrellas en el clima que se está viendo. Vuelven al elegir un clima, Real o Lluvia de estrellas, o al cerrar el menú.
+    var fugazNo = null;
+    function claveClima(){ return esc.dataset.clima || "despejado"; }
+    function puedeFugaz(){ return !!esc.animate && !quieto.matches && !parado() && evento !== "nuevo" && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && (!esc.dataset.clima || esc.dataset.clima === "aurora") && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6); }
+    function cancelarFugaz(){ fugazNo = claveClima(); lluviaMano = false; revisarFugaz(); aviso("Estrella fugaz cancelada"); }
     function revisarFugaz(){
-      var on = !!esc.animate && !quieto.matches && !parado() && evento !== "nuevo" && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && (!esc.dataset.clima || esc.dataset.clima === "aurora") && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6);
+      var on = fugazNo !== claveClima() && puedeFugaz();
       if(on === !!fugazProx) return;
       clearTimeout(fugazT); fugazProx = 0; if(on) programarFugaz();
       cuentaFugaz(); if(panelEl && panelEl._marcar) panelEl._marcar();
@@ -1992,12 +1997,12 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     var reproduce = 0;
     var cuentas, chips;
     // clave: "hora" (amanecer o atardecer), "rayo" o "fugaz"; seg null quita ese contador
-    function mostrarCuenta(clave, seg, txt, lanzar){
+    function mostrarCuenta(clave, seg, txt, lanzar, cancelar){
       chips = chips || {};
       if(seg === null){ if(chips[clave]){ chips[clave].remove(); delete chips[clave]; } if(cuentas && !cuentas.children.length){ cuentas.remove(); cuentas = null; } return; }
       if(!cuentas){ cuentas = document.createElement("div"); cuentas.className = "cuentas"; if(panelEl) cuentas.classList.toggle("tenue", panelEl.classList.contains("tenue")); document.body.appendChild(cuentas); }
       var c = chips[clave];
-      if(!c){ c = chips[clave] = document.createElement("div"); c.className = "cuenta-hora"; c.innerHTML = '<small aria-hidden="true"></small><span><b aria-hidden="true"></b></span>'; if(lanzar){ var bl = document.createElement("button"); bl.type = "button"; bl.textContent = "Lanzar ahora"; bl.addEventListener("click", lanzar); c.lastChild.appendChild(bl); } if(clave === "hora") cuentas.insertBefore(c, cuentas.firstChild); else cuentas.appendChild(c); }
+      if(!c){ c = chips[clave] = document.createElement("div"); c.className = "cuenta-hora"; c.innerHTML = '<small aria-hidden="true"></small><span><b aria-hidden="true"></b></span>'; if(lanzar){ var bl = document.createElement("button"); bl.type = "button"; bl.textContent = "Lanzar"; bl.addEventListener("click", lanzar); c.lastChild.appendChild(bl); } if(cancelar){ var bc = document.createElement("button"); bc.type = "button"; bc.className = "cancela"; bc.textContent = "Cancelar"; bc.addEventListener("click", cancelar); c.lastChild.appendChild(bc); } if(clave === "hora") cuentas.insertBefore(c, cuentas.firstChild); else cuentas.appendChild(c); }
       c.firstChild.textContent = txt; $("b", c).textContent = seg + " s";
       if(panelEl && panelEl._ubicar) panelEl._ubicar(); else cuentas.style.bottom = "140px";
     }
@@ -2049,7 +2054,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       }
       if(panelEl){ panelEl.remove(); panelEl = null; } cuentaRayo(); window.PRUEBA_FIJADA = false;
       // vuelve todo a lo real
-      aMano = ""; vientoMano = lluviaMano = false; faseMano = null; eventoMano = null; demoFin = 0; revisarEvento(); contar();
+      aMano = ""; vientoMano = lluviaMano = false; fugazNo = null; faseMano = null; eventoMano = null; demoFin = 0; revisarEvento(); contar();
       viento(null); pararHora(); dibujarLuna(faseReal()); poner("despejado");
       pedir();
     }
@@ -2299,6 +2304,9 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         get faseMano(){ return faseMano; }, set faseMano(v){ faseMano = v; },
         get faseReal(){ return faseReal; },
         get fiesta(){ return fiesta; },
+        get fugazNo(){ return fugazNo; }, set fugazNo(v){ fugazNo = v; },
+        get puedeFugaz(){ return puedeFugaz; },
+        get revisarFugaz(){ return revisarFugaz; },
         get fugazProx(){ return fugazProx; },
         get hayLluvia(){ return hayLluvia; },
         get lluviaMano(){ return lluviaMano; }, set lluviaMano(v){ lluviaMano = v; },
@@ -2320,7 +2328,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=5"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=6"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }

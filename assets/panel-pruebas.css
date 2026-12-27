@@ -34,6 +34,7 @@
 .cuenta-hora{pointer-events:auto}.cuenta-hora span{display:flex;align-items:center;justify-content:center;gap:10px}
 .cuenta-hora:has(button) b{min-width:2.1em}
 .cuenta-hora button{border:0;border-radius:999px;padding:8px 12px 6px;background:#f4f5f3;color:#10161b;font:inherit;font-size:.76rem;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;transition:transform .16s ease-out}
+.cuenta-hora button.cancela{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);margin-left:-4px}
 .cuenta-hora button:active{transform:scale(.96)}
 /* Menú de prueba semitransparente cuando el mouse (o el dedo) está fuera; el pincho lo deja fijo */
 .pruebas,.cuentas{transition:opacity .22s ease-out}
@@ -61,3 +62,6 @@
 /* celular: las opciones arriba; pincho y mover a la izquierda y cerrar y aplicar a la derecha, en la segunda fila */
 @media (max-width:560px){.pruebas__barra{display:grid;grid-template-columns:1fr auto;gap:5px;width:min(372px,calc(100vw - 24px))}.pruebas__medio{grid-column:1/-1;grid-row:1;gap:5px;padding-bottom:5px;border-bottom:1px solid var(--linea2)}.pruebas__medio>*{flex:1 1 auto!important}.pruebas__sep{display:none}.pruebas__lado{gap:5px}.pruebas__lado button{width:46px!important;height:34px}}
 @media (max-width:350px){.pruebas{font-size:.7rem}.pruebas button[data-grupo] svg{display:none}}
+/* Solo en la sección principal: al bajar por la página se esconde todo y al volver aparece como estaba */
+.pruebas,.cuentas{transition:opacity .22s ease-out,visibility 0s}
+html:not(.en-inicio) :is(.pruebas,.cuentas,.cuentas .cuenta-hora){opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .22s ease-out,visibility 0s .22s}

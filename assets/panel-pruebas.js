@@ -92,7 +92,7 @@ window.PANEL_PRUEBAS = function(K){
   // El pincho lo deja siempre visible y se recuerda en localStorage mark-panel-fijo.
   var fijo = false, tenueT = 0, pincho = K.$(".pruebas__fijar", p); try{ fijo = localStorage.getItem("mark-panel-fijo") === "1"; }catch(x){}
   // Con el menú transparente, el submenú abierto se esconde (clase "plegado") y al volver al menú reaparece como estaba.
-  // Los contadores solo recuperan la opacidad: si el submenú volviera al pasar por ellos, se correrían justo antes de apretar Lanzar ahora.
+  // Los contadores solo recuperan la opacidad: si el submenú volviera al pasar por ellos, se correrían justo antes de apretar Lanzar.
   // Recién abierto queda visible siempre; la transparencia empieza cuando se elige la primera opción ("usado").
   var usado = false, reabrio = "", conMouse = window.matchMedia("(hover:hover)");
   function tenue(si, ms, enMenu){
@@ -131,7 +131,7 @@ window.PANEL_PRUEBAS = function(K){
     var traba = K.evento !== "patrias" && (!!K.eventoMano || (real && !!K.evento && K.fiesta > 0 && !window.TEMA_PRUEBA && K.luzMano === null));
     K.$$("button[data-p]", p).forEach(function(b){
       var v = b.getAttribute("data-p"), on = v === "real" ? real && !(K.evento && K.fiesta > 0) : (!real && v === c), esReal = false;
-      if(VIENTOS[v]) on = nivelViento() === v; if(v === "estrellas"){ on = K.hayLluvia() && !!K.fugazProx; b.disabled = !K.fugazProx; } if(v === "amanecer" || v === "atardecer") on = K.luzMano === v; if(v === "luna"){ var fz = b.getAttribute("data-fase"); on = K.faseMano === null ? fz === "" : fz === String(K.faseMano); }
+      if(VIENTOS[v]) on = nivelViento() === v; if(v === "estrellas"){ on = K.hayLluvia() && !!K.fugazProx; b.disabled = !K.puedeFugaz(); } if(v === "amanecer" || v === "atardecer") on = K.luzMano === v; if(v === "luna"){ var fz = b.getAttribute("data-fase"); on = K.faseMano === null ? fz === "" : fz === String(K.faseMano); }
       if(v === "dia" || v === "noche") on = K.luzMano === null && !(real && K.esc.dataset.luz) && K.doc.getAttribute("data-theme") === (v === "dia" ? "light" : "dark");
       if(FIESTAS[v]) on = K.evento === v && K.fiesta > 0;
       if((v === "pocas" || v === "nieve") && K.esc.dataset.nieveEvento) on = true;
@@ -156,6 +156,7 @@ window.PANEL_PRUEBAS = function(K){
     var habia = !!K.evento || !!ev; // al quitar una festividad, el paso a la hora real también es gradual
     p.dataset.real = "1"; K.aMano = ""; K.climaListo = false; K.eventoMano = ev; K.demoFin = 0; K.revisarEvento(); K.contar();
     K.pararHora(); window.TEMA_PRUEBA = null; K.temaSegunSol(habia);
+    K.fugazNo = null; setTimeout(K.revisarFugaz, 0);
     K.vientoMano = false; K.viento(null); if(K.lluviaMano){ K.lluviaMano = false; if(K.fugazProx) K.programarFugaz(); }
     K.faseMano = null; K.dibujarLuna(K.faseReal());
     K.poner("despejado");
@@ -170,6 +171,7 @@ window.PANEL_PRUEBAS = function(K){
     var v = b.getAttribute("data-p"), abierto = K.$("[aria-expanded=\"true\"]", p);
     // Al elegir una opción (o Real) el submenú se cierra. Los vientos y Lluvia de estrellas se suman a lo elegido: lo dejan abierto.
     if(v) usado = true;
+    if(v === "real" || K.TIPOS.indexOf(v) >= 0){ K.fugazNo = null; setTimeout(K.revisarFugaz, 0); } // elegir un clima (o Real) devuelve las estrellas canceladas
     if(v && !VIENTOS[v] && v !== "estrellas"){ abrirGrupo(""); if(e.detail === 0 && abierto && v !== "real") abierto.focus(); }
     if((v === "dia" || v === "noche" || v === "luna" || v === "real") && K.luzMano){ K.pararHora(); marcar(); }
     if(v === "dia" || v === "noche"){
@@ -195,7 +197,7 @@ window.PANEL_PRUEBAS = function(K){
     }
     // Aurora boreal y Lluvia de estrellas nunca van junto a una festividad: al elegirlas, la festividad se quita
     function sinFiesta(){ if(K.evento){ K.eventoMano = ""; K.revisarEvento(); } }
-    if(v === "estrellas"){ sinFiesta(); p.dataset.real = ""; K.lluviaMano = !K.lluviaMano; K.rafagaProx = 0; K.programarFugaz(); marcar(); return; }
+    if(v === "estrellas"){ sinFiesta(); p.dataset.real = ""; K.fugazNo = null; K.lluviaMano = !K.lluviaMano; K.rafagaProx = 0; K.revisarFugaz(); if(K.fugazProx) K.programarFugaz(); marcar(); return; }
     if(VIENTOS[v]){ p.dataset.real = ""; K.vientoMano = K.vientoMano === v ? false : v; K.viento(K.vientoMano ? VIENTOS[v] : K.vientoReal); marcar(); return; } // otro toque: vuelve el viento real
     if(v === "amanecer" || v === "atardecer"){
       if(K.luzMano === v){ K.pararHora(); marcar(); return; }
