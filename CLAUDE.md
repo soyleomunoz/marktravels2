@@ -234,3 +234,8 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Sin estrellas fugaces en Año nuevo (pedido de Leonardo, 27 dic 2026): `revisarFugaz()` las apaga con `evento === "nuevo"`.
 - Festividades sin mezclas (pedido de Leonardo, 27 dic 2026; cambia lo anterior): elegir una festividad quita todo lo que se estaba probando. Fiestas Patrias parte con la hora y el clima reales
   (después se pueden cambiar); Navidad, noche con nieve; Año nuevo, noche despejada. Aurora boreal y Lluvia de estrellas nunca van con una festividad: al elegirlas, la festividad se quita.
+- Viento en dos botones (pedido de Leonardo, 27 dic 2026): Viento suave (14 km/h) y Viento fuerte (45), uno a la vez; otro toque vuelve al viento real. Siempre queda marcado el que está soplando:
+  suave desde unos 9 km/h (cuando se empieza a ver) y fuerte desde 20; bajo eso, ninguno. `nivelViento()` en panel-pruebas.js.
+- Barra del menú de prueba en tres secciones (pedido de Leonardo, 27 dic 2026): pincho y mover | Real, Hora, Clima y Festividades | cerrar y aplicar, separadas por una línea vertical. Con Mover se arrastra
+  (o con las flechas del teclado) y se recuerda en localStorage `mark-panel-pos`; aparece "Volver a su lugar" solo cuando no está en su posición original. En la mitad de arriba de la pantalla
+  el submenú y los contadores se abren hacia abajo (`abajo`). En celular (560 px o menos) la barra va en dos filas.

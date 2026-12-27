@@ -46,8 +46,18 @@
 @media (max-width:620px){.cuenta-hora{min-width:84px;padding:6px 12px 6px}.cuenta-hora b{font-size:1.05rem}}
 /* celular en horizontal: el panel completo en varias filas, sin carrusel */
 @media (max-height:500px) and (pointer:coarse){.pruebas{max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));border-radius:18px;gap:4px;padding:5px;font-size:.72rem;bottom:calc(8px + env(safe-area-inset-bottom))}.pruebas__fila,.pruebas__barra{gap:4px}.pruebas__fila button{padding:6px 9px 4px}}
-@media (max-width:620px){.pruebas{max-width:calc(100vw - 12px);border-radius:20px;gap:5px;padding:5px;font-size:.74rem;bottom:calc(10px + env(safe-area-inset-bottom))}.pruebas__barra{gap:4px}.pruebas__fila{gap:5px}.pruebas__fila button{padding:9px 10px 7px}.pruebas button[data-grupo]{padding:7px 7px 5px 9px;gap:3px 4px}.pruebas button[data-grupo] svg{width:10px;height:10px}.pruebas__barra button[data-p="real"]{padding-inline:10px}.pruebas__cerrar,.pruebas__fijar,.pruebas .pruebas__ok{width:32px}}
-@media (max-width:430px){.pruebas button[data-grupo] svg{display:none}.pruebas__barra button[data-grupo]{grid-template-columns:minmax(0,1fr)}.pruebas button[data-grupo]{padding-inline:8px 6px}}
+@media (max-width:620px){.pruebas{max-width:calc(100vw - 12px);border-radius:20px;gap:5px;padding:5px;font-size:.74rem;bottom:calc(10px + env(safe-area-inset-bottom))}.pruebas__barra{gap:4px}.pruebas__fila{gap:5px}.pruebas__fila button{padding:9px 10px 7px}.pruebas button[data-grupo]{padding:7px 7px 5px 9px;gap:3px 4px}.pruebas button[data-grupo] svg{width:10px;height:10px}.pruebas__barra button[data-p="real"]{padding-inline:10px}}
 .pruebas.plegado button[aria-expanded="true"] svg{transform:none}
-@media (max-width:380px){.pruebas__barra{gap:3px}.pruebas__cerrar,.pruebas__fijar,.pruebas .pruebas__ok{width:27px}.pruebas__fijar svg,.pruebas__ok svg{width:15px;height:15px}.pruebas__barra button[data-p="real"]{padding-inline:7px}.pruebas button[data-grupo]{padding-inline:6px 5px}}
-@media (max-width:340px){.pruebas{font-size:.66rem}}
+/* Tres secciones separadas por una línea: pincho y mover | opciones | cerrar y aplicar */
+.pruebas__lado,.pruebas__medio{display:flex;gap:6px;align-items:stretch;min-width:0}
+.pruebas__sep{flex:none;width:1px;margin:5px 3px;background:var(--linea2)}
+.pruebas__mover,.pruebas__volver{display:grid;place-items:center;width:38px;padding:0!important;border-radius:14px!important}.pruebas__volver[hidden]{display:none}
+.pruebas__mover svg,.pruebas__volver svg{width:17px;height:17px;fill:currentColor}
+.pruebas__mover{cursor:grab!important;touch-action:none;-webkit-user-select:none;user-select:none}.pruebas.moviendo,.pruebas.moviendo .pruebas__mover{cursor:grabbing!important}
+.pruebas.moviendo .pruebas__grupo{display:none}
+/* menú en la mitad de arriba: el submenú se abre hacia abajo */
+.pruebas.abajo{flex-direction:column-reverse}.pruebas.abajo .pruebas__grupo{padding:8px 4px 4px;border-bottom:0;border-top:1px solid var(--linea2)}
+.pruebas.abajo button[data-grupo] svg{transform:rotate(180deg)}.pruebas.abajo:not(.plegado) button[aria-expanded="true"] svg{transform:none}
+/* celular: las opciones arriba; pincho y mover a la izquierda y cerrar y aplicar a la derecha, en la segunda fila */
+@media (max-width:560px){.pruebas__barra{display:grid;grid-template-columns:1fr auto;gap:5px;width:min(372px,calc(100vw - 24px))}.pruebas__medio{grid-column:1/-1;grid-row:1;gap:5px;padding-bottom:5px;border-bottom:1px solid var(--linea2)}.pruebas__medio>*{flex:1 1 auto!important}.pruebas__sep{display:none}.pruebas__lado{gap:5px}.pruebas__lado button{width:46px!important;height:34px}}
+@media (max-width:350px){.pruebas{font-size:.7rem}.pruebas button[data-grupo] svg{display:none}}

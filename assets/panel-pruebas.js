@@ -8,6 +8,9 @@ window.PANEL_PRUEBAS = function(K){
   // Festividad nueva: agregarla en FECHAS (mes y día en que parte, clave, nombre) y en ponerEvento(). Los botones se ordenan solos por fecha.
   var FECHAS = [[917, "patrias", "Fiestas Patrias"], [1224, "navidad", "Navidad"], [1231, "nuevo", "Año nuevo"]], FIESTAS = {};
   FECHAS.sort(function(a, b){ return a[0] - b[0]; }).forEach(function(f){ FIESTAS[f[1]] = f[2]; });
+  // km/h de cada botón. Marcado: el que está soplando, real o elegido (suave desde 9 km/h, cuando se empieza a ver; fuerte desde 20).
+  var VIENTOS = { suave: 14, fuerte: 45 };
+  function nivelViento(){ var x = (parseFloat(K.esc.style.getPropertyValue("--viento")) - 1) * 12 + 5; return x >= 19.9 ? "fuerte" : x >= 8.6 ? "suave" : ""; }
   var HORAS = { dia: "Día", noche: "Noche", amanecer: "Amanecer", atardecer: "Anochecer" };
   function boton(v, txt, extra){ return '<button type="button" data-p="' + v + '"' + (extra || "") + '>' + txt + '</button>'; }
   function fila(o){ return '<div class="pruebas__fila">' + Object.keys(o).map(function(k){ return boton(k, o[k]); }).join("") + '</div>'; }
@@ -15,19 +18,69 @@ window.PANEL_PRUEBAS = function(K){
   function abre(id, txt){ return '<button type="button" data-grupo="' + id + '" aria-expanded="false" aria-controls="pr-' + id + '"><small>' + txt + '</small><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>'; }
   var html = grupo("hora", fila(HORAS) + '<div class="pruebas__fila"><span class="pruebas__t">Luna</span>' + FASES.map(function(f){ return boton("luna", f[1], ' data-fase="' + f[0] + '"'); }).join("") + '</div>')
     + grupo("clima", fila({ despejado: NOMBRES.despejado, pocas: NOMBRES.pocas, nubes: NOMBRES.nubes, nublado: NOMBRES.nublado, llovizna: NOMBRES.llovizna, lluvia: NOMBRES.lluvia, tormenta: NOMBRES.tormenta, nieve: NOMBRES.nieve, aurora: NOMBRES.aurora })
-      + '<div class="pruebas__fila"><span class="pruebas__t">Sumar</span>' + boton("viento", "Viento", ' class="es-suma"') + boton("estrellas", "Lluvia de estrellas", ' class="es-suma" title="Solo de noche y despejado"') + '</div>')
+      + '<div class="pruebas__fila"><span class="pruebas__t">Sumar</span>' + boton("suave", "Viento suave", ' class="es-suma"') + boton("fuerte", "Viento fuerte", ' class="es-suma"') + boton("estrellas", "Lluvia de estrellas", ' class="es-suma" title="Solo de noche y despejado"') + '</div>')
     + grupo("fiestas", fila(FIESTAS))
-    + '<div class="pruebas__barra">' + boton("real", "Real") + abre("hora", "Hora") + abre("clima", "Clima") + abre("fiestas", "Festividades")
-    + '<button type="button" class="pruebas__fijar" aria-label="Fijar el menú, siempre visible"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M238.15,78.54,177.46,17.86a20,20,0,0,0-28.3,0L97.2,70c-12.43-3.33-36.68-5.72-61.74,14.5a20,20,0,0,0-1.6,29.73l45.46,45.47-39.8,39.8a12,12,0,0,0,17,17l39.8-39.81,45.47,45.46A20,20,0,0,0,155.91,228c.46,0,.93,0,1.4-.05A20,20,0,0,0,171.87,220c4.69-6.23,11-16.13,14.44-28s3.45-22.88.16-33.4l51.7-51.87A20,20,0,0,0,238.15,78.54Zm-74.26,68.79a12,12,0,0,0-2.23,13.84c3.43,6.86,6.9,21-6.28,40.65L54.08,100.53c21.09-14.59,39.53-6.64,41-6a11.67,11.67,0,0,0,13.81-2.29l54.43-54.61,55,55Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M235.33,104l-53.47,53.65c4.56,12.67,6.45,33.89-13.19,60A15.93,15.93,0,0,1,157,224c-.38,0-.75,0-1.13,0a16,16,0,0,1-11.32-4.69L96.29,171,53.66,213.66a8,8,0,0,1-11.32-11.32L85,159.71l-48.3-48.3A16,16,0,0,1,38,87.63c25.42-20.51,49.75-16.48,60.4-13.14L152,20.7a16,16,0,0,1,22.63,0l60.69,60.68A16,16,0,0,1,235.33,104Z"/></svg></button>'
-    + '<button type="button" class="pruebas__cerrar" aria-label="Cerrar el panel de pruebas" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
-    + '<button type="button" class="pruebas__ok" aria-label="Aplicar: dejar puesto lo elegido y ocultar el menú" title="Aplicar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>';
+    // Tres secciones (pedido de Leonardo, 27 dic 2026): pincho y mover | opciones | cerrar y aplicar
+    + '<div class="pruebas__barra"><div class="pruebas__lado"><button type="button" class="pruebas__fijar" aria-label="Fijar el menú, siempre visible"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M238.15,78.54,177.46,17.86a20,20,0,0,0-28.3,0L97.2,70c-12.43-3.33-36.68-5.72-61.74,14.5a20,20,0,0,0-1.6,29.73l45.46,45.47-39.8,39.8a12,12,0,0,0,17,17l39.8-39.81,45.47,45.46A20,20,0,0,0,155.91,228c.46,0,.93,0,1.4-.05A20,20,0,0,0,171.87,220c4.69-6.23,11-16.13,14.44-28s3.45-22.88.16-33.4l51.7-51.87A20,20,0,0,0,238.15,78.54Zm-74.26,68.79a12,12,0,0,0-2.23,13.84c3.43,6.86,6.9,21-6.28,40.65L54.08,100.53c21.09-14.59,39.53-6.64,41-6a11.67,11.67,0,0,0,13.81-2.29l54.43-54.61,55,55Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M235.33,104l-53.47,53.65c4.56,12.67,6.45,33.89-13.19,60A15.93,15.93,0,0,1,157,224c-.38,0-.75,0-1.13,0a16,16,0,0,1-11.32-4.69L96.29,171,53.66,213.66a8,8,0,0,1-11.32-11.32L85,159.71l-48.3-48.3A16,16,0,0,1,38,87.63c25.42-20.51,49.75-16.48,60.4-13.14L152,20.7a16,16,0,0,1,22.63,0l60.69,60.68A16,16,0,0,1,235.33,104Z"/></svg></button>'
+    + '<button type="button" class="pruebas__mover" aria-label="Mover el menú: arrástralo o usa las flechas del teclado" title="Mover"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M87.51,64.49a12,12,0,0,1,0-17l32-32a12,12,0,0,1,17,0l32,32a12,12,0,0,1-17,17L140,53V96a12,12,0,0,1-24,0V53L104.49,64.49A12,12,0,0,1,87.51,64.49Zm64,127L140,203V160a12,12,0,0,0-24,0v43l-11.51-11.52a12,12,0,0,0-17,17l32,32a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm89-72-32-32a12,12,0,0,0-17,17L203,116H160a12,12,0,0,0,0,24h43l-11.52,11.51a12,12,0,0,0,17,17l32-32A12,12,0,0,0,240.49,119.51ZM53,140H96a12,12,0,0,0,0-24H53l11.52-11.51a12,12,0,1,0-17-17l-32,32a12,12,0,0,0,0,17l32,32a12,12,0,1,0,17-17Z"/></svg></button>'
+    + '<button type="button" class="pruebas__volver" aria-label="Volver el menú a su lugar" title="Volver a su lugar" hidden><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg></button></div>'
+    + '<i class="pruebas__sep"></i><div class="pruebas__medio">' + boton("real", "Real") + abre("hora", "Hora") + abre("clima", "Clima") + abre("fiestas", "Festividades") + '</div>'
+    + '<i class="pruebas__sep"></i><div class="pruebas__lado"><button type="button" class="pruebas__cerrar" aria-label="Cerrar el panel de pruebas" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+    + '<button type="button" class="pruebas__ok" aria-label="Aplicar: dejar puesto lo elegido y ocultar el menú" title="Aplicar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>';
   function abrirGrupo(id){
     K.$$("[data-grupo]", p).forEach(function(b){ var si = b.getAttribute("data-grupo") === id; b.setAttribute("aria-expanded", si ? "true" : "false"); K.$("#pr-" + b.getAttribute("data-grupo"), p).hidden = !si; });
   }
   p.innerHTML = html; document.body.appendChild(p); K.panelEl = p; window.PRUEBA_FIJADA = false;
   var ok = K.$(".pruebas__ok", p);
-  // al abrir o cerrar un grupo cambia el alto: los contadores suben o bajan con el panel
-  if(window.ResizeObserver) new ResizeObserver(function(){ if(!p.isConnected) return; if(K.cuentas) K.cuentas.style.bottom = Math.round(window.innerHeight - p.getBoundingClientRect().top + 8) + "px"; }).observe(p);
+  // Posición. pos = centro de la barra, en fracción de la pantalla; null = su lugar de siempre. Se recuerda en localStorage mark-panel-pos.
+  // En la mitad de arriba de la pantalla el submenú y los contadores se abren hacia abajo (clase "abajo"), para que quepan.
+  var barra = K.$(".pruebas__barra", p), mover = K.$(".pruebas__mover", p), volver = K.$(".pruebas__volver", p), pos = null, arrastre = null;
+  try{ pos = JSON.parse(localStorage.getItem("mark-panel-pos") || "null"); if(pos && !(pos.x >= 0 && pos.y >= 0)) pos = null; }catch(x){}
+  function entre(a, v, b){ return Math.max(a, Math.min(b, v)); }
+  function centro(){ var r = barra.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+  function ubicar(){
+    var W = K.doc.clientWidth, H = window.innerHeight, e = p.style;
+    if(!pos){ e.left = e.top = e.bottom = ""; p.classList.remove("abajo"); }
+    else {
+      var m = barra.offsetHeight / 2 + 7, w = p.offsetWidth / 2 + 6, y = entre(m + 6, pos.y * H, H - m - 6), ab = y < H * .45;
+      p.classList.toggle("abajo", ab); e.left = Math.round(entre(w, pos.x * W, W - w)) + "px";
+      e.top = ab ? Math.round(y - m) + "px" : "auto"; e.bottom = ab ? "auto" : Math.round(H - y - m) + "px";
+    }
+    volver.hidden = !pos || !!arrastre && !arrastre.antes;
+    if(K.cuentas){
+      var r = p.getBoundingClientRect(), c = K.cuentas.style, n = K.cuentas.offsetWidth / 2 + 6, ba = p.classList.contains("abajo");
+      c.left = Math.round(entre(n, r.left + r.width / 2, W - n)) + "px"; c.top = ba ? Math.round(r.bottom + 8) + "px" : "auto"; c.bottom = ba ? "auto" : Math.round(H - r.top + 8) + "px";
+    }
+  }
+  p._ubicar = ubicar;
+  function guardarPos(){ try{ if(pos) localStorage.setItem("mark-panel-pos", JSON.stringify(pos)); else localStorage.removeItem("mark-panel-pos"); }catch(x){} }
+  function ponerEn(x, y){ pos = { x: entre(0, x / K.doc.clientWidth, 1), y: entre(0, y / window.innerHeight, 1) }; ubicar(); }
+  function original(){ var g = pos; pos = null; ubicar(); var c = centro(); pos = g; ubicar(); return c; }
+  function soltar(){ // si quedó casi en su lugar de siempre, vuelve justo ahí
+    var c = centro(), o = original(); if(Math.abs(c.x - o.x) < 14 && Math.abs(c.y - o.y) < 14) pos = null; else pos = { x: c.x / K.doc.clientWidth, y: c.y / window.innerHeight };
+    ubicar(); guardarPos();
+  }
+  mover.addEventListener("pointerdown", function(e){
+    if(e.button) return; var c = centro(); arrastre = { dx: e.clientX - c.x, dy: e.clientY - c.y, antes: !!pos, x: e.clientX, y: e.clientY, ya: false };
+    try{ mover.setPointerCapture(e.pointerId); }catch(x){}
+  });
+  mover.addEventListener("pointermove", function(e){
+    if(!arrastre) return;
+    if(!arrastre.ya){ if(Math.abs(e.clientX - arrastre.x) + Math.abs(e.clientY - arrastre.y) < 5) return; arrastre.ya = true; p.classList.add("moviendo"); }
+    ponerEn(e.clientX - arrastre.dx, e.clientY - arrastre.dy);
+  });
+  ["pointerup", "pointercancel"].forEach(function(t){ mover.addEventListener(t, function(){ if(!arrastre) return; var ya = arrastre.ya; arrastre = null; p.classList.remove("moviendo"); if(ya) soltar(); }); });
+  mover.addEventListener("keydown", function(e){
+    var f = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key]; if(!f) return;
+    e.preventDefault(); var c = centro(); ponerEn(c.x + f[0], c.y + f[1]); soltar();
+  });
+  volver.addEventListener("click", function(){
+    var a = centro(); pos = null; ubicar(); guardarPos(); var b = centro(); mover.focus({ preventScroll: true });
+    if(p.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) p.animate([{ translate: (a.x - b.x) + "px " + (a.y - b.y) + "px" }, { translate: "0px 0px" }], { duration: 280, easing: "cubic-bezier(.16,1,.3,1)" });
+  });
+  ubicar(); window.addEventListener("resize", function alAjustar(){ if(!p.isConnected){ window.removeEventListener("resize", alAjustar); return; } ubicar(); });
+  // al abrir o cerrar un grupo cambia el alto y el ancho
+  if(window.ResizeObserver) new ResizeObserver(function(){ if(p.isConnected && !arrastre) ubicar(); }).observe(p);
   p.addEventListener("keydown", function(e){ if(e.key === "Escape"){ var a = K.$("[aria-expanded=\"true\"]", p); if(a){ abrirGrupo(""); a.focus(); } } });
   ok.addEventListener("click", function(){
     // deja aplicado lo elegido: tema, clima, viento, luna y luz se quedan como están
@@ -44,7 +97,7 @@ window.PANEL_PRUEBAS = function(K){
   function tenue(si, ms, enMenu){
     clearTimeout(tenueT);
     function ya(){
-      if(si && conMouse.matches && p.matches(":hover")) return;
+      if(si && (arrastre || (conMouse.matches && p.matches(":hover")))) return;
       [p, K.cuentas].forEach(function(n){ if(n) n.classList.toggle("tenue", si); });
       if(si) p.classList.add("plegado"); else if(enMenu) p.classList.remove("plegado");
     }
@@ -77,13 +130,12 @@ window.PANEL_PRUEBAS = function(K){
     var traba = K.evento !== "patrias" && (!!K.eventoMano || (real && !!K.evento && K.fiesta > 0 && !window.TEMA_PRUEBA && K.luzMano === null));
     K.$$("button[data-p]", p).forEach(function(b){
       var v = b.getAttribute("data-p"), on = v === "real" ? real && !(K.evento && K.fiesta > 0) : (!real && v === c), esReal = false;
-      if(v === "viento") on = K.vientoMano; if(v === "estrellas"){ on = K.hayLluvia() && !!K.fugazProx; b.disabled = !K.fugazProx; } if(v === "amanecer" || v === "atardecer") on = K.luzMano === v; if(v === "luna"){ var fz = b.getAttribute("data-fase"); on = K.faseMano === null ? fz === "" : fz === String(K.faseMano); }
+      if(VIENTOS[v]) on = nivelViento() === v; if(v === "estrellas"){ on = K.hayLluvia() && !!K.fugazProx; b.disabled = !K.fugazProx; } if(v === "amanecer" || v === "atardecer") on = K.luzMano === v; if(v === "luna"){ var fz = b.getAttribute("data-fase"); on = K.faseMano === null ? fz === "" : fz === String(K.faseMano); }
       if(v === "dia" || v === "noche") on = K.luzMano === null && !(real && K.esc.dataset.luz) && K.doc.getAttribute("data-theme") === (v === "dia" ? "light" : "dark");
       if(FIESTAS[v]) on = K.evento === v && K.fiesta > 0;
       if((v === "pocas" || v === "nieve") && K.esc.dataset.nieveEvento) on = true;
       if(real){
         if(K.TIPOS.indexOf(v) >= 0) esReal = !!K.climaListo && v === c;
-        if(v === "viento") esReal = !K.vientoMano && h.hasAttribute("data-rafaga");
         if(v === "amanecer" || v === "atardecer") esReal = K.luzMano === null && K.esc.dataset.luz === v;
       }
       b.setAttribute("aria-pressed", (on || esReal) ? "true" : "false");
@@ -111,12 +163,12 @@ window.PANEL_PRUEBAS = function(K){
   p.addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b || b.disabled) return;
     if(b.classList.contains("pruebas__cerrar")){ K.cerrarPanel(); K.aviso("Modo clima desactivado"); return; }
-    if(b === ok) return;
+    if(b === ok || b === pincho || b === mover || b === volver) return;
     if(b.hasAttribute("data-grupo") && reabrio === b.getAttribute("data-grupo")){ reabrio = ""; return; }
     if(b.hasAttribute("data-grupo")){ abrirGrupo(b.getAttribute("aria-expanded") === "true" ? "" : b.getAttribute("data-grupo")); return; }
     var v = b.getAttribute("data-p"), abierto = K.$("[aria-expanded=\"true\"]", p);
-    // Al elegir una opción (o Real) el submenú se cierra. Viento y Lluvia de estrellas se suman a lo elegido: lo dejan abierto.
-    if(v && v !== "viento" && v !== "estrellas"){ abrirGrupo(""); if(e.detail === 0 && abierto && v !== "real") abierto.focus(); }
+    // Al elegir una opción (o Real) el submenú se cierra. Los vientos y Lluvia de estrellas se suman a lo elegido: lo dejan abierto.
+    if(v && !VIENTOS[v] && v !== "estrellas"){ abrirGrupo(""); if(e.detail === 0 && abierto && v !== "real") abierto.focus(); }
     if((v === "dia" || v === "noche" || v === "luna" || v === "real") && K.luzMano){ K.pararHora(); marcar(); }
     if(v === "dia" || v === "noche"){
       p.dataset.real = ""; K.temaPrueba(v === "dia" ? "light" : "dark");
@@ -142,7 +194,7 @@ window.PANEL_PRUEBAS = function(K){
     // Aurora boreal y Lluvia de estrellas nunca van junto a una festividad: al elegirlas, la festividad se quita
     function sinFiesta(){ if(K.evento){ K.eventoMano = ""; K.revisarEvento(); } }
     if(v === "estrellas"){ sinFiesta(); p.dataset.real = ""; K.lluviaMano = !K.lluviaMano; K.rafagaProx = 0; K.programarFugaz(); marcar(); return; }
-    if(v === "viento"){ p.dataset.real = ""; K.vientoMano = !K.vientoMano; K.viento(K.vientoMano ? 45 : null); marcar(); return; }
+    if(VIENTOS[v]){ p.dataset.real = ""; K.vientoMano = K.vientoMano === v ? false : v; K.viento(K.vientoMano ? VIENTOS[v] : K.vientoReal); marcar(); return; } // otro toque: vuelve el viento real
     if(v === "amanecer" || v === "atardecer"){
       if(K.luzMano === v){ K.pararHora(); marcar(); return; }
       p.dataset.real = ""; K.reproducirHora(v, marcar); marcar(); return;

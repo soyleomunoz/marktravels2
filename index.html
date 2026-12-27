@@ -1999,8 +1999,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       var c = chips[clave];
       if(!c){ c = chips[clave] = document.createElement("div"); c.className = "cuenta-hora"; c.innerHTML = '<small aria-hidden="true"></small><span><b aria-hidden="true"></b></span>'; if(lanzar){ var bl = document.createElement("button"); bl.type = "button"; bl.textContent = "Lanzar ahora"; bl.addEventListener("click", lanzar); c.lastChild.appendChild(bl); } if(clave === "hora") cuentas.insertBefore(c, cuentas.firstChild); else cuentas.appendChild(c); }
       c.firstChild.textContent = txt; $("b", c).textContent = seg + " s";
-      var r = panelEl ? panelEl.getBoundingClientRect() : null;
-      cuentas.style.bottom = (r ? Math.round(window.innerHeight - r.top + 8) : 140) + "px";
+      if(panelEl && panelEl._ubicar) panelEl._ubicar(); else cuentas.style.bottom = "140px";
     }
     function reproducirHora(tipo, alTerminar){
       cancelAnimationFrame(reproduce); luzMano = tipo;
@@ -2017,7 +2016,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       })(t0);
     }
     function pararHora(){ cancelAnimationFrame(reproduce); luzMano = null; mostrarCuenta("hora", null); luzHorizonte(); }
-    var aMano = (/[?&]clima=([a-z]+)/.exec(location.search) || [])[1], vientoMano = false;
+    var aMano = (/[?&]clima=([a-z]+)/.exec(location.search) || [])[1], vientoMano = false, vientoReal = null; // vientoMano: "suave", "fuerte" o false
     var PORPARAM = /[?&]pruebas=1(&|$)/.test(location.search), panelEl = null, cargandoPanel = false;
     if(PORPARAM || leer("mark-pruebas") === "1") abrirPanel();
     // Gesto escondido: 5 toques o clics en el logo del menú en menos de 3 s abren o cierran el panel. Un toque normal sigue llevando al inicio.
@@ -2269,7 +2268,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     function pedir(){
       if(document.hidden || aMano) return;
       pronostico("mark-clima", "-33.45", "-70.66", function(c){
-        if(!c || !c.tipo || aMano) return;
+        if(c) vientoReal = c.viento; if(!c || !c.tipo || aMano) return;
         poner(c.tipo); if(!vientoMano) viento(c.viento); climaListo = true; if(panelEl && panelEl._marcar) panelEl._marcar();
       });
     }
@@ -2317,10 +2316,11 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         get temaPrueba(){ return temaPrueba; },
         get temaSegunSol(){ return temaSegunSol; },
         get viento(){ return viento; },
+        get vientoReal(){ return vientoReal; },
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=3"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=4"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }
