@@ -228,3 +228,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Menú de prueba en archivo aparte (pedido de Leonardo, 27 dic 2026): `assets/panel-pruebas.js` y `.css`, que descarga `abrirPanel()` solo al abrirlo. `panelPruebas()` ya no existe en index.html.
   El panel usa las variables del clima con `K.` (lista en `abrirPanel()`); si necesita otra, sumarla ahí. Al cambiar esos archivos, subir `V` en `abrirPanel()`.
 - Rendimiento en celular (27 dic 2026): nieve con caída y vaivén en una sola animación (dos anidadas pasaban al procesador), fuegos a 30 cuadros por segundo con estela más simple, aurora a 20.
+- Menú de prueba, submenús (pedido de Leonardo, 27 dic 2026; cambia lo anterior): al elegir una opción de Hora, Clima o Festividades el submenú se cierra, y para elegir otra hay que volver a abrirlo.
+  Real siempre lo cierra. Viento y Lluvia de estrellas (se suman) lo dejan abierto. Al ponerse transparente el menú, el submenú se esconde (`plegado`) y reaparece tal como estaba al volver.
+  Aplicar es un ícono verde (`.pruebas__ok`) dentro de la barra, a la derecha del pincho y la X; ya no flota aparte.
+- Sin estrellas fugaces en Año nuevo (pedido de Leonardo, 27 dic 2026): `revisarFugaz()` las apaga con `evento === "nuevo"`.

@@ -1936,12 +1936,12 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     }
     function lanzarAhora(){ if(!fugazProx) return; fugazVista = true; if(!hayLluvia()) lanzarFugaz(true); else if(Date.now() > rafagaFin) rafagaFugaz(); else return; programarFugaz(); }
     function revisarFugaz(){
-      var on = !!esc.animate && !quieto.matches && !parado() && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && (!esc.dataset.clima || esc.dataset.clima === "aurora") && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6);
+      var on = !!esc.animate && !quieto.matches && !parado() && evento !== "nuevo" && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && (!esc.dataset.clima || esc.dataset.clima === "aurora") && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6);
       if(on === !!fugazProx) return;
       clearTimeout(fugazT); fugazProx = 0; if(on) programarFugaz();
       cuentaFugaz(); if(panelEl && panelEl._marcar) panelEl._marcar();
     }
-    if(window.MutationObserver){ var ojoFugaz = new MutationObserver(revisarFugaz); ojoFugaz.observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] }); ojoFugaz.observe(esc, { attributes: true, attributeFilter: ["data-clima", "style"] }); }
+    if(window.MutationObserver){ var ojoFugaz = new MutationObserver(revisarFugaz); ojoFugaz.observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] }); ojoFugaz.observe(esc, { attributes: true, attributeFilter: ["data-clima", "data-evento", "style"] }); }
     setTimeout(revisarFugaz, 0);
     document.addEventListener("mt-pausa", function(){ revisarFugaz(); aplicarClima(); });
     // Luna con su fase real (0 nueva, .5 llena). En Santiago (hemisferio sur) la parte iluminada al crecer queda a la izquierda.
@@ -2048,7 +2048,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         try{ var u = new URL(location.href); u.searchParams.delete("pruebas"); u.searchParams.delete("clima"); u.searchParams.delete("evento"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }catch(x){}
         PORPARAM = false;
       }
-      if(panelEl){ if(panelEl._ok) panelEl._ok.remove(); panelEl.remove(); panelEl = null; } cuentaRayo(); window.PRUEBA_FIJADA = false;
+      if(panelEl){ panelEl.remove(); panelEl = null; } cuentaRayo(); window.PRUEBA_FIJADA = false;
       // vuelve todo a lo real
       aMano = ""; vientoMano = lluviaMano = false; faseMano = null; eventoMano = null; demoFin = 0; revisarEvento(); contar();
       viento(null); pararHora(); dibujarLuna(faseReal()); poner("despejado");
@@ -2320,7 +2320,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=1"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=2"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }

@@ -27,10 +27,6 @@
 .pruebas button:active{transform:scale(.96)}
 .pruebas button:disabled{cursor:not-allowed;transform:none}.pruebas button:disabled{opacity:.62}
 /* cuenta regresiva de la hora acelerada, justo arriba del panel */
-.pruebas-ok{position:fixed;z-index:46;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:var(--verde,#0a7239);color:#fff;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .16s ease-out}
-.pruebas-ok svg{width:18px;height:18px;flex:none}
-.pruebas-ok:active{transform:scale(.96)}
-@media (max-width:620px){.pruebas-ok{padding:6px 11px 6px 8px;font-size:.76rem}}
 .cuentas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:calc(100vw - 16px);pointer-events:none}
 .cuenta-hora{min-width:96px;padding:8px 14px 7px;border-radius:16px;background:rgba(14,19,24,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#fff;text-align:center;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .cuenta-hora small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.02em;opacity:.85;margin-bottom:4px}
@@ -40,14 +36,18 @@
 .cuenta-hora button{border:0;border-radius:999px;padding:8px 12px 6px;background:#f4f5f3;color:#10161b;font:inherit;font-size:.76rem;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;transition:transform .16s ease-out}
 .cuenta-hora button:active{transform:scale(.96)}
 /* Menú de prueba semitransparente cuando el mouse (o el dedo) está fuera; el pincho lo deja fijo */
-.pruebas,.pruebas-ok,.cuentas{transition:opacity .22s ease-out}
-.pruebas.tenue,.pruebas-ok.tenue{opacity:.46}.cuentas.tenue{opacity:.66}
-@media (hover:hover){.pruebas.tenue:hover,.pruebas-ok.tenue:hover,.cuentas.tenue:has(:hover){opacity:1}}
-.pruebas-ok{transition:opacity .22s ease-out,transform .16s ease-out}
+.pruebas,.cuentas{transition:opacity .22s ease-out}
+.pruebas.tenue{opacity:.46}.cuentas.tenue{opacity:.66}
+@media (hover:hover){.pruebas.tenue:hover,.cuentas.tenue:has(:hover){opacity:1}}
+.pruebas.plegado .pruebas__grupo{display:none} /* transparente: submenú escondido hasta volver al menú */
+.pruebas .pruebas__ok{display:grid;place-items:center;width:38px;padding:0;border-radius:14px;border-color:rgba(255,255,255,.22);background:#0a7239;color:#fff}.pruebas__ok svg{width:18px;height:18px}
 .pruebas__fijar{display:grid;place-items:center;border-radius:14px!important;width:38px;padding:0!important}.pruebas__fijar svg{width:17px;height:17px;fill:currentColor}
 .pruebas__fijar svg:last-child,.pruebas__fijar[aria-pressed="true"] svg:first-child{display:none}.pruebas__fijar[aria-pressed="true"] svg:last-child{display:block}
 @media (max-width:620px){.cuenta-hora{min-width:84px;padding:6px 12px 6px}.cuenta-hora b{font-size:1.05rem}}
 /* celular en horizontal: el panel completo en varias filas, sin carrusel */
 @media (max-height:500px) and (pointer:coarse){.pruebas{max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));border-radius:18px;gap:4px;padding:5px;font-size:.72rem;bottom:calc(8px + env(safe-area-inset-bottom))}.pruebas__fila,.pruebas__barra{gap:4px}.pruebas__fila button{padding:6px 9px 4px}}
-@media (max-width:620px){.pruebas{max-width:calc(100vw - 12px);border-radius:20px;gap:5px;padding:5px;font-size:.74rem;bottom:calc(10px + env(safe-area-inset-bottom))}.pruebas__barra{gap:4px}.pruebas__fila{gap:5px}.pruebas__fila button{padding:9px 10px 7px}.pruebas button[data-grupo]{padding:7px 7px 5px 9px;gap:3px 4px}.pruebas button[data-grupo] svg{width:10px;height:10px}.pruebas__barra button[data-p="real"]{padding-inline:10px}.pruebas__cerrar,.pruebas__fijar{width:32px}.cuentas{left:6px;transform:none;justify-content:flex-start;max-width:calc(100vw - 116px)}}
+@media (max-width:620px){.pruebas{max-width:calc(100vw - 12px);border-radius:20px;gap:5px;padding:5px;font-size:.74rem;bottom:calc(10px + env(safe-area-inset-bottom))}.pruebas__barra{gap:4px}.pruebas__fila{gap:5px}.pruebas__fila button{padding:9px 10px 7px}.pruebas button[data-grupo]{padding:7px 7px 5px 9px;gap:3px 4px}.pruebas button[data-grupo] svg{width:10px;height:10px}.pruebas__barra button[data-p="real"]{padding-inline:10px}.pruebas__cerrar,.pruebas__fijar,.pruebas .pruebas__ok{width:32px}}
 @media (max-width:430px){.pruebas button[data-grupo] svg{display:none}.pruebas__barra button[data-grupo]{grid-template-columns:minmax(0,1fr)}.pruebas button[data-grupo]{padding-inline:8px 6px}}
+.pruebas.plegado button[aria-expanded="true"] svg{transform:none}
+@media (max-width:380px){.pruebas__barra{gap:3px}.pruebas__cerrar,.pruebas__fijar,.pruebas .pruebas__ok{width:27px}.pruebas__fijar svg,.pruebas__ok svg{width:15px;height:15px}.pruebas__barra button[data-p="real"]{padding-inline:7px}.pruebas button[data-grupo]{padding-inline:6px 5px}}
+@media (max-width:340px){.pruebas{font-size:.66rem}}

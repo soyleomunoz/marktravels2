@@ -19,45 +19,52 @@ window.PANEL_PRUEBAS = function(K){
     + grupo("fiestas", fila(FIESTAS))
     + '<div class="pruebas__barra">' + boton("real", "Real") + abre("hora", "Hora") + abre("clima", "Clima") + abre("fiestas", "Festividades")
     + '<button type="button" class="pruebas__fijar" aria-label="Fijar el menú, siempre visible"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M238.15,78.54,177.46,17.86a20,20,0,0,0-28.3,0L97.2,70c-12.43-3.33-36.68-5.72-61.74,14.5a20,20,0,0,0-1.6,29.73l45.46,45.47-39.8,39.8a12,12,0,0,0,17,17l39.8-39.81,45.47,45.46A20,20,0,0,0,155.91,228c.46,0,.93,0,1.4-.05A20,20,0,0,0,171.87,220c4.69-6.23,11-16.13,14.44-28s3.45-22.88.16-33.4l51.7-51.87A20,20,0,0,0,238.15,78.54Zm-74.26,68.79a12,12,0,0,0-2.23,13.84c3.43,6.86,6.9,21-6.28,40.65L54.08,100.53c21.09-14.59,39.53-6.64,41-6a11.67,11.67,0,0,0,13.81-2.29l54.43-54.61,55,55Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M235.33,104l-53.47,53.65c4.56,12.67,6.45,33.89-13.19,60A15.93,15.93,0,0,1,157,224c-.38,0-.75,0-1.13,0a16,16,0,0,1-11.32-4.69L96.29,171,53.66,213.66a8,8,0,0,1-11.32-11.32L85,159.71l-48.3-48.3A16,16,0,0,1,38,87.63c25.42-20.51,49.75-16.48,60.4-13.14L152,20.7a16,16,0,0,1,22.63,0l60.69,60.68A16,16,0,0,1,235.33,104Z"/></svg></button>'
-    + '<button type="button" class="pruebas__cerrar" aria-label="Cerrar el panel de pruebas" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+    + '<button type="button" class="pruebas__cerrar" aria-label="Cerrar el panel de pruebas" title="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
+    + '<button type="button" class="pruebas__ok" aria-label="Aplicar: dejar puesto lo elegido y ocultar el menú" title="Aplicar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>';
   function abrirGrupo(id){
     K.$$("[data-grupo]", p).forEach(function(b){ var si = b.getAttribute("data-grupo") === id; b.setAttribute("aria-expanded", si ? "true" : "false"); K.$("#pr-" + b.getAttribute("data-grupo"), p).hidden = !si; });
   }
   p.innerHTML = html; document.body.appendChild(p); K.panelEl = p; window.PRUEBA_FIJADA = false;
-  var ok = document.createElement("button"); ok.type = "button"; ok.className = "pruebas-ok"; ok.setAttribute("aria-label", "Dejar aplicado lo elegido y ocultar el panel");
-  ok.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aplicar';
-  document.body.appendChild(ok); p._ok = ok;
-  function ubicarOk(){ if(!p.isConnected){ window.removeEventListener("resize", ubicarOk); return; } var r = p.getBoundingClientRect(); ok.style.bottom = Math.round(window.innerHeight - r.top + 8) + "px"; ok.style.right = Math.max(8, Math.round(window.innerWidth - r.right)) + "px"; }
-  ubicarOk(); setTimeout(ubicarOk, 60); window.addEventListener("resize", ubicarOk);
-  // al abrir o cerrar un grupo cambia el alto: Aplicar y los contadores suben o bajan con el panel
-  if(window.ResizeObserver) new ResizeObserver(function(){ if(!p.isConnected) return; ubicarOk(); if(K.cuentas) K.cuentas.style.bottom = Math.round(window.innerHeight - p.getBoundingClientRect().top + 8) + "px"; }).observe(p);
+  var ok = K.$(".pruebas__ok", p);
+  // al abrir o cerrar un grupo cambia el alto: los contadores suben o bajan con el panel
+  if(window.ResizeObserver) new ResizeObserver(function(){ if(!p.isConnected) return; if(K.cuentas) K.cuentas.style.bottom = Math.round(window.innerHeight - p.getBoundingClientRect().top + 8) + "px"; }).observe(p);
   p.addEventListener("keydown", function(e){ if(e.key === "Escape"){ var a = K.$("[aria-expanded=\"true\"]", p); if(a){ abrirGrupo(""); a.focus(); } } });
   ok.addEventListener("click", function(){
     // deja aplicado lo elegido: tema, clima, viento, luna y luz se quedan como están
     window.PRUEBA_FIJADA = true;
     try{ localStorage.removeItem("mark-pruebas"); }catch(x){}
-    ok.remove(); p.remove(); K.panelEl = null; K.cuentaRayo(); K.mostrarCuenta("hora", null);
+    p.remove(); K.panelEl = null; K.cuentaRayo(); K.mostrarCuenta("hora", null);
   });
   // Transparencia: con el mouse fuera del menú (o al tocar fuera, en celular) queda semitransparente; encima, completo.
   // El pincho lo deja siempre visible y se recuerda en localStorage mark-panel-fijo.
   var fijo = false, tenueT = 0, pincho = K.$(".pruebas__fijar", p); try{ fijo = localStorage.getItem("mark-panel-fijo") === "1"; }catch(x){}
-  function tenue(si, ms){
+  // Con el menú transparente, el submenú abierto se esconde (clase "plegado") y al volver al menú reaparece como estaba.
+  // Los contadores solo recuperan la opacidad: si el submenú volviera al pasar por ellos, se correrían justo antes de apretar Lanzar ahora.
+  var reabrio = "", conMouse = window.matchMedia("(hover:hover)");
+  function tenue(si, ms, enMenu){
     clearTimeout(tenueT);
-    function ya(){ [p, ok, K.cuentas].forEach(function(n){ if(n) n.classList.toggle("tenue", si); }); }
+    function ya(){
+      if(si && conMouse.matches && p.matches(":hover")) return;
+      [p, K.cuentas].forEach(function(n){ if(n) n.classList.toggle("tenue", si); });
+      if(si) p.classList.add("plegado"); else if(enMenu) p.classList.remove("plegado");
+    }
     if(ms) tenueT = setTimeout(ya, ms); else ya();
   }
-  function dentro(e){ return !!(e.target && e.target.closest && e.target.closest(".pruebas,.pruebas-ok,.cuentas")); }
+  function dentro(e){ return !!(e.target && e.target.closest && e.target.closest(".pruebas,.cuentas")); }
   function atento(e){
     if(!p.isConnected){ clearTimeout(tenueT); ["pointerover", "pointerdown", "focusin"].forEach(function(t){ document.removeEventListener(t, atento); }); K.doc.removeEventListener("mouseleave", atento); return; }
     if(fijo || (e.type === "pointerover" && e.pointerType !== "mouse") || (e.type === "focusin" && !e.target.matches(":focus-visible"))) return;
-    if(e.type !== "mouseleave" && dentro(e)) tenue(false); else if(e.type !== "focusin" && !p.classList.contains("tenue")) tenue(true, 350);
+    if(e.type === "pointerdown"){ // en celular, el mismo toque que devuelve el submenú no debe cerrarlo
+      var ab = K.$("[aria-expanded=\"true\"]", p); reabrio = p.classList.contains("plegado") && ab && p.contains(e.target) ? ab.getAttribute("data-grupo") : "";
+    }
+    if(e.type !== "mouseleave" && dentro(e)) tenue(false, 0, p.contains(e.target)); else if(e.type !== "focusin" && !p.classList.contains("tenue")) tenue(true, 350);
     if(e.type === "pointerdown" && e.pointerType !== "mouse" && dentro(e)) tenue(true, 5000); // en celular, 5 s después del último toque
   }
   ["pointerover", "pointerdown", "focusin"].forEach(function(t){ document.addEventListener(t, atento); }); K.doc.addEventListener("mouseleave", atento);
   function pintarPincho(){ var t = fijo ? "Menú fijo: tocar para activar la transparencia" : "Fijar el menú, siempre visible"; pincho.setAttribute("aria-pressed", fijo ? "true" : "false"); pincho.setAttribute("aria-label", t); pincho.title = t; }
   pincho.addEventListener("click", function(){
     fijo = !fijo; try{ if(fijo) localStorage.setItem("mark-panel-fijo", "1"); else localStorage.removeItem("mark-panel-fijo"); }catch(x){}
-    pintarPincho(); tenue(false); if(!fijo) tenue(true, 5000); K.aviso(fijo ? "Menú fijo" : "Menú con transparencia");
+    pintarPincho(); tenue(false, 0, true); if(!fijo) tenue(true, 5000); K.aviso(fijo ? "Menú fijo" : "Menú con transparencia");
   });
   pintarPincho(); if(!fijo) tenue(true, 3000);
   window.MODO_PRUEBA = true; K.temaSegunSol(); K.cuentaRayo();
@@ -87,7 +94,7 @@ window.PANEL_PRUEBAS = function(K){
     K.$$("[data-grupo]", p).forEach(function(b){
       var g = b.getAttribute("data-grupo"); K.$("b", b).textContent = valor[g];
       b.disabled = traba && g !== "fiestas"; b.toggleAttribute("data-activo", !b.disabled && (g === "fiestas" ? !!fie : g === "hora" ? !!(window.TEMA_PRUEBA || K.luzMano || K.faseMano !== null) : !!(K.aMano || K.vientoMano || K.lluviaMano)));
-      if(b.disabled && b.getAttribute("aria-expanded") === "true") abrirGrupo("fiestas");
+      if(b.disabled && b.getAttribute("aria-expanded") === "true") abrirGrupo("");
     });
   }
   p._marcar = marcar; var marcaT = setInterval(function(){ if(!p.isConnected) clearInterval(marcaT); else marcar(); }, 2000);
@@ -104,8 +111,12 @@ window.PANEL_PRUEBAS = function(K){
   p.addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b || b.disabled) return;
     if(b.classList.contains("pruebas__cerrar")){ K.cerrarPanel(); K.aviso("Modo clima desactivado"); return; }
+    if(b === ok) return;
+    if(b.hasAttribute("data-grupo") && reabrio === b.getAttribute("data-grupo")){ reabrio = ""; return; }
     if(b.hasAttribute("data-grupo")){ abrirGrupo(b.getAttribute("aria-expanded") === "true" ? "" : b.getAttribute("data-grupo")); return; }
-    var v = b.getAttribute("data-p");
+    var v = b.getAttribute("data-p"), abierto = K.$("[aria-expanded=\"true\"]", p);
+    // Al elegir una opción (o Real) el submenú se cierra. Viento y Lluvia de estrellas se suman a lo elegido: lo dejan abierto.
+    if(v && v !== "viento" && v !== "estrellas"){ abrirGrupo(""); if(e.detail === 0 && abierto && v !== "real") abierto.focus(); }
     if((v === "dia" || v === "noche" || v === "luna" || v === "real") && K.luzMano){ K.pararHora(); marcar(); }
     if(v === "dia" || v === "noche"){
       p.dataset.real = ""; K.temaPrueba(v === "dia" ? "light" : "dark");
