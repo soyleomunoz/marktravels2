@@ -232,8 +232,8 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Real siempre lo cierra. Viento y Lluvia de estrellas (se suman) lo dejan abierto. Al ponerse transparente el menú, el submenú se esconde (`plegado`) y reaparece tal como estaba al volver.
   Aplicar es un ícono verde (`.pruebas__ok`) dentro de la barra, a la derecha del pincho y la X; ya no flota aparte.
 - Sin estrellas fugaces en Año nuevo (pedido de Leonardo, 27 dic 2026): `revisarFugaz()` las apaga con `evento === "nuevo"`.
-- Festividades sin mezclas (pedido de Leonardo, 27 dic 2026; cambia lo anterior): elegir una festividad quita todo lo que se estaba probando. Fiestas Patrias parte con la hora y el clima reales
-  (después se pueden cambiar); Navidad, noche con nieve; Año nuevo, noche despejada. Aurora boreal y Lluvia de estrellas nunca van con una festividad: al elegirlas, la festividad se quita.
+- Festividades sin mezclas (pedido de Leonardo, 27 dic 2026; cambia lo anterior): elegir una festividad quita todo lo que se estaba probando. Fiestas Patrias sigue de día o de noche, según lo que se
+  estaba viendo (pedido de Leonardo, 27 dic 2026), con el clima real (después se pueden cambiar); Navidad, noche con nieve; Año nuevo, noche despejada. Aurora boreal y Lluvia de estrellas nunca van con una festividad: al elegirlas, la festividad se quita.
 - Viento en dos botones (pedido de Leonardo, 27 dic 2026): Viento suave (14 km/h) y Viento fuerte (45), uno a la vez; otro toque vuelve al viento real. Siempre queda marcado el que está soplando:
   suave desde unos 9 km/h (cuando se empieza a ver) y fuerte desde 20; bajo eso, ninguno. `nivelViento()` en panel-pruebas.js.
 - Barra del menú de prueba en tres secciones (pedido de Leonardo, 27 dic 2026): pincho y mover | Real, Hora, Clima y Festividades | cerrar y aplicar, separadas por una línea vertical. Con Mover se arrastra

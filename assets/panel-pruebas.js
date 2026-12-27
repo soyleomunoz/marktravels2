@@ -152,13 +152,16 @@ window.PANEL_PRUEBAS = function(K){
   }
   p._marcar = marcar; var marcaT = setInterval(function(){ if(!p.isConnected) clearInterval(marcaT); else marcar(); }, 2000);
   // ev: null = evento según la fecha; "" = sin evento
-  function volverReal(ev){
+  // conHora: conserva lo que se está viendo, día o noche y la luna; solo el clima vuelve a lo real
+  function volverReal(ev, conHora){
+    var vista = K.doc.getAttribute("data-theme"), fase = conHora ? K.faseMano : null, sol = window.TEMA_SOL ? window.TEMA_SOL(Date.now()).tema : vista;
+    var tema = conHora && (vista !== sol || fase !== null) ? vista : null;
     var habia = !!K.evento || !!ev; // al quitar una festividad, el paso a la hora real también es gradual
-    p.dataset.real = "1"; K.aMano = ""; K.climaListo = false; K.eventoMano = ev; K.demoFin = 0; K.revisarEvento(); K.contar();
-    K.pararHora(); window.TEMA_PRUEBA = null; K.temaSegunSol(habia);
+    p.dataset.real = tema ? "" : "1"; K.aMano = ""; K.climaListo = false; K.eventoMano = ev; K.demoFin = 0; K.revisarEvento(); K.contar();
+    K.pararHora(); window.TEMA_PRUEBA = tema; if(!tema) K.temaSegunSol(habia);
     K.fugazNo = null; setTimeout(K.revisarFugaz, 0);
     K.vientoMano = false; K.viento(null); if(K.lluviaMano){ K.lluviaMano = false; if(K.fugazProx) K.programarFugaz(); }
-    K.faseMano = null; K.dibujarLuna(K.faseReal());
+    K.faseMano = fase; K.dibujarLuna(fase === null ? K.faseReal() : fase);
     K.poner("despejado");
     K.pedir(); marcar(); setTimeout(marcar, 1500); setTimeout(marcar, 6000);
   }
@@ -181,10 +184,10 @@ window.PANEL_PRUEBAS = function(K){
       marcar(); return;
     }
     if(v === "patrias"){
-      // Parte limpia, con la hora y el clima reales: nada de lo que se estaba viendo (aurora, lluvia, etc.) se mezcla con la festividad.
-      // Como funciona de día y de noche, después se puede cambiar la hora o el clima.
+      // Funciona de día y de noche: sigue en lo que se estaba viendo. El clima parte limpio, con el real: nada de lo que se probaba
+      // (aurora, lluvia, etc.) se mezcla con la festividad. Después se pueden cambiar la hora y el clima.
       if(b.getAttribute("aria-pressed") === "true"){ if(p.dataset.real) volverReal(""); else { K.eventoMano = ""; K.revisarEvento(); marcar(); } return; }
-      volverReal(v);
+      volverReal(v, true);
       return;
     }
     if(v === "navidad" || v === "nuevo"){
