@@ -2035,7 +2035,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         // Con la festividad encendida (con su botón o por la fecha), los demás botones no se pueden presionar
         var traba = !!eventoMano || (real && !!evento && fiesta > 0 && !window.TEMA_PRUEBA && luzMano === null);
         $$("button[data-p]", p).forEach(function(b){
-          var v = b.getAttribute("data-p"), on = v === "real" ? real : (!real && v === c), esReal = false;
+          var v = b.getAttribute("data-p"), on = v === "real" ? real && !(evento && fiesta > 0) : (!real && v === c), esReal = false;
           if(v === "viento") on = vientoMano; if(v === "inclinar") on = inclOn; if(v === "amanecer" || v === "atardecer") on = luzMano === v; if(v === "luna") on = faseMano !== null;
           if(v === "navidad" || v === "nuevo") on = evento === v && fiesta > 0;
           if(real){
@@ -2043,7 +2043,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
             if(v === "viento") esReal = !vientoMano && h.hasAttribute("data-rafaga");
             if(v === "amanecer" || v === "atardecer") esReal = luzMano === null && esc.dataset.luz === v;
           }
-          b.disabled = traba && v !== evento;
+          b.disabled = traba && v !== evento && v !== "real";
           b.setAttribute("aria-pressed", v === "tema" ? "false" : ((on || esReal) ? "true" : "false"));
         });
       }
@@ -2085,7 +2085,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
           if(faseMano !== null && doc.getAttribute("data-theme") !== "dark") temaPrueba("dark");
           marcar(); return;
         }
-        if(v === "real"){ volverReal(null); return; }
+        if(v === "real"){ volverReal(""); return; } // clima y hora del momento, sin la festividad
         p.dataset.real = ""; aMano = v; poner(v); marcar();
       });
       // Los enlaces internos conservan ?pruebas=1, para seguir probando en otras páginas del sitio
