@@ -257,3 +257,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   y pasa al tema que sigue (Claro). Si ya se había confirmado con el visto o Enter, vuelve todo a Real, como antes.
 - Huevos de Pascua (pedido de Leonardo, 27 dic 2026): dos huevos pequeños (`.huevos`, rojo y verde, dentro de `.nav__logo`) a la derecha del logo mientras el Easter Egg está activo y a la vista; se van al cerrarlo o confirmarlo.
   Van con posición absoluta para no mover el menú; en los anchos donde el selector de idioma queda pegado al logo, van uno sobre el otro. Están en assets/panel-pruebas.js y .css.
+- San Valentín (pedido de Leonardo, 27 dic 2026, idea de Marco): `evento = "valentin"`, todos los años del 13 al 15 de febrero, días completos con la fecha de Chile, de día y de noche (`diaYNoche()`, igual que Fiestas Patrias)
+  y con cualquier clima. Globos de corazón detrás de la van, flores y regalos en el techo, luces rojas y rosadas, corazones que suben por el cielo (`corazones()`), letrero y saludo (ES/EN/PT).
+  Imágenes `globos-corazon.webp` y `carga-valentin.webp`, hechas en Canva ("Eventos (recortes) – Mark Travels", página 4). También ?evento=valentin.
+- Enlace de las festividades (pedido de Leonardo, 27 dic 2026, idea de Marco): dice "Reserva ahora" (EN "Book now", PT "Reserve agora") en todas. No nombrar la van: el viaje puede ser en van, bus u otro vehículo.

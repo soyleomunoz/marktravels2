@@ -6,7 +6,7 @@ window.PANEL_PRUEBAS = function(K){
   var p = document.createElement("div"); p.className = "pruebas"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Easter Egg");
   // Cuatro botones fijos (pedido de Leonardo, 27 dic 2026): Real, Hora, Clima y Festividades. Los tres últimos abren su grupo encima, uno a la vez.
   // Festividad nueva: agregarla en FECHAS (mes y día en que parte, clave, nombre) y en ponerEvento(). Los botones se ordenan solos por fecha.
-  var FECHAS = [[917, "patrias", "Fiestas Patrias"], [1224, "navidad", "Navidad"], [1231, "nuevo", "Año nuevo"]], FIESTAS = {};
+  var FECHAS = [[213, "valentin", "San Valentín"], [917, "patrias", "Fiestas Patrias"], [1224, "navidad", "Navidad"], [1231, "nuevo", "Año nuevo"]], FIESTAS = {};
   FECHAS.sort(function(a, b){ return a[0] - b[0]; }).forEach(function(f){ FIESTAS[f[1]] = f[2]; });
   // km/h de cada botón. Marcado: el que está soplando, real o elegido (suave desde 9 km/h, cuando se empieza a ver; fuerte desde 20).
   var VIENTOS = { suave: 14, fuerte: 45 };
@@ -149,8 +149,8 @@ window.PANEL_PRUEBAS = function(K){
     if(!p.isConnected) return;
     var c = K.esc.getAttribute("data-clima") || "despejado", real = !!p.dataset.real, h = K.esc.closest(".hero") || K.esc;
     // Con Navidad o Año nuevo encendidos (con su botón o por la fecha), Hora y Clima quedan bloqueados y muestran lo que fijan.
-    // Fiestas Patrias funciona de día, de noche y con cualquier clima: no bloquea nada
-    var traba = K.evento !== "patrias" && (!!K.eventoMano || (real && !!K.evento && K.fiesta > 0 && !window.TEMA_PRUEBA && K.luzMano === null));
+    // Fiestas Patrias y San Valentín funcionan de día, de noche y con cualquier clima: no bloquean nada
+    var traba = K.evento !== "patrias" && K.evento !== "valentin" && (!!K.eventoMano || (real && !!K.evento && K.fiesta > 0 && !window.TEMA_PRUEBA && K.luzMano === null));
     K.$$("button[data-p]", p).forEach(function(b){
       var v = b.getAttribute("data-p"), on = v === "real" ? real && !(K.evento && K.fiesta > 0) : (!real && v === c), esReal = false;
       if(VIENTOS[v]) on = nivelViento() === v; if(v === "estrellas" || v === "fugaz"){ on = !!K.fugazProx && K.hayLluvia() === (v === "estrellas"); b.setAttribute("aria-disabled", K.puedeFugaz() ? "false" : "true"); } if(v === "amanecer" || v === "atardecer") on = K.luzMano === v; if(v === "luna"){ var fz = b.getAttribute("data-fase"); on = K.faseMano === null ? fz === "" : fz === String(K.faseMano); }
@@ -213,7 +213,7 @@ window.PANEL_PRUEBAS = function(K){
       if(v === "dia" && K.faseMano !== null){ K.faseMano = null; K.dibujarLuna(K.faseReal()); } /* la luna solo de noche */
       marcar(); return;
     }
-    if(v === "patrias"){
+    if(v === "patrias" || v === "valentin"){
       // Funciona de día y de noche: sigue en lo que se estaba viendo. El clima parte limpio, con el real: nada de lo que se probaba
       // (aurora, lluvia, etc.) se mezcla con la festividad. Después se pueden cambiar la hora y el clima.
       if(b.getAttribute("aria-pressed") === "true"){ if(p.dataset.real) volverReal(""); else { K.eventoMano = ""; K.revisarEvento(); marcar(); } return; }

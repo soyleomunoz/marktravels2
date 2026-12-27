@@ -521,9 +521,9 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
   @media (max-width:860px){.letrero{display:none}}
   .rv{transform:none;transition:opacity .3s ease}
 }
-/* ==== Eventos: Navidad, Año nuevo y Fiestas Patrias (elementos creados por EVENTOS en el script) ==== */
+/* ==== Eventos: San Valentín, Fiestas Patrias, Navidad y Año nuevo (elementos creados por EVENTOS en el script) ==== */
 .ev{pointer-events:none}
-/* Navidad y Año nuevo son solo de noche; Fiestas Patrias, de día y de noche (--fiesta siempre en 1). --fiesta va de 0 (día) a 1 (noche) y sube de a poco desde que el cielo se pone rojizo.
+/* Navidad y Año nuevo son solo de noche; Fiestas Patrias y San Valentín, de día y de noche (--fiesta siempre en 1). --fiesta va de 0 (día) a 1 (noche) y sube de a poco desde que el cielo se pone rojizo.
    Cada adorno tiene su punto de partida (--desde), así aparecen uno tras otro. */
 .escena .ev{opacity:clamp(0,calc((var(--fiesta,0) - var(--desde,.1)) * 5),1);transition:opacity 1.8s linear,filter 3s}
 .escena[data-fiesta="0"] .ev{display:none}
@@ -585,6 +585,15 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .cuenta-nuevo b span{display:inline-block;width:1.24em;text-align:center;font-variant-numeric:tabular-nums}
 .cuenta-nuevo--feliz{grid-template-columns:auto;font-size:clamp(1.45rem,2.6vw,2.1rem);font-weight:800;padding:.5em .8em .38em}
 @media (max-width:860px){.cuenta-nuevo{margin-top:12px;padding:.5em .95em .4em}.cuenta-nuevo b{font-size:1.75rem}}
+/* San Valentín: flores y regalos en el techo, globos y corazones que suben por el cielo */
+.van .v-carga--sv{left:5%;bottom:97%;width:47%;aspect-ratio:576/93;background-image:url(img/eventos/carga-valentin.webp)}
+.van .v-globos--sv{right:98.5%;bottom:47%;width:33%;aspect-ratio:513/411;background-image:url(img/eventos/globos-corazon.webp)}
+[data-evento="valentin"] .v-luces path{stroke:#7a2436}
+.corazones{position:absolute;inset:0;z-index:3;overflow:hidden}
+.corazones svg{position:absolute;left:var(--x);bottom:calc(var(--calz) + 4%);width:var(--w);height:auto;opacity:0;animation:corazon var(--t) linear infinite;animation-delay:var(--dl);will-change:transform,opacity;filter:drop-shadow(0 1px 1px rgba(60,10,25,.28))}
+@keyframes corazon{0%{transform:translate3d(0,0,0) rotate(-9deg) scale(.6);opacity:0}12%{opacity:calc(var(--o)*var(--of,1))}25%{transform:translate3d(var(--v),-15vh,0) rotate(8deg)}50%{transform:translate3d(0,-30vh,0) rotate(-8deg)}75%{transform:translate3d(var(--v),-45vh,0) rotate(8deg);opacity:calc(var(--o)*var(--of,1))}100%{transform:translate3d(0,-60vh,0) rotate(-6deg);opacity:0}}
+@media (max-width:860px){.corazones svg{left:var(--mx);width:calc(var(--w)*.72);--of:.42}.van .v-globos--sv{display:none}} /* en celular pasan detrás del texto: más tenues; los globos no caben */
+@media (prefers-reduced-motion:reduce){.corazones svg{animation:none;opacity:var(--o);bottom:calc(30% + var(--w)*4)}}
 /* Fiestas Patrias: fonda, pareja de cueca y banderas al borde del camino, volantines en el cielo, banderines y carga en la van */
 .fp-pasa{position:absolute;left:0;bottom:calc(var(--calz) - 7px);z-index:3;transform:translate3d(2700px,0,0);animation:letrero 26s linear infinite;animation-delay:var(--dl);will-change:transform}
 .escena .fp-pasa{--desde:.3}.escena .volantines{--desde:.1}
@@ -2073,12 +2082,12 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       viento(null); pararHora(); dibujarLuna(faseReal()); poner("despejado");
       pedir();
     }
-    /* ==== EVENTOS: Navidad (noches del 24, 25 y 26 de diciembre), Año nuevo (noches del 31, 1 y 2 de enero) y Fiestas Patrias (17 al 20 de septiembre, de día y de noche), todos los años, con la fecha de Chile ====
-       Fechas en eventoPorFecha(). Con ?evento=navidad, nuevo o patrias, o con los botones del panel, se ven en cualquier fecha. */
-    var evento = "", eventoMano = (/[?&]evento=(navidad|nuevo|patrias)/.exec(location.search) || [])[1] || null, evNodos = [], cuentaT = 0, demoFin = 0, fuegos = null, fiesta = 0, fiestaT = 0, arcoN = 0;
-    var EV_T = { es: { faltan: "Faltan para", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "¡Feliz Navidad!", patrias: "¡Felices Fiestas Patrias!", venta: { navidad: ["¿Traslados en estas fiestas?", "Cotiza tu van", "Viaje para las fiestas de fin de año."], nuevo: ["¿Primer viaje del {a}?", "Cotiza tu van", "Viaje para comenzar el {a}."], patrias: ["¿Viajas estas Fiestas Patrias?", "Reserva tu van", "Viaje para Fiestas Patrias."] }, desea: { navidad: "Feliz Navidad te desea", patrias: "Felices Fiestas Patrias te desea", nuevo: "Feliz Año Nuevo te desea" } },
-                 en: { faltan: "Countdown to", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas!", patrias: "Happy Fiestas Patrias!", venta: { navidad: ["Travelling over the holidays?", "Get a van quote", "Trip for the end-of-year holidays."], nuevo: ["First trip of {a}?", "Get a van quote", "Trip to start {a}."], patrias: ["Travelling for Fiestas Patrias?", "Book your van", "Trip for Fiestas Patrias."] }, desea: { patrias: "Happy Fiestas Patrias from", navidad: "Merry Christmas from", nuevo: "Happy New Year from" } },
-                 pt: { faltan: "Faltam para", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal!", patrias: "Boas Festas Pátrias!", venta: { navidad: ["Vai viajar nestas festas?", "Cote sua van", "Viagem para as festas de fim de ano."], nuevo: ["Primeira viagem de {a}?", "Cote sua van", "Viagem para começar {a}."], patrias: ["Vai viajar nas Festas Pátrias?", "Reserve sua van", "Viagem para as Festas Pátrias."] }, desea: { patrias: "Boas Festas Pátrias da", navidad: "Feliz Natal da", nuevo: "Feliz Ano Novo da" } } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
+    /* ==== EVENTOS: Navidad (noches del 24, 25 y 26 de diciembre), Año nuevo (noches del 31, 1 y 2 de enero) Fiestas Patrias (17 al 20 de septiembre, de día y de noche) y San Valentín (13 al 15 de febrero, de día y de noche), todos los años, con la fecha de Chile ====
+       Fechas en eventoPorFecha(). Con ?evento=valentin, navidad, nuevo o patrias, o con los botones del panel, se ven en cualquier fecha. */
+    var evento = "", eventoMano = (/[?&]evento=(valentin|navidad|nuevo|patrias)/.exec(location.search) || [])[1] || null, evNodos = [], cuentaT = 0, demoFin = 0, fuegos = null, fiesta = 0, fiestaT = 0, arcoN = 0;
+    var EV_T = { es: { faltan: "Faltan para", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "¡Feliz Navidad!", patrias: "¡Felices Fiestas Patrias!", valentin: "¡Feliz San Valentín!", venta: { valentin: ["¿Una escapada este San Valentín?", "Reserva ahora", "Viaje para San Valentín."], navidad: ["¿Traslados en estas fiestas?", "Reserva ahora", "Viaje para las fiestas de fin de año."], nuevo: ["¿Primer viaje del {a}?", "Reserva ahora", "Viaje para comenzar el {a}."], patrias: ["¿Viajas estas Fiestas Patrias?", "Reserva ahora", "Viaje para Fiestas Patrias."] }, desea: { valentin: "Feliz San Valentín te desea", navidad: "Feliz Navidad te desea", patrias: "Felices Fiestas Patrias te desea", nuevo: "Feliz Año Nuevo te desea" } },
+                 en: { faltan: "Countdown to", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas!", patrias: "Happy Fiestas Patrias!", valentin: "Happy Valentine's Day!", venta: { valentin: ["A getaway this Valentine's Day?", "Book now", "Trip for Valentine's Day."], navidad: ["Travelling over the holidays?", "Book now", "Trip for the end-of-year holidays."], nuevo: ["First trip of {a}?", "Book now", "Trip to start {a}."], patrias: ["Travelling for Fiestas Patrias?", "Book now", "Trip for Fiestas Patrias."] }, desea: { valentin: "Happy Valentine's Day from", patrias: "Happy Fiestas Patrias from", navidad: "Merry Christmas from", nuevo: "Happy New Year from" } },
+                 pt: { faltan: "Faltam para", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal!", patrias: "Boas Festas Pátrias!", valentin: "Feliz São Valentim!", venta: { valentin: ["Uma escapada neste São Valentim?", "Reserve agora", "Viagem para o São Valentim."], navidad: ["Vai viajar nestas festas?", "Reserve agora", "Viagem para as festas de fim de ano."], nuevo: ["Primeira viagem de {a}?", "Reserve agora", "Viagem para começar {a}."], patrias: ["Vai viajar nas Festas Pátrias?", "Reserve agora", "Viagem para as Festas Pátrias."] }, desea: { valentin: "Feliz São Valentim da", patrias: "Boas Festas Pátrias da", navidad: "Feliz Natal da", nuevo: "Feliz Ano Novo da" } } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
     var senalEv = $(".letrero .senal", esc), senalBase = senalEv ? senalEv.innerHTML : "";
     function fechaChile(t){
       var x; try{ x = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t || Date.now())); }
@@ -2087,13 +2096,14 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     }
     // La noche antes, durante y la noche después: parte cuando el cielo se pone rojizo la víspera (24 o 31) y termina con el amanecer que sigue a la última noche (27 o 3).
     function eventoPorFecha(){
-      var ahora = Date.now(), m = fechaChile().md, v = m >= 1224 && m <= 1227 ? "navidad" : m === 1231 || m <= 103 ? "nuevo" : m >= 917 && m <= 920 ? "patrias" : "";
-      if(!v || v === "patrias") return v; // 18 y 19 de septiembre, más un día antes y uno después: días completos, de medianoche a medianoche
+      var ahora = Date.now(), m = fechaChile().md, v = m >= 1224 && m <= 1227 ? "navidad" : m === 1231 || m <= 103 ? "nuevo" : m >= 917 && m <= 920 ? "patrias" : m >= 213 && m <= 215 ? "valentin" : "";
+      if(!v || diaYNoche(v)) return v; // 18 y 19 de septiembre y 14 de febrero, más un día antes y uno después: días completos, de medianoche a medianoche
       function sol(tipo){ var x = (TEMA_SOL(ahora).ev || []).filter(function(e){ return e[1] === tipo && fechaChile(e[0]).md === m; })[0]; return x ? x[0] : 0; }
       if((m === 1224 || m === 1231) && ahora < sol("dark") - 18e5) return "";
       if((m === 1227 || m === 103) && ahora > sol("light") + 18e5) return "";
       return v;
     }
+    function diaYNoche(v){ return v === "patrias" || v === "valentin"; }
     function anioNuevo(){ var f = fechaChile(); return f.md < 700 ? f.a : f.a + 1; }
     function evPon(padre, html, antes){ var d = document.createElement("div"); d.innerHTML = html; while(d.firstChild){ var n = d.firstChild; evNodos.push(n); padre.insertBefore(n, antes || null); } }
     // Guirnalda de luces del techo de la van (coordenadas de 1000 x 414, las de la imagen)
@@ -2127,12 +2137,18 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         return '<svg class="volantin" viewBox="0 0 100 100" style="--x:' + v[0] + ";--y:" + v[1] + ";--w:" + v[2] + "px;--t:" + v[3] + "s;--dl:-" + i * 1.7 + "s;--mw:" + v[4] + "px;--mx:" + v[5] + ";--my:" + v[6] + '"><path class="hilo" d="M50 50C70 320 40 700 ' + (i % 2 ? "260 1300" : "-190 1300") + '"/>' + v[7] + '<path class="palo" d="M50 0v100M0 50Q50 18 100 50"/></svg>';
       }).join("") + "</div>";
     }
+    // San Valentín: corazones que suben de a poco por el cielo. x en computador, ancho, segundos y opacidad; en celular se reparten por todo el ancho (--mx)
+    function corazones(){
+      return '<div class="ev corazones">' + [[50, 20, 15, .8], [56, 30, 19, .95], [61, 15, 13, .7], [67, 24, 17, .9], [73, 17, 21, .75], [79, 32, 16, .95], [85, 19, 14, .8], [91, 26, 20, .9], [96, 15, 18, .7]].map(function(c, i){
+        return '<svg viewBox="0 0 24 22" style="--x:' + c[0] + "%;--mx:" + (4 + i * 11) + "%;--w:" + c[1] + "px;--t:" + c[2] + "s;--dl:-" + (i * 5.3 % c[2]).toFixed(1) + "s;--o:" + c[3] + ";--v:" + (i % 2 ? -26 : 26) + 'px"><path d="M12 21.4C5.2 16 1 12.2 1 7.4 1 3.8 3.8 1 7.2 1 9.2 1 11 2 12 3.6 13 2 14.8 1 16.8 1 20.2 1 23 3.8 23 7.4c0 4.8-4.2 8.6-11 14z" fill="' + ["#e01b24", "#ff8fb1", "#f6f8f9"][i % 3] + '"/></svg>';
+      }).join("") + "</div>";
+    }
     function mastil(dl){ var t = "", i; for(i = 0; i < 16; i++) t += '<i style="--n:' + i + '"></i>'; return '<div class="ev fp-pasa mastil" style="--dl:' + dl + 's">' + t + "</div>"; }
     // Navidad y Año nuevo, solo de noche: 0 de día, 1 de noche; al atardecer sube de a poco durante la hora rojiza y al amanecer baja igual.
     // Con Claro u Oscuro fijos no hay evento (revisarEvento).
     function actualizarFiesta(){
       var v = 0, real = doc.getAttribute("data-modo") === "real" && (!window.TEMA_PRUEBA || luzMano);
-      if(evento === "patrias") v = 1; // de día y de noche
+      if(diaYNoche(evento)) v = 1; // de día y de noche
       else if(evento) v = real && horaAct ? (horaAct.tipo === "atardecer" ? (horaAct.m + 30) / 60 : (30 - horaAct.m) / 60) : doc.getAttribute("data-theme") === "light" ? 0 : 1;
       v = Math.max(0, Math.min(1, v)); if(v === fiesta) return;
       fiesta = v; esc.style.setProperty("--fiesta", v.toFixed(3)); clearTimeout(fiestaT);
@@ -2143,7 +2159,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     // El letrero cambia de texto cuando está fuera de la pantalla
     function cambiarSenal(ya){
       if(!senalEv) return;
-      var v = fiesta > .3 ? evento : "", h = v === "navidad" || v === "patrias" ? '<span style="grid-column:1/-1">' + EV_T[v] + "</span>" : v === "nuevo" ? '<span style="grid-column:1/-1">' + EV_T.destino + " " + anioNuevo() + "</span>" : senalBase;
+      var v = fiesta > .3 ? evento : "", h = v === "navidad" || diaYNoche(v) ? '<span style="grid-column:1/-1">' + EV_T[v] + "</span>" : v === "nuevo" ? '<span style="grid-column:1/-1">' + EV_T.destino + " " + anioNuevo() + "</span>" : senalBase;
       if(senalEv._h === h) return;
       var q = senalEv.getBoundingClientRect();
       if(ya || quieto.matches || q.left > window.innerWidth || q.right < 0){ senalEv.innerHTML = h; senalEv._h = h; clearTimeout(senalEv._t); }
@@ -2174,9 +2190,12 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         evPon(esc, volantines(), $(".letrero", esc)); // siempre por delante de las montañas y detrás del camino
         // van en fila por el camino, a 240 px por segundo: bandera, fonda, pareja de cueca y otra bandera
         evPon(esc, mastil(-9.6) + '<div class="ev fp-pasa fonda" style="--dl:-8.4s"></div><div class="ev fp-pasa cueca" style="--dl:-6.6s"><i class="c-huaso"></i><i class="c-china"></i></div>' + mastil(-18.5), $(".letrero", esc));
+      } else if(v === "valentin"){
+        evPon(caja, '<i class="ev v-globos v-globos--sv"></i><i class="ev v-carga v-carga--sv"></i>' + guirnalda(["#ff3b3f", "#ff9dbb", "#fff1f4"]));
+        evPon(esc, corazones(), $(".letrero", esc));
       }
       if(v){
-        // Saludo ("Feliz Navidad te desea", "Feliz Año Nuevo te desea" o "Felices Fiestas Patrias te desea") + el logo circular: en arco alrededor del disco, en computador y en celular
+        // Saludo ("Feliz San Valentín te desea", "Feliz Navidad te desea", "Feliz Año Nuevo te desea" o "Felices Fiestas Patrias te desea") + el logo circular: en arco alrededor del disco, en computador y en celular
         var emb = $(".hero__logo .emblema");
         emb.insertAdjacentHTML("beforeend", '<g class="ev saludo-arco"><path id="arco-saludo' + arcoN + '" d="M139 578.9A322 322 0 1 1 461 578.9" fill="none"/><text text-anchor="middle"><textPath href="#arco-saludo' + arcoN + '" startOffset="50%">' + EV_T.desea[v] + "</textPath></text></g>");
         evNodos.push(emb.lastElementChild);
@@ -2344,7 +2363,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=12"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=13"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }
