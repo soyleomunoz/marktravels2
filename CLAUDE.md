@@ -146,10 +146,8 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   mt-volver-real). Reabrir el panel con 5 toques en el logo también sirve, y ahí Real vuelve a lo real. Recargar la página vuelve a lo real.
 - Aviso de tema (pedido de Leonardo, 24 dic 2026): al elegir Real, el mismo aviso muestra 1,5 s "Tema real: según la hora y el clima" y luego,
   en el mismo lugar, "Anochece a las HH:MM" de día o "Amanece a las HH:MM" de noche (hora real de Santiago, TEMA_SOL). También en el blog.
-- Inclinación del celular (pedido de Leonardo, 24 dic 2026): con DeviceOrientation, girar a la izquierda inclina más la lluvia y la nieve
-  a la izquierda y a la derecha hacia la derecha (--incl en .escena, tope de 28°, suavizado). En iPhone pide permiso tras un toque.
-  Visitantes: botón chico `.btn-incl` abajo al centro, solo en pantallas táctiles, en la portada, en modo Real y con lluvia o nieve.
-  Panel de pruebas: botón "Inclinar celular". Sin sensor o sin permiso avisa y no cambia nada; con movimiento reducido no aparece.
+- La lluvia y la nieve ya no se mueven al inclinar el celular (pedido de Leonardo, 27 dic 2026): se quitaron el botón de visitantes, el del panel y el uso del sensor.
+  Solo el viento las inclina. No volver a agregarlo.
 - Pagos con Flow (pedido de Leonardo, 25 dic 2026): apagados hasta tener cuenta. Guía en pagos/README.md. Piezas: assets/pagos.js (dirección del
   puente, vacía = apagado), pagar/ (cliente abre su link), pagar/crear/ (interna, crea links firmados con clave), pago/ (resultado) y
   pagos/worker/ (Cloudflare Worker con las llaves de Flow; prueba: node pagos/worker/test.mjs). Las páginas de pago están solo en español.
@@ -160,7 +158,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Pie de página, franja "Medios de pago" (pedido de Leonardo, 25 dic 2026): `.pie__medios` entre las columnas y la línea final. Para sumar otra pasarela,
   agregar otro `<li class="pie__medio">` con su logo (en img/<pasarela>/). Flow es `.pie__medio--flow`, sigue data-pago-flow, y la franja se oculta si queda vacía.
   El pie es oscuro en ambos temas, así que el logo va blanco (#f4f5f3).
-- Panel de pruebas en escritorio (mouse, pedido de Leonardo 25 dic 2026): sin la palabra "Clima" ni el botón "Inclinar celular". En celular y tablet siguen.
 - Nieve acumulada en las cimas (pedido de Leonardo, 25 dic 2026): con clima nieve (real o del panel) las dos cordilleras muestran nieve en las puntas, que aparece y se va en 2,4 s. Son dos capas del símbolo #monte (nieve y sombra) generadas por tools/nieve_cimas.py desde la silueta, sin cambiarla; colores --m-nieve y --m-nieve-s por tema.
 - Botón flotante "Desarrollado por GestixPro" (pedido de Leonardo, 25 dic 2026): en escritorio visible siempre; en celular oculto solo en el inicio y visible en el resto. Ya no se aparta al ver los botones de enviar.
 - Eventos Navidad y Año nuevo (pedido de Leonardo, 27 dic 2026): se activan solos todos los años con la fecha de Chile (`eventoPorFecha()` en index.html):
@@ -188,7 +185,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   El velo que baja las cimas nevadas detrás del texto es `.escena::before`. `data-nieve-evento` en `.escena` = nieve de Navidad: solo 2 nubes, luna y estrellas visibles.
 - Panel de pruebas agrupado (pedido de Leonardo, 27 dic 2026; reemplaza la fila única de botones que describen las notas anteriores): cuatro botones fijos, Real, Hora, Clima y
   Festividades, más una X para cerrar. Los tres últimos muestran lo que está puesto ("Clima: Lluvia") y abren su grupo encima, uno a la vez; el grupo no se cierra al elegir.
-  Hora: Día, Noche, Amanecer, Anochecer y fases de la luna. Clima: una opción, y aparte los interruptores que se suman (Viento y, solo táctil, Inclinar celular).
+  Hora: Día, Noche, Amanecer, Anochecer y fases de la luna. Clima: una opción, y aparte el interruptor que se suma (Viento).
   Con una festividad encendida se bloquean Hora y Clima y muestran lo que ella fija; Real y Festividades siguen activos. Relleno en la barra = elegido a mano.
   Festividad nueva: sumarla en `FIESTAS` (panelPruebas) y en `ponerEvento()`. Aplicar y los contadores se ubican solos sobre el panel (ResizeObserver).
 - Fiestas Patrias (pedido de Leonardo, 27 dic 2026): `evento = "patrias"`, todos los años del 17 al 20 de septiembre (18 y 19, más un día antes y uno después), días completos
