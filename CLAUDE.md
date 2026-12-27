@@ -68,7 +68,7 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
   Para revisar un clima a mano: `?clima=lluvia` (o despejado, pocas, nubes, nublado, llovizna).
   Con `?pruebas=1` aparece un panel de pruebas (abajo al centro) con un botón por clima, Real (vuelve a Open-Meteo) y Día / noche;
   los enlaces internos conservan ?pruebas=1. Sin ese parámetro nadie lo ve (lo crea el JavaScript, no está en el HTML).
-  También se abre y se cierra con 3 toques o clics en el logo del menú en menos de 2 s (en la portada; eran 5 hasta el 25 dic 2026); muestra el aviso
+  También se abre y se cierra con 5 toques o clics en el logo del menú en menos de 3 s (en la portada; pedido de Leonardo, 27 dic 2026); muestra el aviso
   "Modo clima activado/desactivado" y queda recordado en localStorage `mark-pruebas`. Al cerrarlo todo vuelve al clima real.
   Amanecer y atardecer (de -30 a +30 min de la salida o la puesta real): `.cielo-hora` pinta el cielo cada 20 s, de noche al naranjo
   más fuerte justo a la salida o la puesta y de ahí al cielo del otro tema (pintarHora). Estrellas y luna se apagan o aparecen con --noche;
@@ -144,7 +144,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   vertical va arriba a la derecha y las aves a su izquierda; en horizontal va al 38% desde la derecha, lejos de la cinta. Nada del contenido debe taparlas.
 - Panel de pruebas, botón Aplicar con visto (pedido de Leonardo, 24 dic 2026): a la derecha, a la altura de los contadores. Oculta el panel y deja
   aplicado lo elegido (window.PRUEBA_FIJADA). Con eso activo, el botón de tema del menú no rota el modo: vuelve todo a lo real (evento
-  mt-volver-real). Reabrir el panel con 3 toques en el logo también sirve, y ahí Real vuelve a lo real. Recargar la página vuelve a lo real.
+  mt-volver-real). Reabrir el panel con 5 toques en el logo también sirve, y ahí Real vuelve a lo real. Recargar la página vuelve a lo real.
 - Aviso de tema (pedido de Leonardo, 24 dic 2026): al elegir Real, el mismo aviso muestra 1,5 s "Tema real: según la hora y el clima" y luego,
   en el mismo lugar, "Anochece a las HH:MM" de día o "Amanece a las HH:MM" de noche (hora real de Santiago, TEMA_SOL). También en el blog.
 - Inclinación del celular (pedido de Leonardo, 24 dic 2026): con DeviceOrientation, girar a la izquierda inclina más la lluvia y la nieve
@@ -178,8 +178,12 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Eventos solo de noche (pedido de Leonardo, 27 dic 2026): `actualizarFiesta()` pone `--fiesta` en `.escena`: 0 de día, 1 de noche, y entre medio durante la hora
   rojiza (sube al atardecer, baja al amanecer). Cada adorno parte en su `--desde`: luces, corona, carga o globos, árboles, fuegos y trineo; la nieve desde 0,3. De día o con
   Claro fijo solo se ve el saludo (y el contador el 31); Oscuro fijo muestra el evento completo, con nieve. El letrero cambia de texto fuera de pantalla (`cambiarSenal`).
-  Panel: Navidad enciende noche y nieve; Año nuevo, noche y despejado. Con uno encendido, los demás botones quedan bloqueados, menos Real. Real, u otro toque en el
+  Panel: Navidad enciende noche, nieve y pocas nubes (quedan marcados Nieve y Pocas nubes); Año nuevo, noche y despejado. Con uno encendido, los demás botones quedan bloqueados, menos Real. Real, u otro toque en el
   mismo botón, deja el clima y la hora del momento sin la festividad (`volverReal("")`) y marca el clima actual, por ejemplo Despejado. El evento de la fecha vuelve al cerrar el panel o recargar. Anochecer permite ver la aparición gradual en 20 s.
   No correr `--og-home` en fechas de evento: la imagen para compartir saldría con los adornos.
 - Saludo con el logo (pedido de Leonardo, 27 dic 2026): "Feliz Navidad te desea" o "Feliz Año Nuevo te desea" (EN "Happy New Year from", PT "Feliz Ano Novo da") seguido del logo circular del inicio (`EV_T.desea`; EN "Merry Christmas from",
   PT "Feliz Natal da"). En escritorio va en arco sobre el disco (`.saludo-arco`, dentro del emblema); hasta 860 px, en una línea encima (`.saludo-linea`).
+- Cambios graduales (pedido de Leonardo, 27 dic 2026): nada aparece ni desaparece de golpe. Las capas del clima (nubes, lluvia, nieve, cielo gris, luna y estrellas) se funden en
+  1,8 s con `transition` de display (`allow-discrete`) y `@starting-style`. Al quitar o cambiar un evento, sus elementos pasan a `.ev-sale`, se desvanecen y se borran a los 1,9 s (los fuegos
+  dejan de lanzarse y terminan, el contador y la línea del saludo se pliegan). Desde el panel, encender o quitar un evento cambia entre día y noche con `temaLento` (6 s).
+  El velo que baja las cimas nevadas detrás del texto es `.escena::before`. `data-nieve-evento` en `.escena` = nieve de Navidad: solo 2 nubes, luna y estrellas visibles.
