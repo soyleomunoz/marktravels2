@@ -200,3 +200,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Chrome en iPhone cuenta en vh y dvh lo que tapan sus barras, así que `AJUSTAR_INICIO()` (script justo después de `</section>` del inicio) mide el alto real, lo pone en `--alto`, elige
   `data-ajuste` en `.hero` (0 holgado a 4 pantallas muy bajas: emblema, textos y botones más compactos; los dos botones del inicio van siempre en una sola línea en celular) y calcula `--vw` para que la van quepa bajo los botones.
   Solo con ancho de hasta 860 px y pantalla vertical. No crece al esconderse las barras, para que nada salte. Se vuelve a llamar al cambiar la festividad o el contador. En celular no usar vh en el inicio: usar var(--alto).
+- Aviso de la Vendimia de Mendoza (pedido de Leonardo, 27 dic 2026): tarjeta `#vendimia` al final de `#mendoza` y letrero del inicio "Vendimia en Mendoza, 5 al 7 de marzo".
+  Se muestra y se oculta solo según `VENDIMIA` (junto a WHATSAPP: hasta el 4 de marzo de 2027). Es para cotizar por WhatsApp (`wa_vendimia`): no promete salidas programadas ni precios.
+  Fechas 2027 según el Gobierno de Mendoza: Vía Blanca viernes 5, Acto Central sábado 6, segunda noche domingo 7. Para otro año: cambiar VENDIMIA, `vend_f`, `wa_vendimia` y `vend_senal` en los tres idiomas.
+  Imagen `img/vendimia.webp` (Canva: "Eventos (recortes) – Mark Travels", página 3).

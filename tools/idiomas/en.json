@@ -150,7 +150,12 @@
     "pf_p": "Once you accept the quote, we send you a link on WhatsApp to pay on Flow with the methods it offers, such as cards and bank transfer.",
     "q7": "How do I pay for a service?",
     "a7": "With Flow, a Chilean online payment platform. First you get a quote on WhatsApp. Once you accept it, we send you a payment link and you pay on Flow with the methods it offers, such as cards and bank transfer. Flow emails you the receipt.",
-    "pie_pagos": "Payment methods"
+    "pie_pagos": "Payment methods",
+    "vend_alt": "Crate of freshly harvested grapes between vineyards, with the Andes in the background",
+    "vend_h": "Enjoy the Mendoza Harvest Festival and leave the driving to us",
+    "vend_p": "Tell us how many of you are going and where you leave from, and we will quote the round trip by road.",
+    "vend_f": "5, 6 and 7 March 2027",
+    "vend_cta": "Quote a Vendimia trip"
   },
   "js": {
     "local": "en-GB",
@@ -212,7 +217,12 @@
     "gx_msg": "Hello GestixPro, I come from the Mark Travels website. I would like a quote for a website.",
     "cta_salida": "Ask for the next departure",
     "cta_cotizar": "Get a quote",
-    "cta_conductor": "Apply as a driver"
+    "cta_conductor": "Apply as a driver",
+    "wa_vendimia": "Hello Mark Travels, I would like a quote for a trip to the Vendimia harvest festival in Mendoza (5 to 7 March). We are ",
+    "vend_senal": [
+      "Vendimia in Mendoza",
+      "5 to 7 March"
+    ]
   },
   "articulos": {
     "traspasos": {

@@ -735,6 +735,18 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .perfil__hitos strong{display:block;color:var(--hd);font-size:clamp(.9rem,1.3vw,1.1rem)}
 .perfil__hitos span{color:var(--mu);font-variant-numeric:tabular-nums;font-size:.95rem}
 .perfil__nota{margin-top:20px;font-size:.92rem;color:var(--mu)}
+/* Aviso de temporada: Vendimia (se muestra solo entre las fechas de VENDIMIA, en el script) */
+.vend[hidden]{display:none}
+.vend{margin-top:clamp(44px,5vw,76px)}
+.vend__c{display:grid;overflow:hidden;border-radius:var(--r);background:var(--bg2)}
+.vend__c img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
+.vend__txt{padding:clamp(26px,3.6vw,54px);align-self:center}
+.vend__txt h3{font-size:clamp(1.65rem,2.9vw,2.5rem);line-height:1.06;letter-spacing:-.025em;color:var(--hd);text-wrap:balance}
+.vend__txt .sub{margin-top:14px}
+.vend .senal{margin-top:22px;white-space:normal}
+.vend .btn{margin-top:26px}
+@media (min-width:900px){.vend__c{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.vend__c img{aspect-ratio:auto;min-height:420px}}
+@media (max-width:430px){.vend .btn{width:100%;padding-inline:14px}}
 @media (max-width:699px){.perfil__hitos .chico{display:none}}
 @media (min-width:1100px){.perfil{margin-top:-74px}}
 
@@ -1184,6 +1196,17 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     </ol>
   </div>
   <p class="wrap perfil__nota" data-i="mza_nota">Perfil referencial con altitudes aproximadas.</p>
+  <div class="wrap vend rv" id="vendimia" hidden>
+    <div class="vend__c">
+      <img src="img/vendimia.webp" srcset="img/vendimia-700.webp 700w, img/vendimia.webp 1200w" sizes="(max-width:899px) 92vw, 660px" width="1200" height="900" loading="lazy" decoding="async" alt="Cajón de uvas recién cosechadas entre viñedos, con la cordillera al fondo" data-ia="alt:vend_alt">
+      <div class="vend__txt">
+        <h3 data-i="vend_h">Vive la Vendimia de Mendoza y vuelve sin manejar</h3>
+        <p class="sub" data-i="vend_p">Cuéntanos cuántos van y desde dónde salen, y te cotizamos el viaje por tierra, ida y vuelta.</p>
+        <p class="senal" data-i="vend_f">5, 6 y 7 de marzo de 2027</p>
+        <div><a class="btn btn--rojo" href="#" data-wa="vendimia" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="vend_cta">Cotizar viaje a la Vendimia</span></a></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ Cotizar ============ -->
@@ -1632,6 +1655,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   "use strict";
   /* ================= CONFIGURACIÓN ================= */
   var WHATSAPP = "56986695299";      // cotizaciones, consultas y postulaciones de conductores
+  var VENDIMIA = { desde: 20261227, hasta: 20270304 }; // aviso de la Vendimia en #mendoza y en el letrero del inicio: primer y último día (AAAAMMDD, hora de Chile). Fechas de la fiesta: textos vend_* y T
   var GX_WHATSAPP = "56975233425";   // publicidad de GestixPro al final de cada artículo (no es el del cliente)
 
   // Publicidad y medición (vacíos = no se carga nada y no aparece el aviso de cookies)
@@ -1648,6 +1672,8 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     local: "es-CL",
     wa_general: "Hola Mark Travels, vengo desde la web y quiero hacer una consulta.",
     wa_mendoza: "Hola Mark Travels, quiero saber cuándo es la próxima salida a Mendoza.",
+    wa_vendimia: "Hola Mark Travels, quiero cotizar un viaje a la Vendimia de Mendoza (5 al 7 de marzo). Somos ",
+    vend_senal: ["Vendimia en Mendoza", "5 al 7 de marzo"],
     wa_articulo: "Hola Mark Travels, leí “{t}” en la web y quiero hacer una consulta.",
     cot_inicio: "Hola Mark Travels, quiero cotizar un servicio.",
     servicios: { pasajeros: "Transporte de pasajeros", personal: "Transporte de personal", encomiendas: "Encomiendas y traspasos", turismo: "Turismo", especiales: "Viaje especial" },
@@ -1673,6 +1699,10 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   function urlWa(texto, numero){ return "https://wa.me/" + (numero || WHATSAPP) + "?text=" + encodeURIComponent(texto); }
   function esc(s){ var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
   $("#anio").textContent = new Date().getFullYear();
+  // Aviso de la Vendimia: aparece y se va solo, según VENDIMIA
+  var hoyChile = (function(){ try{ return +new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).replace(/\D/g, ""); } catch(e){ return +new Date(Date.now() - 108e5).toISOString().slice(0, 10).replace(/-/g, ""); } })();
+  var hayVendimia = hoyChile >= VENDIMIA.desde && hoyChile <= VENDIMIA.hasta;
+  if(hayVendimia){ $("#vendimia").hidden = false; $(".letrero .senal").innerHTML = '<span style="grid-column:1/-1">' + T.vend_senal[0] + '</span><b style="grid-column:1/-1">' + T.vend_senal[1] + "</b>"; }
   $$("[data-wa]").forEach(function(a){ a.href = urlWa(T["wa_" + a.getAttribute("data-wa")]); });
 
   /* ================= IDIOMA Y MODO DE COLOR ================= */
