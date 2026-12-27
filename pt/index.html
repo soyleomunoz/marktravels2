@@ -2181,7 +2181,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
           var v = b.getAttribute("data-p"), on = v === "real" ? real && !(evento && fiesta > 0) : (!real && v === c), esReal = false;
           if(v === "viento") on = vientoMano; if(v === "inclinar") on = inclOn; if(v === "amanecer" || v === "atardecer") on = luzMano === v; if(v === "luna") on = faseMano !== null;
           if(v === "navidad" || v === "nuevo") on = evento === v && fiesta > 0;
-          if(v === "pocas" && esc.dataset.nieveEvento) on = true;
+          if((v === "pocas" || v === "nieve") && esc.dataset.nieveEvento) on = true;
           if(real){
             if(TIPOS.indexOf(v) >= 0) esReal = !!climaListo && v === c;
             if(v === "viento") esReal = !vientoMano && h.hasAttribute("data-rafaga");
