@@ -169,7 +169,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   desde el atardecer del 31 hasta el amanecer del 3 de enero (noches del 31, 1 y 2). El contador del 31 parte también al atardecer. `ponerEvento()` crea los elementos y pone `data-evento` en `.escena`;
   fuera de fecha no se crea nada ni se descargan sus imágenes (`img/eventos/`, recortes de Canva: diseño "Navidad (recortes) – Mark Travels").
   Navidad: Viejo Pascuero en trineo con renos (`.trineo`, solo escritorio, desde 861 px; pasa cerca bajo los botones y por detrás del emblema, y vuelve pequeño a lo
-  lejos), la nieve que ya existía (reemplaza al clima real mientras dura), árboles en el camino, letrero "Feliz Navidad" y van con árbol y regalos en el techo,
+  lejos), la nieve que ya existía (reemplaza al clima real mientras dura), árboles en el camino, letrero "¡Feliz Navidad!" y van con árbol y regalos en el techo,
   corona y luces. Año nuevo: fuegos artificiales en canvas (`lanzarFuegos()`, detrás de las montañas, baja la cantidad si el equipo va lento), globos y luces doradas
   en la van y letrero "Próximo destino 2027". El 31 de diciembre, contador (`contar()`) hasta la medianoche de Chile; al llegar a cero, ráfaga de 45 s y "¡Feliz 2027!",
   que queda hasta que termina el evento. El año se calcula solo. Textos en ES/EN/PT en `EV_T`.
@@ -177,7 +177,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Con movimiento reducido todo queda quieto.
 - Eventos solo de noche (pedido de Leonardo, 27 dic 2026): `actualizarFiesta()` pone `--fiesta` en `.escena`: 0 de día, 1 de noche, y entre medio durante la hora
   rojiza (sube al atardecer, baja al amanecer). Cada adorno parte en su `--desde`: luces, corona, carga o globos, árboles, fuegos y trineo; la nieve desde 0,3. De día o con
-  Claro fijo solo se ve el saludo (y el contador el 31); Oscuro fijo muestra el evento completo, con nieve. El letrero cambia de texto fuera de pantalla (`cambiarSenal`).
+  Claro fijo solo se ve el saludo (y el contador el 31); con Oscuro fijo no se ve nada de la festividad: la muestra completa es parte del tema Real. El letrero cambia de texto fuera de pantalla (`cambiarSenal`).
   Panel: Navidad enciende noche, nieve y pocas nubes (quedan marcados Nieve y Pocas nubes); Año nuevo, noche y despejado. Con uno encendido, los demás botones quedan bloqueados, menos Real. Real, u otro toque en el
   mismo botón, deja el clima y la hora del momento sin la festividad (`volverReal("")`) y marca el clima actual, por ejemplo Despejado. El evento de la fecha vuelve al cerrar el panel o recargar. Anochecer permite ver la aparición gradual en 20 s.
   No correr `--og-home` en fechas de evento: la imagen para compartir saldría con los adornos.
