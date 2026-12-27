@@ -2022,8 +2022,8 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     // (cada 8 a 20 s con el panel de pruebas abierto, que muestra el contador y el botones Lanzar y Cancelar).
     // Lluvia de estrellas, todos los años: Eta Acuáridas (4 al 7 de mayo) y Gemínidas (12 al 15 de diciembre): cada 4 a 9 s, a veces de a dos,
     // y una ráfaga de 4 o 5 seguidas más o menos una vez por minuto (rafagaProx: desde cuándo puede salir la próxima).
-    var fugazT = 0, fugazProx = 0, fugazCuenta, fugazVista = false, fugazPanel = false, lluviaMano = false, rafagaProx = Date.now() + 12000, rafagaFin = 0;
-    function hayLluvia(){ var m = fechaChile().md; return lluviaMano || (m >= 504 && m <= 507) || (m >= 1212 && m <= 1215); }
+    var fugazT = 0, fugazProx = 0, fugazCuenta, fugazVista = false, fugazPanel = false, lluviaMano = null, /* null: según la fecha */ rafagaProx = Date.now() + 12000, rafagaFin = 0;
+    function hayLluvia(){ var m = fechaChile().md; return lluviaMano !== null ? lluviaMano : (m >= 504 && m <= 507) || (m >= 1212 && m <= 1215); }
     function cuentaFugaz(){
       if(fugazProx && fugazPanel !== !!panelEl && fugazVista) programarFugaz(); // al abrir o cerrar el panel cambia el ritmo
       fugazPanel = !!panelEl; clearInterval(fugazCuenta);
@@ -2072,7 +2072,8 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     var fugazNo = null;
     function claveClima(){ return esc.dataset.clima || "despejado"; }
     function puedeFugaz(){ return !!esc.animate && !quieto.matches && !parado() && evento !== "nuevo" && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && (!esc.dataset.clima || esc.dataset.clima === "aurora") && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6); }
-    function cancelarFugaz(){ fugazNo = claveClima(); lluviaMano = false; revisarFugaz(); aviso("Estrella fugaz cancelada"); }
+    function apagarFugaz(){ fugazNo = claveClima(); lluviaMano = null; revisarFugaz(); }
+    function cancelarFugaz(){ apagarFugaz(); aviso("Estrella fugaz cancelada"); }
     function revisarFugaz(){
       var on = fugazNo !== claveClima() && puedeFugaz();
       if(on === !!fugazProx) return;
@@ -2187,7 +2188,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       }
       if(panelEl){ panelEl.remove(); panelEl = null; } cuentaRayo(); window.PRUEBA_FIJADA = false;
       // vuelve todo a lo real
-      aMano = ""; vientoMano = lluviaMano = false; fugazNo = null; faseMano = null; eventoMano = null; demoFin = 0; revisarEvento(); contar();
+      aMano = ""; vientoMano = false; lluviaMano = fugazNo = null; faseMano = null; eventoMano = null; demoFin = 0; revisarEvento(); contar();
       viento(null); pararHora(); dibujarLuna(faseReal()); poner("despejado");
       pedir();
     }
@@ -2438,6 +2439,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         get faseReal(){ return faseReal; },
         get fiesta(){ return fiesta; },
         get fugazNo(){ return fugazNo; }, set fugazNo(v){ fugazNo = v; },
+        get apagarFugaz(){ return apagarFugaz; },
         get puedeFugaz(){ return puedeFugaz; },
         get revisarFugaz(){ return revisarFugaz; },
         get fugazProx(){ return fugazProx; },
@@ -2461,7 +2463,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=7"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=8"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }

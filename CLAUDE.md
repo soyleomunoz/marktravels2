@@ -244,3 +244,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Menú de prueba solo en la sección principal (pedido de Leonardo, 27 dic 2026): sin `en-inicio` en <html> (al llegar a Servicios) el menú y los contadores se esconden por completo; al volver aparecen como estaban.
 - Contadores (pedido de Leonardo, 27 dic 2026): el botón se llama "Lanzar". La estrella fugaz suma "Cancelar", que la apaga en el clima que se está viendo (`fugazNo`) y quita la Lluvia de estrellas; vuelve al
   elegir un clima, Real o Lluvia de estrellas, o al cerrar el menú. La tormenta no lo lleva: siempre hay rayos.
+- Estrella fugaz y Lluvia de estrellas en Clima > Sumar (pedido de Leonardo, 27 dic 2026): una u otra, nunca juntas; otro toque la apaga. Solo de noche y despejado (o con aurora): si no, se ven atenuadas y al tocarlas
+  aparece el aviso "Solo de noche y despejado". La estrella fugaz viene activada cuando se dan las condiciones y vuelve al elegir hora, clima o Real. `lluviaMano`: null = según la fecha.

@@ -18,7 +18,7 @@ window.PANEL_PRUEBAS = function(K){
   function abre(id, txt){ return '<button type="button" data-grupo="' + id + '" aria-expanded="false" aria-controls="pr-' + id + '"><small>' + txt + '</small><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>'; }
   var html = grupo("hora", fila(HORAS) + '<div class="pruebas__fila"><span class="pruebas__t">Luna</span>' + FASES.map(function(f){ return boton("luna", f[1], ' data-fase="' + f[0] + '"'); }).join("") + '</div>')
     + grupo("clima", fila({ despejado: NOMBRES.despejado, pocas: NOMBRES.pocas, nubes: NOMBRES.nubes, nublado: NOMBRES.nublado, llovizna: NOMBRES.llovizna, lluvia: NOMBRES.lluvia, tormenta: NOMBRES.tormenta, nieve: NOMBRES.nieve, aurora: NOMBRES.aurora })
-      + '<div class="pruebas__fila"><span class="pruebas__t">Sumar</span>' + boton("suave", "Viento suave", ' class="es-suma"') + boton("fuerte", "Viento fuerte", ' class="es-suma"') + boton("estrellas", "Lluvia de estrellas", ' class="es-suma" title="Solo de noche y despejado"') + '</div>')
+      + '<div class="pruebas__fila"><span class="pruebas__t">Sumar</span>' + boton("suave", "Viento suave", ' class="es-suma"') + boton("fuerte", "Viento fuerte", ' class="es-suma"') + boton("fugaz", "Estrella fugaz", ' class="es-suma"') + boton("estrellas", "Lluvia de estrellas", ' class="es-suma"') + '</div>')
     + grupo("fiestas", fila(FIESTAS))
     // Tres secciones (pedido de Leonardo, 27 dic 2026): pincho y mover | opciones | cerrar y aplicar
     + '<div class="pruebas__barra"><div class="pruebas__lado"><button type="button" class="pruebas__fijar" aria-label="Fijar el menú, siempre visible"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M238.15,78.54,177.46,17.86a20,20,0,0,0-28.3,0L97.2,70c-12.43-3.33-36.68-5.72-61.74,14.5a20,20,0,0,0-1.6,29.73l45.46,45.47-39.8,39.8a12,12,0,0,0,17,17l39.8-39.81,45.47,45.46A20,20,0,0,0,155.91,228c.46,0,.93,0,1.4-.05A20,20,0,0,0,171.87,220c4.69-6.23,11-16.13,14.44-28s3.45-22.88.16-33.4l51.7-51.87A20,20,0,0,0,238.15,78.54Zm-74.26,68.79a12,12,0,0,0-2.23,13.84c3.43,6.86,6.9,21-6.28,40.65L54.08,100.53c21.09-14.59,39.53-6.64,41-6a11.67,11.67,0,0,0,13.81-2.29l54.43-54.61,55,55Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M235.33,104l-53.47,53.65c4.56,12.67,6.45,33.89-13.19,60A15.93,15.93,0,0,1,157,224c-.38,0-.75,0-1.13,0a16,16,0,0,1-11.32-4.69L96.29,171,53.66,213.66a8,8,0,0,1-11.32-11.32L85,159.71l-48.3-48.3A16,16,0,0,1,38,87.63c25.42-20.51,49.75-16.48,60.4-13.14L152,20.7a16,16,0,0,1,22.63,0l60.69,60.68A16,16,0,0,1,235.33,104Z"/></svg></button>'
@@ -131,7 +131,7 @@ window.PANEL_PRUEBAS = function(K){
     var traba = K.evento !== "patrias" && (!!K.eventoMano || (real && !!K.evento && K.fiesta > 0 && !window.TEMA_PRUEBA && K.luzMano === null));
     K.$$("button[data-p]", p).forEach(function(b){
       var v = b.getAttribute("data-p"), on = v === "real" ? real && !(K.evento && K.fiesta > 0) : (!real && v === c), esReal = false;
-      if(VIENTOS[v]) on = nivelViento() === v; if(v === "estrellas"){ on = K.hayLluvia() && !!K.fugazProx; b.disabled = !K.puedeFugaz(); } if(v === "amanecer" || v === "atardecer") on = K.luzMano === v; if(v === "luna"){ var fz = b.getAttribute("data-fase"); on = K.faseMano === null ? fz === "" : fz === String(K.faseMano); }
+      if(VIENTOS[v]) on = nivelViento() === v; if(v === "estrellas" || v === "fugaz"){ on = !!K.fugazProx && K.hayLluvia() === (v === "estrellas"); b.setAttribute("aria-disabled", K.puedeFugaz() ? "false" : "true"); } if(v === "amanecer" || v === "atardecer") on = K.luzMano === v; if(v === "luna"){ var fz = b.getAttribute("data-fase"); on = K.faseMano === null ? fz === "" : fz === String(K.faseMano); }
       if(v === "dia" || v === "noche") on = K.luzMano === null && !(real && K.esc.dataset.luz) && K.doc.getAttribute("data-theme") === (v === "dia" ? "light" : "dark");
       if(FIESTAS[v]) on = K.evento === v && K.fiesta > 0;
       if((v === "pocas" || v === "nieve") && K.esc.dataset.nieveEvento) on = true;
@@ -151,6 +151,11 @@ window.PANEL_PRUEBAS = function(K){
     });
   }
   p._marcar = marcar; var marcaT = setInterval(function(){ if(!p.isConnected) clearInterval(marcaT); else marcar(); }, 2000);
+  // La estrella fugaz viene activada mientras sea de noche y esté despejado, hasta que se apague
+  function estrellasPorDefecto(){
+    var lluvia = K.lluviaMano !== null; K.fugazNo = K.lluviaMano = null;
+    setTimeout(function(){ K.revisarFugaz(); if(lluvia && K.fugazProx) K.programarFugaz(); if(p.isConnected) marcar(); }, 0);
+  }
   // ev: null = evento según la fecha; "" = sin evento
   // conHora: conserva lo que se está viendo, día o noche y la luna; solo el clima vuelve a lo real
   function volverReal(ev, conHora){
@@ -159,8 +164,7 @@ window.PANEL_PRUEBAS = function(K){
     var habia = !!K.evento || !!ev; // al quitar una festividad, el paso a la hora real también es gradual
     p.dataset.real = tema ? "" : "1"; K.aMano = ""; K.climaListo = false; K.eventoMano = ev; K.demoFin = 0; K.revisarEvento(); K.contar();
     K.pararHora(); window.TEMA_PRUEBA = tema; if(!tema) K.temaSegunSol(habia);
-    K.fugazNo = null; setTimeout(K.revisarFugaz, 0);
-    K.vientoMano = false; K.viento(null); if(K.lluviaMano){ K.lluviaMano = false; if(K.fugazProx) K.programarFugaz(); }
+    K.vientoMano = false; K.viento(null); estrellasPorDefecto();
     K.faseMano = fase; K.dibujarLuna(fase === null ? K.faseReal() : fase);
     K.poner("despejado");
     K.pedir(); marcar(); setTimeout(marcar, 1500); setTimeout(marcar, 6000);
@@ -172,10 +176,13 @@ window.PANEL_PRUEBAS = function(K){
     if(b.hasAttribute("data-grupo") && reabrio === b.getAttribute("data-grupo")){ reabrio = ""; return; }
     if(b.hasAttribute("data-grupo")){ abrirGrupo(b.getAttribute("aria-expanded") === "true" ? "" : b.getAttribute("data-grupo")); return; }
     var v = b.getAttribute("data-p"), abierto = K.$("[aria-expanded=\"true\"]", p);
-    // Al elegir una opción (o Real) el submenú se cierra. Los vientos y Lluvia de estrellas se suman a lo elegido: lo dejan abierto.
+    // Al elegir una opción (o Real) el submenú se cierra. Los vientos y las estrellas se suman a lo elegido: lo dejan abierto.
+    // Las estrellas solo se ven de noche y con el cielo despejado: si no, un aviso breve
+    var esEstrella = v === "estrellas" || v === "fugaz";
+    if(esEstrella && !K.puedeFugaz()){ K.aviso(K.doc.classList.contains("pausa") ? "Animaciones en pausa" : "Solo de noche y despejado"); return; }
     if(v) usado = true;
-    if(v === "real" || K.TIPOS.indexOf(v) >= 0){ K.fugazNo = null; setTimeout(K.revisarFugaz, 0); } // elegir un clima (o Real) devuelve las estrellas canceladas
-    if(v && !VIENTOS[v] && v !== "estrellas"){ abrirGrupo(""); if(e.detail === 0 && abierto && v !== "real") abierto.focus(); }
+    if(v && !esEstrella && !VIENTOS[v] && !FIESTAS[v]) estrellasPorDefecto(); // al elegir hora o clima vuelve la estrella fugaz, si se dan las condiciones
+    if(v && !VIENTOS[v] && !esEstrella){ abrirGrupo(""); if(e.detail === 0 && abierto && v !== "real") abierto.focus(); }
     if((v === "dia" || v === "noche" || v === "luna" || v === "real") && K.luzMano){ K.pararHora(); marcar(); }
     if(v === "dia" || v === "noche"){
       p.dataset.real = ""; K.temaPrueba(v === "dia" ? "light" : "dark");
@@ -195,12 +202,16 @@ window.PANEL_PRUEBAS = function(K){
       // Otro toque: todo vuelve a Real, sin la festividad.
       if(b.getAttribute("aria-pressed") === "true"){ volverReal(""); return; }
       if(K.luzMano) K.pararHora(); p.dataset.real = ""; K.vientoMano = false; K.viento(null); K.faseMano = null; K.dibujarLuna(K.faseReal());
-      K.lluviaMano = false; K.eventoMano = v; K.demoFin = v === "nuevo" ? Date.now() + 20000 : 0; K.aMano = v === "navidad" ? "nieve" : "despejado"; K.poner(K.aMano);
+      estrellasPorDefecto(); K.eventoMano = v; K.demoFin = v === "nuevo" ? Date.now() + 20000 : 0; K.aMano = v === "navidad" ? "nieve" : "despejado"; K.poner(K.aMano);
       window.TEMA_PRUEBA = "dark"; if(K.doc.getAttribute("data-theme") !== "dark") K.temaLento("dark"); K.revisarEvento(); K.actualizarFiesta(); K.contar(); marcar(); return;
     }
     // Aurora boreal y Lluvia de estrellas nunca van junto a una festividad: al elegirlas, la festividad se quita
     function sinFiesta(){ if(K.evento){ K.eventoMano = ""; K.revisarEvento(); } }
-    if(v === "estrellas"){ sinFiesta(); p.dataset.real = ""; K.fugazNo = null; K.lluviaMano = !K.lluviaMano; K.rafagaProx = 0; K.revisarFugaz(); if(K.fugazProx) K.programarFugaz(); marcar(); return; }
+    if(esEstrella){ // una u otra; otro toque la apaga
+      var estaba = b.getAttribute("aria-pressed") === "true"; if(v === "estrellas") sinFiesta(); p.dataset.real = "";
+      if(estaba) K.apagarFugaz(); else { K.fugazNo = null; K.lluviaMano = v === "estrellas"; K.rafagaProx = 0; K.revisarFugaz(); if(K.fugazProx) K.programarFugaz(); }
+      marcar(); return;
+    }
     if(VIENTOS[v]){ p.dataset.real = ""; K.vientoMano = K.vientoMano === v ? false : v; K.viento(K.vientoMano ? VIENTOS[v] : K.vientoReal); marcar(); return; } // otro toque: vuelve el viento real
     if(v === "amanecer" || v === "atardecer"){
       if(K.luzMano === v){ K.pararHora(); marcar(); return; }

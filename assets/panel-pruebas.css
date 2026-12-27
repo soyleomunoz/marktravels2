@@ -65,3 +65,4 @@
 /* Solo en la sección principal: al bajar por la página se esconde todo y al volver aparece como estaba */
 .pruebas,.cuentas{transition:opacity .22s ease-out,visibility 0s}
 html:not(.en-inicio) :is(.pruebas,.cuentas,.cuentas .cuenta-hora){opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .22s ease-out,visibility 0s .22s}
+.pruebas button[aria-disabled="true"]{opacity:.5}
