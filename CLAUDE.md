@@ -1,7 +1,7 @@
 # Mark Travels · landing
 
-Sitio estático (HTML, CSS y JS puros, sin frameworks) para GitHub Pages: https://soyleomunoz.github.io/marktravels2/
-(aún sin dominio propio). Desarrollado por GestixPro (Leonardo Muñoz). Responder y comentar en español de Chile.
+Sitio estático (HTML, CSS y JS puros, sin frameworks) para GitHub Pages: https://marktravels.cl/
+(dominio en NIC Chile, DNS en Cloudflare, archivo `CNAME`: no borrarlo). Desarrollado por GestixPro (Leonardo Muñoz). Responder y comentar en español de Chile.
 Cambios puntuales, con la ubicación exacta, sin reescribir archivos completos.
 
 ## Empresa (datos reales, no inventar otros)
@@ -120,13 +120,12 @@ Cada lunes lo publica la tarea programada "Blog semanal Mark Travels", que sigue
 `TRACKING` al inicio del script: vacío (no se carga nada ni aparece el aviso de cookies). Con IDs, aparece el aviso, nada se
 carga antes de "Aceptar" y la política muestra la versión que corresponde.
 
-## Al conectar un dominio
+## Dominio (marktravels.cl, comprado el 26 dic 2026)
 
-1. Crear `CNAME` y reemplazar `https://soyleomunoz.github.io/marktravels2` por el dominio en index.html (head) y en
-   `site` de tools/blog.config.json.
-2. Correr `python3 tools/blog_estatico.py` y subir.
-3. IndexNow (`tools/indexnow.py`, su acción y la clave `<32 hex>.txt` de la raíz) queda en pausa hasta que exista el CNAME.
-   No borrar la clave. Dar de alta el sitio en Google Search Console y Bing con el `sitemap.xml`.
+- DNS en Cloudflare, sin proxy (nube gris): 4 registros A en `@` (185.199.108.153 a 185.199.111.153) y CNAME `www` a `soyleomunoz.github.io`.
+- Todas las URL absolutas salen del `<head>` de index.html y de `site` en tools/blog.config.json.
+- IndexNow (`tools/indexnow.py`, su acción y la clave `<32 hex>.txt` de la raíz) corre en cada push. No borrar la clave.
+
 - Nieve (pedido de Leonardo, 24 dic 2026): `data-clima="nieve"` con Open-Meteo 71 a 77, 85 y 86; copos que caen inclinados según el
   viento, con cielo cubierto; botón Nieve en el panel y ?clima=nieve.
 - Celular en horizontal (pedido de Leonardo, 24 dic 2026): `(max-height:500px) and (pointer:coarse)` cuenta como celular: flotantes

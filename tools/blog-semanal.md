@@ -1,7 +1,7 @@
 # Instrucción de la tarea programada "Blog semanal Mark Travels" (cada lunes)
 
 Texto que sigue la tarea programada que publica la entrada nueva del blog cada lunes, en una sesión nueva cada vez.
-El sitio es https://soyleomunoz.github.io/marktravels2/ (repo soyleomunoz/marktravels2, rama main). El repo marktravels
+El sitio es https://marktravels.cl/ (repo soyleomunoz/marktravels2, rama main). El repo marktravels
 ya no se usa: no publicar ahí.
 
 ---
@@ -57,7 +57,7 @@ plural ("en Mark Travels hacemos...").
 
 ## 8. Publicar
 - Commit en main con el mensaje "Blog: <título>" y push (git -c push.negotiate=true push origin main). Espera 2 a 4
-  minutos y comprueba con WebFetch que https://soyleomunoz.github.io/marktravels2/blog/<slug>.html responde.
+  minutos y comprueba con WebFetch que https://marktravels.cl/blog/<slug>.html responde.
 - Si algo falla, no publiques a medias: deja el repo sin cambios publicados y avisa a Leonardo qué pasó.
 
 ## 9. Aviso final

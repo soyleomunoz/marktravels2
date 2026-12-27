@@ -23,4 +23,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://soyleomunoz.github.io/marktravels2/sitemap.xml
+Sitemap: https://marktravels.cl/sitemap.xml
