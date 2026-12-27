@@ -191,8 +191,8 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Festividad nueva: sumarla en `FIESTAS` (panelPruebas) y en `ponerEvento()`. Aplicar y los contadores se ubican solos sobre el panel (ResizeObserver).
 - Fiestas Patrias (pedido de Leonardo, 27 dic 2026): `evento = "patrias"`, todos los años del 17 al 20 de septiembre (18 y 19, más un día antes y uno después), días completos
   con la fecha de Chile, de día y de noche (`--fiesta` siempre en 1) y con cualquier clima. Solo en el tema Real; con Claro u Oscuro fijos no se muestra.
-  Elementos: fonda, pareja de cueca (`.cueca`, dos imágenes que bailan) y dos banderas chilenas que flamean (`mastil()`, 16 franjas de un SVG; estrella y cuartel azul al lado del mástil)
-  al borde del camino; volantines en el cielo (`volantines()`, SVG; 4 en escritorio y 3 en celular, más rápidos con viento, ocultos con tormenta); van con banderines (`banderines()`, con
+  Elementos: fonda, pareja de cueca (`.cueca`, dos imágenes que bailan; solo en computador, no en celular: pedido de Leonardo, 27 dic 2026) y dos banderas chilenas que flamean (`mastil()`, 16 franjas de un SVG; estrella y cuartel azul al lado del mástil)
+  al borde del camino; volantines en el cielo (`volantines()`, SVG; solo 2 y grandes, en computador y en celular, más rápidos con viento, ocultos con tormenta); van con banderines (`banderines()`, con
   ampolletas encendidas de noche) y carga en el techo; letrero "¡Felices Fiestas Patrias!" y saludo "Felices Fiestas Patrias te desea" (EV_T, ES/EN/PT). Sin alcohol: es una empresa de transporte.
   Imágenes en `img/eventos/` (fonda, huaso, china, carga-patrias), hechas en Canva: diseño "Eventos (recortes) – Mark Travels", página 2 (antes "Navidad (recortes)").
   Panel: Festividades > Fiestas Patrias no bloquea Hora ni Clima; si se viene de Navidad o Año nuevo, parte con la hora y el clima del momento. También ?evento=patrias.

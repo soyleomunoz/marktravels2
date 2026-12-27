@@ -711,10 +711,11 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .v-banderines g{opacity:0;transition:opacity 1.8s linear}
 [data-theme="dark"] .v-banderines g{opacity:1}
 [data-theme="dark"] .v-carga-fp,[data-theme="dark"] .cueca i,[data-theme="dark"] .volantin{filter:brightness(.82)}
-@media (max-width:860px){.volantin:nth-child(n+4){display:none}.volantin{left:var(--mx);top:var(--my);width:calc(var(--w)*.72)}.volantin .hilo{opacity:.24}}
-.hero[data-ajuste] .volantin:nth-child(3){top:26%} /* bajo la luna */
+@media (max-width:860px){.volantin{left:var(--mx);top:var(--my);width:min(var(--mw),19.4vw)}.volantin .hilo{opacity:.24}
+  .cueca{display:none!important}} /* en celular no va la pareja de cueca */
+.hero[data-ajuste="4"] .volantin{width:calc(var(--mw)*.8)}
 @media (max-height:500px) and (pointer:coarse){.emblema{max-width:clamp(108px,34vh,150px)}}
-@media (max-height:500px) and (pointer:coarse){.volantin{left:62%;top:52%;width:calc(var(--w)*.6)}.volantin:nth-child(2){left:86%;top:66%}.volantin:nth-child(3){left:49%;top:10%}}
+@media (max-height:500px) and (pointer:coarse){.volantin{left:62%;top:40%;width:var(--mw)}.volantin:nth-child(2){left:82%;top:62%}.cueca{display:none!important}}
 @media (prefers-reduced-motion:reduce){.fp-pasa{transform:translate3d(4vw,0,0)}.fonda~.cueca{transform:translate3d(calc(4vw + var(--vw)*.56),0,0)}.mastil{display:none}.volantin,.cueca i{animation:none}}
 @media (prefers-reduced-motion:reduce){.trineo{transform:translate3d(52vw,58vh,0)}.pino{transform:translate3d(12vw,0,0)}.pino--2{display:none}}
 @media (prefers-reduced-transparency:reduce){.nav.fija .nav__in{background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none}}
@@ -2064,15 +2065,13 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       }
       return '<svg class="ev v-banderines" viewBox="0 0 1000 414" preserveAspectRatio="none"><path d="' + d + '"/>' + t + "<g>" + g + "</g></svg>";
     }
-    // Volantines (el cuadrado chileno, de papel): x, y y ancho en escritorio, y posición en celular
+    // Dos volantines (el cuadrado chileno, de papel): x, y, ancho y ritmo en computador; ancho, x e y en celular
     function volantines(){
       var A = "#0039a6", B = "#f6f8f9", R = "#d52b1e", V = [
-        ["52%", "32.5%", 72, 5.2, "51%", "22%", '<path d="M50 0L0 50h50z" fill="' + A + '"/><path d="M50 0l50 50H50z" fill="' + B + '"/><path d="M0 50h100L50 100z" fill="' + R + '"/><path d="M33 26l2.3 7h7.4l-6 4.3 2.3 7-6-4.3-6 4.3 2.3-7-6-4.3h7.4z" fill="' + B + '"/>'],
-        ["75%", "59%", 50, 4.4, "83%", "26%", '<path d="M50 0L0 50l50 50z" fill="' + R + '"/><path d="M50 0l50 50-50 50z" fill="' + B + '"/><circle cx="50" cy="50" r="17" fill="' + A + '"/>'],
-        ["36%", "11%", 40, 6.1, "67%", "23%", '<path d="M50 0L0 50l50 50 50-50z" fill="' + B + '"/><path d="M50 0L25 25l50 50 25-25z" fill="' + A + '"/>'],
-        ["3%", "13%", 30, 4.9, "", "", '<path d="M50 0L0 50h100z" fill="' + B + '"/><path d="M0 50h100L50 100z" fill="' + A + '"/>']];
+        ["51.5%", "31%", 116, 5.6, 78, "45.5%", "19%", '<path d="M50 0L0 50h50z" fill="' + A + '"/><path d="M50 0l50 50H50z" fill="' + B + '"/><path d="M0 50h100L50 100z" fill="' + R + '"/><path d="M33 26l2.3 7h7.4l-6 4.3 2.3 7-6-4.3-6 4.3 2.3-7-6-4.3h7.4z" fill="' + B + '"/>'],
+        ["74%", "58%", 86, 4.8, 60, "77%", "max(24%,166px)", '<path d="M50 0L0 50l50 50z" fill="' + R + '"/><path d="M50 0l50 50-50 50z" fill="' + B + '"/><circle cx="50" cy="50" r="17" fill="' + A + '"/>']];
       return '<div class="ev volantines">' + V.map(function(v, i){
-        return '<svg class="volantin" viewBox="0 0 100 100" style="--x:' + v[0] + ";--y:" + v[1] + ";--w:" + v[2] + "px;--t:" + v[3] + "s;--dl:-" + i * 1.7 + "s;--mx:" + (v[4] || 0) + ";--my:" + (v[5] || 0) + '"><path class="hilo" d="M50 50C70 320 40 700 ' + (i % 2 ? "260 1300" : "-190 1300") + '"/>' + v[6] + '<path class="palo" d="M50 0v100M0 50Q50 18 100 50"/></svg>';
+        return '<svg class="volantin" viewBox="0 0 100 100" style="--x:' + v[0] + ";--y:" + v[1] + ";--w:" + v[2] + "px;--t:" + v[3] + "s;--dl:-" + i * 1.7 + "s;--mw:" + v[4] + "px;--mx:" + v[5] + ";--my:" + v[6] + '"><path class="hilo" d="M50 50C70 320 40 700 ' + (i % 2 ? "260 1300" : "-190 1300") + '"/>' + v[7] + '<path class="palo" d="M50 0v100M0 50Q50 18 100 50"/></svg>';
       }).join("") + "</div>";
     }
     function mastil(dl){ var t = "", i; for(i = 0; i < 16; i++) t += '<i style="--n:' + i + '"></i>'; return '<div class="ev fp-pasa mastil" style="--dl:' + dl + 's">' + t + "</div>"; }
