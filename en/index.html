@@ -1864,6 +1864,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       var sig = sigModo(doc.getAttribute("data-modo") || "real"), antes = doc.getAttribute("data-theme");
       try{ if(sig === "real") localStorage.removeItem("mark-tema"); else localStorage.setItem("mark-tema", sig === "claro" ? "light" : "dark"); }catch(e){}
       window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false; cortarLento();
+      if($(".pruebas")) document.dispatchEvent(new CustomEvent("mt-volver-real")); // el botón manda sobre el Easter Egg: lo desactiva y borra lo elegido ahí
       var e = TEMA_ELEGIDO("mark-tema");
       if(e.tema !== antes && !quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
       TEMA_APLICAR(doc); pintarBarra(); rotularTema(); avisoTema(TXT_MODO.av[sig]);

@@ -253,3 +253,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Teclado en el menú de prueba (pedido de Leonardo, 27 dic 2026): Esc desactiva el Easter Egg (antes solo cerraba el submenú) y Enter confirma lo elegido y cierra, igual que el visto verde. Solo con el menú a la vista;
   no actúan al escribir en un campo ni con una ventana abierta. Si se llegó a un botón con Tab, Enter aprieta ese botón.
 - Nombre del menú (pedido de Leonardo, 27 dic 2026): el menú de prueba, panel de pruebas o modo clima de estas notas se llama **Easter Egg**. Usar siempre ese nombre al hablar con Leonardo y en los textos del sitio.
+- Botón de tema y Easter Egg (pedido de Leonardo, 27 dic 2026): el botón de tema tiene prioridad. Con el Easter Egg abierto, apretarlo lo desactiva, borra lo elegido (hora, clima, viento, estrellas, luna, festividad)
+  y pasa al tema que sigue (Claro). Si ya se había confirmado con el visto o Enter, vuelve todo a Real, como antes.
