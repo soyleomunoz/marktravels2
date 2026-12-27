@@ -100,7 +100,7 @@ window.PANEL_PRUEBAS = function(K){
   p._marcar = marcar; var marcaT = setInterval(function(){ if(!p.isConnected) clearInterval(marcaT); else marcar(); }, 2000);
   // ev: null = evento según la fecha; "" = sin evento
   function volverReal(ev){
-    var habia = !!K.evento; // al quitar una festividad, el paso a la hora real también es gradual
+    var habia = !!K.evento || !!ev; // al quitar una festividad, el paso a la hora real también es gradual
     p.dataset.real = "1"; K.aMano = ""; K.climaListo = false; K.eventoMano = ev; K.demoFin = 0; K.revisarEvento(); K.contar();
     K.pararHora(); window.TEMA_PRUEBA = null; K.temaSegunSol(habia);
     K.vientoMano = false; K.viento(null); if(K.lluviaMano){ K.lluviaMano = false; if(K.fugazProx) K.programarFugaz(); }
@@ -125,9 +125,10 @@ window.PANEL_PRUEBAS = function(K){
       marcar(); return;
     }
     if(v === "patrias"){
-      // De día y de noche: conserva la hora y el clima puestos; si se viene de Navidad o Año nuevo, parte con los del momento.
+      // Parte limpia, con la hora y el clima reales: nada de lo que se estaba viendo (aurora, lluvia, etc.) se mezcla con la festividad.
+      // Como funciona de día y de noche, después se puede cambiar la hora o el clima.
       if(b.getAttribute("aria-pressed") === "true"){ if(p.dataset.real) volverReal(""); else { K.eventoMano = ""; K.revisarEvento(); marcar(); } return; }
-      if(K.evento && K.eventoMano) volverReal(v); else { K.eventoMano = v; K.revisarEvento(); marcar(); }
+      volverReal(v);
       return;
     }
     if(v === "navidad" || v === "nuevo"){
@@ -135,10 +136,12 @@ window.PANEL_PRUEBAS = function(K){
       // Otro toque: todo vuelve a Real, sin la festividad.
       if(b.getAttribute("aria-pressed") === "true"){ volverReal(""); return; }
       if(K.luzMano) K.pararHora(); p.dataset.real = ""; K.vientoMano = false; K.viento(null); K.faseMano = null; K.dibujarLuna(K.faseReal());
-      K.eventoMano = v; K.demoFin = v === "nuevo" ? Date.now() + 20000 : 0; K.aMano = v === "navidad" ? "nieve" : "despejado"; K.poner(K.aMano);
+      K.lluviaMano = false; K.eventoMano = v; K.demoFin = v === "nuevo" ? Date.now() + 20000 : 0; K.aMano = v === "navidad" ? "nieve" : "despejado"; K.poner(K.aMano);
       window.TEMA_PRUEBA = "dark"; if(K.doc.getAttribute("data-theme") !== "dark") K.temaLento("dark"); K.revisarEvento(); K.actualizarFiesta(); K.contar(); marcar(); return;
     }
-    if(v === "estrellas"){ p.dataset.real = ""; K.lluviaMano = !K.lluviaMano; K.rafagaProx = 0; K.programarFugaz(); marcar(); return; }
+    // Aurora boreal y Lluvia de estrellas nunca van junto a una festividad: al elegirlas, la festividad se quita
+    function sinFiesta(){ if(K.evento){ K.eventoMano = ""; K.revisarEvento(); } }
+    if(v === "estrellas"){ sinFiesta(); p.dataset.real = ""; K.lluviaMano = !K.lluviaMano; K.rafagaProx = 0; K.programarFugaz(); marcar(); return; }
     if(v === "viento"){ p.dataset.real = ""; K.vientoMano = !K.vientoMano; K.viento(K.vientoMano ? 45 : null); marcar(); return; }
     if(v === "amanecer" || v === "atardecer"){
       if(K.luzMano === v){ K.pararHora(); marcar(); return; }
@@ -150,6 +153,7 @@ window.PANEL_PRUEBAS = function(K){
       marcar(); return;
     }
     if(v === "real"){ volverReal(""); return; } // clima y hora del momento, sin la festividad
+    if(v === "aurora") sinFiesta();
     p.dataset.real = ""; K.aMano = v; K.poner(v);
     if(v === "aurora" && !K.luzMano && K.doc.getAttribute("data-theme") !== "dark"){ window.TEMA_PRUEBA = "dark"; K.temaLento("dark"); } // solo se ve de noche
     marcar();

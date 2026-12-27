@@ -232,3 +232,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Real siempre lo cierra. Viento y Lluvia de estrellas (se suman) lo dejan abierto. Al ponerse transparente el menú, el submenú se esconde (`plegado`) y reaparece tal como estaba al volver.
   Aplicar es un ícono verde (`.pruebas__ok`) dentro de la barra, a la derecha del pincho y la X; ya no flota aparte.
 - Sin estrellas fugaces en Año nuevo (pedido de Leonardo, 27 dic 2026): `revisarFugaz()` las apaga con `evento === "nuevo"`.
+- Festividades sin mezclas (pedido de Leonardo, 27 dic 2026; cambia lo anterior): elegir una festividad quita todo lo que se estaba probando. Fiestas Patrias parte con la hora y el clima reales
+  (después se pueden cambiar); Navidad, noche con nieve; Año nuevo, noche despejada. Aurora boreal y Lluvia de estrellas nunca van con una festividad: al elegirlas, la festividad se quita.
