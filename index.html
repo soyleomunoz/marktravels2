@@ -524,7 +524,12 @@ html:not([data-modo="real"]) .hero[data-rafaga] .aves-cielo use{animation:planea
 @keyframes mece{from{transform:rotate(-1.2deg)}to{transform:translate3d(0,-2.5%,0) rotate(1deg)}}
 @keyframes galope{from{transform:translate3d(0,5%,0) rotate(3.5deg)}to{transform:translate3d(0,-6%,0) rotate(-4.5deg)}}
 @keyframes titila-polvo{from{opacity:.35}to{opacity:.95}}
+@media (max-height:760px){.trineo{top:7vh}} /* en pantallas bajas pasa más abajo, lejos de los botones */
 @media (max-width:860px),(max-height:500px) and (pointer:coarse){.trineo{display:none}} /* el Viejo Pascuero solo se ve en escritorio */
+.saludo-arco text{font-size:54px;font-weight:800;letter-spacing:.01em;fill:var(--hd);stroke:var(--bg);stroke-width:11px;stroke-linejoin:round;paint-order:stroke;animation:saludo .9s var(--sale) 1.5s backwards}
+.saludo-linea{display:none;margin:0 0 10px;font-size:1.32rem;font-weight:800;line-height:1.2;color:var(--hd);animation:saludo .9s var(--sale) .3s backwards}
+@keyframes saludo{from{opacity:0;transform:translate3d(0,10px,0)}}
+@media (max-width:860px){.saludo-arco{display:none}.saludo-linea{display:block}}
 .pino{position:absolute;left:0;bottom:calc(var(--calz) - 6px);z-index:3;width:clamp(84px,9.6vw,150px);aspect-ratio:300/531;background:url(img/eventos/arbol.webp) 0 0/100% 100% no-repeat;transform:translate3d(2700px,0,0);animation:letrero 26s linear infinite;animation-delay:var(--dl);will-change:transform}
 .pino--2{width:clamp(66px,7.4vw,116px)}
 .van .v-carga,.van .v-corona,.van .v-globos{position:absolute;background:0 0/100% 100% no-repeat}
@@ -1804,9 +1809,9 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     /* ==== EVENTOS: Navidad (22 al 28 de diciembre) y Año nuevo (29 de diciembre al 2 de enero), todos los años, con la fecha de Chile ====
        Fechas en eventoPorFecha(). Con ?evento=navidad o ?evento=nuevo, o con los botones del panel, se ven en cualquier fecha. */
     var evento = "", eventoMano = (/[?&]evento=(navidad|nuevo)/.exec(location.search) || [])[1] || null, evNodos = [], cuentaT = 0, demoFin = 0, fuegos = null;
-    var EV_T = { es: { faltan: "Faltan para", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Navidad" },
-                 en: { faltan: "Countdown to", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas" },
-                 pt: { faltan: "Faltam para", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal" } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
+    var EV_T = { es: { faltan: "Faltan para", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Navidad", desea: "Feliz Navidad te desea" },
+                 en: { faltan: "Countdown to", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas", desea: "Merry Christmas from" },
+                 pt: { faltan: "Faltam para", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal", desea: "Feliz Natal da" } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
     var senalEv = $(".letrero .senal", esc), senalBase = senalEv ? senalEv.innerHTML : "";
     function fechaChile(){
       var x; try{ x = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }
@@ -1839,6 +1844,11 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         evPon(esc, '<div class="ev trineo"><div class="trineo__x"><div class="trineo__t"><i class="t-polvo"></i>' + renos + '<i class="t-pascuero"></i></div></div></div>', $(".letrero", esc));
         evPon(esc, '<div class="ev pino" style="--dl:-9s"></div><div class="ev pino pino--2" style="--dl:-20s"></div>', $(".letrero", esc));
         evPon(caja, '<i class="ev v-carga"></i>' + guirnalda(["#ff3b3f", "#ffd36b", "#35d07f", "#f4f5f3"]) + '<i class="ev v-corona"></i>');
+        // "Feliz Navidad te desea" + el logo circular: en arco sobre el disco en escritorio, en una línea encima en el celular
+        var emb = $(".hero__logo .emblema");
+        emb.insertAdjacentHTML("beforeend", '<g class="ev saludo-arco"><path id="arco-saludo" d="M-22 300A322 322 0 0 1 622 300" fill="none"/><text text-anchor="middle"><textPath href="#arco-saludo" startOffset="50%">' + EV_T.desea + "</textPath></text></g>");
+        evNodos.push(emb.lastElementChild);
+        evPon(emb.parentNode, '<p class="ev saludo-linea">' + EV_T.desea + "</p>", emb);
       } else if(v === "nuevo"){
         evPon(caja, '<i class="ev v-globos"></i>' + guirnalda(["#ffd36b", "#fff3cf", "#f2b632"]));
         evPon(esc, '<canvas class="ev fuegos"></canvas>', $(".nubes", esc)); fuegos = lanzarFuegos(evNodos[evNodos.length - 1]);

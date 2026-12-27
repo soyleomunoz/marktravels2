@@ -176,3 +176,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Panel: botones "Navidad" y "Año nuevo" (este pone la noche y una muestra del contador de 20 s); otro toque los quita y Real vuelve a la fecha real. También ?evento=navidad o nuevo.
   En Claro u Oscuro fijos se ven los adornos, el trineo y los fuegos, pero no la nieve (regla de esos modos). Con movimiento reducido todo queda quieto.
   No correr `--og-home` en fechas de evento: la imagen para compartir saldría con los adornos.
+- Saludo de Navidad con el logo (pedido de Leonardo, 27 dic 2026): "Feliz Navidad te desea" seguido del logo circular del inicio (`EV_T.desea`; EN "Merry Christmas from",
+  PT "Feliz Natal da"). En escritorio va en arco sobre el disco (`.saludo-arco`, dentro del emblema); hasta 860 px, en una línea encima (`.saludo-linea`).
