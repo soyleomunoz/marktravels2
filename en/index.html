@@ -506,6 +506,12 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .estrellas{opacity:calc(var(--noche,1) * var(--velo,1))}
 .escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]:not([data-nieve-evento])) .estrellas{--velo:.35}
 @media (prefers-reduced-motion:reduce){.estrellas g{animation:none}}
+/* Aurora boreal: solo en el menú de prueba (en Chile no se ven). Lienzo que crea aurora(); de noche, sobre las estrellas y detrás de las montañas, la luna y el texto */
+.aurora{position:absolute;left:0;top:0;width:100%;height:78%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:var(--noche,1);transition:opacity 1.8s linear;--mt:linear-gradient(180deg,rgba(0,0,0,.45),#000 16%,#000 34%,rgba(0,0,0,.35) 48%,transparent 66%);-webkit-mask-image:var(--mt);mask-image:var(--mt)}
+@starting-style{.aurora{opacity:0}}
+.aurora.se-va{opacity:0}
+@media (min-width:900px){.aurora{--mt:linear-gradient(180deg,rgba(0,0,0,.5),#000 16%,#000 70%,transparent);--mx:linear-gradient(90deg,rgba(0,0,0,.4) 0,rgba(0,0,0,.4) 38%,#000 55%);-webkit-mask-image:var(--mt),var(--mx);mask-image:var(--mt),var(--mx);-webkit-mask-composite:source-in;mask-composite:intersect}} /* más suave detrás del texto */
+html:not([data-modo="real"]) .aurora,[data-theme="light"]:not(.tema-lento) .aurora{display:none}
 /* Estrella fugaz: solo tema real, de noche y despejado. La crea lanzarFugaz(): <i> es la estela y <b> la cabeza, que destella al final. --fc: tono de la estela */
 .fugaz{position:absolute;z-index:1;width:var(--fl);height:var(--fg);transform-origin:0 50%;opacity:0;pointer-events:none}
 .fugaz i{position:absolute;inset:0;border-radius:9px;transform-origin:0 50%;background:linear-gradient(90deg,#f7f8f4,rgba(var(--fc),.62) 14%,rgba(var(--fc),0))}
@@ -518,7 +524,7 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .nubes{inset:0 0 auto;height:62%;z-index:1;color:var(--nube)}
 .nube{position:absolute;left:0;top:calc(var(--y)*1%);width:calc(var(--s)*clamp(190px,25vw,420px));aspect-ratio:2.5;animation:nube calc(var(--t) / var(--viento,1)) linear calc(var(--d) / var(--viento,1)) infinite;will-change:transform;display:none}
 @keyframes nube{from{transform:translate3d(105vw,0,0)}to{transform:translate3d(-110%,0,0)}}
-.escena[data-clima] .nubes{display:block}
+.escena[data-clima]:not([data-clima="aurora"]) .nubes{display:block}
 .escena:is([data-clima="pocas"],[data-nieve-evento]) .nube:nth-child(-n+2),.escena[data-clima="nubes"] .nube:nth-child(-n+3),.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]:not([data-nieve-evento])) .nube{display:block;opacity:var(--nube-o)}
 @starting-style{.escena:is([data-clima="pocas"],[data-nieve-evento]) .nube:nth-child(-n+2),.escena[data-clima="nubes"] .nube:nth-child(-n+3),.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]:not([data-nieve-evento])) .nube{opacity:0}}
 .cielo::after{content:"";position:absolute;inset:0;background:var(--gris-cielo);opacity:0;transition:opacity 1.8s linear}
@@ -1872,7 +1878,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   (function(){
     var esc = $(".escena"), KEY = "mark-clima", URL_CLIMA = "https://api.open-meteo.com/v1/forecast?latitude=-33.45&longitude=-70.66&current=weather_code,wind_speed_10m&timezone=America%2FSantiago";
     if(!esc) return;
-    var TIPOS = ["despejado", "pocas", "nubes", "nublado", "llovizna", "lluvia", "nieve", "tormenta"];
+    var TIPOS = ["despejado", "pocas", "nubes", "nublado", "llovizna", "lluvia", "nieve", "tormenta", "aurora"];
     function tipo(c){
       if(typeof c !== "number") return "";
       if(c === 61 || c === 80 || (c >= 51 && c <= 57)) return "llovizna";
@@ -1886,7 +1892,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     var climaBase = "despejado";
     function poner(t){ if(TIPOS.indexOf(t) < 0) return; climaBase = t; aplicarClima(); }
     function aplicarClima(){ var t = evento === "navidad" && !aMano && fiesta > .3 ? "nieve" : climaBase;
-      if(evento === "navidad" && t === "nieve" && fiesta > 0) esc.dataset.nieveEvento = !aMano && climaBase !== "despejado" ? "si" : "nubes"; /* nieve con pocas nubes */ else delete esc.dataset.nieveEvento; if(t === "despejado") esc.removeAttribute("data-clima"); else esc.setAttribute("data-clima", t); rayos(t === "tormenta"); }
+      if(evento === "navidad" && t === "nieve" && fiesta > 0) esc.dataset.nieveEvento = !aMano && climaBase !== "despejado" ? "si" : "nubes"; /* nieve con pocas nubes */ else delete esc.dataset.nieveEvento; if(t === "despejado") esc.removeAttribute("data-clima"); else esc.setAttribute("data-clima", t); rayos(t === "tormenta"); aurora(t === "aurora"); }
     // Viento real (km/h): las nubes avanzan más rápido y la lluvia se inclina más. 1 = calma; tope 3,5.
     function viento(kmh){
       var f = typeof kmh === "number" ? Math.min(3.5, 1 + Math.max(0, kmh - 5) / 12) : 1, h = esc.closest(".hero") || esc;
@@ -1917,6 +1923,46 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       clearTimeout(rayoT); rayoProx = 0;
       if(on && relampago && !quieto.matches) programarRayo();
       cuentaRayo();
+    }
+    // Aurora boreal (solo en el menú de prueba): tres cortinas que ondulan y se pliegan, dibujadas en un lienzo chico que el navegador agranda y suaviza.
+    var auroraEl = null;
+    function aurora(on){
+      if(on === !!auroraEl) return;
+      if(!on){ var v = auroraEl; auroraEl = null; v.classList.add("se-va"); setTimeout(function(){ v._fin = true; v.remove(); }, quieto.matches ? 0 : 1900); return; }
+      var cv = auroraEl = document.createElement("canvas"), W = cv.width = esc.clientWidth < 900 ? 220 : 420, H = cv.height = 210, c = cv.getContext("2d");
+      cv.className = "aurora"; esc.insertBefore(cv, $(".estrellas", esc).nextSibling);
+      function franja(col){ // degradado vertical de un rayo: punta violeta, cuerpo verde y borde inferior brillante
+        var f = document.createElement("canvas"); f.width = 1; f.height = 128; var x = f.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 128);
+        col.forEach(function(q){ g.addColorStop(q[0], q[1]); }); x.fillStyle = g; x.fillRect(0, 0, 1, 128); return f;
+      }
+      var VERDE = franja([[0, "rgba(120,70,190,0)"], [.22, "rgba(118,84,200,.32)"], [.48, "rgba(40,170,150,.5)"], [.8, "rgba(60,225,140,.85)"], [.92, "rgba(170,255,200,1)"], [1, "rgba(60,225,140,0)"]]),
+          CALIDA = franja([[0, "rgba(190,60,140,0)"], [.3, "rgba(176,66,150,.42)"], [.6, "rgba(70,130,170,.42)"], [.86, "rgba(50,205,150,.7)"], [1, "rgba(50,205,150,0)"]]);
+      // b: altura del borde inferior; a: cuánto sube y baja; h: largo de los rayos; f: brillo; v: velocidad
+      var CORT = [{ s: CALIDA, b: .33, a: .05, h: .4, f: .3, v: .7, p: 4.1 }, { s: VERDE, b: .4, a: .08, h: .42, f: .42, v: 1, p: 0 }, { s: VERDE, b: .56, a: .06, h: .4, f: .2, v: 1.25, p: 2.3 }];
+      function dibujar(t){
+        c.clearRect(0, 0, W, H); c.globalCompositeOperation = "lighter";
+        CORT.forEach(function(q){
+          var n = Math.round(W * 1.25), T = t * q.v;
+          for(var i = 0; i < n; i++){
+            var u = i / n * 1.3 - .15, w = u * 6.283 + q.p;
+            var x = (u + .045 * Math.sin(w * 1.7 + T * .21) + .018 * Math.sin(w * 4.3 - T * .34)) * W;
+            var y = (q.b + q.a * Math.sin(w * 1.1 - T * .17) + q.a * .45 * Math.sin(w * 2.7 + T * .26)) * H;
+            var rayo = .55 + .28 * Math.sin(w * 11 + 2.2 * Math.sin(w * 2.3 + T * .3) + T * .7) + .17 * Math.sin(w * 27 - T * 1.1);
+            var manto = .5 + .5 * Math.sin(w * .9 + T * .23 + Math.sin(T * .11) * 2);
+            var k = q.f * rayo * (.38 + .62 * manto); if(k < .008) continue;
+            var h = q.h * H * (.62 + .38 * Math.sin(w * 3.1 + T * .4) * rayo + .2 * manto);
+            c.globalAlpha = k; c.drawImage(q.s, x, y - h, 2.4, h);
+          }
+        });
+      }
+      if(quieto.matches){ dibujar(8); return; }
+      var antes = 0, t0 = performance.now() - 8000;
+      (function paso(ahora){
+        if(cv._fin) return;
+        if(document.hidden || $("#inicio").classList.contains("quieta") || doc.getAttribute("data-theme") !== "dark" && !doc.classList.contains("tema-lento")){ setTimeout(function(){ requestAnimationFrame(paso); }, 400); return; }
+        requestAnimationFrame(paso); if(ahora - antes < 32) return; // unos 30 cuadros por segundo
+        antes = ahora; dibujar((ahora - t0) / 1000);
+      })(performance.now());
     }
     // Estrella fugaz: con el tema real, de noche y despejado. La primera a los 5 s y después una cada 20 a 45 s al azar
     // (cada 8 a 20 s con el panel de pruebas abierto, que muestra el contador y el botón Lanzar ahora).
@@ -1969,7 +2015,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     }
     function lanzarAhora(){ if(!fugazProx) return; fugazVista = true; if(!hayLluvia()) lanzarFugaz(true); else if(Date.now() > rafagaFin) rafagaFugaz(); else return; programarFugaz(); }
     function revisarFugaz(){
-      var on = !!esc.animate && !quieto.matches && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && !esc.dataset.clima && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6);
+      var on = !!esc.animate && !quieto.matches && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && (!esc.dataset.clima || esc.dataset.clima === "aurora") && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6);
       if(on === !!fugazProx) return;
       clearTimeout(fugazT); fugazProx = 0; if(on) programarFugaz();
       cuentaFugaz(); if(panelEl && panelEl._marcar) panelEl._marcar();
@@ -2308,7 +2354,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
 
     // Panel de pruebas: solo con ?pruebas=1 en la dirección. Los visitantes nunca lo ven.
     function panelPruebas(){
-      var NOMBRES = { despejado: "Despejado", pocas: "Pocas nubes", nubes: "Nubes", nublado: "Nublado", llovizna: "Llovizna", lluvia: "Lluvia", nieve: "Nieve", tormenta: "Tormenta" };
+      var NOMBRES = { despejado: "Despejado", pocas: "Pocas nubes", nubes: "Nubes", nublado: "Nublado", llovizna: "Llovizna", lluvia: "Lluvia", nieve: "Nieve", tormenta: "Tormenta", aurora: "Aurora boreal" };
       var FASES = [["", "La de hoy"], [.5, "Llena"], [.1, "Creciente"], [.25, "Cuarto creciente"], [.75, "Cuarto menguante"]];
       var p = document.createElement("div"); p.className = "pruebas"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Panel de pruebas");
       // Cuatro botones fijos (pedido de Leonardo, 27 dic 2026): Real, Hora, Clima y Festividades. Los tres últimos abren su grupo encima, uno a la vez.
@@ -2321,7 +2367,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       function grupo(id, dentro){ return '<div class="pruebas__grupo" id="pr-' + id + '" hidden>' + dentro + '</div>'; }
       function abre(id, txt){ return '<button type="button" data-grupo="' + id + '" aria-expanded="false" aria-controls="pr-' + id + '"><small>' + txt + '</small><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>'; }
       var html = grupo("hora", fila(HORAS) + '<div class="pruebas__fila"><span class="pruebas__t">Luna</span>' + FASES.map(function(f){ return boton("luna", f[1], ' data-fase="' + f[0] + '"'); }).join("") + '</div>')
-        + grupo("clima", fila({ despejado: NOMBRES.despejado, pocas: NOMBRES.pocas, nubes: NOMBRES.nubes, nublado: NOMBRES.nublado, llovizna: NOMBRES.llovizna, lluvia: NOMBRES.lluvia, tormenta: NOMBRES.tormenta, nieve: NOMBRES.nieve })
+        + grupo("clima", fila({ despejado: NOMBRES.despejado, pocas: NOMBRES.pocas, nubes: NOMBRES.nubes, nublado: NOMBRES.nublado, llovizna: NOMBRES.llovizna, lluvia: NOMBRES.lluvia, tormenta: NOMBRES.tormenta, nieve: NOMBRES.nieve, aurora: NOMBRES.aurora })
           + '<div class="pruebas__fila"><span class="pruebas__t">Sumar</span>' + boton("viento", "Viento", ' class="es-suma"') + boton("estrellas", "Lluvia de estrellas", ' class="es-suma" title="Solo de noche y despejado"') + '</div>')
         + grupo("fiestas", fila(FIESTAS))
         + '<div class="pruebas__barra">' + boton("real", "Real") + abre("hora", "Hora") + abre("clima", "Clima") + abre("fiestas", "Festividades")
@@ -2417,6 +2463,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         if((v === "dia" || v === "noche" || v === "luna" || v === "real") && luzMano){ pararHora(); marcar(); }
         if(v === "dia" || v === "noche"){
           p.dataset.real = ""; temaPrueba(v === "dia" ? "light" : "dark");
+          if(v === "dia" && aMano === "aurora"){ aMano = "despejado"; poner(aMano); } /* la aurora también */
           if(v === "dia" && faseMano !== null){ faseMano = null; dibujarLuna(faseReal()); } /* la luna solo de noche */
           marcar(); return;
         }
@@ -2446,7 +2493,9 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
           marcar(); return;
         }
         if(v === "real"){ volverReal(""); return; } // clima y hora del momento, sin la festividad
-        p.dataset.real = ""; aMano = v; poner(v); marcar();
+        p.dataset.real = ""; aMano = v; poner(v);
+        if(v === "aurora" && !luzMano && doc.getAttribute("data-theme") !== "dark"){ window.TEMA_PRUEBA = "dark"; temaLento("dark"); } // solo se ve de noche
+        marcar();
       });
       // Los enlaces internos conservan ?pruebas=1, para seguir probando en otras páginas del sitio
       if(PORPARAM) document.addEventListener("click", function(e){

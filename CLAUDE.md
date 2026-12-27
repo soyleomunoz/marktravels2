@@ -212,3 +212,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Contadores del rayo y de la estrella: botón "Lanzar ahora" (pedido de Leonardo, 27 dic 2026); la estrella sale mediana o grande y el contador parte de nuevo. Los rayos, de a uno.
 - Menú de prueba semitransparente (pedido de Leonardo, 27 dic 2026): con el mouse fuera (clase `tenue`) baja la opacidad del menú, Aplicar y los contadores; encima, completo. En celular, al tocar
   fuera o 5 s después del último toque. El pincho (Phosphor push-pin), al lado de la X, lo fija siempre visible y queda en localStorage `mark-panel-fijo`.
+- Aurora boreal (pedido de Leonardo, 27 dic 2026): clima "Aurora boreal" solo en el menú de prueba (Clima), porque en Chile no se ven: el clima real nunca la pone. `aurora()` crea un lienzo
+  chico con tres cortinas que ondulan (unos 30 cuadros por segundo, se detiene fuera de pantalla, quieta con movimiento reducido) sobre las estrellas y detrás de luna, montañas y texto; más suave
+  detrás del titular. Elegirla de día pasa a la noche; pasar a Día la quita. Se combina con estrellas fugaces, lluvia de estrellas, viento y fases de la luna.
