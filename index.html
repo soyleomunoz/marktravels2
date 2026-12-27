@@ -1864,7 +1864,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     // El letrero cambia de texto cuando está fuera de la pantalla
     function cambiarSenal(ya){
       if(!senalEv) return;
-      var v = fiesta > .3 ? evento : "", h = v === "navidad" ? '<span style="grid-column:1/-1">' + EV_T.navidad + "</span>" : v === "nuevo" ? "<span>" + EV_T.destino + "</span><b>" + anioNuevo() + "</b>" : senalBase;
+      var v = fiesta > .3 ? evento : "", h = v === "navidad" ? '<span style="grid-column:1/-1">' + EV_T.navidad + "</span>" : v === "nuevo" ? '<span style="grid-column:1/-1">' + EV_T.destino + " " + anioNuevo() + "</span>" : senalBase;
       if(senalEv._h === h) return;
       var q = senalEv.getBoundingClientRect();
       if(ya || quieto.matches || q.left > window.innerWidth || q.right < 0){ senalEv.innerHTML = h; senalEv._h = h; clearTimeout(senalEv._t); }
