@@ -136,12 +136,11 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Panel de pruebas con Real activo: además de Real quedan marcados, con el relleno normal, el clima, el viento y la luz reales del momento,
   cuando el dato ya llegó; se actualiza cada 2 s y al llegar el clima. Apretar Real borra toda elección manual (tema, luz, clima, viento,
   luna), detiene reproducciones y contadores y aplica la hora real (tema de día o de noche según el sol).
-- Aves (pedido de Leonardo, 24 dic 2026): en claro las aves del emblema van oscuras (--emb-ave) para verse sobre el disco claro. En celular
-  (vertical y horizontal) hay además un par de aves más grandes (`.aves-cielo`, color --ave-cielo), que se mecen con el viento. En vertical van junto
-  al emblema, arriba, porque en pantallas bajas el bus azul pasa a la altura de los botones; en horizontal, a la derecha del título.
+- Aves (pedido de Leonardo, 24 dic 2026): en claro las aves del emblema van oscuras (--emb-ave) para verse sobre el disco claro.
+  Solo existen las aves del logo: las dos sueltas que había en celular se quitaron (pedido de Leonardo, 27 dic 2026). No volver a agregarlas.
 - Panel: la luna manual solo existe de noche. Al pasar a día con Día / noche o con Real, Luna se desmarca y vuelve la luna real; Luna de día pasa a noche.
-- Luna (pedido de Leonardo, 24 dic 2026): más grande (computador clamp(80px,7.2vw,116px) al 51%, celular 68px); las aves del celular van delante (z-index 3) y z-index 2, sobre las nubes. En celular
-  vertical va arriba a la derecha y las aves a su izquierda; en horizontal va al 38% desde la derecha, lejos de la cinta. Nada del contenido debe taparlas.
+- Luna (pedido de Leonardo, 24 dic 2026): más grande (computador clamp(80px,7.2vw,116px) al 51%, celular 68px); z-index 2, sobre las nubes. En celular
+  vertical va arriba a la derecha; en horizontal va al 38% desde la derecha, lejos de la cinta. Nada del contenido debe taparla.
 - Panel de pruebas, botón Aplicar con visto (pedido de Leonardo, 24 dic 2026): a la derecha, a la altura de los contadores. Oculta el panel y deja
   aplicado lo elegido (window.PRUEBA_FIJADA). Con eso activo, el botón de tema del menú no rota el modo: vuelve todo a lo real (evento
   mt-volver-real). Reabrir el panel con 5 toques en el logo también sirve, y ahí Real vuelve a lo real. Recargar la página vuelve a lo real.
