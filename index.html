@@ -1869,7 +1869,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       return '<svg class="ev v-luces" viewBox="0 0 1000 414" preserveAspectRatio="none"><path d="' + d + '"/><g>' + g.join("</g><g>") + "</g></svg>";
     }
     // Solo de noche: 0 de día, 1 de noche; al atardecer sube de a poco durante la hora rojiza y al amanecer baja igual.
-    // Con Claro fijo queda en 0 (solo el saludo); con Oscuro fijo no hay evento (revisarEvento).
+    // Con Claro u Oscuro fijos no hay evento (revisarEvento).
     function actualizarFiesta(){
       var v = 0, real = doc.getAttribute("data-modo") === "real" && (!window.TEMA_PRUEBA || luzMano);
       if(evento) v = real && horaAct ? (horaAct.tipo === "atardecer" ? (horaAct.m + 30) / 60 : (30 - horaAct.m) / 60) : doc.getAttribute("data-theme") === "light" ? 0 : 1;
@@ -1919,8 +1919,8 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       if(v){ esc.style.setProperty("--fiesta", 0); esc.dataset.fiesta = "1"; void esc.offsetWidth; } // parte invisible, para que los adornos aparezcan de a poco
       actualizarFiesta(); contar();
     }
-    // La festividad es parte del tema Real. Con Oscuro fijo no se muestra nada de ella; con Claro fijo, solo el saludo.
-    function revisarEvento(){ ponerEvento(doc.getAttribute("data-modo") === "oscuro" ? "" : eventoMano === null ? eventoPorFecha() : eventoMano); if(evento === "nuevo" && !cuentaT) contar(); }
+    // La festividad es parte del tema Real: con Claro u Oscuro fijos (botón del menú) no se muestra nada de ella, tampoco el saludo.
+    function revisarEvento(){ ponerEvento(doc.getAttribute("data-modo") !== "real" ? "" : eventoMano === null ? eventoPorFecha() : eventoMano); if(evento === "nuevo" && !cuentaT) contar(); }
     // Contador: el 31 de diciembre hasta la medianoche de Chile; el 1 y 2 de enero, el saludo. Desde el panel, una muestra de 20 s.
     function quitarCuenta(c){ if(!c) return; c.classList.add("ev-sale"); setTimeout(function(){ c.remove(); }, quieto.matches ? 0 : 1900); }
     function contar(){

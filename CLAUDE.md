@@ -176,8 +176,8 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Panel: botones "Navidad" y "Año nuevo" (este pone la noche y una muestra del contador de 20 s); otro toque o Real los quita. También ?evento=navidad o nuevo.
   Con movimiento reducido todo queda quieto.
 - Eventos solo de noche (pedido de Leonardo, 27 dic 2026): `actualizarFiesta()` pone `--fiesta` en `.escena`: 0 de día, 1 de noche, y entre medio durante la hora
-  rojiza (sube al atardecer, baja al amanecer). Cada adorno parte en su `--desde`: luces, corona, carga o globos, árboles, fuegos y trineo; la nieve desde 0,3. De día o con
-  Claro fijo solo se ve el saludo (y el contador el 31); con Oscuro fijo no se ve nada de la festividad: la muestra completa es parte del tema Real. El letrero cambia de texto fuera de pantalla (`cambiarSenal`).
+  rojiza (sube al atardecer, baja al amanecer). Cada adorno parte en su `--desde`: luces, corona, carga o globos, árboles, fuegos y trineo; la nieve desde 0,3. De día, en el tema Real,
+  solo se ve el saludo (y el contador el 31). Con Claro u Oscuro fijos (botón del menú) no se muestra nada de la festividad, tampoco el saludo. El letrero cambia de texto fuera de pantalla (`cambiarSenal`).
   Panel: Navidad enciende noche, nieve y pocas nubes (quedan marcados Nieve y Pocas nubes); Año nuevo, noche y despejado. Con uno encendido, los demás botones quedan bloqueados, menos Real. Real, u otro toque en el
   mismo botón, deja el clima y la hora del momento sin la festividad (`volverReal("")`) y marca el clima actual, por ejemplo Despejado. El evento de la fecha vuelve al cerrar el panel o recargar. Anochecer permite ver la aparición gradual en 20 s.
   No correr `--og-home` en fechas de evento: la imagen para compartir saldría con los adornos.
