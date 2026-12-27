@@ -93,11 +93,12 @@ window.PANEL_PRUEBAS = function(K){
   var fijo = false, tenueT = 0, pincho = K.$(".pruebas__fijar", p); try{ fijo = localStorage.getItem("mark-panel-fijo") === "1"; }catch(x){}
   // Con el menú transparente, el submenú abierto se esconde (clase "plegado") y al volver al menú reaparece como estaba.
   // Los contadores solo recuperan la opacidad: si el submenú volviera al pasar por ellos, se correrían justo antes de apretar Lanzar ahora.
-  var reabrio = "", conMouse = window.matchMedia("(hover:hover)");
+  // Recién abierto queda visible siempre; la transparencia empieza cuando se elige la primera opción ("usado").
+  var usado = false, reabrio = "", conMouse = window.matchMedia("(hover:hover)");
   function tenue(si, ms, enMenu){
     clearTimeout(tenueT);
     function ya(){
-      if(si && (arrastre || (conMouse.matches && p.matches(":hover")))) return;
+      if(si && (!usado || arrastre || (conMouse.matches && p.matches(":hover")))) return;
       [p, K.cuentas].forEach(function(n){ if(n) n.classList.toggle("tenue", si); });
       if(si) p.classList.add("plegado"); else if(enMenu) p.classList.remove("plegado");
     }
@@ -116,10 +117,10 @@ window.PANEL_PRUEBAS = function(K){
   ["pointerover", "pointerdown", "focusin"].forEach(function(t){ document.addEventListener(t, atento); }); K.doc.addEventListener("mouseleave", atento);
   function pintarPincho(){ var t = fijo ? "Menú fijo: tocar para activar la transparencia" : "Fijar el menú, siempre visible"; pincho.setAttribute("aria-pressed", fijo ? "true" : "false"); pincho.setAttribute("aria-label", t); pincho.title = t; }
   pincho.addEventListener("click", function(){
-    fijo = !fijo; try{ if(fijo) localStorage.setItem("mark-panel-fijo", "1"); else localStorage.removeItem("mark-panel-fijo"); }catch(x){}
+    fijo = !fijo; usado = true; try{ if(fijo) localStorage.setItem("mark-panel-fijo", "1"); else localStorage.removeItem("mark-panel-fijo"); }catch(x){}
     pintarPincho(); tenue(false, 0, true); if(!fijo) tenue(true, 5000); K.aviso(fijo ? "Menú fijo" : "Menú con transparencia");
   });
-  pintarPincho(); if(!fijo) tenue(true, 3000);
+  pintarPincho();
   window.MODO_PRUEBA = true; K.temaSegunSol(); K.cuentaRayo();
   if(!K.aMano) p.dataset.real = "1";
   function marcar(){
@@ -168,6 +169,7 @@ window.PANEL_PRUEBAS = function(K){
     if(b.hasAttribute("data-grupo")){ abrirGrupo(b.getAttribute("aria-expanded") === "true" ? "" : b.getAttribute("data-grupo")); return; }
     var v = b.getAttribute("data-p"), abierto = K.$("[aria-expanded=\"true\"]", p);
     // Al elegir una opción (o Real) el submenú se cierra. Los vientos y Lluvia de estrellas se suman a lo elegido: lo dejan abierto.
+    if(v) usado = true;
     if(v && !VIENTOS[v] && v !== "estrellas"){ abrirGrupo(""); if(e.detail === 0 && abierto && v !== "real") abierto.focus(); }
     if((v === "dia" || v === "noche" || v === "luna" || v === "real") && K.luzMano){ K.pararHora(); marcar(); }
     if(v === "dia" || v === "noche"){

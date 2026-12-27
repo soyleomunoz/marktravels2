@@ -239,3 +239,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Barra del menú de prueba en tres secciones (pedido de Leonardo, 27 dic 2026): pincho y mover | Real, Hora, Clima y Festividades | cerrar y aplicar, separadas por una línea vertical. Con Mover se arrastra
   (o con las flechas del teclado) y se recuerda en localStorage `mark-panel-pos`; aparece "Volver a su lugar" solo cuando no está en su posición original. En la mitad de arriba de la pantalla
   el submenú y los contadores se abren hacia abajo (`abajo`). En celular (560 px o menos) la barra va en dos filas.
+- Menú de prueba recién abierto (pedido de Leonardo, 27 dic 2026): queda visible siempre, aunque el mouse esté fuera, hasta elegir la primera opción (`usado`). Abrir un submenú, mover la barra
+  o Lanzar ahora no cuentan. Vale cada vez que se abre.
