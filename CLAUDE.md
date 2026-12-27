@@ -173,7 +173,12 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   en la van y letrero "Próximo destino 2027". El 31 de diciembre, contador (`contar()`) hasta la medianoche de Chile; al llegar a cero, ráfaga de 45 s y "¡Feliz 2027!",
   que queda el 1 y 2 de enero. El año se calcula solo. Textos en ES/EN/PT en `EV_T`.
   Panel: botones "Navidad" y "Año nuevo" (este pone la noche y una muestra del contador de 20 s); otro toque los quita y Real vuelve a la fecha real. También ?evento=navidad o nuevo.
-  En Claro u Oscuro fijos se ven los adornos, el trineo y los fuegos, pero no la nieve (regla de esos modos). Con movimiento reducido todo queda quieto.
+  Con movimiento reducido todo queda quieto.
+- Eventos solo de noche (pedido de Leonardo, 27 dic 2026): `actualizarFiesta()` pone `--fiesta` en `.escena`: 0 de día, 1 de noche, y entre medio durante la hora
+  rojiza (sube al atardecer, baja al amanecer). Cada adorno parte en su `--desde`: luces, corona, carga o globos, árboles, fuegos y trineo; la nieve desde 0,3. De día o con
+  Claro fijo solo se ve el saludo (y el contador el 31); Oscuro fijo muestra el evento completo, con nieve. El letrero cambia de texto fuera de pantalla (`cambiarSenal`).
+  Panel: Navidad enciende noche y nieve; Año nuevo, noche y despejado. Con uno encendido, los demás botones quedan bloqueados; otro toque vuelve a Real sin la
+  festividad (`volverReal("")`). El botón Real vuelve al evento de la fecha. Anochecer permite ver la aparición gradual en 20 s.
   No correr `--og-home` en fechas de evento: la imagen para compartir saldría con los adornos.
 - Saludo de Navidad con el logo (pedido de Leonardo, 27 dic 2026): "Feliz Navidad te desea" seguido del logo circular del inicio (`EV_T.desea`; EN "Merry Christmas from",
   PT "Feliz Natal da"). En escritorio va en arco sobre el disco (`.saludo-arco`, dentro del emblema); hasta 860 px, en una línea encima (`.saludo-linea`).
