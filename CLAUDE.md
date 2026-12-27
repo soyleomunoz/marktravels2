@@ -178,10 +178,11 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   mismo botón, deja el clima y la hora del momento sin la festividad (`volverReal("")`) y marca el clima actual, por ejemplo Despejado. El evento de la fecha vuelve al cerrar el panel o recargar. Anochecer permite ver la aparición gradual en 20 s.
   No correr `--og-home` en fechas de evento: la imagen para compartir saldría con los adornos.
 - Saludo con el logo (pedido de Leonardo, 27 dic 2026): "Feliz Navidad te desea" o "Feliz Año Nuevo te desea" (EN "Happy New Year from", PT "Feliz Ano Novo da") seguido del logo circular del inicio (`EV_T.desea`; EN "Merry Christmas from",
-  PT "Feliz Natal da"). En escritorio va en arco sobre el disco (`.saludo-arco`, dentro del emblema); hasta 860 px, en una línea encima (`.saludo-linea`).
+  PT "Feliz Natal da"). Va en arco alrededor del disco (`.saludo-arco`, dentro del emblema), en computador y también en celular (pedido de Leonardo, 27 dic 2026):
+  ahí la letra se calcula en `arco()` (--arco, 15 a 17 px reales) y el logo se corre 15 px para que quepa.
 - Cambios graduales (pedido de Leonardo, 27 dic 2026): nada aparece ni desaparece de golpe. Las capas del clima (nubes, lluvia, nieve, cielo gris, luna y estrellas) se funden en
   1,8 s con `transition` de display (`allow-discrete`) y `@starting-style`. Al quitar o cambiar un evento, sus elementos pasan a `.ev-sale`, se desvanecen y se borran a los 1,9 s (los fuegos
-  dejan de lanzarse y terminan, el contador y la línea del saludo se pliegan). Desde el panel, encender o quitar un evento cambia entre día y noche con `temaLento` (6 s).
+  dejan de lanzarse y terminan, el contador se pliega). Desde el panel, encender o quitar un evento cambia entre día y noche con `temaLento` (6 s).
   El velo que baja las cimas nevadas detrás del texto es `.escena::before`. `data-nieve-evento` en `.escena` = nieve de Navidad: solo 2 nubes, luna y estrellas visibles.
 - Panel de pruebas agrupado (pedido de Leonardo, 27 dic 2026; reemplaza la fila única de botones que describen las notas anteriores): cuatro botones fijos, Real, Hora, Clima y
   Festividades, más una X para cerrar. Los tres últimos muestran lo que está puesto ("Clima: Lluvia") y abren su grupo encima, uno a la vez; el grupo no se cierra al elegir.
@@ -197,5 +198,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Panel: Festividades > Fiestas Patrias no bloquea Hora ni Clima; si se viene de Navidad o Año nuevo, parte con la hora y el clima del momento. También ?evento=patrias.
 - Inicio en celular vertical, justo al alto visible (pedido de Leonardo, 27 dic 2026): la van y el camino se ven completos y la base del camino coincide con el borde de abajo del navegador.
   Chrome en iPhone cuenta en vh y dvh lo que tapan sus barras, así que `AJUSTAR_INICIO()` (script justo después de `</section>` del inicio) mide el alto real, lo pone en `--alto`, elige
-  `data-ajuste` en `.hero` (0 holgado a 4 pantallas muy bajas: emblema, textos y botones más compactos; desde 2, los dos botones en una fila) y calcula `--vw` para que la van quepa bajo los botones.
+  `data-ajuste` en `.hero` (0 holgado a 4 pantallas muy bajas: emblema, textos y botones más compactos; los dos botones del inicio van siempre en una sola línea en celular) y calcula `--vw` para que la van quepa bajo los botones.
   Solo con ancho de hasta 860 px y pantalla vertical. No crece al esconderse las barras, para que nada salte. Se vuelve a llamar al cambiar la festividad o el contador. En celular no usar vh en el inicio: usar var(--alto).
