@@ -32,6 +32,14 @@ window.PANEL_PRUEBAS = function(K){
   }
   p.innerHTML = html; document.body.appendChild(p); K.panelEl = p; window.PRUEBA_FIJADA = false;
   var ok = K.$(".pruebas__ok", p);
+  // Dos huevos de Pascua junto al logo que abre el menú, visibles solo mientras está activo (el CSS los muestra con :has(.pruebas))
+  var logoNav = K.$(".nav .nav__logo");
+  if(logoNav && !K.$(".huevos", logoNav)){
+    var HUEVO = "M10 1C5.4 1 1.4 9 1.4 15.4a8.6 8.6 0 0 0 17.2 0C18.6 9 14.6 1 10 1z";
+    logoNav.insertAdjacentHTML("beforeend", '<span class="huevos" aria-hidden="true">'
+      + '<svg viewBox="0 0 20 25"><clipPath id="hv1"><path d="' + HUEVO + '"/></clipPath><path d="' + HUEVO + '" fill="#e01b24"/><g clip-path="url(#hv1)"><path d="M-1 13.5l3.7-3.4 3.7 3.4 3.7-3.4 3.7 3.4 3.7-3.4 3.7 3.4v3.6l-3.7-3.4-3.7 3.4-3.7-3.4-3.7 3.4-3.7-3.4L-1 17.1z" fill="#fff"/><path d="M0 19.4h20v2H0z" fill="#ffc94d"/></g></svg>'
+      + '<svg viewBox="0 0 20 25"><clipPath id="hv2"><path d="' + HUEVO + '"/></clipPath><path d="' + HUEVO + '" fill="#12934a"/><g clip-path="url(#hv2)"><path d="M0 10.6h20v6.8H0z" fill="#fff"/><g fill="#e01b24"><circle cx="4.6" cy="14" r="1.7"/><circle cx="10" cy="14" r="1.7"/><circle cx="15.4" cy="14" r="1.7"/></g><g fill="#ffc94d"><circle cx="10" cy="6" r="1.3"/><circle cx="7" cy="20.6" r="1.3"/><circle cx="13" cy="20.6" r="1.3"/></g></g></svg></span>');
+  }
   // Posición. pos = centro de la barra, en fracción de la pantalla; null = su lugar de siempre. Se recuerda en localStorage mark-panel-pos.
   // En la mitad de arriba de la pantalla el submenú y los contadores se abren hacia abajo (clase "abajo"), para que quepan.
   var barra = K.$(".pruebas__barra", p), mover = K.$(".pruebas__mover", p), volver = K.$(".pruebas__volver", p), pos = null, arrastre = null;

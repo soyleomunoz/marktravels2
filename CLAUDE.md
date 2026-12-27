@@ -255,3 +255,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Nombre del menú (pedido de Leonardo, 27 dic 2026): el menú de prueba, panel de pruebas o modo clima de estas notas se llama **Easter Egg**. Usar siempre ese nombre al hablar con Leonardo y en los textos del sitio.
 - Botón de tema y Easter Egg (pedido de Leonardo, 27 dic 2026): el botón de tema tiene prioridad. Con el Easter Egg abierto, apretarlo lo desactiva, borra lo elegido (hora, clima, viento, estrellas, luna, festividad)
   y pasa al tema que sigue (Claro). Si ya se había confirmado con el visto o Enter, vuelve todo a Real, como antes.
+- Huevos de Pascua (pedido de Leonardo, 27 dic 2026): dos huevos pequeños (`.huevos`, rojo y verde, dentro de `.nav__logo`) a la derecha del logo mientras el Easter Egg está activo y a la vista; se van al cerrarlo o confirmarlo.
+  Van con posición absoluta para no mover el menú; en los anchos donde el selector de idioma queda pegado al logo, van uno sobre el otro. Están en assets/panel-pruebas.js y .css.
