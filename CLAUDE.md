@@ -249,3 +249,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Clima > Sumar, ajustes (pedido de Leonardo, 27 dic 2026): tocar cualquier opción activa la apaga. Con aurora boreal las estrellas vienen apagadas y se pueden sumar. Con Lluvia de estrellas el contador dice
   "Próxima lluvia de estrellas" y cuenta hasta la próxima ráfaga (`rafagaProx`): con el menú abierto, cada 18 a 30 s; para visitantes, cerca de una vez por minuto.
 - Rayos (pedido de Leonardo, 27 dic 2026): `destello()` los pone en cualquier parte del ancho del inicio, lejos del anterior, con inclinación y largo distintos, hacia un lado o hacia el otro.
+- Volantines (pedido de Leonardo, 27 dic 2026): siempre por delante de las montañas (z-index 3, justo antes de `.letrero`), detrás del camino, la van y el texto.
+- Teclado en el menú de prueba (pedido de Leonardo, 27 dic 2026): Esc desactiva el modo clima (antes solo cerraba el submenú) y Enter confirma lo elegido y cierra, igual que el visto verde. Solo con el menú a la vista;
+  no actúan al escribir en un campo ni con una ventana abierta. Si se llegó a un botón con Tab, Enter aprieta ese botón.
