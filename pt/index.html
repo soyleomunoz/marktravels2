@@ -575,10 +575,10 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @keyframes planea{to{transform:translate(-14px,-9px)}}
 
 @media (max-width:860px){
-  .hero{--calz:clamp(82px,13vh,120px);--sw:760px;--vw:min(74vw,400px)}
+  .hero{--alto:100svh;--calz:clamp(74px,calc(var(--alto)*.13),120px);--sw:760px;--vw:min(74vw,400px)}
   .hero__in{grid-template-columns:1fr;gap:14px;padding-top:calc(var(--nav) + 10px)}
   .hero__logo{order:-1}
-  .emblema{max-width:clamp(108px,16vh,180px);margin-inline:0}
+  .emblema{max-width:clamp(108px,calc(var(--alto,100vh)*.16),180px);margin-inline:0}
   .emblema .e-frase{display:none} /* a este tamaño no se alcanza a leer */
   .hero h1{font-size:clamp(2.1rem,9.4vw,3rem)}
   .sello{margin-bottom:12px}
@@ -589,6 +589,24 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
   .bus{animation-duration:24s}
 }
 @media (max-width:430px){.hero__cta .btn{flex:1 1 100%}}
+/* Celular en vertical: el inicio mide justo lo que se ve, con la van y el camino completos y la base del camino en el borde de abajo.
+   AJUSTAR_INICIO (después del inicio) mide el alto visible (--alto) y elige el ajuste, de 0 (holgado) a 4 (pantallas muy bajas). */
+.hero[data-ajuste]{min-height:var(--alto)}
+.hero[data-ajuste] .van{transition:width .7s var(--sale)}
+.hero[data-ajuste] .hero__in{padding-bottom:0}
+.hero:is([data-ajuste="1"],[data-ajuste="2"],[data-ajuste="3"],[data-ajuste="4"]){
+  .hero__in{padding-top:calc(var(--nav) + 2px);gap:10px}.emblema{max-width:clamp(92px,calc(var(--alto)*.135),150px)}.saludo-linea{margin-bottom:6px;font-size:1.22rem}
+  .sello{margin-bottom:8px}.sub{margin-top:9px;line-height:1.38}.hero__cta{margin-top:14px;gap:8px}.hero__cta .btn{min-height:46px}
+}
+.hero:is([data-ajuste="2"],[data-ajuste="3"],[data-ajuste="4"]){
+  .hero__cta{flex-wrap:nowrap}.hero__cta .btn{flex:1 1 auto;padding-inline:10px;font-size:clamp(.82rem,3.75vw,.98rem);gap:6px}.hero__cta .ic{width:15px;height:15px}
+}
+.hero:is([data-ajuste="3"],[data-ajuste="4"]){
+  .emblema{max-width:clamp(78px,calc(var(--alto)*.118),120px)}h1{font-size:clamp(1.8rem,8.3vw,2.6rem)}.sub{font-size:.98rem;line-height:1.34}.cuenta-nuevo{margin-top:8px;padding:.3em .8em .22em}
+}
+.hero[data-ajuste="4"]{
+  .hero__in{gap:6px}.emblema{max-width:68px}.saludo-linea{margin-bottom:3px;font-size:1.08rem}.sello{margin-bottom:5px;font-size:.88rem}.sub{margin-top:6px;font-size:.92rem}.hero__cta{margin-top:10px}.hero__cta .btn{min-height:44px}.cuenta-nuevo b{font-size:1.4rem}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero *,.hero *::before,.hero__txt>*{animation:none!important}
@@ -688,6 +706,7 @@ p.saludo-linea.ev-sale,.cuenta-nuevo.ev-sale{max-height:0;margin-block:0;padding
 [data-theme="dark"] .v-banderines g{opacity:1}
 [data-theme="dark"] .v-carga-fp,[data-theme="dark"] .cueca i,[data-theme="dark"] .volantin{filter:brightness(.82)}
 @media (max-width:860px){.volantin:nth-child(n+4){display:none}.volantin{left:var(--mx);top:var(--my);width:calc(var(--w)*.72)}.volantin .hilo{opacity:.24}}
+.hero[data-ajuste] .volantin:nth-child(3){top:26%} /* bajo la luna */
 @media (max-height:500px) and (pointer:coarse){.volantin{left:62%;top:52%;width:calc(var(--w)*.6)}.volantin:nth-child(2){left:86%;top:66%}.volantin:nth-child(3){left:49%;top:10%}}
 @media (prefers-reduced-motion:reduce){.fp-pasa{transform:translate3d(4vw,0,0)}.fonda~.cueca{transform:translate3d(calc(4vw + var(--vw)*.56),0,0)}.mastil{display:none}.volantin,.cueca i{animation:none}}
 @media (prefers-reduced-motion:reduce){.trineo{transform:translate3d(52vw,58vh,0)}.pino{transform:translate3d(12vw,0,0)}.pino--2{display:none}}
@@ -1085,6 +1104,43 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     </div>
   </div>
 </section>
+<script>
+/* Inicio en celular vertical: el alto es el que se ve de verdad. Chrome en iPhone cuenta como visible lo que tapan sus barras (vh y dvh), por eso se mide aquí. */
+(function(){
+  var h = document.querySelector(".hero"), en = h.querySelector(".hero__in"), van = h.querySelector(".van"), W = 0, alto = 0, t = 0;
+  function visible(){ var v = window.visualViewport, c = document.documentElement.clientHeight, a = c > 300 ? Math.min(window.innerHeight, c) : window.innerHeight; return Math.round(v && v.scale === 1 && v.height > 300 ? Math.min(a, v.height) : a); }
+  function escribiendo(){ return /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || ""); }
+  function ajustar(){
+    var w = window.innerWidth, a = visible();
+    if(escribiendo() && w === W) return; // teclado abierto
+    // mismo ancho: solo se achica (barras del navegador que aparecen); no crece al esconderlas, para que nada salte al bajar
+    alto = w === W && alto ? Math.min(alto, a) : a; W = w;
+    if(w > 860 || alto <= w){ h.removeAttribute("data-ajuste"); h.style.removeProperty("--alto"); h.style.removeProperty("--vw"); return; }
+    h.style.setProperty("--alto", alto + "px");
+    // con festividad la van lleva carga en el techo
+    var ev = !!h.querySelector(".van .ev:not(.ev-sale)"), k = 1 / 2.413 + (ev ? .125 : 0), max = Math.min(w * .74, 400), vw = 0, n;
+    // el saludo y el contador se abren y se pliegan de a poco: se mide como quedarán al final, sin cortar sus animaciones
+    var extra = [].slice.call(en.querySelectorAll(".saludo-linea,.cuenta-nuevo")), anims = [];
+    extra.forEach(function(e){ if(!e.classList.contains("ev-sale") && e.getAnimations) e.getAnimations().forEach(function(x){ if(x.animationName && x.playState === "running"){ anims.push([x, x.currentTime]); x.currentTime = x.effect.getComputedTiming().endTime; } }); });
+    for(n = 0; n < 5; n++){
+      h.setAttribute("data-ajuste", n);
+      var u = en.querySelector(".hero__txt").lastElementChild, calz = Math.max(74, Math.min(120, alto * .13));
+      while(u && u.classList.contains("ev-sale")) u = u.previousElementSibling;
+      var fin = u.getBoundingClientRect(), y0 = h.getBoundingClientRect().top; // los botones entran con una animación: se mide sin ella
+      var m = new DOMMatrix(getComputedStyle(u).transform), libre = alto - (fin.bottom - y0 - m.m42) - calz * .2 - 12;
+      extra.forEach(function(e){ if(e.classList.contains("ev-sale") && e.classList.contains("saludo-linea")) libre += e.offsetHeight + parseFloat(getComputedStyle(e).marginBottom); });
+      vw = Math.min(max, libre / k); if(vw >= max * .84) break;
+    }
+    anims.forEach(function(x){ x[0].currentTime = x[1]; });
+    h.style.setProperty("--vw", Math.round(Math.max(vw, w * .46)) + "px");
+  }
+  window.AJUSTAR_INICIO = ajustar; ajustar();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+  function luego(){ clearTimeout(t); t = setTimeout(ajustar, 120); }
+  window.addEventListener("resize", luego); window.addEventListener("load", luego); window.addEventListener("pageshow", luego);
+  window.addEventListener("orientationchange", function(){ W = 0; setTimeout(ajustar, 300); });
+})();
+</script>
 
 <!-- ============ Servicios ============ -->
 <section class="sec" id="servicios" aria-labelledby="h-serv">
@@ -2063,12 +2119,12 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         evPon(emb.parentNode, '<p class="ev saludo-linea">' + EV_T.desea[v] + "</p>", emb);
       }
       if(v){ esc.style.setProperty("--fiesta", 0); esc.dataset.fiesta = "1"; void esc.offsetWidth; } // parte invisible, para que los adornos aparezcan de a poco
-      actualizarFiesta(); contar();
+      actualizarFiesta(); contar(); window.AJUSTAR_INICIO(); // con el saludo, el contador y la carga del techo cambia el espacio de la van
     }
     // La festividad es parte del tema Real: con Claro u Oscuro fijos (botón del menú) no se muestra nada de ella, tampoco el saludo.
     function revisarEvento(){ ponerEvento(doc.getAttribute("data-modo") !== "real" ? "" : eventoMano === null ? eventoPorFecha() : eventoMano); if(evento === "nuevo" && !cuentaT) contar(); }
     // Contador: el 31 de diciembre hasta la medianoche de Chile; el 1 y 2 de enero, el saludo. Desde el panel, una muestra de 20 s.
-    function quitarCuenta(c){ if(!c) return; c.classList.add("ev-sale"); setTimeout(function(){ c.remove(); }, quieto.matches ? 0 : 1900); }
+    function quitarCuenta(c){ if(!c) return; c.classList.add("ev-sale"); window.AJUSTAR_INICIO(); setTimeout(function(){ c.remove(); }, quieto.matches ? 0 : 1900); }
     function contar(){
       clearTimeout(cuentaT); cuentaT = 0;
       var caja = $(".cuenta-nuevo:not(.ev-sale)"), f = fechaChile(), fin = 0, a = anioNuevo(), feliz = f.md <= 103;
@@ -2083,6 +2139,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         caja.dataset.modo = modo; caja.classList.toggle("cuenta-nuevo--feliz", feliz);
         if(feliz){ caja.removeAttribute("role"); caja.removeAttribute("aria-label"); caja.textContent = EV_T.feliz.replace("{a}", a); }
         else { caja.setAttribute("role", "timer"); caja.setAttribute("aria-label", EV_T.faltan + " " + a); caja.innerHTML = "<small>" + EV_T.faltan + " " + a + "</small><b><span></span>:<span></span>:<span></span></b>"; }
+        window.AJUSTAR_INICIO();
       }
       if(feliz) return;
       var s = Math.ceil(falta / 1000), p = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60];

@@ -195,3 +195,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   ampolletas encendidas de noche) y carga en el techo; letrero "¡Felices Fiestas Patrias!" y saludo "Felices Fiestas Patrias te desea" (EV_T, ES/EN/PT). Sin alcohol: es una empresa de transporte.
   Imágenes en `img/eventos/` (fonda, huaso, china, carga-patrias), hechas en Canva: diseño "Eventos (recortes) – Mark Travels", página 2 (antes "Navidad (recortes)").
   Panel: Festividades > Fiestas Patrias no bloquea Hora ni Clima; si se viene de Navidad o Año nuevo, parte con la hora y el clima del momento. También ?evento=patrias.
+- Inicio en celular vertical, justo al alto visible (pedido de Leonardo, 27 dic 2026): la van y el camino se ven completos y la base del camino coincide con el borde de abajo del navegador.
+  Chrome en iPhone cuenta en vh y dvh lo que tapan sus barras, así que `AJUSTAR_INICIO()` (script justo después de `</section>` del inicio) mide el alto real, lo pone en `--alto`, elige
+  `data-ajuste` en `.hero` (0 holgado a 4 pantallas muy bajas: emblema, textos y botones más compactos; desde 2, los dos botones en una fila) y calcula `--vw` para que la van quepa bajo los botones.
+  Solo con ancho de hasta 860 px y pantalla vertical. No crece al esconderse las barras, para que nada salte. Se vuelve a llamar al cambiar la festividad o el contador. En celular no usar vh en el inicio: usar var(--alto).
