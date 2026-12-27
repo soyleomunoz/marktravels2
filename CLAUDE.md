@@ -165,3 +165,14 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Panel de pruebas en escritorio (mouse, pedido de Leonardo 25 dic 2026): sin la palabra "Clima" ni el botón "Inclinar celular". En celular y tablet siguen.
 - Nieve acumulada en las cimas (pedido de Leonardo, 25 dic 2026): con clima nieve (real o del panel) las dos cordilleras muestran nieve en las puntas, que aparece y se va en 2,4 s. Son dos capas del símbolo #monte (nieve y sombra) generadas por tools/nieve_cimas.py desde la silueta, sin cambiarla; colores --m-nieve y --m-nieve-s por tema.
 - Botón flotante "Desarrollado por GestixPro" (pedido de Leonardo, 25 dic 2026): en escritorio visible siempre; en celular oculto solo en el inicio y visible en el resto. Ya no se aparta al ver los botones de enviar.
+- Eventos Navidad y Año nuevo (pedido de Leonardo, 27 dic 2026): se activan solos todos los años con la fecha de Chile (`eventoPorFecha()` en index.html):
+  Navidad del 22 al 28 de diciembre y Año nuevo del 29 de diciembre al 2 de enero. `ponerEvento()` crea los elementos y pone `data-evento` en `.escena`;
+  fuera de fecha no se crea nada ni se descargan sus imágenes (`img/eventos/`, recortes de Canva: diseño "Navidad (recortes) – Mark Travels").
+  Navidad: Viejo Pascuero en trineo con renos (`.trineo`, solo escritorio, desde 861 px; pasa cerca bajo los botones y por detrás del emblema, y vuelve pequeño a lo
+  lejos), la nieve que ya existía (reemplaza al clima real mientras dura), árboles en el camino, letrero "Feliz Navidad" y van con árbol y regalos en el techo,
+  corona y luces. Año nuevo: fuegos artificiales en canvas (`lanzarFuegos()`, detrás de las montañas, baja la cantidad si el equipo va lento), globos y luces doradas
+  en la van y letrero "Próximo destino 2027". El 31 de diciembre, contador (`contar()`) hasta la medianoche de Chile; al llegar a cero, ráfaga de 45 s y "¡Feliz 2027!",
+  que queda el 1 y 2 de enero. El año se calcula solo. Textos en ES/EN/PT en `EV_T`.
+  Panel: botones "Navidad" y "Año nuevo" (este pone la noche y una muestra del contador de 20 s); otro toque los quita y Real vuelve a la fecha real. También ?evento=navidad o nuevo.
+  En Claro u Oscuro fijos se ven los adornos, el trineo y los fuegos, pero no la nieve (regla de esos modos). Con movimiento reducido todo queda quieto.
+  No correr `--og-home` en fechas de evento: la imagen para compartir saldría con los adornos.
