@@ -206,7 +206,8 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   mismo lugar que el del rayo. Nunca con movimiento reducido, con Claro u Oscuro fijos ni con otro clima.
 - Estrella fugaz, mejoras (pedido de Leonardo, 27 dic 2026; reemplaza el ritmo de la nota anterior): `lanzarFugaz()` crea cada estrella (tenue, mediana o grande, estela verdosa o celeste,
   siempre de derecha a izquierda; un tercio de las tenues y medianas es corta e inclinada), con destello final y la estela que queda un instante. Visitantes: la primera a los 5 s y
-  después cada 20 a 45 s. Con el panel abierto, cada 8 a 20 s. Lluvia de estrellas todos los años (`hayLluvia()`: 4 al 7 de mayo y 12 al 15 de diciembre): cada 4 a 9 s, a veces de a dos;
+  después cada 20 a 45 s. Con el panel abierto, cada 8 a 20 s. Lluvia de estrellas todos los años (`hayLluvia()`: 4 al 7 de mayo y 12 al 15 de diciembre): cada 4 a 9 s, a veces de a dos,
+  y una ráfaga de 4 o 5 seguidas cerca de una vez por minuto (`rafagaFugaz()`; con la lluvia activa, "Lanzar ahora" lanza una ráfaga);
   se prueba en Clima > Sumar > Lluvia de estrellas (solo de noche y despejado).
 - Contadores del rayo y de la estrella: botón "Lanzar ahora" (pedido de Leonardo, 27 dic 2026); la estrella sale mediana o grande y el contador parte de nuevo. Los rayos, de a uno.
 - Menú de prueba semitransparente (pedido de Leonardo, 27 dic 2026): con el mouse fuera (clase `tenue`) baja la opacidad del menú, Aplicar y los contadores; encima, completo. En celular, al tocar

@@ -1920,8 +1920,9 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     }
     // Estrella fugaz: con el tema real, de noche y despejado. La primera a los 5 s y después una cada 20 a 45 s al azar
     // (cada 8 a 20 s con el panel de pruebas abierto, que muestra el contador y el botón Lanzar ahora).
-    // Lluvia de estrellas, todos los años: Eta Acuáridas (4 al 7 de mayo) y Gemínidas (12 al 15 de diciembre): cada 4 a 9 s, a veces de a dos.
-    var fugazT = 0, fugazProx = 0, fugazCuenta, fugazVista = false, fugazPanel = false, lluviaMano = false;
+    // Lluvia de estrellas, todos los años: Eta Acuáridas (4 al 7 de mayo) y Gemínidas (12 al 15 de diciembre): cada 4 a 9 s, a veces de a dos,
+    // y una ráfaga de 4 o 5 seguidas más o menos una vez por minuto (rafagaProx: desde cuándo puede salir la próxima).
+    var fugazT = 0, fugazProx = 0, fugazCuenta, fugazVista = false, fugazPanel = false, lluviaMano = false, rafagaProx = Date.now() + 12000, rafagaFin = 0;
     function hayLluvia(){ var m = fechaChile().md; return lluviaMano || (m >= 504 && m <= 507) || (m >= 1212 && m <= 1215); }
     function cuentaFugaz(){
       if(fugazProx && fugazPanel !== !!panelEl && fugazVista) programarFugaz(); // al abrir o cerrar el panel cambia el ritmo
@@ -1934,15 +1935,15 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     }
     // Siempre de derecha a izquierda. La mayoría son tenues; algunas, medianas, y pocas, grandes. Las grandes cruzan todo el cielo;
     // de las otras, un tercio es corta y más inclinada, y se apaga a mitad de camino. mostrar: mediana o grande, para verla bien.
-    function lanzarFugaz(mostrar){
-      if($$(".fugaz", esc).length > 5) return;
+    function lanzarFugaz(mostrar, enRafaga){
+      if($$(".fugaz", esc).length > 6) return;
       function al(a, b){ return a + Math.random() * (b - a); }
-      var w = esc.clientWidth, h = esc.clientHeight, chico = w < 900, z = Math.random(), grande = z > (mostrar ? .5 : .88), media = !grande && (mostrar || z > .62), corta = !grande && !mostrar && Math.random() < .34;
+      var w = esc.clientWidth, h = esc.clientHeight, chico = w < 900, z = Math.random(), grande = z > (mostrar ? .5 : .88), media = !grande && (mostrar || z > .62), corta = !grande && !mostrar && Math.random() < (enRafaga ? .65 : .34);
       var brillo = grande ? 1 : media ? al(.75, .9) : al(.42, .62), grosor = grande ? al(3.2, 3.8) : media ? al(2.2, 2.7) : al(1.3, 1.7), largo = (chico ? 105 : 190) * (grande ? al(1.35, 1.6) : media ? al(.95, 1.2) : al(.6, .85));
       var g = corta ? (chico ? al(13, 22) : al(8, 17)) : (chico ? al(1.2, 3.4) : al(.5, 1.7)), a = g * Math.PI / 180;
-      var x0 = corta ? w * al(.72, 1.02) : w + 12, d = (corta ? w * al(.32, .52) : x0 - w * al(.03, .14)) / Math.cos(a), viaje = (640 + d * .7) * al(.85, 1.15) * (grande ? 1.12 : 1), total = viaje + 460, k = viaje / total;
+      var x0 = corta ? w * al(enRafaga ? .5 : .72, 1.02) : w + 12, d = (corta ? w * al(.32, .52) : x0 - w * al(.03, .14)) / Math.cos(a), viaje = (640 + d * .7) * al(.85, 1.15) * (grande ? 1.12 : 1), total = viaje + 460, k = viaje / total;
       var e = document.createElement("div"); e.className = "fugaz"; e.innerHTML = "<i></i><b></b>";
-      e.style.cssText = "--fl:" + largo.toFixed(0) + "px;--fg:" + grosor.toFixed(1) + "px;--fc:" + (Math.random() < .5 ? "150,232,196" : "168,208,250") + ";left:" + x0.toFixed(0) + "px;top:calc(var(--nav) + " + Math.round(h * Math.random() * (corta ? .05 : .01)) + "px)";
+      e.style.cssText = "--fl:" + largo.toFixed(0) + "px;--fg:" + grosor.toFixed(1) + "px;--fc:" + (Math.random() < .5 ? "150,232,196" : "168,208,250") + ";left:" + x0.toFixed(0) + "px;top:calc(var(--nav) + " + Math.round(h * Math.random() * (corta ? (enRafaga ? .1 : .05) : .01)) + "px)";
       esc.insertBefore(e, $(".estrellas", esc));
       var giro = "rotate(" + (-g).toFixed(2) + "deg) translateX(", fin = giro + (-d).toFixed(0) + "px)";
       // viaja, brilla más justo antes de apagarse y la estela queda un instante en el cielo
@@ -1950,17 +1951,23 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       e.firstChild.animate([{ transform: "scaleX(.15)" }, { transform: "scaleX(1)", offset: k * .3 }, { transform: "scaleX(1)" }], total);
       e.lastChild.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(1)", opacity: 1, offset: k * .8 }, { transform: "scale(" + (grande ? 2.5 : 1.9) + ")", opacity: 1, offset: k }, { transform: "scale(.4)", opacity: 0, offset: Math.min(.98, k + .1) }, { transform: "scale(.4)", opacity: 0 }], total);
     }
+    function rafagaFugaz(){
+      rafagaProx = Date.now() + 50000 + Math.random() * 20000; rafagaFin = Date.now() + 2600; // de a una ráfaga
+      for(var i = 0, n = Math.random() < .5 ? 4 : 5, t = 0; i < n; i++, t += 260 + Math.random() * 340) setTimeout(function(una){ if(fugazProx) lanzarFugaz(una, true); }, t, i === 1);
+    }
     function programarFugaz(){
       clearTimeout(fugazT); var ll = hayLluvia(), d = !fugazVista ? 5000 : ll ? 4000 + Math.random() * 5000 : panelEl ? 8000 + Math.random() * 12000 : 20000 + Math.random() * 25000;
       fugazProx = Date.now() + d;
       fugazT = setTimeout(function(){
         if(!document.hidden && !$("#inicio").classList.contains("quieta")){
-          fugazVista = true; lanzarFugaz();
+          fugazVista = true;
+          if(ll && Date.now() >= rafagaProx) rafagaFugaz(); else lanzarFugaz();
+          if(ll && Date.now() < rafagaProx - 48000) ll = false; // recién salió una ráfaga: sin pareja
           if(ll && Math.random() < .4) setTimeout(function(){ if(fugazProx) lanzarFugaz(); }, 200 + Math.random() * 600);
         }
         programarFugaz(); }, d);
     }
-    function lanzarAhora(){ if(!fugazProx) return; fugazVista = true; lanzarFugaz(true); programarFugaz(); }
+    function lanzarAhora(){ if(!fugazProx) return; fugazVista = true; if(!hayLluvia()) lanzarFugaz(true); else if(Date.now() > rafagaFin) rafagaFugaz(); else return; programarFugaz(); }
     function revisarFugaz(){
       var on = !!esc.animate && !quieto.matches && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && !esc.dataset.clima && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6);
       if(on === !!fugazProx) return;
@@ -2427,7 +2434,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
           eventoMano = v; demoFin = v === "nuevo" ? Date.now() + 20000 : 0; aMano = v === "navidad" ? "nieve" : "despejado"; poner(aMano);
           window.TEMA_PRUEBA = "dark"; if(doc.getAttribute("data-theme") !== "dark") temaLento("dark"); revisarEvento(); actualizarFiesta(); contar(); marcar(); return;
         }
-        if(v === "estrellas"){ p.dataset.real = ""; lluviaMano = !lluviaMano; programarFugaz(); marcar(); return; }
+        if(v === "estrellas"){ p.dataset.real = ""; lluviaMano = !lluviaMano; rafagaProx = 0; programarFugaz(); marcar(); return; }
         if(v === "viento"){ p.dataset.real = ""; vientoMano = !vientoMano; viento(vientoMano ? 45 : null); marcar(); return; }
         if(v === "amanecer" || v === "atardecer"){
           if(luzMano === v){ pararHora(); marcar(); return; }
