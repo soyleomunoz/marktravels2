@@ -184,8 +184,8 @@
     "prop_5": "Snow",
     "prop_6": "Somewhere else",
     "prop_cta": "Suggest a destination",
-    "pf_ext": "If you are a foreign visitor, the link opens Stripe and you pay in US dollars with your card.",
-    "a7_ext": "If you are a foreign visitor, you pay in US dollars by card through Stripe. The same link asks whether you are Chilean or a foreign visitor and opens the right payment method.",
+    "pf_ext": "If you are a foreign visitor, you can choose: PayPal in US dollars or Flow in Chilean pesos.",
+    "a7_ext": "If you are a foreign visitor, the same link lets you choose between paying in US dollars with PayPal or in Chilean pesos with Flow. Flow takes Visa and Mastercard from other countries, but some are declined; if that happens, use PayPal.",
     "f_nacion": "Are you Chilean or a foreign visitor?",
     "f_nac_cl": "Chilean",
     "f_nac_ext": "Foreign visitor"

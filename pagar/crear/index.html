@@ -19,10 +19,10 @@
     <label for="glosa">Servicio</label>
     <input id="glosa" maxlength="120" placeholder="Traslado Santiago a Viña, 12 pasajeros, 10 de enero" required>
     <label for="canal">¿Quién paga?</label>
-    <select id="canal"><option value="">Que la persona lo indique al abrir el link</option><option value="cl">Chileno/a: Flow, en pesos</option><option value="ext">Extranjero/a: Stripe, en dólares</option></select>
+    <select id="canal"><option value="">Que la persona lo indique al abrir el link</option><option value="cl">Chileno/a: Flow en pesos</option><option value="ext">Extranjero/a: elige PayPal o Flow</option></select>
     <div id="c-monto"><label for="monto">Monto total en pesos (Flow)</label>
     <input id="monto" type="number" inputmode="numeric" min="350" step="1" placeholder="85000"></div>
-    <div id="c-usd"><label for="usd">Monto total en dólares (Stripe)</label>
+    <div id="c-usd"><label for="usd">Monto total en dólares (PayPal)</label>
     <input id="usd" type="number" inputmode="decimal" min="1" step="0.01" placeholder="95"></div>
     <p class="mu" id="ayuda"></p>
     <label for="idioma">Idioma del cliente</label>
@@ -52,15 +52,15 @@
   var C = window.MT_PAGOS || {}, $ = function(id){ return document.getElementById(id); };
   if(!C.api){ $("pronto").hidden = false; return; }
   $("form").hidden = false;
-  var hay = { flow: true, stripe: true }, MSJ = { es: "Hola, este es el link para pagar tu servicio con Mark Travels: ", en: "Hello, this is the link to pay for your service with Mark Travels: ", pt: "Olá, este é o link para pagar seu serviço com a Mark Travels: " };
+  var hay = { flow: true, paypal: true }, MSJ = { es: "Hola, este es el link para pagar tu servicio con Mark Travels: ", en: "Hello, this is the link to pay for your service with Mark Travels: ", pt: "Olá, este é o link para pagar seu serviço com a Mark Travels: " };
   function campos(){
-    var k = $("canal").value; $("c-monto").hidden = k === "ext" || !hay.flow; $("c-usd").hidden = k === "cl" || !hay.stripe;
-    $("ayuda").textContent = !k && hay.flow && hay.stripe ? "Escribe los dos montos: quien abra el link verá el suyo según si es chileno o extranjero. Con uno solo, el link sirve solo para ese medio." : "";
+    var k = $("canal").value; $("c-monto").hidden = !hay.flow; $("c-usd").hidden = k === "cl" || !hay.paypal;
+    $("ayuda").textContent = k !== "cl" && hay.flow && hay.paypal ? "Escribe los dos montos para que un extranjero pueda elegir entre PayPal y Flow. Con uno solo, el link sirve solo para ese medio." : "";
   }
   $("canal").addEventListener("change", campos); campos();
   fetch(C.api + "/estado").then(function(r){ return r.json(); }).then(function(e){
-    hay = e; if(!e.flow && !e.stripe){ $("form").hidden = true; $("pronto").hidden = false; return; }
-    if(!e.flow || !e.stripe){ $("canal").value = e.stripe ? "ext" : "cl"; $("canal").disabled = true; } campos();
+    hay = e; if(!e.flow && !e.paypal){ $("form").hidden = true; $("pronto").hidden = false; return; }
+    if(!e.flow || !e.paypal){ $("canal").value = ""; $("canal").disabled = true; } campos(); // con una sola pasarela no hay nada que elegir
   }).catch(function(){});
   $("form").addEventListener("submit", function(ev){
     ev.preventDefault(); $("error").textContent = "";

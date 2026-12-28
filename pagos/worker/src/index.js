@@ -1,18 +1,18 @@
-// Mark Travels: puente entre el sitio (estático, GitHub Pages) y las pasarelas: Flow para chilenos (pesos) y Stripe para extranjeros (dólares).
+// Mark Travels: puente entre el sitio (estático, GitHub Pages) y las pasarelas: Flow (pesos) y PayPal (dólares). Los chilenos pagan con Flow; los extranjeros eligen.
 // Corre como Cloudflare Worker. Las llaves viven solo aquí, como secretos, nunca en el sitio.
-// Cada pasarela se enciende sola cuando están sus llaves: puede funcionar Flow sin Stripe, o al revés.
+// Cada pasarela se enciende sola cuando están sus llaves: puede funcionar Flow sin PayPal, o al revés.
 //
 // Rutas:
 //   POST /cobro              Crea un link de pago firmado para una cotización. Lo usa Marco desde /pagar/crear/ con la clave de administración.
-//   POST /pagar              El cliente abre el link, confirma y aquí se crea el pago en Flow (canal "cl") o en Stripe (canal "ext"). Devuelve la URL de pago.
+//   POST /pagar              El cliente abre el link, confirma y aquí se crea el pago en Flow o en PayPal (campo "medio"). Devuelve la URL de pago.
 //   POST /flow/confirmacion  Flow avisa servidor a servidor que el pago cambió de estado (urlConfirmation).
 //   POST /flow/retorno       Flow devuelve al cliente después de pagar (urlReturn). Se consulta el estado y se lo manda a /pago/ del sitio.
-//   POST /stripe/aviso       Stripe avisa servidor a servidor (webhook, eventos "snapshot"). Se revisa la firma.
-//   GET  /stripe/retorno     Stripe devuelve al cliente después de pagar.
-//   GET  /estado             Qué pasarelas están listas y desde qué país se conecta la persona (solo para sugerir el canal; no se guarda).
+//   POST /paypal/aviso       PayPal avisa servidor a servidor (webhook). Se revisa la firma.
+//   GET  /paypal/retorno     PayPal devuelve al cliente después de aprobar; aquí se hace el cobro.
+//   GET  /estado             Qué pasarelas están listas y desde qué país se conecta la persona (solo para ordenar la pregunta; no se guarda).
 //
-// Variables (wrangler.toml): FLOW_API_URL, SITIO_URL, ORIGENES
-// Secretos (wrangler secret put): LINK_SECRET, ADMIN_KEY; de Flow: FLOW_API_KEY, FLOW_SECRET_KEY; de Stripe: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET
+// Variables (wrangler.toml): FLOW_API_URL, PAYPAL_API_URL, SITIO_URL, ORIGENES
+// Secretos (wrangler secret put): LINK_SECRET, ADMIN_KEY; de Flow: FLOW_API_KEY, FLOW_SECRET_KEY; de PayPal: PAYPAL_CLIENT_ID, PAYPAL_SECRET, PAYPAL_WEBHOOK_ID
 // Opcional: KV "PAGOS" para que cada link se pueda pagar una sola vez y para guardar el estado de cada orden.
 
 const ESTADOS = { 1: "pendiente", 2: "pagado", 3: "rechazado", 4: "anulado" };
@@ -23,13 +23,13 @@ export default {
     const cors = encabezadosCors(req, env);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     try {
-      if (url.pathname === "/estado" && req.method === "GET") return json({ listo: hayFlow(env) || hayStripe(env), flow: hayFlow(env), stripe: hayStripe(env), pruebas: { flow: esSandbox(env), stripe: !/_live_/.test(env.STRIPE_SECRET_KEY || "") }, pais: (req.cf && req.cf.country) || "" }, 200, { ...cors, "Cache-Control": "no-store" });
+      if (url.pathname === "/estado" && req.method === "GET") return json({ listo: hayFlow(env) || hayPaypal(env), flow: hayFlow(env), paypal: hayPaypal(env), pruebas: { flow: esSandbox(env), paypal: /sandbox/.test(apiPaypal(env)) }, pais: (req.cf && req.cf.country) || "" }, 200, { ...cors, "Cache-Control": "no-store" });
       if (url.pathname === "/cobro" && req.method === "POST") return await crearCobro(req, env, cors);
       if (url.pathname === "/pagar" && req.method === "POST") return await pagar(req, env, cors);
       if (url.pathname === "/flow/confirmacion" && req.method === "POST") return await confirmacion(req, env);
       if (url.pathname === "/flow/retorno") return await retorno(req, env);
-      if (url.pathname === "/stripe/aviso" && req.method === "POST") return await avisoStripe(req, env);
-      if (url.pathname === "/stripe/retorno") return await retornoStripe(url, env);
+      if (url.pathname === "/paypal/aviso" && req.method === "POST") return await avisoPaypal(req, env);
+      if (url.pathname === "/paypal/retorno") return await retornoPaypal(url, env);
       return json({ error: "Ruta no encontrada" }, 404, cors);
     } catch (e) {
       return json({ error: "No se pudo completar la operación" }, 500, cors);
@@ -40,7 +40,8 @@ export default {
 // ---------- utilidades ----------
 function base(env) { return !!(env.LINK_SECRET && env.SITIO_URL); }
 function hayFlow(env) { return !!(base(env) && env.FLOW_API_KEY && env.FLOW_SECRET_KEY); }
-function hayStripe(env) { return !!(base(env) && env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET); }
+function hayPaypal(env) { return !!(base(env) && env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET && env.PAYPAL_WEBHOOK_ID); }
+function apiPaypal(env) { return (env.PAYPAL_API_URL || "https://api-m.sandbox.paypal.com").replace(/\/$/, ""); }
 function esSandbox(env) { return /sandbox/.test(env.FLOW_API_URL || "https://sandbox.flow.cl/api"); }
 function apiFlow(env) { return (env.FLOW_API_URL || "https://sandbox.flow.cl/api").replace(/\/$/, ""); }
 function sitio(env) { return (env.SITIO_URL || "").replace(/\/$/, ""); }
@@ -89,7 +90,7 @@ async function llamarFlow(env, servicio, params, metodo) {
 
 // ---------- links de cobro firmados ----------
 // Un link lleva: id, referencia, glosa, monto en pesos (m), monto en centavos de dólar (u), correo (opcional), vencimiento,
-// canal (o: "cl", "ext" o vacío = lo indica la persona) e idioma. Va firmado con LINK_SECRET, así el cliente no puede cambiar los montos.
+// quién paga (o: "cl" = solo Flow, "ext" = puede elegir, vacío = lo indica la persona) e idioma. Va firmado con LINK_SECRET, así el cliente no puede cambiar los montos.
 export async function firmarLink(datos, secreto) {
   const cuerpo = b64u.a(JSON.stringify(datos));
   return cuerpo + "." + (await hmacHex(secreto, cuerpo));
@@ -105,14 +106,14 @@ async function crearCobro(req, env, cors) {
   if (!env.ADMIN_KEY || !igual(String(d.clave || ""), env.ADMIN_KEY)) return json({ error: "Clave de administración incorrecta" }, 401, cors);
   const vacio = (v) => v === undefined || v === null || String(v).trim() === "";
   const canal = ["cl", "ext"].includes(d.canal) ? d.canal : "";
-  const monto = vacio(d.monto) || canal === "ext" ? 0 : Math.round(Number(d.monto));
+  const monto = vacio(d.monto) ? 0 : Math.round(Number(d.monto));
   const usd = vacio(d.usd) || canal === "cl" ? 0 : Math.round(Number(d.usd) * 100); // en centavos
   if (!monto && !usd) return json({ error: "Escribe el monto en pesos, en dólares o ambos" }, 400, cors);
   if (monto && (!Number.isFinite(monto) || monto < 350 || monto > 50000000)) return json({ error: "Monto en pesos no válido" }, 400, cors);
   if (usd && (!Number.isFinite(usd) || usd < 100 || usd > 5000000)) return json({ error: "Monto en dólares no válido" }, 400, cors);
   if (!Number.isFinite(monto) || !Number.isFinite(usd)) return json({ error: "Monto no válido" }, 400, cors);
   if (monto && !hayFlow(env)) return json({ error: "Falta configurar las llaves de Flow para cobrar en pesos" }, 503, cors);
-  if (usd && !hayStripe(env)) return json({ error: "Falta configurar las llaves de Stripe para cobrar en dólares" }, 503, cors);
+  if (usd && !hayPaypal(env)) return json({ error: "Falta configurar las llaves de PayPal para cobrar en dólares" }, 503, cors);
   const glosa = textoLimpio(d.glosa, 120), ref = textoLimpio(d.ref, 40);
   if (!glosa) return json({ error: "Falta la descripción del servicio" }, 400, cors);
   if (d.email && !emailValido(d.email)) return json({ error: "Correo no válido" }, 400, cors);
@@ -127,19 +128,18 @@ async function pagar(req, env, cors) {
   const c = await leerLink(d.c, env.LINK_SECRET);
   if (!c) return json({ error: "El link de pago no es válido" }, 400, cors);
   if (Date.now() > c.x) return json({ error: "El link de pago venció. Pide uno nuevo a Mark Travels." }, 410, cors);
-  const canal = c.o || (d.canal === "ext" ? "ext" : "cl"), enDolares = canal === "ext";
+  const enDolares = d.medio === "paypal";
   if (enDolares ? !c.u : !c.m) return json({ error: enDolares ? "Este link no tiene monto en dólares. Pídelo a Mark Travels." : "Este link no tiene monto en pesos. Pídelo a Mark Travels.", codigo: "sin_monto" }, 400, cors);
-  if (enDolares ? !hayStripe(env) : !hayFlow(env)) return json({ error: "Este medio de pago todavía no está habilitado", codigo: "sin_pasarela" }, 503, cors);
-  const email = c.e || d.email;
-  if (!emailValido(email)) return json({ error: "Escribe un correo válido para recibir el comprobante" }, 400, cors);
+  if (enDolares ? !hayPaypal(env) : !hayFlow(env)) return json({ error: "Este medio de pago todavía no está habilitado", codigo: "sin_pasarela" }, 503, cors);
+  const email = c.e || d.email; // lo pide Flow; PayPal usa el correo que la persona ponga allá
+  if (!enDolares && !emailValido(email)) return json({ error: "Escribe un correo válido para recibir el comprobante" }, 400, cors);
   if (env.PAGOS) {
     const previo = await env.PAGOS.get("link:" + c.i);
     if (previo === "pagado") return json({ error: "Este link ya fue pagado" }, 409, cors);
   }
   const orden = ("MT-" + (c.r ? c.r.replace(/[^A-Za-z0-9-]/g, "").slice(0, 20) + "-" : "") + c.i + "-" + Date.now().toString(36)).slice(0, 45);
   const yo = new URL(req.url).origin;
-  await cerrarStripe(env, c.i); // si había un pago de Stripe abierto para este link, se cierra: así no se paga dos veces
-  if (enDolares) return await pagarStripe(env, cors, { c, email, orden, yo, link: d.c, idioma: ["es", "en", "pt"].includes(d.idioma) ? d.idioma : c.l || "en" });
+  if (enDolares) return await pagarPaypal(env, cors, { c, orden, yo, link: d.c, idioma: ["es", "en", "pt"].includes(d.idioma) ? d.idioma : c.l || "en" });
   const r = await llamarFlow(env, "payment/create", {
     commerceOrder: orden,
     subject: c.g,
@@ -168,7 +168,6 @@ async function estadoDe(env, token) {
 async function guardar(env, e) {
   if (!env.PAGOS) return;
   if (e.orden) await env.PAGOS.put("orden:" + e.orden, JSON.stringify({ link: e.link, estado: e.estado, pasarela: e.pasarela, moneda: e.moneda, monto: e.monto, actualizada: Date.now() }), { expirationTtl: 60 * 60 * 24 * 120 });
-  if (e.link && e.estado === "pagado" && e.pasarela === "flow") await cerrarStripe(env, e.link);
   if (e.link && e.estado === "pagado") await env.PAGOS.put("link:" + e.link, "pagado", { expirationTtl: 60 * 60 * 24 * 400 });
 }
 
@@ -190,74 +189,92 @@ async function retorno(req, env) {
   return Response.redirect(destino, 303);
 }
 
-// ---------- Stripe (extranjeros, en dólares) ----------
-async function llamarStripe(env, ruta, params, idem) {
-  const op = { headers: { Authorization: "Bearer " + env.STRIPE_SECRET_KEY } };
-  if (params) {
-    op.method = "POST"; op.headers["Content-Type"] = "application/x-www-form-urlencoded"; op.body = new URLSearchParams(params).toString();
-    if (idem) op.headers["Idempotency-Key"] = idem;
-  }
-  const r = await fetch("https://api.stripe.com/v1/" + ruta, op), datos = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error("Stripe " + r.status + ": " + ((datos.error && datos.error.message) || ""));
+// ---------- PayPal (extranjeros, en dólares) ----------
+// La persona aprueba en PayPal y el cobro se hace después, desde aquí (capture). Antes de cobrar se revisa que el link no esté pagado,
+// así nadie paga dos veces aunque haya abierto las dos pasarelas. Si cierra la pestaña después de aprobar, cobra el aviso (webhook).
+async function llamarPaypal(env, ruta, cuerpo, idem) {
+  const t = await fetch(apiPaypal(env) + "/v1/oauth2/token", { method: "POST", headers: { Authorization: "Basic " + btoa(env.PAYPAL_CLIENT_ID + ":" + env.PAYPAL_SECRET), "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=client_credentials" });
+  const llave = (await t.json().catch(() => ({}))).access_token;
+  if (!t.ok || !llave) throw new Error("PayPal " + t.status + ": llaves rechazadas");
+  const op = { headers: { Authorization: "Bearer " + llave, "Content-Type": "application/json" } };
+  if (cuerpo !== undefined) { op.method = "POST"; op.body = cuerpo; }
+  if (idem) op.headers["PayPal-Request-Id"] = idem;
+  const r = await fetch(apiPaypal(env) + ruta, op), datos = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error("PayPal " + r.status); e.motivos = (datos.details || []).map((x) => x.issue); throw e; }
   return datos;
 }
-async function pagarStripe(env, cors, { c, email, orden, yo, link, idioma }) {
-  const r = await llamarStripe(env, "checkout/sessions", {
-    mode: "payment",
-    locale: { es: "es-419", en: "en", pt: "pt-BR" }[idioma],
-    customer_email: email,
-    client_reference_id: orden,
-    "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": String(c.u),
-    "line_items[0][price_data][product_data][name]": c.g,
-    "metadata[link]": c.i,
-    "metadata[ref]": c.r || "",
-    "payment_intent_data[receipt_email]": email, // Stripe envía el comprobante
-    "payment_intent_data[description]": "Mark Travels: " + c.g,
-    success_url: yo + "/stripe/retorno?l=" + idioma + "&s={CHECKOUT_SESSION_ID}",
-    cancel_url: sitio(env) + "/pagar/?c=" + link + "&l=" + idioma,
-  }, orden);
-  if (!r.url || !r.id) return json({ error: "Stripe no devolvió el pago" }, 502, cors);
-  if (env.PAGOS) {
-    await env.PAGOS.put("orden:" + orden, JSON.stringify({ link: c.i, estado: "pendiente", pasarela: "stripe", moneda: "USD", monto: c.u / 100, creada: Date.now() }), { expirationTtl: 60 * 60 * 24 * 120 });
-    await env.PAGOS.put("sesion:" + c.i, r.id, { expirationTtl: 60 * 60 * 25 }); // Stripe cierra sola la sesión a las 24 horas
+async function pagarPaypal(env, cors, { c, orden, yo, link, idioma }) {
+  let r;
+  try {
+    r = await llamarPaypal(env, "/v2/checkout/orders", JSON.stringify({
+      intent: "CAPTURE",
+      purchase_units: [{
+        description: c.g,
+        custom_id: c.i + "|" + orden,
+        invoice_id: "MT-" + c.i, // PayPal rechaza un segundo cobro con el mismo número: protege aunque no esté activado el KV
+        amount: { currency_code: "USD", value: (c.u / 100).toFixed(2) },
+      }],
+      payment_source: { paypal: { experience_context: {
+        brand_name: "Mark Travels", locale: { es: "es-ES", en: "en-US", pt: "pt-BR" }[idioma], user_action: "PAY_NOW", shipping_preference: "NO_SHIPPING",
+        landing_page: "GUEST_CHECKOUT", payment_method_preference: "IMMEDIATE_PAYMENT_REQUIRED",
+        return_url: yo + "/paypal/retorno?l=" + idioma, cancel_url: sitio(env) + "/pagar/?c=" + link + "&l=" + idioma,
+      } } },
+    }), orden);
+  } catch (e) {
+    if ((e.motivos || []).includes("DUPLICATE_INVOICE_ID")) return json({ error: "Este link ya fue pagado" }, 409, cors);
+    throw e;
   }
-  return json({ url: r.url }, 200, cors);
+  const ir = (r.links || []).find((x) => x.rel === "payer-action" || x.rel === "approve");
+  if (!ir) return json({ error: "PayPal no devolvió el pago" }, 502, cors);
+  if (env.PAGOS) await env.PAGOS.put("orden:" + orden, JSON.stringify({ link: c.i, estado: "pendiente", pasarela: "paypal", moneda: "USD", monto: c.u / 100, creada: Date.now() }), { expirationTtl: 60 * 60 * 24 * 120 });
+  return json({ url: ir.href }, 200, cors);
 }
-async function cerrarStripe(env, link) {
-  if (!env.PAGOS || !hayStripe(env)) return;
-  const id = await env.PAGOS.get("sesion:" + link);
-  if (id) await llamarStripe(env, "checkout/sessions/" + id + "/expire", {}).catch(() => {}); // si ya estaba pagada o vencida, Stripe lo rechaza y no pasa nada
+function leerPaypal(x) {
+  const u = (x.purchase_units || [])[0] || {}, cobro = ((u.payments && u.payments.captures) || [])[0] || {};
+  const [link, orden] = /^[0-9a-f]{8}\|MT-/.test(u.custom_id || "") ? u.custom_id.split("|") : ["", ""]; // vacío = no es un cobro de este puente
+  const monto = cobro.amount || u.amount || {};
+  const estado = { COMPLETED: "pagado", DECLINED: "rechazado", FAILED: "rechazado" }[cobro.status] || (x.status === "VOIDED" ? "anulado" : "pendiente");
+  return { estado, orden, link, monto: Number(monto.value) || 0, moneda: monto.currency_code || "USD", pasarela: "paypal" };
 }
-async function estadoStripe(env, id) {
-  const x = await llamarStripe(env, "checkout/sessions/" + id);
-  const estado = x.payment_status === "paid" ? "pagado" : x.status === "expired" ? "anulado" : "pendiente";
-  return { estado, orden: x.client_reference_id || "", monto: (x.amount_total || 0) / 100, moneda: String(x.currency || "usd").toUpperCase(), pasarela: "stripe", link: (x.metadata && x.metadata.link) || "" };
-}
-// Firma de Stripe: HMAC-SHA256 de "<t>.<cuerpo tal como llegó>" con el secreto del webhook; se acepta si algún v1 coincide y tiene menos de 5 minutos.
-export async function firmaStripeOk(cabecera, cuerpo, secreto, ahora) {
-  const partes = String(cabecera || "").split(",").map((p) => { const i = p.indexOf("="); return [p.slice(0, i).trim(), p.slice(i + 1).trim()]; });
-  const t = (partes.find((p) => p[0] === "t") || [])[1];
-  if (!t || Math.abs((ahora || Date.now()) / 1000 - Number(t)) > 300 || !Number.isFinite(Number(t))) return false;
-  const esperada = await hmacHex(secreto, t + "." + cuerpo);
-  return partes.some((p) => p[0] === "v1" && igual(p[1], esperada));
-}
-async function avisoStripe(req, env) {
-  if (!hayStripe(env)) return new Response("apagado", { status: 503 });
-  const cuerpo = await req.text();
-  if (!(await firmaStripeOk(req.headers.get("Stripe-Signature"), cuerpo, env.STRIPE_WEBHOOK_SECRET))) return new Response("firma no válida", { status: 400 });
-  const ev = JSON.parse(cuerpo), id = ev.data && ev.data.object && ev.data.object.id;
-  if (/^checkout\.session\./.test(ev.type || "") && /^cs_\w+$/.test(id || "")) {
-    const e = await estadoStripe(env, id); // el estado se pregunta a Stripe: los avisos pueden llegar repetidos o en desorden
-    if (ev.type === "checkout.session.async_payment_failed" && e.estado !== "pagado") e.estado = "rechazado";
-    if (e.link) await guardar(env, e); // otros cobros de la misma cuenta de Stripe no son de este puente
+// Consulta la orden y, si la persona ya la aprobó, la cobra. Se puede llamar varias veces: PayPal no cobra dos veces la misma orden.
+async function cobrarPaypal(env, id) {
+  const ruta = "/v2/checkout/orders/" + id, x = await llamarPaypal(env, ruta);
+  let e = leerPaypal(x);
+  if (!e.link) return null;
+  if (x.status === "APPROVED") {
+    if (env.PAGOS && (await env.PAGOS.get("link:" + e.link)) === "pagado") e.estado = "anulado"; // ya lo pagó por otro medio: no se cobra
+    else {
+      try { await llamarPaypal(env, ruta + "/capture", "{}", "cobro-" + id); e = leerPaypal(await llamarPaypal(env, ruta)); }
+      catch (err) {
+        const m = err.motivos || [];
+        if (m.includes("ORDER_ALREADY_CAPTURED")) e = leerPaypal(await llamarPaypal(env, ruta));
+        else if (m.includes("DUPLICATE_INVOICE_ID")) e.estado = "anulado";
+        else if (m.includes("INSTRUMENT_DECLINED") || m.includes("TRANSACTION_REFUSED")) e.estado = "rechazado";
+        else throw err;
+      }
+    }
   }
+  await guardar(env, e);
+  return e;
+}
+const ID_PAYPAL = /^[A-Z0-9]{10,30}$/;
+async function avisoPaypal(req, env) {
+  if (!hayPaypal(env)) return new Response("apagado", { status: 503 });
+  const cuerpo = await req.text(), h = (n) => req.headers.get("paypal-" + n) || "";
+  let ev; try { ev = JSON.parse(cuerpo); } catch (e) { return new Response("no válido", { status: 400 }); }
+  // La firma la revisa PayPal. El aviso se le devuelve tal como llegó, sin volver a armarlo, porque si cambia un espacio la firma no calza.
+  const datos = JSON.stringify({ transmission_id: h("transmission-id"), transmission_time: h("transmission-time"), cert_url: h("cert-url"), auth_algo: h("auth-algo"), transmission_sig: h("transmission-sig"), webhook_id: env.PAYPAL_WEBHOOK_ID });
+  const v = await llamarPaypal(env, "/v1/notifications/verify-webhook-signature", datos.slice(0, -1) + ',"webhook_event":' + cuerpo + "}");
+  if (v.verification_status !== "SUCCESS") return new Response("firma no válida", { status: 400 });
+  const x = ev.resource || {}, rel = (x.supplementary_data && x.supplementary_data.related_ids) || {};
+  const id = ev.event_type === "CHECKOUT.ORDER.APPROVED" ? x.id : /^PAYMENT\.CAPTURE\.(COMPLETED|DENIED|PENDING)$/.test(ev.event_type || "") ? rel.order_id : "";
+  if (ID_PAYPAL.test(id || "")) await cobrarPaypal(env, id);
   return new Response("ok", { status: 200 });
 }
-async function retornoStripe(url, env) {
-  const id = url.searchParams.get("s") || "", l = ["es", "en", "pt"].includes(url.searchParams.get("l")) ? url.searchParams.get("l") : "en";
-  let e = { estado: "pendiente", orden: "" };
-  if (/^cs_\w+$/.test(id) && hayStripe(env)) { try { e = await estadoStripe(env, id); if (e.link) await guardar(env, e); } catch (x) {} }
-  return Response.redirect(sitio(env) + "/pago/?estado=" + encodeURIComponent(e.estado) + "&p=stripe&l=" + l + (e.orden ? "&orden=" + encodeURIComponent(e.orden) : ""), 303);
+async function retornoPaypal(url, env) {
+  const id = url.searchParams.get("token") || "", l = ["es", "en", "pt"].includes(url.searchParams.get("l")) ? url.searchParams.get("l") : "en";
+  let e = null;
+  if (ID_PAYPAL.test(id) && hayPaypal(env)) { try { e = await cobrarPaypal(env, id); } catch (x) {} }
+  e = e || { estado: "pendiente", orden: "" };
+  return Response.redirect(sitio(env) + "/pago/?estado=" + encodeURIComponent(e.estado) + "&p=paypal&l=" + l + (e.orden ? "&orden=" + encodeURIComponent(e.orden) : ""), 303);
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-stripe="no">
+<html lang="en" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="no">
 <head>
 <meta charset="UTF-8">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
@@ -862,7 +862,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
 .check span{padding-top:3px;line-height:1.3}
 .btn--envia{justify-self:start;min-height:58px;padding-inline:32px;font-size:1.08rem}
 html:not([data-pago-flow="si"]) :is(.pago-flow,.pago-flow-faq){display:none!important}
-html:not([data-pago-stripe="si"]) .solo-stripe{display:none!important} /* textos de Stripe (extranjeros): se muestran con data-pago-stripe="si" en <html> */
+html:not([data-pago-paypal="si"]) .solo-paypal{display:none!important} /* textos de PayPal (extranjeros): se muestran con data-pago-paypal="si" en <html> */
 .pago-flow{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border:1px solid var(--linea2);border-radius:16px;max-width:58ch}
 .pago-flow__logo{flex:none;display:block;width:72px;aspect-ratio:312/144;background:var(--hd);-webkit-mask:url(../img/flow/flow-logo.png) center/contain no-repeat;mask:url(../img/flow/flow-logo.png) center/contain no-repeat}
 .pago-flow-faq .pago-flow__logo{width:58px;margin:4px 0 22px}
@@ -944,10 +944,10 @@ html:not([data-pago-stripe="si"]) .solo-stripe{display:none!important} /* textos
 .pie__medios ul{display:flex!important;flex-wrap:wrap;align-items:center;gap:12px}
 .pie__medio{display:grid;place-items:center;height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px}
 .pie__medio .pago-flow__logo{display:block;width:62px;aspect-ratio:312/144;background:#f4f5f3;-webkit-mask:url(../img/flow/flow-logo.png) center/contain no-repeat;mask:url(../img/flow/flow-logo.png) center/contain no-repeat}
-/* cada pasarela es un <li class="pie__medio"> con su interruptor en <html> (data-pago-flow, data-pago-stripe); sin ninguna, la franja se oculta */
+/* cada pasarela es un <li class="pie__medio"> con su interruptor en <html> (data-pago-flow, data-pago-paypal); sin ninguna, la franja se oculta */
 html:not([data-pago-flow="si"]) .pie__medio--flow{display:none}
-html:not([data-pago-stripe="si"]) .pie__medio--stripe,html:not([data-pago-flow="si"]):not([data-pago-stripe="si"]) .pie__medios{display:none}
-.pie__medio--stripe{color:#f4f5f3;font-weight:700;padding-top:3px}
+html:not([data-pago-paypal="si"]) .pie__medio--paypal,html:not([data-pago-flow="si"]):not([data-pago-paypal="si"]) .pie__medios{display:none}
+.pie__medio--paypal{color:#f4f5f3;font-weight:700;padding-top:3px}
 .pie__fin{margin-top:clamp(28px,4vw,44px);border-top:1px solid rgba(255,255,255,.12);padding-block:22px 96px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:.93rem;color:#97a4b0}
 .pie__fin button{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .pie__fin a[data-pp]{text-decoration:underline;text-underline-offset:3px}
@@ -1331,7 +1331,7 @@ html:not([data-pago-stripe="si"]) .pie__medio--stripe,html:not([data-pago-flow="
           <div class="campo"><label for="c-nombre" data-i="f_nombre">Name</label><input id="c-nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre"><p class="error" id="e-nombre"></p></div>
           <div class="campo"><label for="c-fono" data-i="f_fono">Phone</label><input id="c-fono" name="fono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required aria-describedby="e-fono"><p class="error" id="e-fono"></p></div>
         </div>
-        <!-- Decide el medio de pago: Flow (chilenos) o Stripe (extranjeros). El mismo dato lo usa /pagar/ -->
+        <!-- Decide los medios de pago: Flow (chilenos) o PayPal y Flow a elección (extranjeros). El mismo dato lo usa /pagar/ -->
         <fieldset class="chips chips--nacion" id="c-nacion" data-para="pasajeros turismo especiales" aria-describedby="e-nacion">
           <legend data-i="f_nacion">Are you Chilean or a foreign visitor?</legend>
           <div>
@@ -1347,7 +1347,7 @@ html:not([data-pago-stripe="si"]) .pie__medio--stripe,html:not([data-pago-flow="
       </form>
       <div class="pago-flow" data-pago-flow-bloque>
         <span class="pago-flow__logo" role="img" aria-label="Flow"></span>
-        <p><b data-i="pf_t">Online payment with Flow.</b> <span data-i="pf_p">Once you accept the quote, we send you a link on WhatsApp to pay on Flow with the methods it offers, such as cards and bank transfer.</span> <span class="solo-stripe" data-i="pf_ext">If you are a foreign visitor, the link opens Stripe and you pay in US dollars with your card.</span></p>
+        <p><b data-i="pf_t">Online payment with Flow.</b> <span data-i="pf_p">Once you accept the quote, we send you a link on WhatsApp to pay on Flow with the methods it offers, such as cards and bank transfer.</span> <span class="solo-paypal" data-i="pf_ext">If you are a foreign visitor, you can choose: PayPal in US dollars or Flow in Chilean pesos.</span></p>
       </div>
     </div>
     <aside class="cot__vista rv" aria-label="Message preview" data-ia="aria-label:f_vista">
@@ -1420,7 +1420,7 @@ html:not([data-pago-stripe="si"]) .pie__medio--stripe,html:not([data-pago-flow="
       <details name="faq"><summary><span data-i="q3">Are you registered with Sernatur?</span><i></i></summary><div><p data-i="a3">Yes. Mark Travels holds registration No. 110049 with Sernatur, Chile's national tourism service. You can check it in Sernatur's search tool for tourism services.</p></div></details>
       <details name="faq"><summary><span data-i="q4">Do the vehicles belong to the company?</span><i></i></summary><div><p data-i="a4">Yes, we have our own fleet, with a coach and vans. We also work with drivers who use their own vehicle.</p></div></details>
       <details name="faq"><summary><span data-i="q5">How do I get a quote?</span><i></i></summary><div><p data-i="a5">Fill in the form with the origin, destination and date. WhatsApp opens with the message ready and you send it from your phone or computer.</p></div></details>
-      <details name="faq" class="pago-flow-faq"><summary><span data-i="q7">How do I pay for a service?</span><i></i></summary><div><p data-i="a7">With Flow, a Chilean online payment platform. First you get a quote on WhatsApp. Once you accept it, we send you a payment link and you pay on Flow with the methods it offers, such as cards and bank transfer. Flow emails you the receipt.</p><p class="solo-stripe" data-i="a7_ext">If you are a foreign visitor, you pay in US dollars by card through Stripe. The same link asks whether you are Chilean or a foreign visitor and opens the right payment method.</p><span class="pago-flow__logo" role="img" aria-label="Flow"></span></div></details>
+      <details name="faq" class="pago-flow-faq"><summary><span data-i="q7">How do I pay for a service?</span><i></i></summary><div><p data-i="a7">With Flow, a Chilean online payment platform. First you get a quote on WhatsApp. Once you accept it, we send you a payment link and you pay on Flow with the methods it offers, such as cards and bank transfer. Flow emails you the receipt.</p><p class="solo-paypal" data-i="a7_ext">If you are a foreign visitor, the same link lets you choose between paying in US dollars with PayPal or in Chilean pesos with Flow. Flow takes Visa and Mastercard from other countries, but some are declined; if that happens, use PayPal.</p><span class="pago-flow__logo" role="img" aria-label="Flow"></span></div></details>
       <details name="faq"><summary><span data-i="q6">How can I work as a driver?</span><i></i></summary><div><p data-i="a6">Sign up in the Drivers section. You can apply with your own vehicle or to drive a company one, stating which licences you hold.</p></div></details>
     </div>
   </div>
@@ -1476,7 +1476,7 @@ html:not([data-pago-stripe="si"]) .pie__medio--stripe,html:not([data-pago-flow="
       <h3 data-i="pie_pagos">Payment methods</h3>
       <ul aria-label="Payment methods" data-ia="aria-label:pie_pagos">
         <li class="pie__medio pie__medio--flow"><span class="pago-flow__logo" role="img" aria-label="Flow"></span></li>
-        <li class="pie__medio pie__medio--stripe">Stripe</li>
+        <li class="pie__medio pie__medio--paypal">PayPal</li>
       </ul>
     </div>
     <div class="pie__fin">
@@ -1539,7 +1539,7 @@ html:not([data-pago-stripe="si"]) .pie__medio--stripe,html:not([data-pago-flow="
       <li><strong>MET Norway</strong> (Norwegian Meteorological Institute): provides the Santiago and Mendoza weather shown on the site, under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> licence. The request may log the visitor's IP address; no location is sent.</li>
       <li><strong>WhatsApp LLC and Meta Platforms:</strong> messaging and social network, when you choose to write to us.</li>
       <li><strong>Flow</strong> (Chile): if you pay online in Chilean pesos, it receives your email, the amount and your payment details.</li>
-      <li class="solo-stripe"><strong>Stripe</strong> (United States): if you pay online in US dollars, it receives your email, the amount and your card details.</li>
+      <li class="solo-paypal"><strong>PayPal</strong> (United States): if you pay online in US dollars, it receives the amount and the details you give it to pay.</li>
       <li data-tracking="on" data-provider="meta"><strong>Meta Platforms, Inc.:</strong> measurement and advertising, only with your consent.</li>
       <li data-tracking="on" data-provider="google"><strong>Google LLC:</strong> measurement and advertising, only with your consent.</li>
     </ul>
@@ -2845,7 +2845,7 @@ html:not([data-pago-stripe="si"]) .pie__medio--stripe,html:not([data-pago-flow="
   // Cotización
   var fc = $("#f-cot"), vista = $("#vista");
   // Chileno o extranjero: lo marca la persona (o el enlace ?origen=ext de un aviso); mientras no lo haga, lo sugiere su teléfono.
-  // Se recuerda en "mark-origen", que también lee /pagar/ para abrir Flow (cl) o Stripe (ext).
+  // Se recuerda en "mark-origen", que también lee /pagar/ para ofrecer Flow (cl) o PayPal y Flow (ext).
   var fn = $("#c-nacion"), nacionMano = false, nacionVista = "";
   function nacion(){ return fc.elements.nacion.value; }
   function ponerNacion(o){ if(o === "cl" || o === "ext") fc.elements.nacion.value = o; }

@@ -184,8 +184,8 @@
     "prop_5": "Neve",
     "prop_6": "Outro lugar",
     "prop_cta": "Sugerir um destino",
-    "pf_ext": "Se você é estrangeiro, o link abre o Stripe e você paga em dólares com o seu cartão.",
-    "a7_ext": "Se você é estrangeiro, paga em dólares com cartão pelo Stripe. O mesmo link pergunta se você é chileno ou estrangeiro e abre o meio de pagamento certo.",
+    "pf_ext": "Se você é estrangeiro, pode escolher: PayPal em dólares ou Flow em pesos chilenos.",
+    "a7_ext": "Se você é estrangeiro, o mesmo link permite escolher entre pagar em dólares com PayPal ou em pesos chilenos com Flow. O Flow aceita Visa e Mastercard de outros países, mas alguns são recusados; se isso acontecer, use o PayPal.",
     "f_nacion": "Você é chileno ou estrangeiro?",
     "f_nac_cl": "Chileno/a",
     "f_nac_ext": "Estrangeiro/a"

@@ -39,6 +39,15 @@ input:focus,textarea:focus{outline:2px solid var(--verde-tx);outline-offset:1px}
 .opcion:active{transform:scale(.98)}
 .opcion:focus-visible,.enlace:focus-visible,.btn:focus-visible{outline:2px solid var(--verde-tx);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.opcion:hover{border-color:var(--verde-tx)}}
+.medios{margin:14px 0 4px;padding:0;border:0;display:grid;gap:10px}
+.medios legend{padding:0 0 10px;font-weight:600;color:var(--hd);font-size:.92rem}
+.medios label{position:relative;margin:0;font-weight:400;cursor:pointer}
+.medios input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.medios span{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 16px;border:1px solid var(--linea);border-radius:16px;background:var(--bg);color:var(--tx)}
+.medios b,.medios strong{color:var(--hd)}.medios strong{font-variant-numeric:tabular-nums}
+.medios small{grid-column:1/-1;font-size:.88rem;line-height:1.45;color:var(--mu)}
+.medios input:checked+span{border-color:var(--verde-tx);box-shadow:inset 0 0 0 1px var(--verde-tx)}
+.medios input:focus-visible+span{outline:2px solid var(--verde-tx);outline-offset:2px}
 .enlace{padding:10px 0;border:0;background:none;color:var(--hd);font:inherit;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--linea);background:var(--bg);color:var(--hd);font:inherit}
 @media (prefers-reduced-motion:reduce){.btn,.opcion{transition:none}}
