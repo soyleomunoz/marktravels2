@@ -417,7 +417,16 @@ def pagina_destino(codigo, clave, destinos, todos, landing, es):
     if not costado:     # sin nada propio, va la foto del destino
         costado = '<img class="dest__foto" src="%s%s.webp" width="1600" height="1200" fetchpriority="high" alt="%s">' % (arriba, f["foto"], E(t["alt"]))
     cabecera, menu, pie, flotantes = marco(landing, js, numero, {c: "%s%s%s%s.html" % (arriba, carpeta(c), CARPETA_DEST[c], clave) for c in CODIGOS}, pausa=True)
-    fotos = guia = visor = ""
+    fotos = guia = visor = lugares = ""
+    if f.get("lugares"):
+        lugares = """<section class="sec lugares" id="lugares" aria-labelledby="h-lug">
+  <div class="wrap">
+    <h2 id="h-lug">%s</h2>
+    <p class="sub">%s</p>
+    <ul class="lugares__lista">%s</ul>
+  </div>
+</section>""" % (E(b["lugares"]), E(b["lugares_p"]), "".join(
+            '<li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><h3>%s</h3><p>%s</p></li>' % (E(x[codigo][0]), E(x[codigo][1])) for x in f["lugares"]))
     if f["fotos"]:
         visor = trozo(leer("visor.html"))
         fotos = """<section class="sec" id="galeria" aria-labelledby="h-gal">
@@ -445,6 +454,7 @@ def pagina_destino(codigo, clave, destinos, todos, landing, es):
   </div>
 {ruta.rstrip()}
 </section>
+{lugares}
 {fotos}
 <section class="sec antes" aria-labelledby="h-antes">
   <div class="wrap antes__in">
@@ -474,7 +484,9 @@ def pagina_destino(codigo, clave, destinos, todos, landing, es):
     empresa = {"@type": "TravelAgency", "@id": SITIO + "/#empresa", "name": CFG["nombre"], "url": SITIO + "/"}
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "TouristTrip", "name": t["titulo"], "description": t["desc"], "image": og, "url": url, "provider": empresa,
-         "itinerary": {"@type": "Place", "name": t["nombre"] + (", " + t["pais"] if t.get("pais") else "")}},
+         "itinerary": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "item": {"@type": "TouristAttraction", "name": x[codigo][0]}} for i, x in enumerate(f["lugares"])]}
+         if f.get("lugares") else {"@type": "Place", "name": t["nombre"] + (", " + t["pais"] if t.get("pais") else "")}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": d["blog"]["inicio"], "item": "%s/%s" % (SITIO, carpeta(codigo))},
             {"@type": "ListItem", "position": 2, "name": b["viajes"], "item": "%s/%s#viajes" % (SITIO, carpeta(codigo))},

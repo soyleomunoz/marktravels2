@@ -36,6 +36,8 @@
     }
   },
   "destino": {
+    "lugares": "Lugares que visitamos",
+    "lugares_p": "Todo esto es parte del viaje.",
     "viajes": "Viajes",
     "antes": "Antes de viajar",
     "antes_p": "Lo que conviene revisar y llevar antes de salir.",
