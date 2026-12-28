@@ -3,7 +3,7 @@
     "lang": "pt-BR",
     "og": "pt_BR",
     "titulo": "Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago",
-    "desc": "Saídas de fim de semana de Santiago, viagens a Mendoza e aluguel de ônibus para grupos. Também transporte de equipes e encomendas. Registro Sernatur N° 110049."
+    "desc": "Saídas de fim de semana de Santiago, viagens a Mendoza e aluguel de ônibus para grupos. Também transporte de equipes. Registro Sernatur N° 110049."
   },
   "textos": {
     "saltar": "Ir para o conteúdo",
@@ -28,7 +28,7 @@
     "s2_p": "Levamos sua equipe ao turno e de volta, com trajetos combinados com a sua empresa.",
     "s3_c": "Encomendas",
     "s3_t": "Encomendas e transferências",
-    "s3_p": "Coletamos e entregamos encomendas e fazemos transferências de mercadoria entre lojas.",
+    "s3_p": "Em breve você poderá pedir conosco um orçamento para coleta e entrega de encomendas e transferências de mercadoria entre lojas.",
     "s4_c": "Turismo",
     "s4_t": "Turismo",
     "s4_p": "Viagens em grupo para conhecer sem dirigir, como nossas saídas para Mendoza, Argentina.",
@@ -92,7 +92,7 @@
     "blog_h": "Guias para a estrada",
     "faq_h": "Perguntas frequentes",
     "q1": "Quais serviços de transporte vocês oferecem?",
-    "a1": "Transporte de passageiros, transporte de equipes para empresas, encomendas e transferências, turismo e viagens especiais ou particulares, dentro e fora do Chile.",
+    "a1": "Transporte de passageiros, transporte de equipes para empresas, turismo e viagens especiais ou particulares, dentro e fora do Chile. Em breve, também encomendas e transferências.",
     "q2": "Vocês fazem viagens fora do Chile?",
     "a2": "Sim. Estamos realizando viagens para Mendoza, Argentina, e também fazemos viagens especiais para outros destinos. Escreva com a data e o lugar para analisarmos o seu caso.",
     "q3": "Vocês têm registro no Sernatur?",
@@ -105,7 +105,7 @@
     "a6": "Inscreva-se na seção Motoristas. Você pode se candidatar com seu próprio veículo ou para dirigir um da empresa, informando quais carteiras tem válidas.",
     "fin_h": "Para onde levamos você?",
     "fin_wa": "Escrever pelo WhatsApp",
-    "pie_p": "Transporte de passageiros, equipes e encomendas, turismo e viagens especiais dentro e fora do Chile.",
+    "pie_p": "Transporte de passageiros e equipes, turismo e viagens especiais dentro e fora do Chile.",
     "pie_sec": "Seções",
     "pie_contacto": "Contato",
     "derechos": "Todos os direitos reservados.",
@@ -189,7 +189,8 @@
     "a7_ext": "Se você é estrangeiro, o mesmo link permite escolher entre pagar em dólares com PayPal ou em pesos chilenos com Flow. O Flow aceita Visa e Mastercard de outros países, mas alguns são recusados; se isso acontecer, use o PayPal.",
     "f_nacion": "Você é chileno ou estrangeiro?",
     "f_nac_cl": "Chileno/a",
-    "f_nac_ext": "Estrangeiro/a"
+    "f_nac_ext": "Estrangeiro/a",
+    "pronto": "Em breve"
   },
   "js": {
     "local": "pt-BR",
