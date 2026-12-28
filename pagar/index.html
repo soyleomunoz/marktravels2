@@ -11,72 +11,119 @@
 </head>
 <body>
 <main class="caja">
-  <a class="marca" href="../"><img src="../img/favicon-192.png" alt="" width="44" height="44">Mark Travels</a>
+  <div class="cab">
+    <a class="marca" href="../"><img src="../img/favicon-192.png" alt="" width="44" height="44">Mark Travels</a>
+    <nav class="idiomas" id="idiomas" aria-label="Idioma, language"></nav>
+  </div>
 
-  <section id="cargando"><p class="mu">Cargando tu cotización…</p></section>
+  <section id="cargando"><p class="mu" data-t="cargando"></p></section>
 
   <section id="pronto" hidden>
-    <h1>Pago en línea muy pronto</h1>
-    <p>Estamos preparando el pago con Flow. Mientras tanto, coordina el pago de tu servicio con Mark Travels por WhatsApp.</p>
-    <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <h1 data-t="pronto_h"></h1>
+    <p data-t="pronto_p"></p>
+    <a class="btn" id="wa" href="#" target="_blank" rel="noopener" data-t="wa"></a>
   </section>
 
   <section id="invalido" hidden>
-    <h1>No pudimos leer este link</h1>
-    <p id="invalido-txt">El link de pago está incompleto o no es válido. Pide uno nuevo a Mark Travels.</p>
-    <a class="btn btn--sec" id="wa2" href="#" target="_blank" rel="noopener">Pedir un link nuevo</a>
+    <h1 data-t="mal_h"></h1>
+    <p id="invalido-txt"></p>
+    <a class="btn btn--sec" id="wa2" href="#" target="_blank" rel="noopener" data-t="wa2"></a>
+  </section>
+
+  <!-- La persona dice si es chilena o extranjera: decide Flow (pesos) o Stripe (dólares) -->
+  <section id="quien" hidden>
+    <h1 data-t="quien_h"></h1>
+    <p class="mu" data-t="quien_p"></p>
+    <button class="opcion" type="button" data-canal="cl"><b data-t="soy_cl"></b><small data-t="soy_cl_p"></small></button>
+    <button class="opcion" type="button" data-canal="ext"><b data-t="soy_ext"></b><small data-t="soy_ext_p"></small></button>
   </section>
 
   <section id="cobro" hidden>
-    <span class="sandbox" id="sandbox" hidden>Modo de prueba: no se cobra dinero real</span>
-    <h1>Pagar tu servicio</h1>
+    <span class="sandbox" id="sandbox" hidden data-t="prueba"></span>
+    <h1 data-t="pagar_h"></h1>
     <p class="mu" id="glosa"></p>
     <div class="monto" id="monto"></div>
-    <div class="fila" id="fila-ref"><span>Cotización</span><b id="ref"></b></div>
-    <div class="fila"><span>Válido hasta</span><b id="vence"></b></div>
+    <button class="enlace" type="button" id="cambiar" hidden></button>
+    <div class="fila" id="fila-ref"><span data-t="ref"></span><b id="ref"></b></div>
+    <div class="fila"><span data-t="vence"></span><b id="vence"></b></div>
     <form id="form" novalidate>
       <div id="campo-email">
-        <label for="email">Tu correo, para el comprobante</label>
-        <input id="email" type="email" autocomplete="email" inputmode="email" required>
+        <label for="email" data-t="email"></label>
+        <input id="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="error">
       </div>
-      <button class="btn" id="pagar" type="submit">Pagar con Flow</button>
+      <button class="btn" id="pagar" type="submit"></button>
       <p class="error" id="error" role="alert"></p>
     </form>
-    <p class="pie">El pago se hace en Flow, con tarjetas, transferencia y otros medios. Mark Travels no ve ni guarda los datos de tu tarjeta.</p>
+    <p class="pie" id="pie"></p>
   </section>
 </main>
 <script>
 (function(){
-  var C = window.MT_PAGOS || {}, $ = function(id){ return document.getElementById(id); };
-  var wa = "https://wa.me/" + (C.whatsapp || "56937459478") + "?text=";
-  $("wa").href = wa + encodeURIComponent("Hola Mark Travels, quiero pagar mi cotización.");
-  $("wa2").href = wa + encodeURIComponent("Hola Mark Travels, el link de pago no me funciona. ¿Me pueden enviar uno nuevo?");
-  function ver(id){ ["cargando", "pronto", "invalido", "cobro"].forEach(function(s){ $(s).hidden = s !== id; }); }
-  var c = new URLSearchParams(location.search).get("c") || "", datos = null;
+  var TX = {
+    es: { loc: "es-CL", titulo: "Pagar cotización", cargando: "Cargando tu cotización…", pronto_h: "Pago en línea muy pronto", pronto_p: "Estamos preparando el pago en línea. Mientras tanto, coordina el pago de tu servicio con Mark Travels por WhatsApp.", wa: "Escribir por WhatsApp", wa_msj: "Hola Mark Travels, quiero pagar mi cotización.", mal_h: "No pudimos leer este link", mal_p: "El link de pago está incompleto o no es válido. Pide uno nuevo a Mark Travels.", vencido: "Este link de pago venció. Pide uno nuevo a Mark Travels.", ya: "Este link ya fue pagado.", wa2: "Pedir un link nuevo", wa2_msj: "Hola Mark Travels, el link de pago no me funciona. ¿Me pueden enviar uno nuevo?", quien_h: "¿Eres chileno o extranjero?", quien_p: "Así te mostramos el medio de pago que te corresponde.", soy_cl: "Soy chileno/a", soy_cl_p: "Pago en pesos con Flow", soy_ext: "Soy extranjero/a", soy_ext_p: "Pago en dólares con Stripe", prueba: "Modo de prueba: no se cobra dinero real", pagar_h: "Pagar tu servicio", ref: "Cotización", vence: "Válido hasta", email: "Tu correo, para el comprobante", email_mal: "Escribe un correo válido para recibir el comprobante.", pagar: "Pagar con ", abriendo: "Abriendo ", error: "No pudimos abrir el pago. Inténtalo de nuevo en unos minutos.", a_ext: "Soy extranjero/a, pagar en dólares", a_cl: "Soy chileno/a, pagar en pesos", pie_cl: "El pago se hace en Flow, con tarjetas, transferencia y otros medios. Mark Travels no ve ni guarda los datos de tu tarjeta.", pie_ext: "El pago se hace en Stripe, con tarjeta y en dólares de Estados Unidos. Mark Travels no ve ni guarda los datos de tu tarjeta." },
+    en: { loc: "en-US", titulo: "Pay your quote", cargando: "Loading your quote…", pronto_h: "Online payment coming soon", pronto_p: "We are setting up online payment. In the meantime, arrange your payment with Mark Travels on WhatsApp.", wa: "Message us on WhatsApp", wa_msj: "Hello Mark Travels, I would like to pay my quote.", mal_h: "We could not read this link", mal_p: "The payment link is incomplete or not valid. Ask Mark Travels for a new one.", vencido: "This payment link has expired. Ask Mark Travels for a new one.", ya: "This link has already been paid.", wa2: "Ask for a new link", wa2_msj: "Hello Mark Travels, my payment link is not working. Could you send me a new one?", quien_h: "Are you Chilean or a foreign visitor?", quien_p: "This lets us show you the right payment method.", soy_cl: "I am Chilean", soy_cl_p: "Pay in Chilean pesos with Flow", soy_ext: "I am a foreign visitor", soy_ext_p: "Pay in US dollars with Stripe", prueba: "Test mode: no real money is charged", pagar_h: "Pay for your service", ref: "Quote", vence: "Valid until", email: "Your email, for the receipt", email_mal: "Enter a valid email to receive the receipt.", pagar: "Pay with ", abriendo: "Opening ", error: "We could not open the payment. Please try again in a few minutes.", a_ext: "I am a foreign visitor, pay in dollars", a_cl: "I am Chilean, pay in pesos", pie_cl: "Payment is made on Flow, by card, bank transfer and other methods, in Chilean pesos. Mark Travels does not see or store your card details.", pie_ext: "Payment is made on Stripe, by card and in US dollars. Mark Travels does not see or store your card details." },
+    pt: { loc: "pt-BR", titulo: "Pagar orçamento", cargando: "Carregando seu orçamento…", pronto_h: "Pagamento on-line em breve", pronto_p: "Estamos preparando o pagamento on-line. Enquanto isso, combine o pagamento com a Mark Travels pelo WhatsApp.", wa: "Escrever pelo WhatsApp", wa_msj: "Olá Mark Travels, quero pagar meu orçamento.", mal_h: "Não conseguimos ler este link", mal_p: "O link de pagamento está incompleto ou não é válido. Peça um novo à Mark Travels.", vencido: "Este link de pagamento venceu. Peça um novo à Mark Travels.", ya: "Este link já foi pago.", wa2: "Pedir um link novo", wa2_msj: "Olá Mark Travels, o link de pagamento não funciona. Podem me enviar um novo?", quien_h: "Você é chileno ou estrangeiro?", quien_p: "Assim mostramos o meio de pagamento certo para você.", soy_cl: "Sou chileno/a", soy_cl_p: "Pagar em pesos chilenos com Flow", soy_ext: "Sou estrangeiro/a", soy_ext_p: "Pagar em dólares com Stripe", prueba: "Modo de teste: nenhum dinheiro real é cobrado", pagar_h: "Pagar seu serviço", ref: "Orçamento", vence: "Válido até", email: "Seu e-mail, para o comprovante", email_mal: "Escreva um e-mail válido para receber o comprovante.", pagar: "Pagar com ", abriendo: "Abrindo ", error: "Não conseguimos abrir o pagamento. Tente de novo em alguns minutos.", a_ext: "Sou estrangeiro/a, pagar em dólares", a_cl: "Sou chileno/a, pagar em pesos", pie_cl: "O pagamento é feito no Flow, com cartões, transferência e outros meios, em pesos chilenos. A Mark Travels não vê nem guarda os dados do seu cartão.", pie_ext: "O pagamento é feito no Stripe, com cartão e em dólares dos Estados Unidos. A Mark Travels não vê nem guarda os dados do seu cartão." }
+  };
+  var C = window.MT_PAGOS || {}, $ = function(id){ return document.getElementById(id); }, q = new URLSearchParams(location.search);
+  function leer(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
+  function guardar(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  var c = q.get("c") || "", datos = null;
   try{ var b = c.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"); datos = JSON.parse(decodeURIComponent(escape(atob(b)))); }catch(e){}
-  if(!C.api){ ver("pronto"); return; }
-  if(!datos || !datos.m){ ver("invalido"); return; }
-  if(Date.now() > datos.x){ $("invalido-txt").textContent = "Este link de pago venció. Pide uno nuevo a Mark Travels."; ver("invalido"); return; }
-  fetch(C.api + "/estado").then(function(r){ return r.json(); }).then(function(e){
-    if(!e.listo){ ver("pronto"); return; }
-    $("sandbox").hidden = !e.sandbox;
+  var l = [q.get("l"), datos && datos.l, (navigator.language || "es").slice(0, 2), "es"].filter(function(x){ return TX[x]; })[0], T = TX[l];
+  guardar("mark-pago-l", l); // para que la página del resultado salga en el mismo idioma
+  document.documentElement.lang = l; document.title = T.titulo + " | Mark Travels";
+  document.querySelectorAll("[data-t]").forEach(function(e){ e.textContent = T[e.getAttribute("data-t")]; });
+  ["es", "en", "pt"].forEach(function(x){ var a = document.createElement("a"), u = new URLSearchParams(q); u.set("l", x); a.href = "?" + u; a.textContent = x.toUpperCase(); a.lang = x; if(x === l) a.setAttribute("aria-current", "true"); $("idiomas").appendChild(a); });
+  var wa = "https://wa.me/" + (C.whatsapp || "56937459478") + "?text=";
+  $("wa").href = wa + encodeURIComponent(T.wa_msj); $("wa2").href = wa + encodeURIComponent(T.wa2_msj);
+  function ver(id){ ["cargando", "pronto", "invalido", "quien", "cobro"].forEach(function(s){ $(s).hidden = s !== id; }); }
+  function invalido(t){ $("invalido-txt").textContent = t; ver("invalido"); }
+  var canal = "", puede = {}, estado = {};
+  function nombre(){ return canal === "ext" ? "Stripe" : "Flow"; }
+  function mostrar(x){
+    canal = x; var ext = x === "ext";
+    $("sandbox").hidden = !(estado.pruebas || {})[ext ? "stripe" : "flow"];
     $("glosa").textContent = datos.g;
-    $("monto").textContent = "$" + Number(datos.m).toLocaleString("es-CL");
+    $("monto").textContent = ext ? "US$" + (datos.u / 100).toLocaleString(T.loc, { minimumFractionDigits: datos.u % 100 ? 2 : 0, maximumFractionDigits: 2 }) : "$" + Number(datos.m).toLocaleString("es-CL") + (l === "es" ? "" : " CLP");
+    $("cambiar").hidden = !(puede.cl && puede.ext); $("cambiar").textContent = ext ? T.a_cl : T.a_ext;
     if(datos.r) $("ref").textContent = datos.r; else $("fila-ref").hidden = true;
-    $("vence").textContent = new Date(datos.x).toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" });
-    if(datos.e) $("campo-email").hidden = true;
+    $("vence").textContent = new Date(datos.x).toLocaleDateString(T.loc, { day: "numeric", month: "long", year: "numeric" });
+    $("campo-email").hidden = !!datos.e; $("error").textContent = "";
+    $("pagar").textContent = T.pagar + nombre(); $("pie").textContent = ext ? T.pie_ext : T.pie_cl;
     ver("cobro");
+  }
+  function elegir(x){ guardar("mark-origen", x); mostrar(x); }
+  document.querySelectorAll("[data-canal]").forEach(function(b){ b.addEventListener("click", function(){ elegir(b.getAttribute("data-canal")); }); });
+  $("cambiar").addEventListener("click", function(){ elegir(canal === "ext" ? "cl" : "ext"); });
+  if(!C.api){ ver("pronto"); return; }
+  if(!datos || !(datos.m || datos.u)){ invalido(T.mal_p); return; }
+  if(Date.now() > datos.x){ invalido(T.vencido); return; }
+  fetch(C.api + "/estado").then(function(r){ return r.json(); }).then(function(e){
+    estado = e; puede = { cl: !!(e.flow && datos.m && datos.o !== "ext"), ext: !!(e.stripe && datos.u && datos.o !== "cl") };
+    if(!puede.cl && !puede.ext){ ver("pronto"); return; }
+    if(!(puede.cl && puede.ext)){ mostrar(puede.ext ? "ext" : "cl"); return; } // el link trae un solo medio: no hay nada que preguntar
+    var o = [q.get("origen"), leer("mark-origen")].filter(function(x){ return x === "cl" || x === "ext"; })[0];
+    if(o) mostrar(o); else {
+      // si se conecta desde otro país, la opción de extranjero va primero; igual decide la persona
+      if(e.pais && e.pais !== "CL") $("quien").insertBefore($("quien").querySelector('[data-canal="ext"]'), $("quien").querySelector('[data-canal="cl"]'));
+      ver("quien");
+    }
   }).catch(function(){ ver("pronto"); });
   $("form").addEventListener("submit", function(ev){
     ev.preventDefault(); $("error").textContent = "";
     var email = datos.e || $("email").value.trim();
-    if(!datos.e && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("error").textContent = "Escribe un correo válido para recibir el comprobante."; $("email").focus(); return; }
-    var btn = $("pagar"); btn.disabled = true; btn.textContent = "Abriendo Flow…";
-    fetch(C.api + "/pagar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: c, email: email }) })
-      .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
-      .then(function(x){ if(x.ok && x.d.url){ location.href = x.d.url; return; } throw new Error(x.d.error || ""); })
-      .catch(function(e){ btn.disabled = false; btn.textContent = "Pagar con Flow"; $("error").textContent = e.message || "No pudimos abrir el pago. Inténtalo de nuevo en unos minutos."; });
+    if(!datos.e && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("error").textContent = T.email_mal; $("email").focus(); return; }
+    var btn = $("pagar"); btn.disabled = $("cambiar").disabled = true; btn.textContent = T.abriendo + nombre() + "…";
+    function volver(t){ btn.disabled = $("cambiar").disabled = false; btn.textContent = T.pagar + nombre(); $("error").textContent = t; }
+    fetch(C.api + "/pagar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: c, email: email, canal: canal, idioma: l }) })
+      .then(function(r){ return r.json().then(function(d){ return { s: r.status, d: d }; }); })
+      .then(function(x){
+        if(x.s === 200 && x.d.url){ location.href = x.d.url; return; }
+        volver(x.s === 409 ? T.ya : x.s === 410 ? T.vencido : T.error);
+      }).catch(function(){ volver(T.error); });
   });
+  // al volver atrás desde la pasarela, el botón queda listo para usarse otra vez
+  window.addEventListener("pageshow", function(e){ if(e.persisted && canal){ $("pagar").disabled = $("cambiar").disabled = false; $("pagar").textContent = T.pagar + nombre(); } });
 })();
 </script>
 </body>

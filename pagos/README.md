@@ -1,21 +1,37 @@
-# Pagos con Flow: guía para activarlos
+# Pagos en línea (Flow y Stripe): guía para activarlos
 
-El sitio ya tiene todo lo necesario para cobrar con [Flow](https://www.flow.cl). Hoy está **apagado**: nadie ve botones de pago
-y las páginas de pago dicen que viene pronto. Se enciende cuando hay cuenta de Flow y se completan los pasos de abajo.
+El sitio ya tiene todo lo necesario para cobrar con [Flow](https://www.flow.cl) a chilenos, en pesos, y con [Stripe](https://stripe.com)
+a extranjeros, en dólares. Hoy está **apagado**: nadie ve botones de pago y las páginas de pago dicen que viene pronto.
+Cada pasarela se enciende sola cuando el puente tiene sus llaves, así que se puede partir solo con Flow y sumar Stripe después.
+
+**Antes de crear la cuenta de Stripe:** Stripe no abre cuentas a empresas de Chile (en América Latina solo Brasil y México,
+según stripe.com/global, revisado el 28 dic 2026). Hace falta una empresa constituida en un país admitido, con su cuenta bancaria.
+Conviene verlo con un contador antes de hacerlo. No declarar datos de otro país que no sean reales.
+
+## Cómo sabe la web si la persona es chilena o extranjera
+
+Igual que en Camping El Edén: lo dice la persona y la web lo recuerda en su navegador (`mark-origen` = `cl` o `ext`).
+
+- Formulario de cotización: pregunta "¿Eres chileno o extranjero?". Si no ha respondido, se marca según el teléfono (+56 o de otro país).
+  Si el teléfono contradice lo marcado, avisa una vez. La respuesta va en el mensaje de WhatsApp.
+- `/pagar/`: si el link trae los dos montos y no se sabe, pregunta "Soy chileno/a" o "Soy extranjero/a"; se puede cambiar después.
+  Desde una conexión fuera de Chile, la opción de extranjero aparece primero, pero siempre decide la persona.
+- Avisos para extranjeros: un enlace con `?origen=ext` lo deja marcado (`https://marktravels.cl/en/?origen=ext#cotizar`).
 
 ## Cómo funciona
 
 Todos los servicios de Mark Travels se cotizan, así que no hay precios fijos en el sitio. El pago va así:
 
 1. Mark Travels cotiza por WhatsApp, como siempre.
-2. En `/pagar/crear/` (página interna, no aparece en buscadores) se escribe el servicio y el monto, y se crea un **link de pago**.
+2. En `/pagar/crear/` (página interna, no aparece en buscadores) se escribe el servicio y el monto en pesos, en dólares o ambos, y se crea un **link de pago**.
+   También se puede fijar si el link es solo para chilenos o solo para extranjeros, y el idioma del cliente.
    El link va firmado, así el cliente no puede cambiar el monto. Vence a los días que se elijan (7 por defecto).
-3. El cliente abre el link, ve el servicio y el monto, escribe su correo y paga en Flow (tarjetas, transferencia y otros medios).
-4. Flow devuelve al cliente a `/pago/`, que le muestra si el pago quedó listo, pendiente o rechazado. Flow le envía el comprobante.
-5. Cada link se puede pagar una sola vez (si se activa el KV, paso 4 de abajo).
+3. El cliente abre el link, ve el servicio y su monto, escribe su correo y paga en Flow (tarjetas, transferencia y otros medios) o en Stripe (tarjeta).
+4. La pasarela devuelve al cliente a `/pago/`, que le muestra si el pago quedó listo, pendiente o rechazado, y le envía el comprobante.
+5. Cada link se puede pagar una sola vez (si se activa el KV, paso 4 de abajo). Sirve para las dos pasarelas: si paga en una, la otra queda bloqueada.
 
-Las llaves de Flow nunca van en el sitio. Viven en un puente chico (`pagos/worker/`), un Cloudflare Worker gratis, que firma
-cada llamada a Flow y consulta el estado real de cada pago.
+Las llaves de Flow y de Stripe nunca van en el sitio. Viven en un puente chico (`pagos/worker/`), un Cloudflare Worker gratis, que hace
+las llamadas y consulta el estado real de cada pago.
 
 | Pieza | Dónde | Para qué |
 | --- | --- | --- |
@@ -23,7 +39,7 @@ cada llamada a Flow y consulta el estado real de cada pago.
 | `pagar/` | sitio | Página que abre el cliente con su link |
 | `pagar/crear/` | sitio | Página interna para crear links de pago |
 | `pago/` | sitio | Resultado del pago |
-| `pagos/worker/` | Cloudflare | Puente con las llaves de Flow |
+| `pagos/worker/` | Cloudflare | Puente con las llaves de Flow y Stripe |
 
 ## Pasos cuando exista la cuenta
 
@@ -51,6 +67,20 @@ cada llamada a Flow y consulta el estado real de cada pago.
    la API Key y la Secret Key **de producción** (no las del sandbox) y correr `npx wrangler deploy`.
 8. **Si cambia el dominio** del sitio: actualizar `SITIO_URL` y `ORIGENES` en `wrangler.toml` y volver a publicar.
 
+## Sumar Stripe
+
+1. En el panel de Stripe, partir en modo de prueba y copiar la **clave secreta** (`sk_test_...`).
+2. En Workbench > Webhooks, crear un destino de tipo "Webhook endpoint" con formato **Snapshot**, la dirección
+   `https://DIRECCION-DEL-PUENTE/stripe/aviso` y los eventos `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
+   `checkout.session.async_payment_failed` y `checkout.session.expired`. Copiar su secreto (`whsec_...`).
+3. Desde `pagos/worker`: `npx wrangler secret put STRIPE_SECRET_KEY`, `npx wrangler secret put STRIPE_WEBHOOK_SECRET` y `npx wrangler deploy`.
+4. Crear un link con monto en dólares, elegir "Soy extranjero/a" y pagar con una tarjeta de prueba de Stripe.
+5. Para cobrar de verdad: repetir los pasos 1 a 3 con la clave y el webhook en modo real.
+6. Mostrar Stripe en el sitio: cambiar `data-pago-stripe="no"` por `"si"` en la etiqueta <html> de index.html y correr
+   `python3 tools/blog_estatico.py`. Aparece en el recuadro del formulario, la pregunta frecuente, el pie y la política de privacidad.
+
+El monto en dólares lo escribe quien crea el link: la web no convierte monedas.
+
 ## Revisar al crear la cuenta
 
 - La firma (todos los parámetros con apiKey, ordenados, nombre+valor, HMAC-SHA256 en hex como `s`), `payment/create` por POST,
@@ -64,5 +94,5 @@ cada llamada a Flow y consulta el estado real de cada pago.
 
 ## Probar el puente sin cuenta
 
-`cd pagos/worker && node test.mjs` corre una prueba completa con un Flow simulado: crear link, rechazar links adulterados,
+`cd pagos/worker && node test.mjs` corre una prueba completa con Flow y Stripe simulados: crear link, rechazar links adulterados,
 pagar, confirmar, volver al sitio y bloquear un segundo pago del mismo link.

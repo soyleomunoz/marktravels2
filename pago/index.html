@@ -15,24 +15,43 @@
   <div class="estado" id="estado"><i></i><span id="titulo"></span></div>
   <h1 id="h"></h1>
   <p id="txt"></p>
-  <div class="fila" id="fila-orden" hidden><span>Número de orden</span><b id="orden"></b></div>
-  <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Escribir a Mark Travels</a>
-  <a class="btn btn--sec" href="../">Volver al sitio</a>
+  <div class="fila" id="fila-orden" hidden><span id="l-orden"></span><b id="orden"></b></div>
+  <a class="btn" id="wa" href="#" target="_blank" rel="noopener"></a>
+  <a class="btn btn--sec" href="../" id="volver"></a>
 </main>
 <script>
 (function(){
   var C = window.MT_PAGOS || {}, $ = function(id){ return document.getElementById(id); };
   var q = new URLSearchParams(location.search), e = q.get("estado") || "pendiente", o = (q.get("orden") || "").slice(0, 60);
-  var T = {
-    pagado: ["ok", "Pago recibido", "¡Listo, tu pago está confirmado!", "Flow te enviará el comprobante a tu correo. Mark Travels te contactará para coordinar los detalles del servicio."],
-    pendiente: ["esp", "Pago pendiente", "Tu pago todavía se está procesando", "Algunos medios, como la transferencia, tardan unos minutos en confirmarse. Te avisaremos por correo cuando esté listo."],
-    rechazado: ["mal", "Pago rechazado", "El pago no se pudo completar", "No se hizo ningún cobro. Puedes volver a intentarlo con el mismo link o con otro medio de pago."],
-    anulado: ["mal", "Pago anulado", "El pago se canceló", "No se hizo ningún cobro. Si quieres, vuelve a abrir el link de pago o escríbenos."]
-  }[e] || null;
-  if(!T) T = ["esp", "Estado desconocido", "No pudimos saber el estado de tu pago", "Escríbenos con tu número de orden y lo revisamos."];
-  $("estado").className = "estado " + T[0]; $("titulo").textContent = T[1]; $("h").textContent = T[2]; $("txt").textContent = T[3];
+  var l = q.get("l"); try{ l = l || localStorage.getItem("mark-pago-l"); }catch(x){}
+  var P = q.get("p") === "stripe" ? "Stripe" : "Flow";
+  var TX = {
+    es: { titulo: "Estado del pago", orden: "Número de orden", wa: "Escribir a Mark Travels", volver: "Volver al sitio", msj: "Hola Mark Travels, les escribo por mi pago", nro: "orden", sitio: "../",
+      pagado: ["Pago recibido", "¡Listo, tu pago está confirmado!", "{p} te enviará el comprobante a tu correo. Mark Travels te contactará para coordinar los detalles del servicio."],
+      pendiente: ["Pago pendiente", "Tu pago todavía se está procesando", "Algunos medios tardan unos minutos en confirmarse. Si ya pagaste, no pagues de nuevo: escríbenos y lo revisamos."],
+      rechazado: ["Pago rechazado", "El pago no se pudo completar", "No se hizo ningún cobro. Puedes volver a intentarlo con el mismo link o con otro medio de pago."],
+      anulado: ["Pago anulado", "El pago se canceló", "No se hizo ningún cobro. Si quieres, vuelve a abrir el link de pago o escríbenos."],
+      otro: ["Estado desconocido", "No pudimos saber el estado de tu pago", "Escríbenos con tu número de orden y lo revisamos."] },
+    en: { titulo: "Payment status", orden: "Order number", wa: "Message Mark Travels", volver: "Back to the site", msj: "Hello Mark Travels, I am writing about my payment", nro: "order", sitio: "../en/",
+      pagado: ["Payment received", "Your payment is confirmed", "{p} will email you the receipt. Mark Travels will contact you to arrange the details of your service."],
+      pendiente: ["Payment pending", "Your payment is still being processed", "Some methods take a few minutes to confirm. If you have already paid, do not pay again: message us and we will check it."],
+      rechazado: ["Payment declined", "The payment could not be completed", "You have not been charged. You can try again with the same link or with another payment method."],
+      anulado: ["Payment cancelled", "The payment was cancelled", "You have not been charged. Open the payment link again if you wish, or message us."],
+      otro: ["Unknown status", "We could not check your payment", "Message us with your order number and we will look into it."] },
+    pt: { titulo: "Situação do pagamento", orden: "Número do pedido", wa: "Escrever à Mark Travels", volver: "Voltar ao site", msj: "Olá Mark Travels, escrevo sobre meu pagamento", nro: "pedido", sitio: "../pt/",
+      pagado: ["Pagamento recebido", "Seu pagamento está confirmado", "O {p} vai enviar o comprovante por e-mail. A Mark Travels entrará em contato para combinar os detalhes do serviço."],
+      pendiente: ["Pagamento pendente", "Seu pagamento ainda está sendo processado", "Alguns meios levam alguns minutos para confirmar. Se você já pagou, não pague de novo: escreva para nós e verificamos."],
+      rechazado: ["Pagamento recusado", "Não foi possível concluir o pagamento", "Nenhuma cobrança foi feita. Você pode tentar de novo com o mesmo link ou com outro meio de pagamento."],
+      anulado: ["Pagamento cancelado", "O pagamento foi cancelado", "Nenhuma cobrança foi feita. Se quiser, abra o link de pagamento de novo ou escreva para nós."],
+      otro: ["Situação desconhecida", "Não conseguimos saber a situação do seu pagamento", "Escreva para nós com o número do pedido e verificamos."] }
+  };
+  if(!TX[l]) l = "es";
+  var X = TX[l], clase = { pagado: "ok", pendiente: "esp", rechazado: "mal", anulado: "mal" }[e] || "esp", v = clase === "esp" && e !== "pendiente" ? X.otro : X[e], T = [clase].concat(v);
+  document.documentElement.lang = l; document.title = X.titulo + " | Mark Travels";
+  $("l-orden").textContent = X.orden; $("wa").textContent = X.wa; $("volver").textContent = X.volver; $("volver").href = X.sitio;
+  $("estado").className = "estado " + T[0]; $("titulo").textContent = T[1]; $("h").textContent = T[2]; $("txt").textContent = T[3].replace("{p}", P);
   if(o){ $("orden").textContent = o; $("fila-orden").hidden = false; }
-  $("wa").href = "https://wa.me/" + (C.whatsapp || "56937459478") + "?text=" + encodeURIComponent("Hola Mark Travels, les escribo por mi pago" + (o ? " (orden " + o + ")" : "") + ".");
+  $("wa").href = "https://wa.me/" + (C.whatsapp || "56937459478") + "?text=" + encodeURIComponent(X.msj + (o ? " (" + X.nro + " " + o + ")" : "") + ".");
 })();
 </script>
 </body>

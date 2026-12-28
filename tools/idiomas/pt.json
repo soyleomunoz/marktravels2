@@ -183,7 +183,12 @@
     "prop_4": "Praia",
     "prop_5": "Neve",
     "prop_6": "Outro lugar",
-    "prop_cta": "Sugerir um destino"
+    "prop_cta": "Sugerir um destino",
+    "pf_ext": "Se você é estrangeiro, o link abre o Stripe e você paga em dólares com o seu cartão.",
+    "a7_ext": "Se você é estrangeiro, paga em dólares com cartão pelo Stripe. O mesmo link pergunta se você é chileno ou estrangeiro e abre o meio de pagamento certo.",
+    "f_nacion": "Você é chileno ou estrangeiro?",
+    "f_nac_cl": "Chileno/a",
+    "f_nac_ext": "Estrangeiro/a"
   },
   "js": {
     "local": "pt-BR",
@@ -216,7 +221,8 @@
       "lic": "Carteiras",
       "vehiculo": "Veículo",
       "exp": "Experiência",
-      "modo": "Modalidade"
+      "modo": "Modalidade",
+      "nacion": "Nacionalidade"
     },
     "origen": "origem",
     "destino": "destino",
@@ -235,7 +241,9 @@
       "carga": "Conte o que precisa ser transportado.",
       "comuna": "Escreva sua comuna.",
       "lic": "Marque pelo menos uma carteira.",
-      "anio": "Escreva o ano do veículo."
+      "anio": "Escreva o ano do veículo.",
+      "nacion": "Marque se você é chileno ou estrangeiro.",
+      "nacion_fono": "Seu telefone parece ser de outra origem. Confira o que marcou; se estiver certo, envie de novo."
     },
     "listo": "Abrimos o WhatsApp com a sua mensagem. Se não abriu, <a href=\"{u}\" target=\"_blank\" rel=\"noopener\">abra aqui</a>.",
     "art_lectura": "Leitura de {n} min",
@@ -288,7 +296,11 @@
       "No Chile",
       "Fora do Chile"
     ],
-    "via_ver": "Ver a viagem"
+    "via_ver": "Ver a viagem",
+    "naciones": {
+      "cl": "chilena",
+      "ext": "estrangeira"
+    }
   },
   "articulos": {
     "traspasos": {

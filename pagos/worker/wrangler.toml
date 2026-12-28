@@ -1,4 +1,4 @@
-# Puente de pagos Flow para Mark Travels (Cloudflare Worker). Ver pagos/README.md.
+# Puente de pagos (Flow y Stripe) para Mark Travels (Cloudflare Worker). Ver pagos/README.md.
 name = "marktravels-pagos"
 main = "src/index.js"
 compatibility_date = "2026-12-01"

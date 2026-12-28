@@ -14,12 +14,19 @@
   <a class="marca" href="../../"><img src="../../img/favicon-192.png" alt="" width="44" height="44">Mark Travels</a>
   <h1>Crear link de pago</h1>
   <p class="mu">Para uso interno. Crea un link con el monto de una cotización y envíaselo al cliente.</p>
-  <p id="pronto" hidden>Los pagos con Flow todavía no están configurados. Sigue la guía de pagos del repositorio y vuelve aquí.</p>
+  <p id="pronto" hidden>Los pagos en línea todavía no están configurados. Sigue la guía de pagos del repositorio y vuelve aquí.</p>
   <form id="form" novalidate hidden>
     <label for="glosa">Servicio</label>
     <input id="glosa" maxlength="120" placeholder="Traslado Santiago a Viña, 12 pasajeros, 10 de enero" required>
-    <label for="monto">Monto total en pesos</label>
-    <input id="monto" type="number" inputmode="numeric" min="350" step="1" placeholder="85000" required>
+    <label for="canal">¿Quién paga?</label>
+    <select id="canal"><option value="">Que la persona lo indique al abrir el link</option><option value="cl">Chileno/a: Flow, en pesos</option><option value="ext">Extranjero/a: Stripe, en dólares</option></select>
+    <div id="c-monto"><label for="monto">Monto total en pesos (Flow)</label>
+    <input id="monto" type="number" inputmode="numeric" min="350" step="1" placeholder="85000"></div>
+    <div id="c-usd"><label for="usd">Monto total en dólares (Stripe)</label>
+    <input id="usd" type="number" inputmode="decimal" min="1" step="0.01" placeholder="95"></div>
+    <p class="mu" id="ayuda"></p>
+    <label for="idioma">Idioma del cliente</label>
+    <select id="idioma"><option value="es">Español</option><option value="en">Inglés</option><option value="pt">Portugués</option></select>
     <label for="ref">N° de cotización (opcional)</label>
     <input id="ref" maxlength="40" placeholder="COT-104">
     <label for="email">Correo del cliente (opcional)</label>
@@ -45,17 +52,27 @@
   var C = window.MT_PAGOS || {}, $ = function(id){ return document.getElementById(id); };
   if(!C.api){ $("pronto").hidden = false; return; }
   $("form").hidden = false;
+  var hay = { flow: true, stripe: true }, MSJ = { es: "Hola, este es el link para pagar tu servicio con Mark Travels: ", en: "Hello, this is the link to pay for your service with Mark Travels: ", pt: "Olá, este é o link para pagar seu serviço com a Mark Travels: " };
+  function campos(){
+    var k = $("canal").value; $("c-monto").hidden = k === "ext" || !hay.flow; $("c-usd").hidden = k === "cl" || !hay.stripe;
+    $("ayuda").textContent = !k && hay.flow && hay.stripe ? "Escribe los dos montos: quien abra el link verá el suyo según si es chileno o extranjero. Con uno solo, el link sirve solo para ese medio." : "";
+  }
+  $("canal").addEventListener("change", campos); campos();
+  fetch(C.api + "/estado").then(function(r){ return r.json(); }).then(function(e){
+    hay = e; if(!e.flow && !e.stripe){ $("form").hidden = true; $("pronto").hidden = false; return; }
+    if(!e.flow || !e.stripe){ $("canal").value = e.stripe ? "ext" : "cl"; $("canal").disabled = true; } campos();
+  }).catch(function(){});
   $("form").addEventListener("submit", function(ev){
     ev.preventDefault(); $("error").textContent = "";
     var btn = $("crear"); btn.disabled = true;
     fetch(C.api + "/cobro", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
-      glosa: $("glosa").value, monto: $("monto").value, ref: $("ref").value, email: $("email").value.trim(), dias: $("dias").value, clave: $("clave").value
+      glosa: $("glosa").value, monto: $("c-monto").hidden ? "" : $("monto").value, usd: $("c-usd").hidden ? "" : $("usd").value, canal: $("canal").value, idioma: $("idioma").value, ref: $("ref").value, email: $("email").value.trim(), dias: $("dias").value, clave: $("clave").value
     }) }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); }).then(function(x){
       btn.disabled = false;
       if(!x.ok){ $("error").textContent = x.d.error || "No se pudo crear el link."; return; }
       $("link").value = x.d.link;
       $("vence").textContent = "Vence el " + new Date(x.d.vence).toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" }) + ".";
-      $("enviar").href = "https://wa.me/?text=" + encodeURIComponent("Hola, este es el link para pagar tu servicio con Mark Travels: " + x.d.link);
+      $("enviar").href = "https://wa.me/?text=" + encodeURIComponent(MSJ[$("idioma").value] + x.d.link);
       $("form").hidden = true; $("hecho").hidden = false;
     }).catch(function(){ btn.disabled = false; $("error").textContent = "No hubo respuesta del sistema de pagos."; });
   });
@@ -63,7 +80,7 @@
     var t = $("link"); t.select();
     (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(function(){ $("copiar").textContent = "Copiado"; }, function(){ document.execCommand("copy"); $("copiar").textContent = "Copiado"; });
   });
-  $("otro").addEventListener("click", function(){ $("hecho").hidden = true; $("form").hidden = false; $("copiar").textContent = "Copiar link"; ["glosa", "monto", "ref", "email"].forEach(function(i){ $(i).value = ""; }); });
+  $("otro").addEventListener("click", function(){ $("hecho").hidden = true; $("form").hidden = false; $("copiar").textContent = "Copiar link"; ["glosa", "monto", "usd", "ref", "email"].forEach(function(i){ $(i).value = ""; }); });
 })();
 </script>
 </body>

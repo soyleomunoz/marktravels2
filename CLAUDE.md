@@ -280,3 +280,8 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Solo destinos y fechas confirmados: Brasil y otros van como opción para proponer, no como viaje. Desde 4 destinos aparece solo el filtro En Chile / Fuera de Chile.
   Lo común a todas las páginas está en tools/destinos/comun.css, comun.js y visor.html; lo propio de un destino, en `<clave>.html` (partes costado y ruta), `.css` y `.js`. El clima y el estado del paso ahora están en tools/destinos/mendoza.*.
   `#mendoza` y `#galeria` llevan a la página de Mendoza, y `#salidas` a `#viajes`.
+- Pagos según origen (pedido de Leonardo, 28 dic 2026; amplía las notas de Flow): chilenos pagan con Flow en pesos y extranjeros con Stripe en dólares, apagados hasta tener las cuentas. Guía en pagos/README.md.
+  Como en Camping El Edén, lo dice la persona: `#c-nacion` en el formulario (se marca solo según el teléfono, avisa una vez si no calza), `/pagar/` lo pregunta si no se sabe, y se guarda en localStorage
+  `mark-origen` (cl|ext); `?origen=ext` lo deja marcado. Interruptor de los textos de Stripe: `data-pago-stripe` en <html> (clase `.solo-stripe`), en "no" hasta que la cuenta exista. Stripe no abre cuentas a empresas chilenas.
+  `/pagar/` y `/pago/` están en ES/EN/PT (textos dentro de cada página); `/pagar/crear/` solo en español.
+- Fotos de viajes (pedido de Leonardo, 28 dic 2026): las sube él; Mara se las comparte. No hace falta una página para que ella las suba.
