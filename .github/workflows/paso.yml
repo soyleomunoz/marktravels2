@@ -1,5 +1,5 @@
 # Trae el último aviso oficial de Argentina sobre el paso Los Libertadores a assets/paso.json (tools/estado_paso.py).
-# Sube el archivo solo si hay un aviso nuevo o una vez al día, para dejar constancia de que se revisó.
+# Sube el archivo solo si hay un aviso nuevo o si pasaron 20 horas, para dejar constancia de que se revisó.
 name: Aviso del paso Los Libertadores
 
 on:
