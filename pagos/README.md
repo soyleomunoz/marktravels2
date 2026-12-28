@@ -80,7 +80,7 @@ las llamadas y consulta el estado real de cada pago.
    `npx wrangler secret put PAYPAL_WEBHOOK_ID` y `npx wrangler deploy`.
 5. Crear un link con los dos montos, elegir "Soy extranjero/a" y pagar con una cuenta de prueba de PayPal.
 6. Para cobrar de verdad: repetir los pasos 2 a 4 en modo **Live** y cambiar `PAYPAL_API_URL` a `https://api-m.paypal.com` en `wrangler.toml`.
-7. Mostrar PayPal en el sitio: cambiar `data-pago-paypal="no"` por `"si"` en la etiqueta <html> de index.html y correr
+7. Mostrar PayPal en el sitio: cambiar `data-pago-paypal="logo"` (hoy solo se ve el logo en el pie) por `"si"` en la etiqueta <html> de index.html y correr
    `python3 tools/blog_estatico.py`. Aparece en el recuadro del formulario, la pregunta frecuente, el pie y la política de privacidad.
 
 El monto en dólares lo escribe quien crea el link: la web no convierte monedas.

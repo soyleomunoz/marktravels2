@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-CL" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="no">
+<html lang="es-CL" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -797,7 +797,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
 .check span{padding-top:3px;line-height:1.3}
 .btn--envia{justify-self:start;min-height:58px;padding-inline:32px;font-size:1.08rem}
 html:not([data-pago-flow="si"]) :is(.pago-flow,.pago-flow-faq){display:none!important}
-html:not([data-pago-paypal="si"]) .solo-paypal{display:none!important} /* textos de PayPal (extranjeros): se muestran con data-pago-paypal="si" en <html> */
+html:not([data-pago-paypal="si"]) .solo-paypal{display:none!important} /* data-pago-paypal en <html>: "no" = nada, "logo" = solo el logo en el pie (para mostrarlo antes de tener la cuenta), "si" = logo y textos */
 .pago-flow{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border:1px solid var(--linea2);border-radius:16px;max-width:58ch}
 .pago-flow__logo{flex:none;display:block;width:72px;aspect-ratio:312/144;background:var(--hd);-webkit-mask:url(img/flow/flow-logo.png) center/contain no-repeat;mask:url(img/flow/flow-logo.png) center/contain no-repeat}
 .pago-flow-faq .pago-flow__logo{width:58px;margin:4px 0 22px}
@@ -881,8 +881,8 @@ html:not([data-pago-paypal="si"]) .solo-paypal{display:none!important} /* textos
 .pie__medio .pago-flow__logo{display:block;width:62px;aspect-ratio:312/144;background:#f4f5f3;-webkit-mask:url(img/flow/flow-logo.png) center/contain no-repeat;mask:url(img/flow/flow-logo.png) center/contain no-repeat}
 /* cada pasarela es un <li class="pie__medio"> con su interruptor en <html> (data-pago-flow, data-pago-paypal); sin ninguna, la franja se oculta */
 html:not([data-pago-flow="si"]) .pie__medio--flow{display:none}
-html:not([data-pago-paypal="si"]) .pie__medio--paypal,html:not([data-pago-flow="si"]):not([data-pago-paypal="si"]) .pie__medios{display:none}
-.pie__medio--paypal{color:#f4f5f3;font-weight:700;padding-top:3px}
+html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not([data-pago-flow="si"]) .pie__medios{display:none}
+.pie__medio--paypal{background:#f4f5f3;border-color:transparent}.pie__medio--paypal img{width:86px;height:auto} /* con sus colores: el azul oscuro no se lee sobre el pie, por eso va en fondo claro */
 .pie__fin{margin-top:clamp(28px,4vw,44px);border-top:1px solid rgba(255,255,255,.12);padding-block:22px 96px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:.93rem;color:#97a4b0}
 .pie__fin button{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .pie__fin a[data-pp]{text-decoration:underline;text-underline-offset:3px}
@@ -1123,14 +1123,8 @@ html:not([data-pago-paypal="si"]) .pie__medio--paypal,html:not([data-pago-flow="
     <h2 id="h-via" class="rv" data-i="via_h">Viajes en grupo desde Santiago</h2>
     <p class="sub rv" style="--d:1" data-i="via_p">Entra al viaje que te interesa para ver las fechas, la ruta y las fotos. Puedes venir solo, en pareja o con tu familia.</p>
     <div class="viajes" id="lista-viajes">
-      <!-- Proponer destino y Mara van juntos, al lado del viaje o en la fila siguiente según cuántos viajes haya -->
+      <!-- Mara y proponer destino van juntos, al lado del viaje o en la fila siguiente según cuántos viajes haya -->
       <div class="viajes__lado">
-        <form class="propone" id="propone">
-          <h3 data-i="prop_h">¿A dónde quieres ir?</h3>
-          <p data-i="prop_p">Cuéntanos qué viaje te gustaría hacer. Lo tomamos en cuenta para armar los próximos.</p>
-          <fieldset class="chips"><legend class="solo-lector" data-i="prop_l">Destino que te gustaría</legend><div><label><input type="radio" name="propuesta"><span data-i="prop_1">Brasil</span></label><label><input type="radio" name="propuesta"><span data-i="prop_2">Sur de Chile</span></label><label><input type="radio" name="propuesta"><span data-i="prop_3">Norte de Chile</span></label><label><input type="radio" name="propuesta"><span data-i="prop_4">Playa</span></label><label><input type="radio" name="propuesta"><span data-i="prop_5">Nieve</span></label><label><input type="radio" name="propuesta"><span data-i="prop_6">Otro lugar</span></label></div></fieldset>
-          <button type="submit" class="btn btn--linea"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="prop_cta">Proponer destino</span></button>
-        </form>
         <div class="guia" id="guia"><div class="guia__in">
           <a class="guia__ver" id="ver-mara" href="img/viajes/mara.mp4" aria-label="Ver el video de Mara" data-ia="aria-label:guia_ver"><img src="img/viajes/mara.webp" width="720" height="1280" loading="lazy" decoding="async" alt=""><i><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></i></a>
           <div class="guia__txt">
@@ -1139,6 +1133,12 @@ html:not([data-pago-paypal="si"]) .pie__medio--paypal,html:not([data-pago-flow="
             <a class="btn btn--linea" href="#" data-wa="general" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="guia_cta">Preguntar por un viaje</span></a>
           </div>
         </div></div>
+        <form class="propone" id="propone">
+          <h3 data-i="prop_h">¿A dónde quieres ir?</h3>
+          <p data-i="prop_p">Cuéntanos qué viaje te gustaría hacer. Lo tomamos en cuenta para armar los próximos.</p>
+          <fieldset class="chips"><legend class="solo-lector" data-i="prop_l">Destino que te gustaría</legend><div><label><input type="radio" name="propuesta"><span data-i="prop_1">Brasil</span></label><label><input type="radio" name="propuesta"><span data-i="prop_2">Sur de Chile</span></label><label><input type="radio" name="propuesta"><span data-i="prop_3">Norte de Chile</span></label><label><input type="radio" name="propuesta"><span data-i="prop_4">Playa</span></label><label><input type="radio" name="propuesta"><span data-i="prop_5">Nieve</span></label><label><input type="radio" name="propuesta"><span data-i="prop_6">Otro lugar</span></label></div></fieldset>
+          <button type="submit" class="btn btn--linea"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="prop_cta">Proponer destino</span></button>
+        </form>
       </div>
     </div>
   </div>
@@ -1413,7 +1413,7 @@ html:not([data-pago-paypal="si"]) .pie__medio--paypal,html:not([data-pago-flow="
       <h3 data-i="pie_pagos">Medios de pago</h3>
       <ul aria-label="Medios de pago" data-ia="aria-label:pie_pagos">
         <li class="pie__medio pie__medio--flow"><span class="pago-flow__logo" role="img" aria-label="Flow"></span></li>
-        <li class="pie__medio pie__medio--paypal">PayPal</li>
+        <li class="pie__medio pie__medio--paypal"><img src="img/paypal/paypal-logo.png" width="233" height="60" loading="lazy" decoding="async" alt="PayPal"></li>
       </ul>
     </div>
     <div class="pie__fin">

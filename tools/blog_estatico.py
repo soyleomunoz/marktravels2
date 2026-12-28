@@ -292,6 +292,7 @@ def marco(landing, js, numero, idiomas, pausa=False):
         t = re.sub(r'href="#" data-wa="(\w+)"', lambda m: 'href="%s"' % E(wa(numero, js["wa_" + m.group(1)])), t)
         t = re.sub(r'href="#inicio"', 'href="../"', t)
         t = re.sub(r'(<a\b[^>]*? href=")#(?=[\w-])', r'\1../#', t)
+        t = re.sub(r'(<img\b[^>]*? src=")(?=(?:\.\./)?img/)', r'\1../', t)      # estas páginas están una carpeta más adentro
         return re.sub(r' data-(?:i|ia|pp|servicio)(?:="[^"]*")?(?=[\s>])', "", t)
     flotantes = enlazar(pieza(landing, r'<aside class="flotantes".*?</aside>'))
     if not pausa:       # en los artículos no hay nada que pausar

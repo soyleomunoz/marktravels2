@@ -292,3 +292,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Alineación (pedido de Leonardo, 28 dic 2026): fotos y tarjetas parten y terminan en la línea de la columna (`.wrap`); la foto de `#empresas` ya no se sale hacia la izquierda. No usar márgenes negativos para sacarlas.
 - Video de Mara (pedido de Leonardo, 28 dic 2026): la tarjeta muestra una foto con botón de reproducir (`#ver-mara`) y el video se abre en una ventana (`#video-mara`, `.hoja--video`), grande y completo, con sonido y sin botón de
   pantalla completa. `mara.mp4` se rehízo desde el original en 720x1280 y termina quieto en el cuadro que eligió Leonardo (la voz alcanza a terminar); `mara.webp` es ese mismo cuadro.
+- Mara arriba y "¿A dónde quieres ir?" abajo, dentro de `.viajes__lado` (pedido de Leonardo, 28 dic 2026; cambia el orden de la nota "Viajes, todo junto").
+- Logo de PayPal en el pie (pedido de Leonardo, 28 dic 2026, para que Marco lo vea aunque aún no se pueda usar): `data-pago-paypal="logo"` muestra solo el logo (`img/paypal/paypal-logo.png`, el que entregó); "si" suma los textos; "no" oculta todo.
