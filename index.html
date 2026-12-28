@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-Z5pW8qYS/pyraosotV3ahxk/M4NmBRTBCAlc264uNLM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-WwEgVGh36QyXOHfCfeAG4Fb8faHsUjyqTBCZtto1rOs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -605,6 +605,36 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @keyframes corazon{0%{transform:translate3d(0,0,0) rotate(-9deg) scale(.6);opacity:0}12%{opacity:calc(var(--o)*var(--of,1))}25%{transform:translate3d(var(--v),-15vh,0) rotate(8deg)}50%{transform:translate3d(0,-30vh,0) rotate(-8deg)}75%{transform:translate3d(var(--v),-45vh,0) rotate(8deg);opacity:calc(var(--o)*var(--of,1))}100%{transform:translate3d(0,-60vh,0) rotate(-6deg);opacity:0}}
 @media (max-width:860px){.corazones svg{left:var(--mx);width:calc(var(--w)*.72);--of:.42}.van .v-globos--sv{display:none}} /* en celular pasan detrás del texto: más tenues; los globos no caben */
 @media (prefers-reduced-motion:reduce){.corazones svg{animation:none;opacity:var(--o);bottom:calc(30% + var(--w)*4)}}
+/* Al borde del camino: arco de rosas, pareja en el mirador y puesto de flores (en celular, sin el puesto). De noche se encienden sus ampolletas */
+.sv-arco{width:min(calc(var(--vw)*.44),290px,24vh);aspect-ratio:620/612;background:url(img/eventos/arco-rosas.webp) 0 0/100% 100% no-repeat}
+.sv-pareja{width:min(calc(var(--vw)*.4),262px);aspect-ratio:600/387;background:url(img/eventos/pareja-mirador.webp) 0 0/100% 100% no-repeat}
+.sv-puesto{width:min(calc(var(--vw)*.33),216px);aspect-ratio:420/517;background:url(img/eventos/puesto-flores.webp) 0 0/100% 100% no-repeat}
+.sv-arco::before,.sv-puesto::before{content:"";position:absolute;inset:-4% -12% -3%;z-index:-1;background:radial-gradient(closest-side,rgba(255,176,120,.42),transparent);opacity:0;transition:opacity 1.8s linear}
+.sv-focos{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transition:opacity 1.8s linear}
+[data-theme="dark"] :is(.sv-arco::before,.sv-puesto::before,.sv-focos){opacity:1}
+[data-theme="dark"] .sv-pareja{filter:brightness(.74)}[data-theme="dark"] :is(.sv-arco,.sv-puesto){filter:brightness(.92)}
+.sv-focos g{animation:foquitos 1.7s ease-in-out infinite alternate}.sv-focos g:nth-of-type(2){animation-delay:-.9s}
+/* Corazón en el cielo, entre el título y el logo (solo computador): de día lo dibuja una avioneta; de noche lo forman estrellas que se unen. Ciclo de 36 s */
+.sv-cielo{position:absolute;z-index:2;left:var(--cx,56%);top:clamp(92px,13vh,130px);width:200px;height:200px;margin-left:-100px;transform:scale(var(--ce,.8));transform-origin:50% 0;pointer-events:none}
+.escena .sv-cielo{--desde:.2}
+.sv-cielo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity 1.8s linear}
+.sv-cielo path{stroke-dasharray:1 2;stroke-dashoffset:1.02}
+.sv-humo path{stroke:#fff;stroke-width:13;opacity:.9}.sv-humo path+path{stroke:#ff7fa3;stroke-width:6.5;opacity:1}
+.sv-humo{animation:sv-disipa 36s linear 3s infinite both}.sv-humo path{animation:sv-humo 36s linear 3s infinite both}
+.sv-avion{position:absolute;left:0;top:0;width:62px;height:23px;background:url(img/eventos/avioneta.webp) 0 0/100% 100% no-repeat;offset-path:path("M330 235C260 262 160 229 100 182C62 152 14 118 14 70C14 38 38 18 62 18C80 18 94 30 100 46C106 30 120 18 138 18C162 18 186 38 186 70C186 118 138 152 100 182C40 229 -40 262 -130 250");offset-rotate:auto;opacity:0;animation:sv-vuela 36s linear 3s infinite both;filter:drop-shadow(0 1px 1px rgba(20,30,40,.35))}
+@keyframes sv-vuela{0%{offset-distance:0%;opacity:0}3%{opacity:1}24.5%{opacity:1}27.8%,100%{offset-distance:100%;opacity:0}}
+@keyframes sv-humo{0%,6.54%{stroke-dashoffset:1.02}21.23%,100%{stroke-dashoffset:0}}
+@keyframes sv-disipa{0%,58%{opacity:1;transform:none}78%,99%{opacity:0;transform:translate3d(12px,-8px,0) scale(1.05)}100%{opacity:0;transform:none}}
+.sv-estrellas circle{fill:#fff}.sv-estrellas path{stroke:#ffb3c8;stroke-width:1.7;opacity:.85;animation:sv-une 36s linear 3s infinite both}
+.sv-estrellas g{opacity:0;animation:sv-nace 36s linear infinite both;animation-delay:calc(3s + var(--n)*.34s)}.sv-estrellas circle{animation:titila 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.7s)}
+@keyframes sv-nace{0%{opacity:0}3%,66%{opacity:1}78%,100%{opacity:0}}
+@keyframes sv-une{0%,17%{stroke-dashoffset:1.02;opacity:.85}36%{stroke-dashoffset:0}66%{stroke-dashoffset:0;opacity:.85}76%{stroke-dashoffset:0;opacity:0}76.1%,100%{stroke-dashoffset:1.02;opacity:0}}
+[data-theme="dark"] .sv-cielo{top:clamp(228px,28vh,300px);transform:scale(calc(var(--ce,.8)*.86))} /* de noche va bajo la luna */
+[data-theme="dark"] :is(.sv-humo,.sv-avion),[data-theme="light"] .sv-estrellas{display:none}
+.escena:is([data-clima="nubes"],[data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"],[data-clima="aurora"]) .sv-cielo{opacity:0} /* solo con cielo limpio */
+@media (max-width:1023px),(max-height:640px){.sv-cielo{display:none!important}}
+@media (max-width:860px){.sv-puesto{display:none!important}}
+@media (prefers-reduced-motion:reduce){.sv-arco{transform:translate3d(4vw,0,0)}.sv-pareja,.sv-puesto,.sv-avion{display:none!important}.sv-humo,.sv-humo path,.sv-estrellas :is(path,g,circle),.sv-focos g{animation:none;opacity:1}.sv-cielo path{stroke-dashoffset:0}}
 /* Fiestas Patrias: fonda, pareja de cueca y banderas al borde del camino, volantines en el cielo, banderines y carga en la van */
 .fp-pasa{position:absolute;left:0;bottom:calc(var(--calz) - 7px);z-index:3;transform:translate3d(calc(100vw + 60px),0,0);will-change:transform}
 .escena .fp-pasa{--desde:.3}.escena .volantines{--desde:.1}
@@ -2182,9 +2212,9 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     /* ==== EVENTOS: Navidad (noches del 24, 25 y 26 de diciembre), Año nuevo (noches del 31, 1 y 2 de enero) Fiestas Patrias (11 al 26 de septiembre, de día y de noche) y San Valentín (13 al 15 de febrero, de día y de noche), todos los años, con la fecha de Chile ====
        Fechas en eventoPorFecha(). Con ?evento=valentin, navidad, nuevo o patrias, o con los botones del panel, se ven en cualquier fecha. */
     var evento = "", eventoMano = (/[?&]evento=(valentin|navidad|nuevo|patrias)/.exec(location.search) || [])[1] || null, evNodos = [], cuentaT = 0, demoFin = 0, fuegos = null, fiesta = 0, fiestaT = 0, arcoN = 0;
-    var EV_T = { es: { faltan: "Faltan para", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "¡Feliz Navidad!", patrias: "¡Felices Fiestas Patrias!", valentin: "¡Feliz San Valentín!", venta: { valentin: ["¿Una escapada este San Valentín?", "Reserva ahora", "Viaje para San Valentín."], navidad: ["¿Traslados en estas fiestas?", "Reserva ahora", "Viaje para las fiestas de fin de año."], nuevo: ["¿Primer viaje del {a}?", "Reserva ahora", "Viaje para comenzar el {a}."], patrias: ["¿Viajas estas Fiestas Patrias?", "Reserva ahora", "Viaje para Fiestas Patrias."] }, desea: { valentin: "Feliz San Valentín te desea", navidad: "Feliz Navidad te desea", patrias: "Felices Fiestas Patrias te desea", nuevo: "Feliz Año Nuevo te desea" } },
-                 en: { faltan: "Countdown to", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas!", patrias: "Happy Fiestas Patrias!", valentin: "Happy Valentine's Day!", venta: { valentin: ["A getaway this Valentine's Day?", "Book now", "Trip for Valentine's Day."], navidad: ["Travelling over the holidays?", "Book now", "Trip for the end-of-year holidays."], nuevo: ["First trip of {a}?", "Book now", "Trip to start {a}."], patrias: ["Travelling for Fiestas Patrias?", "Book now", "Trip for Fiestas Patrias."] }, desea: { valentin: "Happy Valentine's Day from", patrias: "Happy Fiestas Patrias from", navidad: "Merry Christmas from", nuevo: "Happy New Year from" } },
-                 pt: { faltan: "Faltam para", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal!", patrias: "Boas Festas Pátrias!", valentin: "Feliz São Valentim!", venta: { valentin: ["Uma escapada neste São Valentim?", "Reserve agora", "Viagem para o São Valentim."], navidad: ["Vai viajar nestas festas?", "Reserve agora", "Viagem para as festas de fim de ano."], nuevo: ["Primeira viagem de {a}?", "Reserve agora", "Viagem para começar {a}."], patrias: ["Vai viajar nas Festas Pátrias?", "Reserve agora", "Viagem para as Festas Pátrias."] }, desea: { valentin: "Feliz São Valentim da", patrias: "Boas Festas Pátrias da", navidad: "Feliz Natal da", nuevo: "Feliz Ano Novo da" } } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
+    var EV_T = { es: { juntos: "juntos", faltan: "Faltan para", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "¡Feliz Navidad!", patrias: "¡Felices Fiestas Patrias!", valentin: "¡Feliz San Valentín!", venta: { valentin: ["¿Una escapada este San Valentín?", "Reserva ahora", "Viaje para San Valentín."], navidad: ["¿Traslados en estas fiestas?", "Reserva ahora", "Viaje para las fiestas de fin de año."], nuevo: ["¿Primer viaje del {a}?", "Reserva ahora", "Viaje para comenzar el {a}."], patrias: ["¿Viajas estas Fiestas Patrias?", "Reserva ahora", "Viaje para Fiestas Patrias."] }, desea: { valentin: "Feliz San Valentín te desea", navidad: "Feliz Navidad te desea", patrias: "Felices Fiestas Patrias te desea", nuevo: "Feliz Año Nuevo te desea" } },
+                 en: { juntos: "together", faltan: "Countdown to", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas!", patrias: "Happy Fiestas Patrias!", valentin: "Happy Valentine's Day!", venta: { valentin: ["A getaway this Valentine's Day?", "Book now", "Trip for Valentine's Day."], navidad: ["Travelling over the holidays?", "Book now", "Trip for the end-of-year holidays."], nuevo: ["First trip of {a}?", "Book now", "Trip to start {a}."], patrias: ["Travelling for Fiestas Patrias?", "Book now", "Trip for Fiestas Patrias."] }, desea: { valentin: "Happy Valentine's Day from", patrias: "Happy Fiestas Patrias from", navidad: "Merry Christmas from", nuevo: "Happy New Year from" } },
+                 pt: { juntos: "juntos", faltan: "Faltam para", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal!", patrias: "Boas Festas Pátrias!", valentin: "Feliz São Valentim!", venta: { valentin: ["Uma escapada neste São Valentim?", "Reserve agora", "Viagem para o São Valentim."], navidad: ["Vai viajar nestas festas?", "Reserve agora", "Viagem para as festas de fim de ano."], nuevo: ["Primeira viagem de {a}?", "Reserve agora", "Viagem para começar {a}."], patrias: ["Vai viajar nas Festas Pátrias?", "Reserve agora", "Viagem para as Festas Pátrias."] }, desea: { valentin: "Feliz São Valentim da", patrias: "Boas Festas Pátrias da", navidad: "Feliz Natal da", nuevo: "Feliz Ano Novo da" } } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
     var senalEv = $(".letrero .senal", esc), senalBase = senalEv ? senalEv.innerHTML : "";
     function fechaChile(t){
       var x; try{ x = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t || Date.now())); }
@@ -2240,6 +2270,27 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         return '<svg viewBox="0 0 24 22" style="--x:' + c[0] + "%;--mx:" + (4 + i * 11) + "%;--w:" + c[1] + "px;--t:" + c[2] + "s;--dl:-" + (i * 5.3 % c[2]).toFixed(1) + "s;--o:" + c[3] + ";--v:" + (i % 2 ? -26 : 26) + 'px"><path d="M12 21.4C5.2 16 1 12.2 1 7.4 1 3.8 3.8 1 7.2 1 9.2 1 11 2 12 3.6 13 2 14.8 1 16.8 1 20.2 1 23 3.8 23 7.4c0 4.8-4.2 8.6-11 14z" fill="' + ["#e01b24", "#ff8fb1", "#f6f8f9"][i % 3] + '"/></svg>';
       }).join("") + "</div>";
     }
+    // San Valentín, al borde del camino. Los focos van sobre las ampolletas de cada imagen (en % de su ancho y alto) y solo se ven de noche.
+    function focos(p, ancho, alto, rad){
+      var g = ["", ""]; p.forEach(function(q, i){ var c = 'cx="' + (q[0] * ancho / 100).toFixed(1) + '" cy="' + (q[1] * alto / 100).toFixed(1) + '" r="'; g[i % 2] += "<circle " + c + rad * 3 + '" fill="#ffc46b" opacity=".34"/><circle ' + c + rad + '" fill="#fff1c9"/>'; });
+      return '<svg class="sv-focos" viewBox="0 0 ' + ancho + " " + alto + '"><g>' + g.join("</g><g>") + "</g></svg>";
+    }
+    function caminoAmor(){
+      return '<div class="ev fp-pasa sv-arco">' + focos([[90.8,19.3],[84.4,9.6],[15.5,9.4],[25.8,5.1],[66.7,5.5],[43.3,10.2],[65.9,16.1],[73.1,9.9],[13.6,20.7],[50.8,27],[91.9,46.6],[85.6,68.1],[10.1,69],[11.7,54],[52.6,14.5],[7.2,19.1],[12.4,45.1],[84.6,57],[16.8,67.3],[33.1,5],[59.4,11],[32.7,12.1],[82,18.1],[91,58.4],[20.1,79.3],[20.3,14.5],[83.6,25.3],[12.3,31.4],[90,32.8],[79.5,79.2],[91.4,76.5],[64.3,81.2],[56.3,22.4],[43.5,19.2],[82,33],[5.9,38.1],[18.1,60.2],[8.3,76.5],[26.8,82]], 620, 612, 4.4) + '</div><div class="ev fp-pasa sv-pareja"></div><div class="ev fp-pasa sv-puesto">'
+        + focos([[5.7,16.6],[12.4,17.4],[23.3,16.8],[34,17.2],[45,16],[56.4,17.4],[67.4,16.8],[78,16.2],[87.5,16.8],[94.5,16.4]], 420, 517, 5) + "</div>";
+    }
+    // Corazón del cielo: la avioneta lo dibuja de día y las estrellas de noche. Se ubica en el centro del espacio libre entre el título y el logo.
+    function cieloAmor(){
+      var d = "M100 182C62 152 14 118 14 70C14 38 38 18 62 18C80 18 94 30 100 46C106 30 120 18 138 18C162 18 186 38 186 70C186 118 138 152 100 182", e = "", p = [[100,182],[73,161],[47,138],[26,111],[15,79],[20,45],[44,22],[77,21],[100,46],[123,21],[156,22],[180,45],[185,79],[174,111],[153,138],[127,161]];
+      p.forEach(function(q, i){ e += '<g style="--n:' + i + '"><circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + [3.6, 2.5, 3][i % 3] + '"/></g>'; });
+      return '<div class="ev sv-cielo"><svg class="sv-humo" viewBox="0 0 200 200"><path pathLength="1" d="' + d + '"/><path pathLength="1" d="' + d + '"/></svg><i class="sv-avion"></i><svg class="sv-estrellas" viewBox="0 0 200 200"><path pathLength="1" d="' + d + '"/>' + e + "</svg></div>";
+    }
+    function ubicarCielo(){
+      var c = $(".sv-cielo:not(.ev-sale)", esc), h = $(".hero__txt h1"), l = $(".hero__logo .emblema"); if(!c || !h || !l) return;
+      var q = document.createRange(); q.selectNodeContents(h); var x0 = esc.getBoundingClientRect().left, a = q.getBoundingClientRect().right - x0, b = l.getBoundingClientRect().left - x0 - 26; // 26: lo que sobresale el saludo en arco
+      c.style.setProperty("--cx", ((a + b) / 2).toFixed(0) + "px"); c.style.setProperty("--ce", Math.max(.45, Math.min(1.15, (b - a - 34) / 172)).toFixed(3));
+    }
+    window.addEventListener("resize", ubicarCielo);
     function mastil(){ var t = "", i; for(i = 0; i < 16; i++) t += '<i style="--n:' + i + '"></i>'; return '<div class="ev fp-pasa mastil">' + t + "</div>"; }
     // Navidad y Año nuevo, solo de noche: 0 de día, 1 de noche; al atardecer sube de a poco durante la hora rojiza y al amanecer baja igual.
     // Con Claro u Oscuro fijos no hay evento (revisarEvento).
@@ -2255,7 +2306,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     new MutationObserver(function(){ revisarEvento(); actualizarFiesta(); }).observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] });
     // El camino es una sola fila: adornos de la festividad, letrero y bus salen de a uno, y nunca uno encima de otro.
     // Cada uno espera a que haya espacio libre con todos los que van en pantalla. El bus es más rápido: sale solo si no alcanza a nadie.
-    var filaUlt = null, filaEspera = 2, VEL = 240; // px por segundo de lo que está al borde del camino
+    var filaUlt = null, filaEspera = 2, senalVez = 0, VEL = 240; // px por segundo de lo que está al borde del camino
     function enFila(){
       if(parado() || document.hidden || esc.closest(".hero").classList.contains("quieta")) return;
       var W = esc.clientWidth, hueco = Math.max(90, Math.min(200, W * .12)), bus = $(".bus", esc), velBus = (W + bus.offsetWidth * 1.1) / (window.innerWidth <= 860 ? 3.6 : 3.15), x0 = esc.getBoundingClientRect().left;
@@ -2269,6 +2320,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       var vel = n === bus ? velBus : VEL;
       // espacio al salir y también cuando el de adelante deja la pantalla, por si el de atrás es más rápido
       if(!van.every(function(o){ var d = o.getBoundingClientRect().right - x0; return d + hueco <= W && W - vel * d / (o === bus ? velBus : VEL) >= hueco; })) return;
+      if(senalEv && n.contains(senalEv)){ senalVez++; cambiarSenal(true); } // en San Valentín el letrero alterna dos textos, uno por pasada
       if(n !== bus) n.style.animationDuration = ((W + n.offsetWidth + 120) / VEL).toFixed(2) + "s";
       n.classList.add("al-paso"); filaUlt = n;
       filaEspera = n === bus ? (evento ? 4 : 9) : fila.length > 2 ? 0 : 9;
@@ -2277,7 +2329,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     // El letrero cambia de texto cuando está fuera de la pantalla
     function cambiarSenal(ya){
       if(!senalEv) return;
-      var v = fiesta > .3 ? evento : "", h = v === "navidad" || diaYNoche(v) ? '<span style="grid-column:1/-1">' + EV_T[v] + "</span>" : v === "nuevo" ? '<span style="grid-column:1/-1">' + EV_T.destino + " " + anioNuevo() + "</span>" : senalBase;
+      var v = fiesta > .3 ? evento : "", h = v === "valentin" && senalVez > 1 && senalVez % 2 === 0 ? '<span style="grid-column:1/-1">' + EV_T.destino + ": " + EV_T.juntos + "</span>" : v === "navidad" || diaYNoche(v) ? '<span style="grid-column:1/-1">' + EV_T[v] + "</span>" : v === "nuevo" ? '<span style="grid-column:1/-1">' + EV_T.destino + " " + anioNuevo() + "</span>" : senalBase;
       if(senalEv._h === h) return;
       var q = senalEv.getBoundingClientRect();
       if(ya || quieto.matches || q.left > window.innerWidth || q.right < 0){ senalEv.innerHTML = h; senalEv._h = h; clearTimeout(senalEv._t); }
@@ -2290,7 +2342,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       viejos.forEach(function(n){ n.classList.add("ev-sale"); });
       setTimeout(function(){ viejos.forEach(function(n){ n.remove(); }); if(fv) fv.fin(); }, quieto.matches ? 0 : 1900);
       evento = v; if(v) esc.dataset.evento = v; else delete esc.dataset.evento;
-      fiesta = -1; arcoN++; filaUlt = null; filaEspera = 0; // lo de la festividad parte altiro
+      fiesta = -1; arcoN++; filaUlt = null; filaEspera = 0; senalVez = 0; // lo de la festividad parte altiro
       var caja = $(".van__caja", esc);
       if(v === "navidad"){
         var renos = "", x = [33, 53, 73], i;
@@ -2310,7 +2362,9 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         evPon(esc, mastil() + '<div class="ev fp-pasa fonda"></div><div class="ev fp-pasa cueca"><i class="c-huaso"></i><i class="c-china"></i></div>' + mastil(), $(".letrero", esc));
       } else if(v === "valentin"){
         evPon(caja, '<i class="ev v-globos v-globos--sv"></i><i class="ev v-carga v-carga--sv"></i>' + guirnalda(["#ff3b3f", "#ff9dbb", "#fff1f4"]));
+        evPon(esc, cieloAmor(), $(".sierra", esc)); ubicarCielo();
         evPon(esc, corazones(), $(".letrero", esc));
+        evPon(esc, caminoAmor(), $(".letrero", esc)); // en fila por el camino, en este orden: arco, pareja y puesto
       }
       if(v){
         // Saludo ("Feliz San Valentín te desea", "Feliz Navidad te desea", "Feliz Año Nuevo te desea" o "Felices Fiestas Patrias te desea") + el logo circular: en arco alrededor del disco, en computador y en celular
