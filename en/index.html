@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-5IlaPvTYv1EQ/cCCtp/96xArW7lOEhwHpf/LD/w7RgM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-24CYVYRW0oQZff0GD+UZDnN/LJUqTxY27e7nPYnHWig='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Group trips and bus hire from Santiago</title>
@@ -690,29 +690,51 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 [data-theme="dark"] :is(.sv-arco::before,.sv-puesto::before,.sv-focos){opacity:1}
 [data-theme="dark"] .sv-pareja{filter:brightness(.74)}[data-theme="dark"] :is(.sv-arco,.sv-puesto){filter:brightness(.92)}
 .sv-focos g{animation:foquitos 1.7s ease-in-out infinite alternate}.sv-focos g:nth-of-type(2){animation-delay:-.9s}
-/* Corazón en el cielo, entre el título y el logo (solo computador): de noche lo forman estrellas que se unen. Ciclo de 36 s */
-.sv-cielo{position:absolute;z-index:2;left:var(--cx,56%);top:clamp(92px,13vh,130px);width:200px;height:200px;margin-left:-100px;transform:scale(var(--ce,.8));transform-origin:50% 0;pointer-events:none}
+/* Corazón en el cielo, solo de noche y en computador: aparecen las estrellas y se unen de a una, como una constelación. Ciclo de 36 s.
+   --cons es el reloj del dibujo: hasta 8 aparecen las estrellas (--e) y desde 9 se traza una línea por unidad (--n) */
+@property --cons{syntax:"<number>";inherits:true;initial-value:0}
+.sv-cielo{position:absolute;z-index:3;left:var(--cx,56%);top:var(--ct,240px);width:200px;height:200px;margin-left:-100px;transform:scale(var(--ce,.8));transform-origin:50% 0;pointer-events:none}
 .escena .sv-cielo{--desde:.2}
-.sv-cielo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:opacity 1.8s linear}
-.sv-cielo path{stroke-dasharray:1 2;stroke-dashoffset:1.02}
-/* Avioneta: cruza toda la pantalla como el trineo (mismo recorrido) y vuelve pequeña a lo lejos. Solo de día y en computador */
-.sv-vuelo{position:absolute;left:0;top:0;z-index:3;--tw:clamp(210px,17vw,300px);pointer-events:none;animation:trineo-y 24s 2s infinite both}
+.sv-cielo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;transition:opacity 1.8s linear}
+/* Avioneta: cruza toda la pantalla con el cartel detrás, suelta pétalos y vuelve pequeña a lo lejos, sin cartel. Solo de día y en computador. Ciclo de 24 s */
+.sv-vuelo{position:absolute;left:0;top:0;z-index:3;--tw:clamp(210px,17vw,300px);pointer-events:none;animation:sv-y 24s 2s infinite both}
 .escena .sv-vuelo{--desde:.2}
-.sv-vuelo__x{animation:trineo-x 24s linear 2s infinite both;transform-origin:0 0;will-change:transform}
-.sv-avion{display:block;width:var(--tw);aspect-ratio:540/201;background:url(../img/eventos/avioneta.webp) 0 0/100% 100% no-repeat;transition:opacity 1.8s linear;animation:sv-planea 2.8s ease-in-out infinite alternate}
-@keyframes sv-planea{from{transform:translate3d(0,-4px,0) rotate(-.8deg)}to{transform:translate3d(0,5px,0) rotate(1.4deg)}}
-.sv-estrellas circle{fill:#fff}.sv-estrellas path{stroke:#ffb3c8;stroke-width:1.7;opacity:.85;animation:sv-une 36s linear 3s infinite both}
-.sv-estrellas g{opacity:0;animation:sv-nace 36s linear infinite both;animation-delay:calc(3s + var(--n)*.34s)}.sv-estrellas circle{animation:titila 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.7s)}
-@keyframes sv-nace{0%{opacity:0}3%,66%{opacity:1}78%,100%{opacity:0}}
-@keyframes sv-une{0%,17%{stroke-dashoffset:1.02;opacity:.85}36%{stroke-dashoffset:0}66%{stroke-dashoffset:0;opacity:.85}76%{stroke-dashoffset:0;opacity:0}76.1%,100%{stroke-dashoffset:1.02;opacity:0}}
-[data-theme="dark"] .sv-cielo{top:clamp(228px,28vh,300px);transform:scale(calc(var(--ce,.8)*.86))} /* de noche va bajo la luna */
-[data-theme="light"] .sv-estrellas{display:none}[data-theme="dark"] .sv-avion,.escena[data-clima="tormenta"] .sv-avion{opacity:0}
-@media (max-height:760px){.sv-vuelo{top:7vh}}
+.sv-vuelo__x{position:relative;width:var(--tw);animation:sv-x 24s linear 2s infinite both;transform-origin:0 0;will-change:transform}
+.sv-vuelo__o{transition:opacity 1.8s linear;animation:sv-planea 2.8s ease-in-out infinite alternate}
+.sv-avion{display:block;width:100%;aspect-ratio:540/201;background:url(../img/eventos/avioneta.webp) 0 0/100% 100% no-repeat}
+@keyframes sv-x{0%{transform:translate3d(calc(-1*var(--tw)),0,0) rotate(-1deg)}56%{transform:translate3d(calc(100vw + 1.8*var(--tw)),0,0) rotate(-2.5deg)}56.01%,62%{transform:translate3d(calc(100vw + .4*var(--tw)),0,0) scale(-.36,.36) rotate(-3deg)}97%,100%{transform:translate3d(-28vw,0,0) scale(-.36,.36) rotate(3deg)}}
+@keyframes sv-y{0%{transform:translate3d(0,58vh,0);animation-timing-function:ease-in-out}56%{transform:translate3d(0,53vh,0)}56.01%,62%{transform:translate3d(0,9vh,0)}97%,100%{transform:translate3d(0,11vh,0)}}
+@keyframes sv-planea{from{transform:translate3d(0,-3px,0) rotate(-.5deg)}to{transform:translate3d(0,4px,0) rotate(.7deg)}}
+.sv-tela{position:absolute;right:97%;top:55%;height:0;animation:sv-ida 24s linear 2s infinite both;font:800 calc(var(--tw)*.115)/1 var(--f,Overpass,sans-serif)}
+@keyframes sv-ida{0%,56%{opacity:1}56.01%,100%{opacity:0}}
+.sv-tela svg{position:absolute;right:0;top:-.85em;width:1.7em;height:1.7em;overflow:visible;fill:none;stroke:#59636c;stroke-width:1.2}
+.sv-pano{position:absolute;right:1.7em;top:-.85em;display:flex;width:12em;height:1.7em;clip-path:polygon(0 -30%,100% -30%,100% 130%,0 130%,.7em 50%)}
+.sv-pano i{font-style:normal;position:relative;flex:none;width:.5em;height:100%;overflow:hidden;animation:sv-onda 1.5s linear infinite;animation-delay:calc(var(--n)*-.0625s);margin-right:-.6px;padding-right:.6px}
+.sv-pano b{position:absolute;left:calc(var(--n)*-.5em);top:0;width:12em;height:100%;display:grid;place-items:center;padding:.12em 0 0 .5em;background:#c4151d;box-shadow:inset 0 .09em #fff,inset 0 -.09em #fff,inset 0 0 0 .16em #c4151d;color:#fff;white-space:nowrap;font-weight:800;letter-spacing:.01em}
+@keyframes sv-onda{0%,100%{transform:translateY(0) skewY(2.4deg)}12.5%{transform:translateY(.075em) skewY(1.7deg)}25%{transform:translateY(.107em) skewY(0)}37.5%{transform:translateY(.075em) skewY(-1.7deg)}50%{transform:translateY(0) skewY(-2.4deg)}62.5%{transform:translateY(-.075em) skewY(-1.7deg)}75%{transform:translateY(-.107em) skewY(0)}87.5%{transform:translateY(-.075em) skewY(1.7deg)}}
+/* Pétalos: cada uno cae cuando la avioneta pasa por encima (--t). Los del camino se van con él; los de la van se quedan un momento */
+.sv-petalos{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.escena .sv-petalos{--desde:.2}
+.sv-petalos>div{transition:opacity 1.8s linear}
+.sv-petalos i{position:absolute;left:var(--x);bottom:var(--b);width:var(--w);aspect-ratio:1/.8;opacity:0;animation:sv-cae 24s calc(2s + var(--t)) infinite both}
+.sv-petalos i.en-van{animation-name:sv-posa}
+.sv-petalos b{display:block;width:100%;height:100%;border-radius:85% 12% 80% 45%;background:linear-gradient(135deg,var(--c1),var(--c2));animation:sv-gira 24s linear calc(2s + var(--t)) infinite both}
+@keyframes sv-cae{0%{transform:translate3d(0,calc(var(--b) - 36vh),0);opacity:0;animation-timing-function:ease-in}1%{opacity:1}5%{transform:translate3d(var(--v),calc((var(--b) - 36vh)*.72),0);animation-timing-function:ease-in-out}10%{transform:translate3d(calc(var(--v)*-.8),calc((var(--b) - 36vh)*.36),0);animation-timing-function:ease-in-out}15%{transform:none;opacity:1;animation-timing-function:linear}21%{opacity:1}25%,100%{transform:translate3d(-576px,0,0);opacity:0}}
+@keyframes sv-posa{0%{transform:translate3d(0,calc(var(--b) - 36vh),0);opacity:0;animation-timing-function:ease-in}1%{opacity:1}5%{transform:translate3d(var(--v),calc((var(--b) - 36vh)*.5),0);animation-timing-function:ease-in-out}9%{transform:none;opacity:1}30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translate3d(-46px,-10px,0)}}
+@keyframes sv-gira{0%{transform:rotate(var(--g)) rotateX(0) rotateY(0)}15%,100%{transform:rotate(calc(var(--g) + 300deg)) rotateX(410deg) rotateY(200deg)}}
+@keyframes sv-cons{0%{--cons:0;opacity:1}40%{--cons:24;opacity:1}78%{--cons:24;opacity:1}87%,100%{--cons:24;opacity:0}}
+.sv-estrellas{animation:sv-cons 36s linear 1.5s infinite both}
+.sv-estrellas path{stroke:#ffc4d3;stroke-width:1.15;stroke-dasharray:1 2;stroke-dashoffset:calc(1.02 - 1.02*clamp(0,var(--cons) - 9 - var(--n),1));opacity:clamp(0,(var(--cons) - 9 - var(--n))*20,.85)}
+.sv-estrellas g{transform-box:fill-box;transform-origin:50% 50%;opacity:clamp(0,var(--cons) - var(--e)*.55,1);transform:scale(calc(1 + .7*max(0,1 - max(var(--cons) - 9 - var(--n),9 + var(--n) - var(--cons)))))}
+.sv-estrellas circle{fill:#fff}.sv-estrellas .halo{fill:#ffb3c8;opacity:.22}.sv-estrellas .rayo{fill:#fff;opacity:.75;animation:titila 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--n)*-.7s)}
+[data-theme="light"] .sv-cielo svg{opacity:0!important}
+[data-theme="dark"] :is(.sv-vuelo__o,.sv-petalos>div),.escena[data-clima="tormenta"] :is(.sv-vuelo__o,.sv-petalos>div){opacity:0}
+@media (max-height:760px){.sv-vuelo{top:1vh}}
 .escena:is([data-clima="nubes"],[data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"],[data-clima="aurora"]) .sv-cielo{opacity:0} /* solo con cielo limpio */
 @media (max-width:1023px),(max-height:640px){.sv-cielo{display:none!important}}
-@media (max-width:860px){.sv-puesto,.sv-vuelo{display:none!important}}
-@media (max-height:500px) and (pointer:coarse){.sv-vuelo{display:none!important}}
-@media (prefers-reduced-motion:reduce){.sv-arco{transform:translate3d(4vw,0,0)}.sv-pareja,.sv-puesto,.sv-vuelo{display:none!important}.sv-estrellas :is(path,g,circle),.sv-focos g{animation:none;opacity:1}.sv-cielo path{stroke-dashoffset:0}}
+@media (max-width:860px){.sv-puesto,.sv-vuelo,.sv-petalos{display:none!important}}
+@media (max-height:500px) and (pointer:coarse){.sv-vuelo,.sv-petalos{display:none!important}}
+@media (prefers-reduced-motion:reduce){.sv-arco{transform:translate3d(4vw,0,0)}.sv-pareja,.sv-puesto,.sv-vuelo,.sv-petalos{display:none!important}.sv-focos g,.sv-estrellas .rayo{animation:none}.sv-estrellas{animation:none;--cons:24}}
 /* Fiestas Patrias: fonda, pareja de cueca y banderas al borde del camino, volantines en el cielo, banderines y carga en la van */
 .fp-pasa{position:absolute;left:0;bottom:calc(var(--calz) - 7px);z-index:3;transform:translate3d(calc(100vw + 60px),0,0);will-change:transform}
 .escena .fp-pasa{--desde:.3}.escena .volantines{--desde:.1}
@@ -2452,16 +2474,37 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       return '<div class="ev fp-pasa sv-arco">' + focos([[90.8,19.3],[84.4,9.6],[15.5,9.4],[25.8,5.1],[66.7,5.5],[43.3,10.2],[65.9,16.1],[73.1,9.9],[13.6,20.7],[50.8,27],[91.9,46.6],[85.6,68.1],[10.1,69],[11.7,54],[52.6,14.5],[7.2,19.1],[12.4,45.1],[84.6,57],[16.8,67.3],[33.1,5],[59.4,11],[32.7,12.1],[82,18.1],[91,58.4],[20.1,79.3],[20.3,14.5],[83.6,25.3],[12.3,31.4],[90,32.8],[79.5,79.2],[91.4,76.5],[64.3,81.2],[56.3,22.4],[43.5,19.2],[82,33],[5.9,38.1],[18.1,60.2],[8.3,76.5],[26.8,82]], 620, 612, 4.4) + '</div><div class="ev fp-pasa sv-pareja"></div><div class="ev fp-pasa sv-puesto">'
         + focos([[5.7,16.6],[12.4,17.4],[23.3,16.8],[34,17.2],[45,16],[56.4,17.4],[67.4,16.8],[78,16.2],[87.5,16.8],[94.5,16.4]], 420, 517, 5) + "</div>";
     }
-    // Corazón del cielo: lo forman estrellas, solo de noche. De día pasa la avioneta (.sv-vuelo). Se ubica en el centro del espacio libre entre el título y el logo.
+    // Corazón del cielo, solo de noche: aparecen las estrellas y se unen de a una, como una constelación (el dibujo lo lleva --cons en el CSS).
     function cieloAmor(){
-      var d = "M100 182C62 152 14 118 14 70C14 38 38 18 62 18C80 18 94 30 100 46C106 30 120 18 138 18C162 18 186 38 186 70C186 118 138 152 100 182", e = "", p = [[100,182],[73,161],[47,138],[26,111],[15,79],[20,45],[44,22],[77,21],[100,46],[123,21],[156,22],[180,45],[185,79],[174,111],[153,138],[127,161]];
-      p.forEach(function(q, i){ e += '<g style="--n:' + i + '"><circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + [3.6, 2.5, 3][i % 3] + '"/></g>'; });
-      return '<div class="ev sv-cielo"><svg class="sv-estrellas" viewBox="0 0 200 200"><path pathLength="1" d="' + d + '"/>' + e + "</svg></div>";
+      var p = [[100,181],[67,153],[34,121],[15,84],[20,47],[45,23],[76,24],[100,50],[124,22],[157,24],[181,48],[184,86],[168,119],[133,152]], m = p.length, l = "", e = "";
+      p.forEach(function(q, i){
+        var z = p[(i + 1) % m], dx = z[0] - q[0], dy = z[1] - q[1], L = Math.hypot(dx, dy), k = 5.5 / L, r = [2.5, 1.5, 2, 1.4, 2.3, 1.6, 1.8][i % 7], y = r * 3.4, f = r * .34;
+        l += '<path style="--n:' + i + '" pathLength="1" d="M' + (q[0] + dx * k).toFixed(1) + " " + (q[1] + dy * k).toFixed(1) + "L" + (z[0] - dx * k).toFixed(1) + " " + (z[1] - dy * k).toFixed(1) + '"/>';
+        e += '<g style="--n:' + i + ";--e:" + (i * 5 % m) + '"><circle class="halo" cx="' + q[0] + '" cy="' + q[1] + '" r="' + (r * 2.5).toFixed(1) + '"/>' + (r > 1.7 ? '<path class="rayo" style="stroke:none" transform="translate(' + q + ')" d="M0-' + y + "L" + f + "-" + f + "L" + y + " 0L" + f + " " + f + "L0 " + y + "L-" + f + " " + f + "L-" + y + " 0L-" + f + "-" + f + 'Z"/>' : "") + '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="' + r + '"/></g>';
+      });
+      return '<div class="ev sv-cielo"><svg class="sv-estrellas" viewBox="0 0 200 200">' + l + e + "</svg></div>";
     }
+    // Va a la izquierda del título, a su altura. Si ahí no cabe (pantallas de menos de unos 1600 px), entre el título y el logo, bajo la luna.
     function ubicarCielo(){
       var c = $(".sv-cielo:not(.ev-sale)", esc), h = $(".hero__txt h1"), l = $(".hero__logo .emblema"); if(!c || !h || !l) return;
-      var q = document.createRange(); q.selectNodeContents(h); var x0 = esc.getBoundingClientRect().left, a = q.getBoundingClientRect().right - x0, b = l.getBoundingClientRect().left - x0 - 26; // 26: lo que sobresale el saludo en arco
-      c.style.setProperty("--cx", ((a + b) / 2).toFixed(0) + "px"); c.style.setProperty("--ce", Math.max(.45, Math.min(1.15, (b - a - 34) / 172)).toFixed(3));
+      var q = document.createRange(); q.selectNodeContents(h); q = q.getBoundingClientRect(); var E = esc.getBoundingClientRect(), a = q.left - E.left, izq = a - 52, b = q.right - E.left, z = l.getBoundingClientRect().left - E.left, der = z - b - 28, lado = izq >= 130;
+      var k = Math.max(.45, Math.min(1.8, (lado ? izq : der) / 172)), y = lado ? Math.max(96 - 18 * k, (q.top + q.bottom) / 2 - E.top - 100 * k) : Math.max(228, Math.min(300, E.height * .28)) + 4 - 14 * k;
+      c.style.setProperty("--cx", (lado ? a / 2 : (b + z) / 2).toFixed(0) + "px"); c.style.setProperty("--ce", k.toFixed(3)); c.style.setProperty("--ct", y.toFixed(0) + "px");
+    }
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(ubicarCielo);
+    // Avioneta con el cartel (en franjas, para que ondee) y los pétalos que suelta al pasar. Van en ciclos iguales de 24 s para que calcen.
+    function vueloAmor(){
+      var t = "", i; for(i = 0; i < 24; i++) t += '<i style="--n:' + i + '"><b>' + EV_T.valentin + "</b></i>";
+      return '<div class="ev sv-vuelo"><div class="sv-vuelo__x"><div class="sv-vuelo__o"><div class="sv-tela"><svg viewBox="0 0 34 34"><path d="M34 17L0 1M34 17L0 33"/></svg><div class="sv-pano">' + t + '</div></div><i class="sv-avion"></i></div></div></div>';
+    }
+    function petalosAmor(){
+      var t = "", C = [["#d3202b", "#8f0f1a"], ["#ff8fb0", "#e0567f"], ["#e8394a", "#ad1626"], ["#ffc2d1", "#f28ba6"]];
+      function uno(i, xv, x, b, van){ // xv: lugar en % del ancho, para saber cuándo pasa la avioneta por ahí
+        t += '<i class="' + (van ? "en-van" : "") + '" style="--x:' + x + ";--b:" + b + ";--t:" + (13.44 * (xv + 8.5) / 147.6).toFixed(2) + "s;--w:" + (11 + i * 5 % 7) + "px;--v:" + (i % 2 ? 1 : -1) * (14 + i * 7 % 17) + "px;--g:" + i * 47 % 360 + "deg;--c1:" + C[i % 4][0] + ";--c2:" + C[i % 4][1] + '"><b></b></i>';
+      }
+      for(var i = 0; i < 26; i++){ var xv = 4 + i * 3.7 + i * 5 % 3; uno(i, xv, xv + "%", "calc(var(--calz)*" + (.06 + (i * 37 % 80) / 100).toFixed(2) + ")"); }
+      [[.1, 1.13], [.2, 1.1], [.3, 1.13], [.42, 1.12], [.56, .985], [.62, .99], [.68, .975], [.93, .47]].forEach(function(q, j){ uno(j + 3, 36 + q[0] * 40, "calc(56% + var(--vw)*" + (q[0] - .5).toFixed(2) + ")", "calc(var(--calz)*.2 + var(--vw)*" + (q[1] * .4144).toFixed(3) + ")", true); });
+      return '<div class="ev sv-petalos"><div>' + t + "</div></div>";
     }
     window.addEventListener("resize", ubicarCielo);
     function mastil(){ var t = "", i; for(i = 0; i < 16; i++) t += '<i style="--n:' + i + '"></i>'; return '<div class="ev fp-pasa mastil">' + t + "</div>"; }
@@ -2479,7 +2522,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     new MutationObserver(function(){ revisarEvento(); actualizarFiesta(); }).observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] });
     // El camino es una sola fila: adornos de la festividad, letrero y bus salen de a uno, y nunca uno encima de otro.
     // Cada uno espera a que haya espacio libre con todos los que van en pantalla. El bus es más rápido: sale solo si no alcanza a nadie.
-    var filaUlt = null, filaEspera = 2, senalVez = 0, VEL = 240; // px por segundo de lo que está al borde del camino
+    var filaUlt = null, filaEspera = 2, VEL = 240; // px por segundo de lo que está al borde del camino
     function enFila(){
       if(parado() || document.hidden || esc.closest(".hero").classList.contains("quieta")) return;
       var W = esc.clientWidth, hueco = Math.max(90, Math.min(200, W * .12)), bus = $(".bus", esc), velBus = (W + bus.offsetWidth * 1.1) / (window.innerWidth <= 860 ? 3.6 : 3.15), x0 = esc.getBoundingClientRect().left;
@@ -2493,7 +2536,6 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       var vel = n === bus ? velBus : VEL;
       // espacio al salir y también cuando el de adelante deja la pantalla, por si el de atrás es más rápido
       if(!van.every(function(o){ var d = o.getBoundingClientRect().right - x0; return d + hueco <= W && W - vel * d / (o === bus ? velBus : VEL) >= hueco; })) return;
-      if(senalEv && n.contains(senalEv)){ senalVez++; cambiarSenal(true); } // en San Valentín el letrero alterna dos textos, uno por pasada
       if(n !== bus) n.style.animationDuration = ((W + n.offsetWidth + 120) / VEL).toFixed(2) + "s";
       n.classList.add("al-paso"); filaUlt = n;
       filaEspera = n === bus ? (evento ? 4 : 9) : fila.length > 2 ? 0 : 9;
@@ -2502,7 +2544,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     // El letrero cambia de texto cuando está fuera de la pantalla
     function cambiarSenal(ya){
       if(!senalEv) return;
-      var v = fiesta > .3 ? evento : "", h = v === "valentin" && senalVez > 1 && senalVez % 2 === 0 ? '<span style="grid-column:1/-1">' + EV_T.destino + ": " + EV_T.juntos + "</span>" : v === "navidad" || diaYNoche(v) ? '<span style="grid-column:1/-1">' + EV_T[v] + "</span>" : v === "nuevo" ? '<span style="grid-column:1/-1">' + EV_T.destino + " " + anioNuevo() + "</span>" : senalBase;
+      var v = fiesta > .3 ? evento : "", h = v === "valentin" ? '<span style="grid-column:1/-1">' + EV_T.destino + ": " + EV_T.juntos + "</span>" : v === "navidad" || diaYNoche(v) ? '<span style="grid-column:1/-1">' + EV_T[v] + "</span>" : v === "nuevo" ? '<span style="grid-column:1/-1">' + EV_T.destino + " " + anioNuevo() + "</span>" : senalBase;
       if(senalEv._h === h) return;
       var q = senalEv.getBoundingClientRect();
       if(ya || quieto.matches || q.left > window.innerWidth || q.right < 0){ senalEv.innerHTML = h; senalEv._h = h; clearTimeout(senalEv._t); }
@@ -2515,7 +2557,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       viejos.forEach(function(n){ n.classList.add("ev-sale"); });
       setTimeout(function(){ viejos.forEach(function(n){ n.remove(); }); if(fv) fv.fin(); }, quieto.matches ? 0 : 1900);
       evento = v; if(v) esc.dataset.evento = v; else delete esc.dataset.evento;
-      fiesta = -1; arcoN++; filaUlt = null; filaEspera = 0; senalVez = 0; // lo de la festividad parte altiro
+      fiesta = -1; arcoN++; filaUlt = null; filaEspera = 0; // lo de la festividad parte altiro
       var caja = $(".van__caja", esc);
       if(v === "navidad"){
         var renos = "", x = [33, 53, 73], i;
@@ -2535,8 +2577,9 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         evPon(esc, mastil() + '<div class="ev fp-pasa fonda"></div><div class="ev fp-pasa cueca"><i class="c-huaso"></i><i class="c-china"></i></div>' + mastil(), $(".letrero", esc));
       } else if(v === "valentin"){
         evPon(caja, '<i class="ev v-globos v-globos--sv"></i><i class="ev v-carga v-carga--sv"></i>' + guirnalda(["#ff3b3f", "#ff9dbb", "#fff1f4"]));
-        evPon(esc, cieloAmor(), $(".sierra", esc)); ubicarCielo();
-        evPon(esc, '<div class="ev sv-vuelo"><div class="sv-vuelo__x"><i class="sv-avion"></i></div></div>', $(".letrero", esc));
+        evPon(esc, cieloAmor(), $(".letrero", esc)); ubicarCielo();
+        evPon(esc, vueloAmor()); // al final: el cartel pasa por delante del arco y del puesto
+        evPon(esc, petalosAmor());
         evPon(esc, corazones(), $(".letrero", esc));
         evPon(esc, caminoAmor(), $(".letrero", esc)); // en fila por el camino, en este orden: arco, pareja y puesto
       }
