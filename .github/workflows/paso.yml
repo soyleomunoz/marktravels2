@@ -1,0 +1,40 @@
+# Trae el último aviso oficial de Argentina sobre el paso Los Libertadores a assets/paso.json (tools/estado_paso.py).
+# Sube el archivo solo si hay un aviso nuevo o una vez al día, para dejar constancia de que se revisó.
+name: Aviso del paso Los Libertadores
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  push:
+    branches: [main]
+    paths: ["tools/estado_paso.py", ".github/workflows/paso.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: paso
+  cancel-in-progress: false
+
+jobs:
+  paso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer el aviso
+        run: python3 tools/estado_paso.py
+      - name: Subir y publicar si cambió
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A assets/paso.json 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Actualiza el aviso del paso Los Libertadores"
+          git pull --rebase origin main
+          git push
+          # Lo que sube una acción no publica GitHub Pages por sí solo: hay que pedirlo
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

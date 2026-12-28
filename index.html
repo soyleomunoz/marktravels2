@@ -779,10 +779,21 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .clima__horas li::before{content:none}
 .clima__horas small{font-size:.74rem;font-weight:600;white-space:nowrap}
 .clima__horas img{width:40px;height:40px;margin:1px 0}
+.clima [hidden]{display:none}
+.clima.sin-clima :is(.clima__temp,.clima__ico,.clima__estado,.clima__rango,.clima__horas,.clima__fuente){display:none}
+.clima__ir{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin-top:12px;padding:2px 0 0;border-top:1px solid rgba(255,255,255,.24);border-radius:0;color:#f7f9fb;font-size:.95rem;font-weight:700;text-align:left}
+.clima__ir .ic{flex:none;width:18px;height:18px}
+.clima__paso{margin-top:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.24);font-size:.92rem;line-height:1.45}
+.clima__paso b{display:block;font-size:1.05rem;line-height:1.3}
+.clima__paso p{margin-top:6px}.clima__paso p a{color:#f7f9fb;font-weight:700;text-underline-offset:.2em}
+.clima__of{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.clima__of a{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 16px 2px;border-radius:999px;background:#f7f9fb;color:#14283f;font-weight:700;text-decoration:none;white-space:nowrap}
+.clima__of .ic{width:18px;height:18px}
+.clima :is(a,button):focus-visible{outline:3px solid #f7f9fb;outline-offset:3px}
 .clima__fuente{display:block;width:max-content;margin:8px 0 0 auto;color:#f7f9fb;font-size:.72rem;font-weight:500;text-underline-offset:.2em}
-@media (min-width:900px){.mza__cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:center}.clima{margin-top:0;justify-self:end}}
+@media (min-width:900px){.mza__cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:start}.clima{margin-top:0;justify-self:end}}
 @media (max-width:420px){.clima{padding-inline:14px}.clima__horas small{font-size:.68rem}.clima__horas li{font-size:.88rem}.clima__horas img{width:36px;height:36px}}
-@media (max-width:359px){.clima__horas{grid-template-columns:repeat(6,1fr)}.clima__horas li:nth-child(n+7){display:none}.clima__rango{font-size:.82rem}}
+@media (max-width:359px){.clima__lugar button{padding-inline:8px;font-size:.86rem}.clima__horas{grid-template-columns:repeat(6,1fr)}.clima__horas li:nth-child(n+7){display:none}.clima__rango{font-size:.82rem}}
 .perfil{position:relative;height:clamp(320px,31vw,450px);margin-top:clamp(0px,2vw,20px)}
 .perfil__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .perfil__area{opacity:.72}
@@ -800,7 +811,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .perfil__hitos span{color:var(--mu);font-variant-numeric:tabular-nums;font-size:.95rem}
 .perfil__nota{margin-top:20px;font-size:.92rem;color:var(--mu)}
 @media (max-width:699px){.perfil__hitos .chico{display:none}}
-@media (min-width:1100px){.perfil{margin-top:-74px}}
+@media (min-width:1100px){.perfil{margin-top:-74px}.mza__cab{position:relative;z-index:1}.mza:has(.clima:not([hidden])) .perfil{margin-top:-24px}}
 
 /* ============ Formularios ============ */
 .cot-s{background:var(--bg2)}
@@ -1190,6 +1201,10 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     <aside class="clima" id="mza-clima" aria-label="Clima en la ruta a Mendoza" data-ia="aria-label:mza_clima" hidden>
       <div class="clima__ya"><div class="clima__lugar" role="group"><button type="button" aria-pressed="true">Mendoza</button><button type="button" aria-pressed="false" data-i="mza_paso">Paso Los Libertadores</button></div><p class="clima__temp"></p><img class="clima__ico" alt="" width="128" height="128"><p class="clima__estado"></p><p class="clima__rango"></p></div>
       <ol class="clima__horas"></ol>
+      <button type="button" class="clima__ir"><span data-i="paso_h">¿Está abierto el paso a Mendoza?</span><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      <div class="clima__paso" hidden><b data-i="paso_h">¿Está abierto el paso a Mendoza?</b><p class="clima__epoca"></p><p class="clima__aviso"></p>
+        <p data-i="paso_conf">Puede cerrar de un momento a otro. Antes de viajar, revisa el estado del día en los canales oficiales de Chile:</p>
+        <div class="clima__of"><a href="https://www.whatsapp.com/channel/0029VaEOckE3LdQRRRmLea3w" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="paso_wa">Canal de WhatsApp</span></a><a href="https://x.com/UPFronterizos" target="_blank" rel="noopener" data-i="paso_x">Cuenta en X</a></div></div>
       <a class="clima__fuente" href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a>
     </aside>
   </div>
@@ -1775,7 +1790,8 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   /* Textos que usa el JavaScript. En en/ y pt/ los reemplaza tools/generar_idiomas.py ("js" de tools/idiomas/*.json). */
   var T = {
     local: "es-CL",
-    pausa: "Pausar animaciones", sigue: "Reanudar animaciones", ahora: "Ahora", mza_rango: "Máx. {a}°  Mín. {b}°", climas: {"despejado": "despejado", "pocas": "algunas nubes", "nubes": "parcialmente nublado", "nublado": "nublado", "llovizna": "llovizna", "lluvia": "lluvia", "nieve": "nieve", "tormenta": "tormenta"},
+    pausa: "Pausar animaciones", sigue: "Reanudar animaciones", paso_epoca: {"verano": "En verano suele atender las 24 horas.", "fiestas": "En verano suele atender las 24 horas, pero las noches del 24 y del 31 de diciembre suele reducir el horario.", "otono": "En esta época suele atender las 24 horas, pero ya puede cerrar por nieve.", "invierno": "En invierno suele atender de 8:00 a 20:00, hora de Chile. La nieve y el viento pueden cerrarlo por varios días.", "primavera": "En esta época todavía puede cerrar por nieve, a veces por varios días."}, paso_aviso: {"aviso": "Último aviso oficial de Argentina, {f}:", "sin": "Argentina no publica avisos nuevos sobre este paso desde el {f}.", "ver": "Ver los avisos oficiales de Argentina"},
+    ahora: "Ahora", mza_rango: "Máx. {a}°  Mín. {b}°", climas: {"despejado": "despejado", "pocas": "algunas nubes", "nubes": "parcialmente nublado", "nublado": "nublado", "llovizna": "llovizna", "lluvia": "lluvia", "nieve": "nieve", "tormenta": "tormenta"},
     ver_video: "Ver video con sonido", wa_guia: "Hola Mark Travels, me gustaría proponer un destino para un viaje: ", wa_general: "Hola Mark Travels, vengo desde la web y quiero hacer una consulta.",
     wa_mendoza: "Hola Mark Travels, quiero saber cuándo es la próxima salida a Mendoza.",
     wa_articulo: "Hola Mark Travels, leí “{t}” en la web y quiero hacer una consulta.",
@@ -1928,11 +1944,34 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       function ico(x){ var n = ICO[x.tipo] || "cloudy"; return RAIZ + "img/clima/" + n + (/-$/.test(n) ? (x.dia ? "day" : "night") : "") + ".svg"; }
       function hora(t, o){ o.timeZone = "America/Argentina/Mendoza"; return new Date(t).toLocaleTimeString(T.local, o); }
       // Dos lugares en la misma tarjeta: Mendoza y el paso fronterizo (unos 3.200 m). El segundo se pide recién al tocarlo.
-      var LUGARES = [["mark-mendoza", "-32.89", "-68.84"], ["mark-paso", "-32.83", "-70.09"]], bot = $$(".clima__lugar button", p);
+      var LUGARES = [["mark-mendoza", "-32.89", "-68.84"], ["mark-paso", "-32.83", "-70.09"]], bot = $$(".clima__lugar button", p), pedido = 0;
+      // Estado del paso: nunca dice "abierto" o "cerrado" por su cuenta. Muestra la época del año, el último aviso oficial de Argentina
+      // (assets/paso.json, lo actualiza la acción "Aviso del paso Los Libertadores") y los canales oficiales de Chile.
+      var AVISOS = "https://www.argentina.gob.ar/jefatura/comision-nacional-de-fronteras/alertas-de-pasos-internacionales", pasoListo = false;
+      function paso(){
+        if(pasoListo) return; pasoListo = true;
+        var f = new Date().toLocaleDateString("en-CA", { timeZone: "America/Santiago" }), m = +f.slice(5, 7), d = +f.slice(8), q = $(".clima__aviso", p);
+        $(".clima__epoca", p).textContent = T.paso_epoca[(m === 12 && d > 19) || (m === 1 && d === 1) ? "fiestas" : m > 10 || m < 4 ? "verano" : m < 6 ? "otono" : m < 9 ? "invierno" : "primavera"];
+        function enlace(t, url, idioma){ var a = document.createElement("a"); a.textContent = t; a.href = url; a.target = "_blank"; a.rel = "noopener"; if(idioma) a.lang = idioma; return a; }
+        function sinDato(){ q.replaceChildren(enlace(T.paso_aviso.ver, AVISOS)); }
+        sinDato(); if(!window.fetch) return;
+        fetch(RAIZ + "assets/paso.json", { cache: "no-cache" }).then(function(r){ return r.json(); }).then(function(a){
+          // Sin revisar hace más de 48 horas, el dato no se muestra
+          if(!(Date.now() - Date.parse(a.revisado) < 1728e5) || !a.titulo || a.url.indexOf("https://www.argentina.gob.ar/noticias/")) return;
+          var t0 = Date.parse(a.fecha + "T12:00:00Z"), dia = new Date(t0).toLocaleDateString(T.local, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+          // Un aviso de cierre se muestra siempre; los demás, solo tres semanas (después ya no dicen nada del estado de hoy)
+          if(Date.now() - t0 > 18144e5 && !/cierr|cerr|inhabilit|suspend/i.test(a.titulo)) q.replaceChildren(T.paso_aviso.sin.replace("{f}", dia) + " ", enlace(T.paso_aviso.ver, AVISOS));
+          else q.replaceChildren(T.paso_aviso.aviso.replace("{f}", dia) + " ", enlace(a.titulo, a.url, "es"));
+        }).catch(function(){});
+      }
       function ver(k){
+        var yo = ++pedido;
         pronostico(LUGARES[k][0], LUGARES[k][1], LUGARES[k][2], function(c){
-          if(!c || !c.tipo) return;
+          if(yo !== pedido) return;
+          var sin = !c || !c.tipo; if(sin && !k){ if(p.hidden) ver(1); return; } // sin clima, queda al menos la información del paso
           bot.forEach(function(b, i){ b.setAttribute("aria-pressed", i === k ? "true" : "false"); });
+          p.classList.toggle("sin-clima", sin); $(".clima__ir", p).hidden = !!k; $(".clima__paso", p).hidden = !k; if(k) paso();
+          if(sin){ p.hidden = false; return; }
           // Con cielo cubierto, MET Norway no indica si es de noche: lo decide la hora de Mendoza
           var h24 = +new Date().toLocaleString("en-GB", { timeZone: "America/Argentina/Mendoza", hour: "2-digit", hour12: false }), noche = /despejado|pocas|nubes/.test(c.tipo) ? !c.dia : (h24 < 7 || h24 >= 20);
           p.dataset.cielo = (/despejado|pocas|nubes/.test(c.tipo) ? "" : "gris") + (noche ? (/despejado|pocas|nubes/.test(c.tipo) ? "noche" : "-noche") : "");
@@ -1947,6 +1986,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         });
       }
       bot.forEach(function(b, i){ b.addEventListener("click", function(){ ver(i); }); });
+      $(".clima__ir", p).addEventListener("click", function(){ ver(1); bot[1].focus({ preventScroll: true }); });
       var ojo = new IntersectionObserver(function(e){ if(!e.some(function(x){ return x.isIntersecting; })) return; ojo.disconnect(); ver(0); }, { rootMargin: "600px 0px" }); ojo.observe($("#mendoza"));
     })();
     // En Navidad el clima real se muestra con nieve; un clima elegido a mano en el panel manda.
