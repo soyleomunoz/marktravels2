@@ -303,11 +303,13 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 @keyframes raya{to{transform:translate3d(-240px,0,0) skewX(-50deg)}}
 .baranda{position:absolute;left:0;bottom:calc(var(--calz) - 2px);height:25px;width:calc(100% + 360px);z-index:3;animation:post .82s linear infinite;will-change:transform;background:linear-gradient(var(--poste),var(--poste)) 0 4px/100% 7px no-repeat,repeating-linear-gradient(90deg,var(--poste) 0 5px,transparent 5px 180px);opacity:.75}
 @keyframes post{to{transform:translate3d(-180px,0,0)}}
-.letrero{position:absolute;left:0;bottom:calc(var(--calz) - 2px);z-index:3;transform:translate3d(2700px,0,0);animation:letrero 26s linear infinite;animation-delay:var(--dl,0s);will-change:transform;padding-bottom:clamp(50px,9vh,92px)}
+.letrero{position:absolute;left:0;bottom:calc(var(--calz) - 2px);z-index:3;transform:translate3d(calc(100vw + 60px),0,0);will-change:transform;padding-bottom:clamp(50px,9vh,92px)}
 .letrero::before,.letrero::after{content:"";position:absolute;bottom:0;width:6px;top:20px;background:var(--poste);z-index:-1}
 .letrero::before{left:22%}.letrero::after{right:22%}
 .letrero .senal{font-size:clamp(1rem,1.5vw,1.35rem);display:grid;grid-template-columns:auto auto;gap:.32em 1.5em;padding:.72em 1em .52em}
-@keyframes letrero{0%{transform:translate3d(2700px,0,0)}50%,100%{transform:translate3d(-420px,0,0)}}
+/* Lo que pasa por el camino sale de a uno, con su espacio: el turno lo da enFila() */
+.al-paso{animation:al-paso 9s linear forwards}
+@keyframes al-paso{from{transform:translate3d(calc(100vw + 60px),0,0)}to{transform:translate3d(calc(-100% - 60px),0,0)}}
 
 .veh{position:absolute;background-size:100% 100%;background-repeat:no-repeat}
 .rin{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--dm)*1%);aspect-ratio:1;margin:calc(var(--dm)*-.5%) 0 0 calc(var(--dm)*-.5%);background-size:100%;animation:gira .52s linear infinite}
@@ -325,9 +327,10 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .estela{position:absolute;right:96%;top:50%;width:min(96vw,1200px);height:30%;overflow:hidden;-webkit-mask-image:linear-gradient(270deg,#000 0,rgba(0,0,0,.75) 26%,transparent 92%);mask-image:linear-gradient(270deg,#000 0,rgba(0,0,0,.75) 26%,transparent 92%)}
 .estela svg{position:absolute;right:-480px;top:0;height:100%;width:2400px;animation:ola 2.6s linear infinite;will-change:transform}
 @keyframes ola{to{transform:translate3d(-480px,0,0)}}
-.bus{z-index:4;width:calc(var(--vw)*1.52);aspect-ratio:3.4316;left:100%;bottom:calc(var(--calz)*.64);background-image:var(--bus);filter:var(--bus-f);animation:cruza 21s linear 5s infinite;will-change:transform}
+.bus{z-index:4;width:calc(var(--vw)*1.52);aspect-ratio:3.4316;left:100%;bottom:calc(var(--calz)*.64);background-image:var(--bus);filter:var(--bus-f);will-change:transform}
+.bus.al-paso{animation:cruza 3.15s linear forwards}
 .bus .rin{background-image:url(img/rin-bus.webp);animation-direction:reverse;animation-duration:.4s}
-@keyframes cruza{0%{transform:none}15%,100%{transform:translate3d(calc(-100vw - 110%),0,0)}}
+@keyframes cruza{to{transform:translate3d(calc(-100vw - 110%),0,0)}}
 .hero.quieta *{animation-play-state:paused}
 html.pausa :is(.escena,.perfil__van) :not(.van__llega),html.pausa .escena *::before,html.pausa .escena *::after,html.pausa .e-ave,html.pausa .flota-wa::before{animation-play-state:paused!important} /* botón de pausa */
 /* Panel de pruebas de clima (con ?pruebas=1 o 5 toques en el logo del menú) */
@@ -484,7 +487,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
   .hero__cta{margin-top:20px;gap:10px}
   .van{left:9%}
   .letrero{padding-bottom:30px}.letrero .senal{font-size:.86rem} /* pasa por debajo de los botones */
-  .bus{animation-duration:24s}
+  .bus.al-paso{animation-duration:3.6s}
 }
 /* Celular: los dos botones siempre en una sola línea */
 @media (max-width:600px){
@@ -559,7 +562,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (max-width:860px),(max-height:500px) and (pointer:coarse){.trineo{display:none}} /* el Viejo Pascuero solo se ve en escritorio */
 .saludo-arco text{font-size:var(--arco,54px);font-weight:800;letter-spacing:.01em;fill:var(--hd);stroke:var(--bg);stroke-width:.2em;stroke-linejoin:round;paint-order:stroke;animation:saludo .9s var(--sale) 1.5s backwards}
 @keyframes saludo{from{opacity:0;transform:translate3d(0,10px,0)}}
-.pino{position:absolute;left:0;bottom:calc(var(--calz) - 6px);z-index:3;width:clamp(84px,9.6vw,150px);aspect-ratio:300/531;background:url(img/eventos/arbol.webp) 0 0/100% 100% no-repeat;transform:translate3d(2700px,0,0);animation:letrero 26s linear infinite;animation-delay:var(--dl);will-change:transform}
+.pino{position:absolute;left:0;bottom:calc(var(--calz) - 6px);z-index:3;width:clamp(84px,9.6vw,150px);aspect-ratio:300/531;background:url(img/eventos/arbol.webp) 0 0/100% 100% no-repeat;transform:translate3d(calc(100vw + 60px),0,0);will-change:transform}
 .pino--2{width:clamp(66px,7.4vw,116px)}
 .van .v-carga,.van .v-corona,.van .v-globos{position:absolute;background:0 0/100% 100% no-repeat}
 .van .v-carga{left:6%;bottom:97.6%;width:50%;aspect-ratio:760/193;background-image:url(img/eventos/carga.webp)}
@@ -595,7 +598,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (max-width:860px){.corazones svg{left:var(--mx);width:calc(var(--w)*.72);--of:.42}.van .v-globos--sv{display:none}} /* en celular pasan detrás del texto: más tenues; los globos no caben */
 @media (prefers-reduced-motion:reduce){.corazones svg{animation:none;opacity:var(--o);bottom:calc(30% + var(--w)*4)}}
 /* Fiestas Patrias: fonda, pareja de cueca y banderas al borde del camino, volantines en el cielo, banderines y carga en la van */
-.fp-pasa{position:absolute;left:0;bottom:calc(var(--calz) - 7px);z-index:3;transform:translate3d(2700px,0,0);animation:letrero 26s linear infinite;animation-delay:var(--dl);will-change:transform}
+.fp-pasa{position:absolute;left:0;bottom:calc(var(--calz) - 7px);z-index:3;transform:translate3d(calc(100vw + 60px),0,0);will-change:transform}
 .escena .fp-pasa{--desde:.3}.escena .volantines{--desde:.1}
 .fonda{width:min(calc(var(--vw)*.54),350px);aspect-ratio:680/505;background:url(img/eventos/fonda.webp) 0 0/100% 100% no-repeat}
 .fonda::before{content:"";position:absolute;inset:2% -14% -4%;z-index:-1;background:radial-gradient(closest-side,rgba(255,190,104,.5),transparent);opacity:0;transition:opacity 1.8s linear}
@@ -2313,7 +2316,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         return '<svg viewBox="0 0 24 22" style="--x:' + c[0] + "%;--mx:" + (4 + i * 11) + "%;--w:" + c[1] + "px;--t:" + c[2] + "s;--dl:-" + (i * 5.3 % c[2]).toFixed(1) + "s;--o:" + c[3] + ";--v:" + (i % 2 ? -26 : 26) + 'px"><path d="M12 21.4C5.2 16 1 12.2 1 7.4 1 3.8 3.8 1 7.2 1 9.2 1 11 2 12 3.6 13 2 14.8 1 16.8 1 20.2 1 23 3.8 23 7.4c0 4.8-4.2 8.6-11 14z" fill="' + ["#e01b24", "#ff8fb1", "#f6f8f9"][i % 3] + '"/></svg>';
       }).join("") + "</div>";
     }
-    function mastil(dl){ var t = "", i; for(i = 0; i < 16; i++) t += '<i style="--n:' + i + '"></i>'; return '<div class="ev fp-pasa mastil" style="--dl:' + dl + 's">' + t + "</div>"; }
+    function mastil(){ var t = "", i; for(i = 0; i < 16; i++) t += '<i style="--n:' + i + '"></i>'; return '<div class="ev fp-pasa mastil">' + t + "</div>"; }
     // Navidad y Año nuevo, solo de noche: 0 de día, 1 de noche; al atardecer sube de a poco durante la hora rojiza y al amanecer baja igual.
     // Con Claro u Oscuro fijos no hay evento (revisarEvento).
     function actualizarFiesta(){
@@ -2326,6 +2329,27 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       cambiarSenal(); aplicarClima(); if(panelEl && panelEl._marcar) panelEl._marcar();
     }
     new MutationObserver(function(){ revisarEvento(); actualizarFiesta(); }).observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] });
+    // El camino es una sola fila: adornos de la festividad, letrero y bus salen de a uno, y nunca uno encima de otro.
+    // Cada uno espera a que haya espacio libre con todos los que van en pantalla. El bus es más rápido: sale solo si no alcanza a nadie.
+    var filaUlt = null, filaEspera = 2, VEL = 240; // px por segundo de lo que está al borde del camino
+    function enFila(){
+      if(parado() || document.hidden || esc.closest(".hero").classList.contains("quieta")) return;
+      var W = esc.clientWidth, hueco = Math.max(90, Math.min(200, W * .12)), bus = $(".bus", esc), velBus = (W + bus.offsetWidth * 1.1) / (window.innerWidth <= 860 ? 3.6 : 3.15), x0 = esc.getBoundingClientRect().left;
+      var van = $$(".al-paso", esc).filter(function(n){
+        var viva = n.getAnimations().some(function(a){ return /^(al-paso|cruza)$/.test(a.animationName) && a.playState !== "finished"; });
+        if(!viva){ n.classList.remove("al-paso"); n.style.animationDuration = ""; } return viva;
+      });
+      if((filaEspera -= .2) > 0) return;
+      var fila = $$(".pino,.fp-pasa,.letrero,.bus", esc).filter(function(n){ return !n.classList.contains("ev-sale") && n.offsetWidth && (!n.classList.contains("ev") || fiesta > +getComputedStyle(n).getPropertyValue("--desde")); });
+      var n = fila[(fila.indexOf(filaUlt) + 1) % fila.length]; if(!n || van.indexOf(n) >= 0) return;
+      var vel = n === bus ? velBus : VEL;
+      // espacio al salir y también cuando el de adelante deja la pantalla, por si el de atrás es más rápido
+      if(!van.every(function(o){ var d = o.getBoundingClientRect().right - x0; return d + hueco <= W && W - vel * d / (o === bus ? velBus : VEL) >= hueco; })) return;
+      if(n !== bus) n.style.animationDuration = ((W + n.offsetWidth + 120) / VEL).toFixed(2) + "s";
+      n.classList.add("al-paso"); filaUlt = n;
+      filaEspera = n === bus ? (evento ? 4 : 9) : fila.length > 2 ? 0 : 9;
+    }
+    if(!quieto.matches && esc.getAnimations) setInterval(enFila, 200);
     // El letrero cambia de texto cuando está fuera de la pantalla
     function cambiarSenal(ya){
       if(!senalEv) return;
@@ -2342,7 +2366,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       viejos.forEach(function(n){ n.classList.add("ev-sale"); });
       setTimeout(function(){ viejos.forEach(function(n){ n.remove(); }); if(fv) fv.fin(); }, quieto.matches ? 0 : 1900);
       evento = v; if(v) esc.dataset.evento = v; else delete esc.dataset.evento;
-      fiesta = -1; arcoN++;
+      fiesta = -1; arcoN++; filaUlt = null; filaEspera = 0; // lo de la festividad parte altiro
       var caja = $(".van__caja", esc);
       if(v === "navidad"){
         var renos = "", x = [33, 53, 73], i;
@@ -2350,7 +2374,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         renos += '<svg viewBox="0 0 620 270" preserveAspectRatio="none"><path d="M0 122C120 138 380 116 575 106M0 116C120 128 380 104 585 96" fill="none" stroke="#4a2a1c" stroke-width="3.4"/></svg>';
         for(i = 0; i < 3; i++) renos += '<i class="t-reno" style="--x:' + x[i] + "%;--dl:" + (-i * .23) + 's"></i>';
         evPon(esc, '<div class="ev trineo"><div class="trineo__x"><div class="trineo__t"><i class="t-polvo"></i>' + renos + '<i class="t-pascuero"></i></div></div></div>', $(".letrero", esc));
-        evPon(esc, '<div class="ev pino" style="--dl:-9s"></div><div class="ev pino pino--2" style="--dl:-20s"></div>', $(".letrero", esc));
+        evPon(esc, '<div class="ev pino"></div><div class="ev pino pino--2"></div>', $(".letrero", esc));
         evPon(caja, '<i class="ev v-carga"></i>' + guirnalda(["#ff3b3f", "#ffd36b", "#35d07f", "#f4f5f3"]) + '<i class="ev v-corona"></i>');
       } else if(v === "nuevo"){
         evPon(caja, '<i class="ev v-globos"></i>' + guirnalda(["#ffd36b", "#fff3cf", "#f2b632"]));
@@ -2358,8 +2382,8 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       } else if(v === "patrias"){
         evPon(caja, '<i class="ev v-carga-fp"></i>' + banderines());
         evPon(esc, volantines(), $(".letrero", esc)); // siempre por delante de las montañas y detrás del camino
-        // van en fila por el camino, a 240 px por segundo: bandera, fonda, pareja de cueca y otra bandera
-        evPon(esc, mastil(-9.6) + '<div class="ev fp-pasa fonda" style="--dl:-8.4s"></div><div class="ev fp-pasa cueca" style="--dl:-6.6s"><i class="c-huaso"></i><i class="c-china"></i></div>' + mastil(-18.5), $(".letrero", esc));
+        // van en fila por el camino, en este orden (enFila): bandera, fonda, pareja de cueca y otra bandera
+        evPon(esc, mastil() + '<div class="ev fp-pasa fonda"></div><div class="ev fp-pasa cueca"><i class="c-huaso"></i><i class="c-china"></i></div>' + mastil(), $(".letrero", esc));
       } else if(v === "valentin"){
         evPon(caja, '<i class="ev v-globos v-globos--sv"></i><i class="ev v-carga v-carga--sv"></i>' + guirnalda(["#ff3b3f", "#ff9dbb", "#fff1f4"]));
         evPon(esc, corazones(), $(".letrero", esc));

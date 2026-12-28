@@ -272,3 +272,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   no hay un dato oficial en tiempo real y un error pondría en riesgo a alguien. Muestra la época del año (`T.paso_epoca`), el último aviso oficial de Argentina con su fecha y los canales oficiales de Chile (WhatsApp y X de la
   Unidad de Pasos Fronterizos). El aviso sale de `assets/paso.json`, que actualiza cada 2 horas la acción "Aviso del paso Los Libertadores" (`tools/estado_paso.py`): no editarlo a mano. Si pasa 48 horas sin revisar, no se muestra;
   un aviso que no es de cierre deja de mostrarse a las 3 semanas. Si falla el clima, la tarjeta aparece igual con la información del paso.
+- Camino del inicio en fila (pedido de Leonardo, 28 dic 2026): lo que pasa de derecha a izquierda (adornos de la festividad, letrero y bus) nunca se encima. `enFila()` les da el turno cada 200 ms: agrega `.al-paso` al
+  siguiente solo si hay espacio con todos los que van en pantalla; el bus, más rápido, sale solo si no alcanza a nadie. Orden = el del HTML. Elemento nuevo del camino: sumarlo al selector de `enFila()` y no darle animación ni retraso propios.
