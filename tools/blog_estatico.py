@@ -151,36 +151,47 @@ JS_ARTICULO = """(function(){
   $$("[data-lang]").forEach(function(a){ a.addEventListener("click", function(){ guardar("mark-idioma", a.getAttribute("data-lang")); }); });
   function pintarBarra(){ $('meta[name="theme-color"]').content = doc.getAttribute("data-theme") === "light" ? "#e6eaed" : "#10161c"; }
   pintarBarra();
-  // Botón de tema con 3 opciones, en este orden: Real (según la hora y el clima) -> Claro -> Oscuro -> Real.
-  // Claro y Oscuro quedan fijos (mark-tema = "light" o "dark") hasta que el visitante elija otro; Real borra la elección.
-  var MODOS = ["real", "claro", "oscuro"], TXT_MODO = ({
-    es: { tema: "Tema", real: "real", claro: "claro", oscuro: "oscuro", cambiar: "Cambiar a", av: { real: "Tema real: según la hora y el clima", claro: "Tema claro", oscuro: "Tema oscuro" } },
-    en: { tema: "Theme", real: "live", claro: "light", oscuro: "dark", cambiar: "Switch to", av: { real: "Live theme: follows the time and weather", claro: "Light theme", oscuro: "Dark theme" } },
-    pt: { tema: "Tema", real: "real", claro: "claro", oscuro: "escuro", cambiar: "Mudar para", av: { real: "Tema real: segue a hora e o clima", claro: "Tema claro", oscuro: "Tema escuro" } }
-  })[(doc.getAttribute("lang") || "es").slice(0, 2)] || null;
-  if(!TXT_MODO) TXT_MODO = { tema: "Tema", real: "real", claro: "claro", oscuro: "oscuro", cambiar: "Cambiar a", av: { real: "Tema real: según la hora y el clima", claro: "Tema claro", oscuro: "Tema oscuro" } };
-  function sigModo(m){ return MODOS[(MODOS.indexOf(m) + 1) % 3]; }
+  // Idioma: un botón que abre la lista. Se cierra al tocar fuera, con Esc o al salir con el teclado.
+  $$(".idiomas").forEach(function(d){
+    document.addEventListener("pointerdown", function(e){ if(!d.contains(e.target)) d.open = false; });
+    d.addEventListener("focusout", function(e){ if(e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false; });
+    d.addEventListener("keydown", function(e){ if(e.key === "Escape" && d.open){ e.preventDefault(); e.stopPropagation(); d.open = false; $("summary", d).focus(); } });
+  });
+  // Tema, dos botones. data-tema: pasa de claro a oscuro y al revés, y lo deja fijo (mark-tema = "light" o "dark"), con lo que Tema real se apaga.
+  // data-tema-real: activa o desactiva Tema real (según la hora y el clima). Sin mark-tema guardado está activado: así parte la primera visita.
+  var TXT_MODO = ({
+    es: { light: "Cambiar a tema claro", dark: "Cambiar a tema oscuro", real: "Tema real", si: "activado", no: "desactivado", av: { "": "Tema real: según la hora y el clima", light: "Tema claro", dark: "Tema oscuro", no: "Tema real desactivado" } },
+    en: { light: "Switch to light theme", dark: "Switch to dark theme", real: "Live theme", si: "on", no: "off", av: { "": "Live theme: follows the time and weather", light: "Light theme", dark: "Dark theme", no: "Live theme off" } },
+    pt: { light: "Mudar para tema claro", dark: "Mudar para tema escuro", real: "Tema real", si: "ativado", no: "desativado", av: { "": "Tema real: segue a hora e o clima", light: "Tema claro", dark: "Tema escuro", no: "Tema real desativado" } }
+  })[(doc.getAttribute("lang") || "es").slice(0, 2)];
+  function otroTema(){ return doc.getAttribute("data-theme") === "light" ? "dark" : "light"; }
   function rotularTema(){
-    var m = doc.getAttribute("data-modo") || "real", t = TXT_MODO.tema + ": " + TXT_MODO[m] + ". " + TXT_MODO.cambiar + " " + TXT_MODO[sigModo(m)];
+    var si = doc.getAttribute("data-modo") === "real", t = TXT_MODO[otroTema()];
     $$("[data-tema]").forEach(function(b){ b.setAttribute("aria-label", t); b.title = t; });
+    $$("[data-tema-real]").forEach(function(b){ b.setAttribute("aria-label", TXT_MODO.real); b.setAttribute("aria-pressed", si); b.title = TXT_MODO.real + ": " + (si ? TXT_MODO.si : TXT_MODO.no); });
   }
   function avisoTema(txt){
     var a = $(".aviso-tema"); if(!a){ a = document.createElement("div"); a.className = "aviso-tema"; a.setAttribute("role", "status"); document.body.appendChild(a); }
     a.textContent = txt; a.classList.remove("ve"); void a.offsetWidth; a.classList.add("ve");
     clearTimeout(a._t); a._t = setTimeout(function(){ a.classList.remove("ve"); }, 2200);
   }
-  $$("[data-tema]").forEach(function(b){
+  function fijarTema(v, txt){ // v = "light", "dark" o "" (Tema real)
+    var antes = doc.getAttribute("data-theme");
+    try{ if(v) localStorage.setItem("mark-tema", v); else localStorage.removeItem("mark-tema"); localStorage.removeItem("mark-pruebas"); /* manda sobre el Easter Egg del inicio */ }catch(e){}
+    window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false;
+    if(TEMA_ELEGIDO("mark-tema").tema !== antes && !quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
+    TEMA_APLICAR(doc);
+    pintarBarra(); rotularTema(); avisoTema(txt || TXT_MODO.av[v]);
+    try{ document.dispatchEvent(new CustomEvent("mt-modo")); }catch(x){}
+  }
+  $$("[data-tema]").forEach(function(b){ b.addEventListener("click", function(){ fijarTema(otroTema()); }); });
+  $$("[data-tema-real]").forEach(function(b){
     b.addEventListener("click", function(){
-      var sig = sigModo(doc.getAttribute("data-modo") || "real"), antes = doc.getAttribute("data-theme");
-      try{ if(sig === "real") localStorage.removeItem("mark-tema"); else localStorage.setItem("mark-tema", sig === "claro" ? "light" : "dark"); localStorage.removeItem("mark-pruebas"); /* el botón manda sobre el Easter Egg del inicio */ }catch(e){}
-      window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false;
-      var e = TEMA_ELEGIDO("mark-tema");
-      if(e.tema !== antes && !quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
-      TEMA_APLICAR(doc); pintarBarra(); rotularTema(); avisoTema(TXT_MODO.av[sig]);
-      try{ document.dispatchEvent(new CustomEvent("mt-modo")); }catch(x){}
+      if(doc.getAttribute("data-modo") === "real") fijarTema(doc.getAttribute("data-theme"), TXT_MODO.av.no); else fijarTema("");
     });
   });
   rotularTema();
+  new MutationObserver(rotularTema).observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] });
   // En Real el modo sigue al sol de Santiago: claro desde el amanecer, oscuro desde el atardecer. Claro y Oscuro no cambian solos.
   function temaSegunSol(){ if(window.TEMA_PRUEBA) return; var e = window.MODO_PRUEBA ? { tema: TEMA_SOL(Date.now()).tema, modo: "real" } : TEMA_ELEGIDO("mark-tema"); if(doc.getAttribute("data-modo") !== e.modo){ doc.setAttribute("data-modo", e.modo); rotularTema(); } if(e.tema === doc.getAttribute("data-theme")) return; if(!quieto.matches && !document.hidden){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); } doc.setAttribute("data-theme", e.tema); pintarBarra(); }
   setInterval(temaSegunSol, 30000); document.addEventListener("visibilitychange", function(){ if(!document.hidden) temaSegunSol(); }); window.addEventListener("pageshow", temaSegunSol);

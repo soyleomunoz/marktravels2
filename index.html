@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-LRwo3jkQVzIucNi4OYuhzs+e3PQzapR4Pqcugq0hzg4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-5uD4EfB7wrJzFnywT9D4sWJFfe3D51V4zrM9qWSMj6Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -258,28 +258,33 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .nav__links{display:flex;gap:2px;margin-inline:auto}
 .nav__links a{padding:11px 13px 7px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.98rem;line-height:1.2;color:var(--tx);white-space:nowrap;transition:color .2s ease,background-color .2s ease}
 .nav__der{display:flex;align-items:center;gap:10px}
-.idiomas{display:flex;border:1px solid var(--linea2);border-radius:999px;padding:3px;background:color-mix(in srgb,var(--bg) 84%,transparent)}
-.idiomas a{min-width:36px;height:34px;display:grid;place-items:center;padding-top:3px;border-radius:999px;font-weight:700;font-size:.84rem;line-height:1;text-decoration:none;color:var(--tx);transition:background-color .2s ease,color .2s ease}
+.idiomas{position:relative;flex:none}
+.idiomas summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.idiomas summary::-webkit-details-marker{display:none}
+.idiomas[open] summary{border-color:var(--hd)}
+.idiomas__lista{position:absolute;top:calc(100% + 10px);right:0;min-width:156px;padding:6px;border-radius:18px;border:1px solid var(--linea2);background:var(--bg2);box-shadow:var(--sombra);transform-origin:100% 0;transition:opacity .18s var(--sale),transform .18s var(--sale)}
+@starting-style{.idiomas[open] .idiomas__lista{opacity:0;transform:translateY(-6px) scale(.97)}}
+.idiomas a{display:flex;align-items:center;min-height:44px;padding:3px 14px 0;border-radius:12px;font-weight:600;font-size:.98rem;line-height:1;text-decoration:none;color:var(--tx);transition:background-color .2s ease,color .2s ease}
 .idiomas a[aria-current]{background:var(--hd);color:var(--bg)}
 .redondo{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--linea2);color:var(--hd);background:color-mix(in srgb,var(--bg) 84%,transparent);transition:transform .16s var(--sale),border-color .2s ease;flex:none}
 .redondo:active{transform:scale(.94)}
 .redondo .ic{width:19px;height:19px}
-/* el botón de tema muestra el modo activo: Real (sol con nube), Claro (sol) u Oscuro (luna) */
-.ic--real,[data-modo="real"] :is(.ic--sol,.ic--luna),[data-modo="claro"] .ic--luna,[data-modo="oscuro"] .ic--sol,html:not([data-modo]) .ic--luna{display:none}[data-modo="real"] .ic--real{display:block}
+/* tres botones: idioma, claro u oscuro (sol o luna, según lo que se ve) y Tema real (relleno = activado) */
+[data-theme="light"] .ic--luna,html:not([data-theme="light"]) .ic--sol{display:none}
+[data-modo="real"] [data-tema-real]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
 .aviso-tema{position:fixed;z-index:46;left:50%;top:calc(var(--nav) + 26px);transform:translate(-50%,-8px);padding:10px 16px 8px;border-radius:999px;background:var(--hd);color:var(--bg);font-weight:700;font-size:.86rem;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--sale)}
 .aviso-tema.ve{opacity:1;transform:translate(-50%,0)}
 .abre-menu{display:none}
 .abre-menu i{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:currentColor;top:16px}.abre-menu i+i{top:23px}
 @media (hover:hover) and (pointer:fine){
   .nav__links a:hover{color:var(--hd);background:color-mix(in srgb,var(--hd) 9%,transparent)}
-  .idiomas a:not([aria-current]):hover{color:var(--hd)}.redondo:hover{border-color:var(--hd)}
+  .idiomas a:not([aria-current]):hover{color:var(--hd);background:color-mix(in srgb,var(--hd) 9%,transparent)}.redondo:hover{border-color:var(--hd)}
 }
 @media (max-width:1160px){
   .nav__links,.nav .btn{display:none}
   .nav__der{margin-left:auto}
   .abre-menu{display:block;position:relative}
 }
-@media (max-width:380px){.nav__in{gap:8px;padding:0 12px}.nav__der{gap:6px}.nav__logo svg{height:34px}.idiomas a{min-width:30px}.redondo{width:38px;height:38px}} /* celulares angostos: logo, idiomas, modo y menú caben juntos */
+@media (max-width:380px){.nav__in{gap:8px;padding:0 12px}.nav__der{gap:6px}.nav__logo svg{height:34px}.redondo{width:38px;height:38px}} /* celulares angostos: logo, idioma, claro u oscuro, tema real y menú caben juntos */
 .menu{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:12px var(--px) 28px;background:var(--bg);color:var(--tx);opacity:0;transform:translateY(-10px);transition:opacity .2s ease,transform .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
 .menu[open]{display:flex;flex-direction:column;opacity:1;transform:none;transition-duration:.32s;transition-timing-function:var(--sale)}
 @starting-style{.menu[open]{opacity:0;transform:translateY(-10px)}}
@@ -287,7 +292,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .menu nav{display:grid;margin-top:16px}
 .menu nav a{font-weight:800;font-size:clamp(1.7rem,7.6vw,2.4rem);line-height:1.1;letter-spacing:-.02em;color:var(--hd);text-decoration:none;padding:12px 20px 8px}
 .menu__pie{margin-top:auto;display:flex;gap:12px;padding:20px 20px 0}
-.menu__pie .btn{flex:1}
+.menu__pie .btn{flex:1}.menu__pie .redondo{width:52px;height:52px}
 
 /* ============ Inicio: la escena del camino ============ */
 .hero{position:relative;min-height:min(100dvh,1020px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate;--calz:clamp(104px,17vh,164px);--sw:clamp(720px,84vw,1320px);--vw:clamp(262px,40vw,600px)}
@@ -983,7 +988,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
 <symbol id="i-pausa" viewBox="0 0 256 256"><path d="M200,28H160a20,20,0,0,0-20,20V208a20,20,0,0,0,20,20h40a20,20,0,0,0,20-20V48A20,20,0,0,0,200,28Zm-4,176H164V52h32ZM96,28H56A20,20,0,0,0,36,48V208a20,20,0,0,0,20,20H96a20,20,0,0,0,20-20V48A20,20,0,0,0,96,28ZM92,204H60V52H92Z"/></symbol>
 <symbol id="i-play" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol>
 <symbol id="i-sigue" viewBox="0 0 256 256"><path d="M234.49,111.07,90.41,22.94A20,20,0,0,0,60,39.87V216.13a20,20,0,0,0,30.41,16.93l144.08-88.13a19.82,19.82,0,0,0,0-33.86ZM84,208.85V47.15L216.16,128Z"/></symbol>
-<symbol id="i-sol" viewBox="0 0 256 256"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></symbol><symbol id="i-luna" viewBox="0 0 256 256"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol><symbol id="i-mas" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-menos" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-web" viewBox="0 0 256 256"><path d="M208,36H48A28,28,0,0,0,20,64V172a28,28,0,0,0,28,28h68v12H96a12,12,0,0,0,0,24h64a12,12,0,0,0,0-24H140V200h68a28,28,0,0,0,28-28V64A28,28,0,0,0,208,36ZM48,60H208a4,4,0,0,1,4,4v72H44V64A4,4,0,0,1,48,60ZM208,176H48a4,4,0,0,1-4-4V160H212v12A4,4,0,0,1,208,176Z"/></symbol><symbol id="i-android" viewBox="0 0 256 256"><path d="M207.06,80.67c-.74-.74-1.49-1.46-2.24-2.17l24.84-24.84a8,8,0,0,0-11.32-11.32l-26,26a111.43,111.43,0,0,0-128.55.19L37.66,42.34A8,8,0,0,0,26.34,53.66L51.4,78.72A113.38,113.38,0,0,0,16,161.13V184a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160A111.25,111.25,0,0,0,207.06,80.67ZM92,160a12,12,0,1,1,12-12A12,12,0,0,1,92,160Zm72,0a12,12,0,1,1,12-12A12,12,0,0,1,164,160Z"/></symbol><symbol id="i-apple" viewBox="0 0 256 256"><path d="M128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4ZM223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.23,72.23,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127,127,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Z"/></symbol><symbol id="i-arriba" viewBox="0 0 256 256"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></symbol><symbol id="i-cambio" viewBox="0 0 256 256"><path d="M216.49,184.49l-32,32a12,12,0,0,1-17-17L179,188H48a12,12,0,0,1,0-24H179l-11.52-11.51a12,12,0,0,1,17-17l32,32A12,12,0,0,1,216.49,184.49Zm-145-64a12,12,0,0,0,17-17L77,92H208a12,12,0,0,0,0-24H77L88.49,56.49a12,12,0,0,0-17-17l-32,32a12,12,0,0,0,0,17Z"/></symbol><symbol id="i-ok" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-volante" viewBox="0 0 256 256"><path d="M144,144a16,16,0,1,1-16-16A16,16,0,0,1,144,144Zm92-16A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-70.45,28h41.63c.79-2.21,1.49-4.47,2.09-6.76a116,116,0,0,0-162.54,0q.9,3.44,2.09,6.76H90.45a20.07,20.07,0,0,1,18.73,13l16.06,42.93c.92,0,1.83.07,2.76.07s1.82,0,2.72-.07l16.1-43A20.09,20.09,0,0,1,165.55,156ZM44.41,119.73a139.85,139.85,0,0,1,167.18,0,84,84,0,0,0-167.18,0Zm53.08,86.51L87.68,180H62.1A84.46,84.46,0,0,0,97.49,206.24ZM193.9,180H168.32l-9.84,26.25A84.35,84.35,0,0,0,193.9,180Z"/></symbol><symbol id="i-van" viewBox="0 0 256 256"><path d="M253.11,104.18,207.54,51.09A19.94,19.94,0,0,0,192.26,44H32A20,20,0,0,0,12,64V176a20,20,0,0,0,20,20H46.06a36,36,0,0,0,67.88,0h40.12a36,36,0,0,0,67.88,0H236a20,20,0,0,0,20-20V112A12.05,12.05,0,0,0,253.11,104.18ZM217.89,100H176V68h14.42ZM104,100V68h48v32ZM80,68v32H36V68Zm0,128a12,12,0,1,1,12-12A12,12,0,0,1,80,196Zm108,0a12,12,0,1,1,12-12A12,12,0,0,1,188,196Zm33.94-24a36,36,0,0,0-67.88,0H113.94a36,36,0,0,0-67.88,0H36V124H232v48Z"/></symbol><symbol id="i-pin" viewBox="0 0 256 256"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></symbol><symbol id="i-avion" viewBox="0 0 256 256"><path d="M230.14,25.86a20,20,0,0,0-19.57-5.11l-.22.07L18.44,79a20,20,0,0,0-3.06,37.25L99,157l40.71,83.65a19.81,19.81,0,0,0,18,11.38c.57,0,1.15,0,1.73-.07A19.82,19.82,0,0,0,177,237.56L235.18,45.65a1.42,1.42,0,0,0,.07-.22A20,20,0,0,0,230.14,25.86ZM156.91,221.07l-34.37-70.64,46-45.95a12,12,0,0,0-17-17l-46,46L34.93,99.09,210,46Z"/></symbol><symbol id="i-volver" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-codigo" viewBox="0 0 256 256"><path d="M71.68,97.22,34.74,128l36.94,30.78a12,12,0,1,1-15.36,18.44l-48-40a12,12,0,0,1,0-18.44l48-40A12,12,0,0,1,71.68,97.22Zm176,21.56-48-40a12,12,0,1,0-15.36,18.44L221.26,128l-36.94,30.78a12,12,0,1,0,15.36,18.44l48-40a12,12,0,0,0,0-18.44ZM164.1,28.72a12,12,0,0,0-15.38,7.18l-64,176a12,12,0,0,0,7.18,15.37A11.79,11.79,0,0,0,96,228a12,12,0,0,0,11.28-7.9l64-176A12,12,0,0,0,164.1,28.72Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol>
+<symbol id="i-globo" viewBox="0 0 256 256"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,187a113.4,113.4,0,0,1-20.39-35h40.82a116.94,116.94,0,0,1-10,20.77A108.61,108.61,0,0,1,128,207Zm-26.49-59a135.42,135.42,0,0,1,0-40h53a135.42,135.42,0,0,1,0,40ZM44,128a83.49,83.49,0,0,1,2.43-20H77.25a160.63,160.63,0,0,0,0,40H46.43A83.49,83.49,0,0,1,44,128Zm84-79a113.4,113.4,0,0,1,20.39,35H107.59a116.94,116.94,0,0,1,10-20.77A108.61,108.61,0,0,1,128,49Zm50.73,59h30.82a83.52,83.52,0,0,1,0,40H178.75a160.63,160.63,0,0,0,0-40Zm20.77-24H173.71a140.82,140.82,0,0,0-15.5-34.36A84.51,84.51,0,0,1,199.52,84ZM97.79,49.64A140.82,140.82,0,0,0,82.29,84H56.48A84.51,84.51,0,0,1,97.79,49.64ZM56.48,172H82.29a140.82,140.82,0,0,0,15.5,34.36A84.51,84.51,0,0,1,56.48,172Zm101.73,34.36A140.82,140.82,0,0,0,173.71,172h25.81A84.51,84.51,0,0,1,158.21,206.36Z"/></symbol><symbol id="i-sol" viewBox="0 0 256 256"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></symbol><symbol id="i-luna" viewBox="0 0 256 256"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol><symbol id="i-mas" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-menos" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-web" viewBox="0 0 256 256"><path d="M208,36H48A28,28,0,0,0,20,64V172a28,28,0,0,0,28,28h68v12H96a12,12,0,0,0,0,24h64a12,12,0,0,0,0-24H140V200h68a28,28,0,0,0,28-28V64A28,28,0,0,0,208,36ZM48,60H208a4,4,0,0,1,4,4v72H44V64A4,4,0,0,1,48,60ZM208,176H48a4,4,0,0,1-4-4V160H212v12A4,4,0,0,1,208,176Z"/></symbol><symbol id="i-android" viewBox="0 0 256 256"><path d="M207.06,80.67c-.74-.74-1.49-1.46-2.24-2.17l24.84-24.84a8,8,0,0,0-11.32-11.32l-26,26a111.43,111.43,0,0,0-128.55.19L37.66,42.34A8,8,0,0,0,26.34,53.66L51.4,78.72A113.38,113.38,0,0,0,16,161.13V184a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160A111.25,111.25,0,0,0,207.06,80.67ZM92,160a12,12,0,1,1,12-12A12,12,0,0,1,92,160Zm72,0a12,12,0,1,1,12-12A12,12,0,0,1,164,160Z"/></symbol><symbol id="i-apple" viewBox="0 0 256 256"><path d="M128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4ZM223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.23,72.23,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127,127,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Z"/></symbol><symbol id="i-arriba" viewBox="0 0 256 256"><path d="M208.49,120.49a12,12,0,0,1-17,0L140,69V216a12,12,0,0,1-24,0V69L64.49,120.49a12,12,0,0,1-17-17l72-72a12,12,0,0,1,17,0l72,72A12,12,0,0,1,208.49,120.49Z"/></symbol><symbol id="i-cambio" viewBox="0 0 256 256"><path d="M216.49,184.49l-32,32a12,12,0,0,1-17-17L179,188H48a12,12,0,0,1,0-24H179l-11.52-11.51a12,12,0,0,1,17-17l32,32A12,12,0,0,1,216.49,184.49Zm-145-64a12,12,0,0,0,17-17L77,92H208a12,12,0,0,0,0-24H77L88.49,56.49a12,12,0,0,0-17-17l-32,32a12,12,0,0,0,0,17Z"/></symbol><symbol id="i-ok" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-volante" viewBox="0 0 256 256"><path d="M144,144a16,16,0,1,1-16-16A16,16,0,0,1,144,144Zm92-16A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-70.45,28h41.63c.79-2.21,1.49-4.47,2.09-6.76a116,116,0,0,0-162.54,0q.9,3.44,2.09,6.76H90.45a20.07,20.07,0,0,1,18.73,13l16.06,42.93c.92,0,1.83.07,2.76.07s1.82,0,2.72-.07l16.1-43A20.09,20.09,0,0,1,165.55,156ZM44.41,119.73a139.85,139.85,0,0,1,167.18,0,84,84,0,0,0-167.18,0Zm53.08,86.51L87.68,180H62.1A84.46,84.46,0,0,0,97.49,206.24ZM193.9,180H168.32l-9.84,26.25A84.35,84.35,0,0,0,193.9,180Z"/></symbol><symbol id="i-van" viewBox="0 0 256 256"><path d="M253.11,104.18,207.54,51.09A19.94,19.94,0,0,0,192.26,44H32A20,20,0,0,0,12,64V176a20,20,0,0,0,20,20H46.06a36,36,0,0,0,67.88,0h40.12a36,36,0,0,0,67.88,0H236a20,20,0,0,0,20-20V112A12.05,12.05,0,0,0,253.11,104.18ZM217.89,100H176V68h14.42ZM104,100V68h48v32ZM80,68v32H36V68Zm0,128a12,12,0,1,1,12-12A12,12,0,0,1,80,196Zm108,0a12,12,0,1,1,12-12A12,12,0,0,1,188,196Zm33.94-24a36,36,0,0,0-67.88,0H113.94a36,36,0,0,0-67.88,0H36V124H232v48Z"/></symbol><symbol id="i-pin" viewBox="0 0 256 256"><path d="M128,60a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,60Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,124Zm0-112a92.1,92.1,0,0,0-92,92c0,77.36,81.64,135.4,85.12,137.83a12,12,0,0,0,13.76,0,259,259,0,0,0,42.18-39C205.15,170.57,220,136.37,220,104A92.1,92.1,0,0,0,128,12Zm31.3,174.71A249.35,249.35,0,0,1,128,216.89a249.35,249.35,0,0,1-31.3-30.18C80,167.37,60,137.31,60,104a68,68,0,0,1,136,0C196,137.31,176,167.37,159.3,186.71Z"/></symbol><symbol id="i-avion" viewBox="0 0 256 256"><path d="M230.14,25.86a20,20,0,0,0-19.57-5.11l-.22.07L18.44,79a20,20,0,0,0-3.06,37.25L99,157l40.71,83.65a19.81,19.81,0,0,0,18,11.38c.57,0,1.15,0,1.73-.07A19.82,19.82,0,0,0,177,237.56L235.18,45.65a1.42,1.42,0,0,0,.07-.22A20,20,0,0,0,230.14,25.86ZM156.91,221.07l-34.37-70.64,46-45.95a12,12,0,0,0-17-17l-46,46L34.93,99.09,210,46Z"/></symbol><symbol id="i-volver" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H69l51.52,51.51a12,12,0,0,1-17,17l-72-72a12,12,0,0,1,0-17l72-72a12,12,0,0,1,17,17L69,116H216A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-codigo" viewBox="0 0 256 256"><path d="M71.68,97.22,34.74,128l36.94,30.78a12,12,0,1,1-15.36,18.44l-48-40a12,12,0,0,1,0-18.44l48-40A12,12,0,0,1,71.68,97.22Zm176,21.56-48-40a12,12,0,1,0-15.36,18.44L221.26,128l-36.94,30.78a12,12,0,1,0,15.36,18.44l48-40a12,12,0,0,0,0-18.44ZM164.1,28.72a12,12,0,0,0-15.38,7.18l-64,176a12,12,0,0,0,7.18,15.37A11.79,11.79,0,0,0,96,228a12,12,0,0,0,11.28-7.9l64-176A12,12,0,0,0,164.1,28.72Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol>
 </defs></svg>
 <a class="salta" href="#contenido" data-i="saltar">Saltar al contenido</a>
 <header class="nav" id="nav">
@@ -997,10 +1002,12 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       <a href="#blog">Blog</a>
     </nav>
     <div class="nav__der">
-      <div class="idiomas" role="group" aria-label="Idioma" data-ia="aria-label:idioma">
-        <a href="./" data-lang="es" hreflang="es" lang="es" aria-label="ES, Español" aria-current="true">ES</a><a href="en/" data-lang="en" hreflang="en" lang="en" aria-label="EN, English">EN</a><a href="pt/" data-lang="pt" hreflang="pt" lang="pt" aria-label="PT, Português">PT</a>
-      </div>
-      <button type="button" class="redondo nav__tema" data-tema aria-label="Tema: real. Cambiar a claro"><svg class="ic ic--real" aria-hidden="true"><use href="#i-real"/></svg><svg class="ic ic--sol" aria-hidden="true"><use href="#i-sol"/></svg><svg class="ic ic--luna" aria-hidden="true"><use href="#i-luna"/></svg></button>
+      <details class="idiomas">
+        <summary class="redondo" aria-label="Idioma" title="Idioma" data-ia="aria-label:idioma,title:idioma"><svg class="ic" aria-hidden="true"><use href="#i-globo"/></svg></summary>
+        <div class="idiomas__lista"><a href="./" data-lang="es" hreflang="es" lang="es" aria-current="true">Español</a><a href="en/" data-lang="en" hreflang="en" lang="en">English</a><a href="pt/" data-lang="pt" hreflang="pt" lang="pt">Português</a></div>
+      </details>
+      <button type="button" class="redondo" data-tema aria-label="Cambiar entre tema claro y oscuro"><svg class="ic ic--sol" aria-hidden="true"><use href="#i-sol"/></svg><svg class="ic ic--luna" aria-hidden="true"><use href="#i-luna"/></svg></button>
+      <button type="button" class="redondo" data-tema-real aria-label="Tema real"><svg class="ic" aria-hidden="true"><use href="#i-real"/></svg></button>
       <a class="btn btn--rojo btn--chico" href="#cotizar" data-i="cta_cotizar">Cotizar servicio</a>
       <button type="button" class="redondo abre-menu" id="abre-menu" aria-haspopup="dialog" aria-label="Abrir menú" data-ia="aria-label:abrir_menu"><i></i><i></i></button>
     </div>
@@ -1020,7 +1027,8 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   </nav>
   <div class="menu__pie">
     <a class="btn btn--rojo" href="#cotizar" data-i="cta_cotizar">Cotizar servicio</a>
-    <button type="button" class="redondo" style="width:52px;height:52px" data-tema aria-label="Tema: real. Cambiar a claro"><svg class="ic ic--real" aria-hidden="true"><use href="#i-real"/></svg><svg class="ic ic--sol" aria-hidden="true"><use href="#i-sol"/></svg><svg class="ic ic--luna" aria-hidden="true"><use href="#i-luna"/></svg></button>
+    <button type="button" class="redondo" data-tema aria-label="Cambiar entre tema claro y oscuro"><svg class="ic ic--sol" aria-hidden="true"><use href="#i-sol"/></svg><svg class="ic ic--luna" aria-hidden="true"><use href="#i-luna"/></svg></button>
+    <button type="button" class="redondo" data-tema-real aria-label="Tema real"><svg class="ic" aria-hidden="true"><use href="#i-real"/></svg></button>
   </div>
 </dialog>
 <main id="contenido">
@@ -1808,41 +1816,51 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   $$("[data-lang]").forEach(function(a){ a.addEventListener("click", function(){ guardar("mark-idioma", a.getAttribute("data-lang")); a.hash = location.hash; }); });
   function pintarBarra(){ $('meta[name="theme-color"]').content = doc.getAttribute("data-theme") === "light" ? "#e6eaed" : "#10161c"; }
   pintarBarra();
-  // Botón de tema con 3 opciones, en este orden: Real (según la hora y el clima) -> Claro -> Oscuro -> Real.
-  // Claro y Oscuro quedan fijos (mark-tema = "light" o "dark") hasta que el visitante elija otro; Real borra la elección.
-  var MODOS = ["real", "claro", "oscuro"], TXT_MODO = ({
-    es: { tema: "Tema", real: "real", claro: "claro", oscuro: "oscuro", cambiar: "Cambiar a", av: { real: "Tema real: según la hora y el clima", claro: "Tema claro", oscuro: "Tema oscuro" } },
-    en: { tema: "Theme", real: "live", claro: "light", oscuro: "dark", cambiar: "Switch to", av: { real: "Live theme: follows the time and weather", claro: "Light theme", oscuro: "Dark theme" } },
-    pt: { tema: "Tema", real: "real", claro: "claro", oscuro: "escuro", cambiar: "Mudar para", av: { real: "Tema real: segue a hora e o clima", claro: "Tema claro", oscuro: "Tema escuro" } }
-  })[(doc.getAttribute("lang") || "es").slice(0, 2)] || null;
-  if(!TXT_MODO) TXT_MODO = { tema: "Tema", real: "real", claro: "claro", oscuro: "oscuro", cambiar: "Cambiar a", av: { real: "Tema real: según la hora y el clima", claro: "Tema claro", oscuro: "Tema oscuro" } };
-  function sigModo(m){ return MODOS[(MODOS.indexOf(m) + 1) % 3]; }
+  // Idioma: un botón que abre la lista. Se cierra al tocar fuera, con Esc o al salir con el teclado.
+  $$(".idiomas").forEach(function(d){
+    document.addEventListener("pointerdown", function(e){ if(!d.contains(e.target)) d.open = false; });
+    d.addEventListener("focusout", function(e){ if(e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false; });
+    d.addEventListener("keydown", function(e){ if(e.key === "Escape" && d.open){ e.preventDefault(); e.stopPropagation(); d.open = false; $("summary", d).focus(); } });
+  });
+  // Tema, dos botones. data-tema: pasa de claro a oscuro y al revés, y lo deja fijo (mark-tema = "light" o "dark"), con lo que Tema real se apaga.
+  // data-tema-real: activa o desactiva Tema real (según la hora y el clima). Sin mark-tema guardado está activado: así parte la primera visita.
+  var TXT_MODO = ({
+    es: { light: "Cambiar a tema claro", dark: "Cambiar a tema oscuro", real: "Tema real", si: "activado", no: "desactivado", av: { "": "Tema real: según la hora y el clima", light: "Tema claro", dark: "Tema oscuro", no: "Tema real desactivado" } },
+    en: { light: "Switch to light theme", dark: "Switch to dark theme", real: "Live theme", si: "on", no: "off", av: { "": "Live theme: follows the time and weather", light: "Light theme", dark: "Dark theme", no: "Live theme off" } },
+    pt: { light: "Mudar para tema claro", dark: "Mudar para tema escuro", real: "Tema real", si: "ativado", no: "desativado", av: { "": "Tema real: segue a hora e o clima", light: "Tema claro", dark: "Tema escuro", no: "Tema real desativado" } }
+  })[(doc.getAttribute("lang") || "es").slice(0, 2)];
+  function otroTema(){ return doc.getAttribute("data-theme") === "light" ? "dark" : "light"; }
   function rotularTema(){
-    var m = doc.getAttribute("data-modo") || "real", t = TXT_MODO.tema + ": " + TXT_MODO[m] + ". " + TXT_MODO.cambiar + " " + TXT_MODO[sigModo(m)];
+    var si = doc.getAttribute("data-modo") === "real", t = TXT_MODO[otroTema()];
     $$("[data-tema]").forEach(function(b){ b.setAttribute("aria-label", t); b.title = t; });
+    $$("[data-tema-real]").forEach(function(b){ b.setAttribute("aria-label", TXT_MODO.real); b.setAttribute("aria-pressed", si); b.title = TXT_MODO.real + ": " + (si ? TXT_MODO.si : TXT_MODO.no); });
   }
   function avisoTema(txt){
     var a = $(".aviso-tema"); if(!a){ a = document.createElement("div"); a.className = "aviso-tema"; a.setAttribute("role", "status"); document.body.appendChild(a); }
     a.textContent = txt; a.classList.remove("ve"); void a.offsetWidth; a.classList.add("ve");
     clearTimeout(a._t); a._t = setTimeout(function(){ a.classList.remove("ve"); }, 2200);
   }
-  $$("[data-tema]").forEach(function(b){
+  function fijarTema(v, txt){ // v = "light", "dark" o "" (Tema real)
+    var antes = doc.getAttribute("data-theme");
+    try{ if(v) localStorage.setItem("mark-tema", v); else localStorage.removeItem("mark-tema"); }catch(e){}
+    window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false; cortarLento();
+    if(TEMA_ELEGIDO("mark-tema").tema !== antes && !quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
+    TEMA_APLICAR(doc);
+    if($(".pruebas") || window.PRUEBA_FIJADA) document.dispatchEvent(new CustomEvent("mt-volver-real")); // estos botones mandan sobre el Easter Egg: lo desactivan y borran lo elegido ahí
+    pintarBarra(); rotularTema(); avisoTema(txt || TXT_MODO.av[v]);
+    try{ document.dispatchEvent(new CustomEvent("mt-modo")); }catch(x){}
+  }
+  $$("[data-tema]").forEach(function(b){ b.addEventListener("click", function(){ fijarTema(otroTema()); }); });
+  $$("[data-tema-real]").forEach(function(b){
     b.addEventListener("click", function(){
-      if(window.PRUEBA_FIJADA){ /* con pruebas aplicadas, el botón vuelve a lo real */
-        try{ localStorage.removeItem("mark-tema"); document.dispatchEvent(new CustomEvent("mt-volver-real")); }catch(x){}
-        TEMA_APLICAR(doc); pintarBarra(); rotularTema(); avisoTema(TXT_MODO.av.real); return;
+      if(window.PRUEBA_FIJADA){ /* con el Easter Egg confirmado, este botón vuelve todo a lo real */
+        fijarTema(""); return;
       }
-      var sig = sigModo(doc.getAttribute("data-modo") || "real"), antes = doc.getAttribute("data-theme");
-      try{ if(sig === "real") localStorage.removeItem("mark-tema"); else localStorage.setItem("mark-tema", sig === "claro" ? "light" : "dark"); }catch(e){}
-      window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false; cortarLento();
-      if($(".pruebas")) document.dispatchEvent(new CustomEvent("mt-volver-real")); // el botón manda sobre el Easter Egg: lo desactiva y borra lo elegido ahí
-      var e = TEMA_ELEGIDO("mark-tema");
-      if(e.tema !== antes && !quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
-      TEMA_APLICAR(doc); pintarBarra(); rotularTema(); avisoTema(TXT_MODO.av[sig]);
-      try{ document.dispatchEvent(new CustomEvent("mt-modo")); }catch(x){}
+      if(doc.getAttribute("data-modo") === "real") fijarTema(doc.getAttribute("data-theme"), TXT_MODO.av.no); else fijarTema("");
     });
   });
   rotularTema();
+  new MutationObserver(rotularTema).observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] });
   // Cambio pausado de tema, para el amanecer y el anochecer: LENTO ms (igual a los 6 s de .tema-lento en el CSS)
   var LENTO = 6000, finLento = 0, mitadLento = 0, barraLenta = 0;
   function cortarLento(){ clearTimeout(finLento); clearTimeout(mitadLento); doc.style.colorScheme = ""; clearInterval(barraLenta); doc.classList.remove("tema-lento"); }
@@ -2455,7 +2473,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=13"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=14"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }

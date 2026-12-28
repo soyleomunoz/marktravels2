@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-t8cD2Wkw9ZXkpzbE8vfKRHJb+68ymKKWSSXrGmC+c+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-NPFAldnybB80hveeJ0jFfVi+fWbWZYsn2ikz1IMTEsA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/blog_estatico.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Store-to-store transfers: how to organise them and what the dispatch guide asks for today | Mark Travels</title>
@@ -170,28 +170,33 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .nav__links{display:flex;gap:2px;margin-inline:auto}
 .nav__links a{padding:11px 13px 7px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.98rem;line-height:1.2;color:var(--tx);white-space:nowrap;transition:color .2s ease,background-color .2s ease}
 .nav__der{display:flex;align-items:center;gap:10px}
-.idiomas{display:flex;border:1px solid var(--linea2);border-radius:999px;padding:3px;background:color-mix(in srgb,var(--bg) 84%,transparent)}
-.idiomas a{min-width:36px;height:34px;display:grid;place-items:center;padding-top:3px;border-radius:999px;font-weight:700;font-size:.84rem;line-height:1;text-decoration:none;color:var(--tx);transition:background-color .2s ease,color .2s ease}
+.idiomas{position:relative;flex:none}
+.idiomas summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.idiomas summary::-webkit-details-marker{display:none}
+.idiomas[open] summary{border-color:var(--hd)}
+.idiomas__lista{position:absolute;top:calc(100% + 10px);right:0;min-width:156px;padding:6px;border-radius:18px;border:1px solid var(--linea2);background:var(--bg2);box-shadow:var(--sombra);transform-origin:100% 0;transition:opacity .18s var(--sale),transform .18s var(--sale)}
+@starting-style{.idiomas[open] .idiomas__lista{opacity:0;transform:translateY(-6px) scale(.97)}}
+.idiomas a{display:flex;align-items:center;min-height:44px;padding:3px 14px 0;border-radius:12px;font-weight:600;font-size:.98rem;line-height:1;text-decoration:none;color:var(--tx);transition:background-color .2s ease,color .2s ease}
 .idiomas a[aria-current]{background:var(--hd);color:var(--bg)}
 .redondo{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--linea2);color:var(--hd);background:color-mix(in srgb,var(--bg) 84%,transparent);transition:transform .16s var(--sale),border-color .2s ease;flex:none}
 .redondo:active{transform:scale(.94)}
 .redondo .ic{width:19px;height:19px}
-/* el botón de tema muestra el modo activo: Real (sol con nube), Claro (sol) u Oscuro (luna) */
-.ic--real,[data-modo="real"] :is(.ic--sol,.ic--luna),[data-modo="claro"] .ic--luna,[data-modo="oscuro"] .ic--sol,html:not([data-modo]) .ic--luna{display:none}[data-modo="real"] .ic--real{display:block}
+/* tres botones: idioma, claro u oscuro (sol o luna, según lo que se ve) y Tema real (relleno = activado) */
+[data-theme="light"] .ic--luna,html:not([data-theme="light"]) .ic--sol{display:none}
+[data-modo="real"] [data-tema-real]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
 .aviso-tema{position:fixed;z-index:46;left:50%;top:calc(var(--nav) + 26px);transform:translate(-50%,-8px);padding:10px 16px 8px;border-radius:999px;background:var(--hd);color:var(--bg);font-weight:700;font-size:.86rem;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--sale)}
 .aviso-tema.ve{opacity:1;transform:translate(-50%,0)}
 .abre-menu{display:none}
 .abre-menu i{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:currentColor;top:16px}.abre-menu i+i{top:23px}
 @media (hover:hover) and (pointer:fine){
   .nav__links a:hover{color:var(--hd);background:color-mix(in srgb,var(--hd) 9%,transparent)}
-  .idiomas a:not([aria-current]):hover{color:var(--hd)}.redondo:hover{border-color:var(--hd)}
+  .idiomas a:not([aria-current]):hover{color:var(--hd);background:color-mix(in srgb,var(--hd) 9%,transparent)}.redondo:hover{border-color:var(--hd)}
 }
 @media (max-width:1160px){
   .nav__links,.nav .btn{display:none}
   .nav__der{margin-left:auto}
   .abre-menu{display:block;position:relative}
 }
-@media (max-width:380px){.nav__in{gap:8px;padding:0 12px}.nav__der{gap:6px}.nav__logo svg{height:34px}.idiomas a{min-width:30px}.redondo{width:38px;height:38px}} /* celulares angostos: logo, idiomas, modo y menú caben juntos */
+@media (max-width:380px){.nav__in{gap:8px;padding:0 12px}.nav__der{gap:6px}.nav__logo svg{height:34px}.redondo{width:38px;height:38px}} /* celulares angostos: logo, idioma, claro u oscuro, tema real y menú caben juntos */
 .menu{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:12px var(--px) 28px;background:var(--bg);color:var(--tx);opacity:0;transform:translateY(-10px);transition:opacity .2s ease,transform .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}
 .menu[open]{display:flex;flex-direction:column;opacity:1;transform:none;transition-duration:.32s;transition-timing-function:var(--sale)}
 @starting-style{.menu[open]{opacity:0;transform:translateY(-10px)}}
@@ -199,7 +204,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .menu nav{display:grid;margin-top:16px}
 .menu nav a{font-weight:800;font-size:clamp(1.7rem,7.6vw,2.4rem);line-height:1.1;letter-spacing:-.02em;color:var(--hd);text-decoration:none;padding:12px 20px 8px}
 .menu__pie{margin-top:auto;display:flex;gap:12px;padding:20px 20px 0}
-.menu__pie .btn{flex:1}
+.menu__pie .btn{flex:1}.menu__pie .redondo{width:52px;height:52px}
 
 /* ============ Artículos ============ */
 .art h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.1}
@@ -333,6 +338,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
 <symbol id="i-wa" viewBox="0 0 256 256"><path d="M152.58,145.23l23,11.48A24,24,0,0,1,152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155ZM232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-40,24a8,8,0,0,0-4.42-7.16l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88A40,40,0,0,0,192,152Z" /></symbol>
 <symbol id="i-ig" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,152ZM176,20H80A60.07,60.07,0,0,0,20,80v96a60.07,60.07,0,0,0,60,60h96a60.07,60.07,0,0,0,60-60V80A60.07,60.07,0,0,0,176,20Zm36,156a36,36,0,0,1-36,36H80a36,36,0,0,1-36-36V80A36,36,0,0,1,80,44h96a36,36,0,0,1,36,36ZM196,76a16,16,0,1,1-16-16A16,16,0,0,1,196,76Z" /></symbol>
 <symbol id="i-real" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="96" r="34" /><path d="M100 34V22M38 96H26M56 52l-9-9M144 52l9-9M56 140l-9 9" /><path d="M92 216h92a42 42 0 1 0-10-82.8A58 58 0 0 0 64 152a32 32 0 0 0 28 64Z" style="fill:var(--bg)" /></g></symbol>
+<symbol id="i-globo" viewBox="0 0 256 256"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,187a113.4,113.4,0,0,1-20.39-35h40.82a116.94,116.94,0,0,1-10,20.77A108.61,108.61,0,0,1,128,207Zm-26.49-59a135.42,135.42,0,0,1,0-40h53a135.42,135.42,0,0,1,0,40ZM44,128a83.49,83.49,0,0,1,2.43-20H77.25a160.63,160.63,0,0,0,0,40H46.43A83.49,83.49,0,0,1,44,128Zm84-79a113.4,113.4,0,0,1,20.39,35H107.59a116.94,116.94,0,0,1,10-20.77A108.61,108.61,0,0,1,128,49Zm50.73,59h30.82a83.52,83.52,0,0,1,0,40H178.75a160.63,160.63,0,0,0,0-40Zm20.77-24H173.71a140.82,140.82,0,0,0-15.5-34.36A84.51,84.51,0,0,1,199.52,84ZM97.79,49.64A140.82,140.82,0,0,0,82.29,84H56.48A84.51,84.51,0,0,1,97.79,49.64ZM56.48,172H82.29a140.82,140.82,0,0,0,15.5,34.36A84.51,84.51,0,0,1,56.48,172Zm101.73,34.36A140.82,140.82,0,0,0,173.71,172h25.81A84.51,84.51,0,0,1,158.21,206.36Z" /></symbol>
 <symbol id="i-sol" viewBox="0 0 256 256"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z" /></symbol>
 <symbol id="i-luna" viewBox="0 0 256 256"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z" /></symbol>
 <symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z" /></symbol>
@@ -353,10 +359,12 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       <a href="../#blog">Blog</a>
     </nav>
     <div class="nav__der">
-      <div class="idiomas" role="group" aria-label="Language">
-        <a href="../../blog/traspasos-entre-locales-como-ordenarlos.html" data-lang="es" hreflang="es" lang="es" aria-label="ES, Español">ES</a><a href="../../en/blog/store-to-store-transfers.html" data-lang="en" hreflang="en" lang="en" aria-label="EN, English" aria-current="true">EN</a><a href="../../pt/blog/transferencias-entre-lojas.html" data-lang="pt" hreflang="pt" lang="pt" aria-label="PT, Português">PT</a>
-      </div>
-      <button type="button" class="redondo nav__tema" data-tema aria-label="Tema: real. Cambiar a claro"><svg class="ic ic--real" aria-hidden="true"><use href="#i-real"/></svg><svg class="ic ic--sol" aria-hidden="true"><use href="#i-sol"/></svg><svg class="ic ic--luna" aria-hidden="true"><use href="#i-luna"/></svg></button>
+      <details class="idiomas">
+        <summary class="redondo" aria-label="Language" title="Language"><svg class="ic" aria-hidden="true"><use href="#i-globo"/></svg></summary>
+        <div class="idiomas__lista"><a href="../../blog/traspasos-entre-locales-como-ordenarlos.html" data-lang="es" hreflang="es" lang="es">Español</a><a href="../../en/blog/store-to-store-transfers.html" data-lang="en" hreflang="en" lang="en" aria-current="true">English</a><a href="../../pt/blog/transferencias-entre-lojas.html" data-lang="pt" hreflang="pt" lang="pt">Português</a></div>
+      </details>
+      <button type="button" class="redondo" data-tema aria-label="Cambiar entre tema claro y oscuro"><svg class="ic ic--sol" aria-hidden="true"><use href="#i-sol"/></svg><svg class="ic ic--luna" aria-hidden="true"><use href="#i-luna"/></svg></button>
+      <button type="button" class="redondo" data-tema-real aria-label="Tema real"><svg class="ic" aria-hidden="true"><use href="#i-real"/></svg></button>
       <a class="btn btn--rojo btn--chico" href="../#cotizar">Get a quote</a>
       <button type="button" class="redondo abre-menu" id="abre-menu" aria-haspopup="dialog" aria-label="Open menu"><i></i><i></i></button>
     </div>
@@ -376,7 +384,8 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   </nav>
   <div class="menu__pie">
     <a class="btn btn--rojo" href="../#cotizar">Get a quote</a>
-    <button type="button" class="redondo" style="width:52px;height:52px" data-tema aria-label="Tema: real. Cambiar a claro"><svg class="ic ic--real" aria-hidden="true"><use href="#i-real"/></svg><svg class="ic ic--sol" aria-hidden="true"><use href="#i-sol"/></svg><svg class="ic ic--luna" aria-hidden="true"><use href="#i-luna"/></svg></button>
+    <button type="button" class="redondo" data-tema aria-label="Cambiar entre tema claro y oscuro"><svg class="ic ic--sol" aria-hidden="true"><use href="#i-sol"/></svg><svg class="ic ic--luna" aria-hidden="true"><use href="#i-luna"/></svg></button>
+    <button type="button" class="redondo" data-tema-real aria-label="Tema real"><svg class="ic" aria-hidden="true"><use href="#i-real"/></svg></button>
   </div>
 </dialog>
 <main id="contenido">
@@ -695,36 +704,47 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   $$("[data-lang]").forEach(function(a){ a.addEventListener("click", function(){ guardar("mark-idioma", a.getAttribute("data-lang")); }); });
   function pintarBarra(){ $('meta[name="theme-color"]').content = doc.getAttribute("data-theme") === "light" ? "#e6eaed" : "#10161c"; }
   pintarBarra();
-  // Botón de tema con 3 opciones, en este orden: Real (según la hora y el clima) -> Claro -> Oscuro -> Real.
-  // Claro y Oscuro quedan fijos (mark-tema = "light" o "dark") hasta que el visitante elija otro; Real borra la elección.
-  var MODOS = ["real", "claro", "oscuro"], TXT_MODO = ({
-    es: { tema: "Tema", real: "real", claro: "claro", oscuro: "oscuro", cambiar: "Cambiar a", av: { real: "Tema real: según la hora y el clima", claro: "Tema claro", oscuro: "Tema oscuro" } },
-    en: { tema: "Theme", real: "live", claro: "light", oscuro: "dark", cambiar: "Switch to", av: { real: "Live theme: follows the time and weather", claro: "Light theme", oscuro: "Dark theme" } },
-    pt: { tema: "Tema", real: "real", claro: "claro", oscuro: "escuro", cambiar: "Mudar para", av: { real: "Tema real: segue a hora e o clima", claro: "Tema claro", oscuro: "Tema escuro" } }
-  })[(doc.getAttribute("lang") || "es").slice(0, 2)] || null;
-  if(!TXT_MODO) TXT_MODO = { tema: "Tema", real: "real", claro: "claro", oscuro: "oscuro", cambiar: "Cambiar a", av: { real: "Tema real: según la hora y el clima", claro: "Tema claro", oscuro: "Tema oscuro" } };
-  function sigModo(m){ return MODOS[(MODOS.indexOf(m) + 1) % 3]; }
+  // Idioma: un botón que abre la lista. Se cierra al tocar fuera, con Esc o al salir con el teclado.
+  $$(".idiomas").forEach(function(d){
+    document.addEventListener("pointerdown", function(e){ if(!d.contains(e.target)) d.open = false; });
+    d.addEventListener("focusout", function(e){ if(e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false; });
+    d.addEventListener("keydown", function(e){ if(e.key === "Escape" && d.open){ e.preventDefault(); e.stopPropagation(); d.open = false; $("summary", d).focus(); } });
+  });
+  // Tema, dos botones. data-tema: pasa de claro a oscuro y al revés, y lo deja fijo (mark-tema = "light" o "dark"), con lo que Tema real se apaga.
+  // data-tema-real: activa o desactiva Tema real (según la hora y el clima). Sin mark-tema guardado está activado: así parte la primera visita.
+  var TXT_MODO = ({
+    es: { light: "Cambiar a tema claro", dark: "Cambiar a tema oscuro", real: "Tema real", si: "activado", no: "desactivado", av: { "": "Tema real: según la hora y el clima", light: "Tema claro", dark: "Tema oscuro", no: "Tema real desactivado" } },
+    en: { light: "Switch to light theme", dark: "Switch to dark theme", real: "Live theme", si: "on", no: "off", av: { "": "Live theme: follows the time and weather", light: "Light theme", dark: "Dark theme", no: "Live theme off" } },
+    pt: { light: "Mudar para tema claro", dark: "Mudar para tema escuro", real: "Tema real", si: "ativado", no: "desativado", av: { "": "Tema real: segue a hora e o clima", light: "Tema claro", dark: "Tema escuro", no: "Tema real desativado" } }
+  })[(doc.getAttribute("lang") || "es").slice(0, 2)];
+  function otroTema(){ return doc.getAttribute("data-theme") === "light" ? "dark" : "light"; }
   function rotularTema(){
-    var m = doc.getAttribute("data-modo") || "real", t = TXT_MODO.tema + ": " + TXT_MODO[m] + ". " + TXT_MODO.cambiar + " " + TXT_MODO[sigModo(m)];
+    var si = doc.getAttribute("data-modo") === "real", t = TXT_MODO[otroTema()];
     $$("[data-tema]").forEach(function(b){ b.setAttribute("aria-label", t); b.title = t; });
+    $$("[data-tema-real]").forEach(function(b){ b.setAttribute("aria-label", TXT_MODO.real); b.setAttribute("aria-pressed", si); b.title = TXT_MODO.real + ": " + (si ? TXT_MODO.si : TXT_MODO.no); });
   }
   function avisoTema(txt){
     var a = $(".aviso-tema"); if(!a){ a = document.createElement("div"); a.className = "aviso-tema"; a.setAttribute("role", "status"); document.body.appendChild(a); }
     a.textContent = txt; a.classList.remove("ve"); void a.offsetWidth; a.classList.add("ve");
     clearTimeout(a._t); a._t = setTimeout(function(){ a.classList.remove("ve"); }, 2200);
   }
-  $$("[data-tema]").forEach(function(b){
+  function fijarTema(v, txt){ // v = "light", "dark" o "" (Tema real)
+    var antes = doc.getAttribute("data-theme");
+    try{ if(v) localStorage.setItem("mark-tema", v); else localStorage.removeItem("mark-tema"); localStorage.removeItem("mark-pruebas"); /* manda sobre el Easter Egg del inicio */ }catch(e){}
+    window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false;
+    if(TEMA_ELEGIDO("mark-tema").tema !== antes && !quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
+    TEMA_APLICAR(doc);
+    pintarBarra(); rotularTema(); avisoTema(txt || TXT_MODO.av[v]);
+    try{ document.dispatchEvent(new CustomEvent("mt-modo")); }catch(x){}
+  }
+  $$("[data-tema]").forEach(function(b){ b.addEventListener("click", function(){ fijarTema(otroTema()); }); });
+  $$("[data-tema-real]").forEach(function(b){
     b.addEventListener("click", function(){
-      var sig = sigModo(doc.getAttribute("data-modo") || "real"), antes = doc.getAttribute("data-theme");
-      try{ if(sig === "real") localStorage.removeItem("mark-tema"); else localStorage.setItem("mark-tema", sig === "claro" ? "light" : "dark"); localStorage.removeItem("mark-pruebas"); /* el botón manda sobre el Easter Egg del inicio */ }catch(e){}
-      window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false;
-      var e = TEMA_ELEGIDO("mark-tema");
-      if(e.tema !== antes && !quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
-      TEMA_APLICAR(doc); pintarBarra(); rotularTema(); avisoTema(TXT_MODO.av[sig]);
-      try{ document.dispatchEvent(new CustomEvent("mt-modo")); }catch(x){}
+      if(doc.getAttribute("data-modo") === "real") fijarTema(doc.getAttribute("data-theme"), TXT_MODO.av.no); else fijarTema("");
     });
   });
   rotularTema();
+  new MutationObserver(rotularTema).observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] });
   // En Real el modo sigue al sol de Santiago: claro desde el amanecer, oscuro desde el atardecer. Claro y Oscuro no cambian solos.
   function temaSegunSol(){ if(window.TEMA_PRUEBA) return; var e = window.MODO_PRUEBA ? { tema: TEMA_SOL(Date.now()).tema, modo: "real" } : TEMA_ELEGIDO("mark-tema"); if(doc.getAttribute("data-modo") !== e.modo){ doc.setAttribute("data-modo", e.modo); rotularTema(); } if(e.tema === doc.getAttribute("data-theme")) return; if(!quieto.matches && !document.hidden){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); } doc.setAttribute("data-theme", e.tema); pintarBarra(); }
   setInterval(temaSegunSol, 30000); document.addEventListener("visibilitychange", function(){ if(!document.hidden) temaSegunSol(); }); window.addEventListener("pageshow", temaSegunSol);
