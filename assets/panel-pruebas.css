@@ -83,6 +83,5 @@ html.en-inicio:is(:has(.pruebas),[data-simulado]) .huevos svg+svg{animation-name
 @media (max-width:355px),(min-width:381px) and (max-width:421px){.huevos{left:calc(100% + 2px);bottom:3px;flex-direction:column-reverse;align-items:center}.nav .huevos svg{width:14px}.nav .huevos svg+svg{width:12px;margin:0 0 1px}}
 @media (max-width:355px){.huevos{left:calc(100% + 1px)}.nav .huevos svg{width:12px}.nav .huevos svg+svg{width:10.5px}}
 @media (prefers-reduced-motion:reduce){.huevos{transform:none!important}html .nav .huevos svg{animation:none!important}}
-/* Tema simulado: etiqueta sobre el borde del menú. Al confirmar con el visto quedan los huevos junto al logo como señal */
-html[data-simulado] .pruebas::before{content:"Simulado";position:absolute;top:-10px;left:18px;padding:5px 9px 3px;border-radius:999px;background:var(--hd);color:var(--bg);font-size:.68rem;font-weight:700;line-height:1;pointer-events:none}
-html[data-simulado] .pruebas.abajo::before{top:auto;bottom:-10px}
+/* Real / Simulado: mismo ancho con los dos textos, para que la barra no se mueva */
+@media (min-width:561px){.pruebas__barra button[data-p="real"]{min-width:88px;padding-inline:10px}}

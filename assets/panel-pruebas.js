@@ -159,7 +159,7 @@ window.PANEL_PRUEBAS = function(K){
     // Fiestas Patrias y San Valentín funcionan de día, de noche y con cualquier clima: no bloquean nada
     var traba = K.evento !== "patrias" && K.evento !== "valentin" && (!!K.eventoMano || (real && !!K.evento && K.fiesta > 0 && !window.TEMA_PRUEBA && K.luzMano === null));
     K.$$("button[data-p]", p).forEach(function(b){
-      var v = b.getAttribute("data-p"), on = v === "real" ? !sim && !fijoT : (!real && !fijoT && v === c), esReal = false;
+      var v = b.getAttribute("data-p"), on = v === "real" ? sim || !fijoT : (!real && !fijoT && v === c), esReal = false;
       if(VIENTOS[v]) on = !fijoT && nivelViento() === v; if(v === "estrellas" || v === "fugaz"){ on = !!K.fugazProx && K.hayLluvia() === (v === "estrellas"); b.setAttribute("aria-disabled", fijoT || K.puedeFugaz() ? "false" : "true"); } if(v === "amanecer" || v === "atardecer") on = K.luzMano === v; if(v === "luna"){ var fz = b.getAttribute("data-fase"); on = K.faseMano === null ? fz === "" : fz === String(K.faseMano); }
       if(v === "dia" || v === "noche") on = K.luzMano === null && !(real && K.esc.dataset.luz) && K.doc.getAttribute("data-theme") === (v === "dia" ? "light" : "dark");
       if(FIESTAS[v]) on = K.evento === v && K.fiesta > 0;
@@ -170,6 +170,9 @@ window.PANEL_PRUEBAS = function(K){
       }
       b.setAttribute("aria-pressed", (on || esReal) ? "true" : "false");
     });
+    // El primer botón de la barra dice qué se está viendo: Real o Simulado. Tocarlo pasa de uno a otro
+    var bR = K.$('[data-p="real"]', p), tR = sim ? "Simulado" : "Real"; if(bR.textContent !== tR) bR.textContent = tR;
+    bR.title = sim ? "Volver a lo real" : memoria && !fijoT ? "Volver a lo simulado" : "";
     // La barra muestra lo que está puesto, sin abrir el grupo
     var luz = K.luzMano || (real && K.esc.dataset.luz) || (K.doc.getAttribute("data-theme") === "light" ? "dia" : "noche"), fie = K.evento && K.fiesta > 0 ? K.evento : "";
     var valor = { hora: HORAS[luz], clima: fijoT ? "Sin clima" : real && !K.climaListo && !fie ? "Actual" : NOMBRES[c], fiestas: FIESTAS[fie] || "Ninguna" };
@@ -179,7 +182,25 @@ window.PANEL_PRUEBAS = function(K){
       if(b.disabled && b.getAttribute("aria-expanded") === "true") abrirGrupo("");
     });
   }
-  p._marcar = marcar; var marcaT = setInterval(function(){ if(!p.isConnected) clearInterval(marcaT); else marcar(); }, 2000);
+  p._marcar = marcar; var marcaT = setInterval(function(){ if(!p.isConnected) clearInterval(marcaT); else { marcar(); recordar(); } }, 2000);
+  // Lo último que se simuló, para volver a ponerlo con el botón Real / Simulado. Dura mientras el menú esté abierto.
+  var memoria = null;
+  function simulando(){ return K.doc.hasAttribute("data-simulado"); }
+  function recordar(){
+    if(simulando()) memoria = { real: p.dataset.real, clima: K.aMano, viento: K.vientoMano, luna: K.faseMano, luz: K.luzMano, tema: window.TEMA_PRUEBA, evento: K.eventoMano, fugazNo: K.fugazNo, lluvia: K.lluviaMano };
+  }
+  function volverSimulado(){
+    var m = memoria; p.dataset.real = m.real;
+    K.vientoMano = m.viento; if(m.viento) K.viento(VIENTOS[m.viento] || 0);
+    K.faseMano = m.luna; K.dibujarLuna(m.luna === null ? K.faseReal() : m.luna);
+    K.aMano = m.clima; if(m.clima) K.poner(m.clima);
+    K.eventoMano = m.evento; K.demoFin = m.evento === "nuevo" ? Date.now() + 20000 : 0;
+    if(m.tema && !m.luz){ if(m.evento && K.doc.getAttribute("data-theme") !== m.tema){ window.TEMA_PRUEBA = m.tema; K.temaLento(m.tema); } else K.temaPrueba(m.tema); }
+    K.revisarEvento(); K.actualizarFiesta(); K.contar();
+    if(m.luz) K.reproducirHora(m.luz, marcar);
+    K.fugazNo = m.fugazNo; K.lluviaMano = m.lluvia; K.revisarFugaz(); if(m.lluvia !== null && K.fugazProx) K.programarFugaz();
+    marcar();
+  }
   // La estrella fugaz viene activada mientras sea de noche y esté despejado, hasta que se apague
   function estrellasPorDefecto(){
     var lluvia = K.lluviaMano !== null; K.fugazNo = K.lluviaMano = null;
@@ -206,6 +227,11 @@ window.PANEL_PRUEBAS = function(K){
     if(b.hasAttribute("data-grupo") && reabrio === b.getAttribute("data-grupo")){ reabrio = ""; return; }
     if(b.hasAttribute("data-grupo")){ abrirGrupo(b.getAttribute("aria-expanded") === "true" ? "" : b.getAttribute("data-grupo")); return; }
     var v = b.getAttribute("data-p"), abierto = K.$("[aria-expanded=\"true\"]", p);
+    if(v === "real"){ // Simulado -> Real -> Simulado, con lo mismo que se había elegido
+      usado = true; abrirGrupo("");
+      if(!simulando() && !temaFijo() && memoria){ volverSimulado(); return; }
+      recordar(); try{ localStorage.removeItem("mark-tema"); }catch(x){} window.MODO_PRUEBA = false; volverReal(null); return;
+    }
     // Al elegir una opción (o Real) el submenú se cierra. Los vientos y las estrellas se suman a lo elegido: lo dejan abierto.
     // Las estrellas solo se ven de noche y con el cielo despejado: si no, un aviso breve
     var esEstrella = v === "estrellas" || v === "fugaz";
@@ -254,11 +280,15 @@ window.PANEL_PRUEBAS = function(K){
       if(K.faseMano !== null && K.doc.getAttribute("data-theme") !== "dark") K.temaPrueba("dark");
       marcar(); return;
     }
-    if(v === "real"){ try{ localStorage.removeItem("mark-tema"); }catch(x){} window.MODO_PRUEBA = false; volverReal(null); return; } // igual que el botón Tema real: hora, clima y festividad de la fecha
     if(v === "aurora") sinFiesta();
     p.dataset.real = ""; K.aMano = v; K.poner(v);
     if(v === "aurora" && !K.luzMano && K.doc.getAttribute("data-theme") !== "dark"){ window.TEMA_PRUEBA = "dark"; K.temaLento("dark"); } // solo se ve de noche
     marcar();
+  });
+  // Cada opción elegida queda en la memoria; deshacer lo elegido a mano la borra
+  p.addEventListener("click", function(e){
+    var b = e.target.closest("[data-p]"); if(!b || b.disabled || b.getAttribute("data-p") === "real" || b.getAttribute("aria-disabled") === "true") return;
+    if(simulando()) recordar(); else memoria = null; marcar();
   });
   // Los enlaces internos conservan ?pruebas=1, para seguir probando en otras páginas del sitio
   if(K.PORPARAM) document.addEventListener("click", function(e){
