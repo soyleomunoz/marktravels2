@@ -159,14 +159,12 @@
     "n_arriendo": "Hire the bus",
     "sal_h": "Next departures from Santiago",
     "sal_p": "Pick a date and book on WhatsApp. Come on your own, as a couple or with your family.",
-    "sal_ejemplo": "Draft for review: destinations, dates and photos are examples.",
     "arr_h": "Are you a group? The whole bus is yours",
     "arr_p": "For companies, schools, clubs, churches and families. You choose the destination and the date; we bring the bus and the driver.",
     "arr_det": "Hire of the whole bus for a group.",
     "arr_cta": "Get a bus quote",
     "arr_alt": "Blue Mark Travels bus",
     "gal_h": "Photos from our trips",
-    "gal_ejemplo": "Sample images: real photos from the latest trip will go here.",
     "q8": "How do I book a seat on a departure?",
     "a8": "Choose the departure and tap “Book now”. WhatsApp opens with the destination and date; there we confirm seats, price and how to pay."
   },
@@ -249,7 +247,9 @@
     "sal_precio": "From {p} per person",
     "sal_sin": "Price to be confirmed",
     "sal_msg": "Hello Mark Travels, I would like to book the trip to {d} on {f}. We are: ",
-    "sal_vacio": "We are preparing the next departures. Write to us on WhatsApp and we will let you know."
+    "sal_vacio": "We are preparing the next weekend departures. Write to us on WhatsApp and we will let you know as soon as we have a date and destination.",
+    "sal_aviso": "Keep me posted",
+    "sal_aviso_msg": "Hello Mark Travels, please let me know about the next weekend departures."
   },
   "articulos": {
     "traspasos": {

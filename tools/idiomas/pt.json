@@ -159,14 +159,12 @@
     "n_arriendo": "Alugue o ônibus",
     "sal_h": "Próximas saídas de Santiago",
     "sal_p": "Escolha uma data e reserve pelo WhatsApp. Venha sozinho, em casal ou com a família.",
-    "sal_ejemplo": "Proposta para revisão: destinos, datas e fotos são exemplos.",
     "arr_h": "São um grupo? O ônibus completo é de vocês",
     "arr_p": "Para empresas, escolas, clubes, igrejas e famílias. Vocês escolhem o destino e a data; nós levamos o ônibus e o motorista.",
     "arr_det": "Aluguel do ônibus completo para um grupo.",
     "arr_cta": "Cotar o ônibus",
     "arr_alt": "Ônibus azul da Mark Travels",
     "gal_h": "Fotos das nossas viagens",
-    "gal_ejemplo": "Imagens de exemplo: aqui entrarão as fotos reais da última viagem.",
     "q8": "Como reservo um lugar em uma saída?",
     "a8": "Escolha a saída e toque em “Reserve agora”. O WhatsApp abre com o destino e a data; por ali confirmamos os lugares, o valor e a forma de pagamento."
   },
@@ -249,7 +247,9 @@
     "sal_precio": "A partir de {p} por pessoa",
     "sal_sin": "Preço a confirmar",
     "sal_msg": "Olá Mark Travels, quero reservar a saída para {d} de {f}. Somos: ",
-    "sal_vacio": "Estamos preparando as próximas saídas. Escreva pelo WhatsApp e avisamos você."
+    "sal_vacio": "Estamos preparando as próximas saídas de fim de semana. Escreva pelo WhatsApp e avisamos assim que tivermos data e destino.",
+    "sal_aviso": "Quero ser avisado",
+    "sal_aviso_msg": "Olá, Mark Travels! Quero ser avisado das próximas saídas de fim de semana."
   },
   "articulos": {
     "traspasos": {

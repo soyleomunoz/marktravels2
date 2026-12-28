@@ -715,8 +715,8 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (prefers-contrast:more){:root{--linea:currentColor;--linea2:currentColor}.nav.fija .nav__in{background:var(--bg)}}
 
 /* ============ Próximas salidas: la primera en grande y el resto en filas ============ */
-.ejemplo{display:inline-block;margin-top:18px;padding:.6em .95em .45em;border-radius:var(--r-s);border:1px dashed var(--linea2);color:var(--mu);font-size:.95rem;line-height:1.35}
 .salidas{display:grid;gap:clamp(28px,4vw,56px);margin-top:clamp(26px,3.4vw,44px)}
+.salidas>.btn{justify-self:start}
 .sal__filas{display:grid;gap:26px;align-content:start}
 .sal img{display:block;width:100%;object-fit:cover;border-radius:var(--r)}
 .sal h3{margin-top:14px;font-size:1.36rem;line-height:1.16;letter-spacing:-.015em}
@@ -1218,7 +1218,6 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   <div class="wrap">
     <h2 id="h-sal" class="rv" data-i="sal_h">Next departures from Santiago</h2>
     <p class="sub rv" style="--d:1" data-i="sal_p">Pick a date and book on WhatsApp. Come on your own, as a couple or with your family.</p>
-    <p class="ejemplo" data-i="sal_ejemplo">Draft for review: destinations, dates and photos are examples.</p>
     <div class="salidas" id="lista-salidas"></div>
   </div>
 </section>
@@ -1273,7 +1272,6 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
 <section class="sec" id="galeria" aria-labelledby="h-gal">
   <div class="wrap">
     <h2 id="h-gal" class="rv" data-i="gal_h">Photos from our trips</h2>
-    <p class="ejemplo" data-i="gal_ejemplo">Sample images: real photos from the latest trip will go here.</p>
     <div class="galeria rv" id="lista-fotos"></div>
   </div>
 </section>
@@ -1897,20 +1895,19 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   "sal_precio": "From {p} per person",
   "sal_sin": "Price to be confirmed",
   "sal_msg": "Hello Mark Travels, I would like to book the trip to {d} on {f}. We are: ",
-  "sal_vacio": "We are preparing the next departures. Write to us on WhatsApp and we will let you know."
+  "sal_vacio": "We are preparing the next weekend departures. Write to us on WhatsApp and we will let you know as soon as we have a date and destination.",
+  "sal_aviso": "Keep me posted",
+  "sal_aviso_msg": "Hello Mark Travels, please let me know about the next weekend departures."
 };
 
   /* ================= SALIDAS Y FOTOS =================
      Una línea por salida: fecha (AAAA-MM-DD), img (img/salidas/<img>.webp y -480.webp), precio por persona en pesos (null = "Precio por confirmar")
      y, en cada idioma, destino y una frase. Se ordenan por fecha y las que ya pasaron no se muestran. */
-  var SALIDAS = [
-    { fecha: "2027-01-09", img: "valparaiso", precio: null, es: ["Valparaíso y Viña del Mar", "Cerros de colores, miradores y tarde junto al mar."], en: ["Valparaíso and Viña del Mar", "Colourful hills, viewpoints and an afternoon by the sea."], pt: ["Valparaíso e Viña del Mar", "Morros coloridos, mirantes e tarde à beira-mar."] },
-    { fecha: "2027-01-17", img: "cajon-del-maipo", precio: null, es: ["Cajón del Maipo", "Un día de montaña y río, cerca de Santiago."], en: ["Cajón del Maipo", "A day of mountains and river, close to Santiago."], pt: ["Cajón del Maipo", "Um dia de montanha e rio, perto de Santiago."] },
-    { fecha: "2027-01-23", img: "litoral", precio: null, es: ["Isla Negra y Algarrobo", "Costa, rocas y playa en el litoral central."], en: ["Isla Negra and Algarrobo", "Coast, rocks and beach on the central shore."], pt: ["Isla Negra e Algarrobo", "Costa, pedras e praia no litoral central."] },
-    { fecha: "2027-02-13", img: "colchagua", precio: null, es: ["Santa Cruz y valle de Colchagua", "Viñas y campo para el fin de semana de San Valentín."], en: ["Santa Cruz and Colchagua Valley", "Vineyards and countryside for Valentine's weekend."], pt: ["Santa Cruz e vale de Colchagua", "Vinhedos e campo para o fim de semana de São Valentim."] }
-  ];
+  // Ejemplo: { fecha: "2027-01-17", img: "cajon-del-maipo", precio: null, es: ["Cajón del Maipo", "Un día de montaña y río."], en: ["...", "..."], pt: ["...", "..."] }
+  // Con la lista vacía se ofrece avisar por WhatsApp. Solo salidas confirmadas por Mark Travels.
+  var SALIDAS = [];
   // Fotos de viajes: la primera va en grande. Con la lista vacía, la sección no se muestra.
-  var FOTOS = ["img/blog/santiago-mendoza-por-tierra-ruta-documentos.jpg", "img/servicio-turismo-600.webp", "img/servicio-pasajeros-600.webp", "img/servicio-especiales-600.webp", "img/salidas/litoral-480.webp"];
+  var FOTOS = [];
 
   /* ================= UTILIDADES ================= */
   var IDIOMA = window.IDIOMA_PAGINA || "es", RAIZ = IDIOMA === "es" ? "" : "../";
@@ -2790,7 +2787,8 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         + '<div><time class="senal" datetime="' + x.fecha + '">' + corta + "</time><h3>" + t[0] + '</h3><p class="sal__que">' + t[1] + '</p><div class="sal__pie"><span class="sal__precio">' + precio + '</span><a class="btn ' + (i ? "btn--linea btn--chico" : "btn--rojo") + '" href="' + urlWa(msg) + '" target="_blank" rel="noopener" aria-label="' + T.sal_reserva + ": " + t[0] + '">' + T.sal_reserva + "</a></div></div></article>";
     }
     caja.innerHTML = L.length ? tarjeta(L[0], 0) + (L.length > 1 ? '<div class="sal__filas">' + L.slice(1).map(function(x, i){ return tarjeta(x, i + 1); }).join("") + "</div>" : "")
-      : '<p class="sub">' + T.sal_vacio + '</p>';
+      : '<a class="btn btn--rojo" href="' + urlWa(T.sal_aviso_msg) + '" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>' + T.sal_aviso + "</span></a>";
+    if(!L.length) $("#salidas .sub").textContent = T.sal_vacio;
     var g = $("#lista-fotos"); if(!FOTOS.length) $("#galeria").hidden = true; else g.innerHTML = FOTOS.map(function(f){ return '<img src="' + RAIZ + f + '" loading="lazy" decoding="async" alt="">'; }).join("");
   })();
 
