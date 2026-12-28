@@ -159,7 +159,7 @@ window.PANEL_PRUEBAS = function(K){
     // Fiestas Patrias y San Valentín funcionan de día, de noche y con cualquier clima: no bloquean nada
     var traba = K.evento !== "patrias" && K.evento !== "valentin" && (!!K.eventoMano || (real && !!K.evento && K.fiesta > 0 && !window.TEMA_PRUEBA && K.luzMano === null));
     K.$$("button[data-p]", p).forEach(function(b){
-      var v = b.getAttribute("data-p"), on = v === "real" ? sim || !fijoT : (!real && !fijoT && v === c), esReal = false;
+      var v = b.getAttribute("data-p"), on = v === "real" ? true : (!real && !fijoT && v === c), esReal = false;
       if(VIENTOS[v]) on = !fijoT && nivelViento() === v; if(v === "estrellas" || v === "fugaz"){ on = !!K.fugazProx && K.hayLluvia() === (v === "estrellas"); b.setAttribute("aria-disabled", fijoT || K.puedeFugaz() ? "false" : "true"); } if(v === "amanecer" || v === "atardecer") on = K.luzMano === v; if(v === "luna"){ var fz = b.getAttribute("data-fase"); on = K.faseMano === null ? fz === "" : fz === String(K.faseMano); }
       if(v === "dia" || v === "noche") on = K.luzMano === null && !(real && K.esc.dataset.luz) && K.doc.getAttribute("data-theme") === (v === "dia" ? "light" : "dark");
       if(FIESTAS[v]) on = K.evento === v && K.fiesta > 0;
@@ -170,9 +170,9 @@ window.PANEL_PRUEBAS = function(K){
       }
       b.setAttribute("aria-pressed", (on || esReal) ? "true" : "false");
     });
-    // El primer botón de la barra dice qué se está viendo: Real o Simulado. Tocarlo pasa de uno a otro
-    var bR = K.$('[data-p="real"]', p), tR = sim ? "Simulado" : "Real"; if(bR.textContent !== tR) bR.textContent = tR;
-    bR.title = sim ? "Volver a lo real" : memoria && !fijoT ? "Volver a lo simulado" : "";
+    // El primer botón de la barra dice qué se está viendo: Real, Simulado, Claro u Oscuro. Tocarlo pasa de Real a Simulado y al revés; desde Claro u Oscuro, a Real
+    var bR = K.$('[data-p="real"]', p), tR = sim ? "Simulado" : !fijoT ? "Real" : K.doc.getAttribute("data-theme") === "light" ? "Claro" : "Oscuro"; if(bR.textContent !== tR) bR.textContent = tR;
+    bR.title = sim ? "Volver a lo real" : fijoT ? "Activar el tema real" : memoria && !fijoT ? "Volver a lo simulado" : "";
     // La barra muestra lo que está puesto, sin abrir el grupo
     var luz = K.luzMano || (real && K.esc.dataset.luz) || (K.doc.getAttribute("data-theme") === "light" ? "dia" : "noche"), fie = K.evento && K.fiesta > 0 ? K.evento : "";
     var valor = { hora: HORAS[luz], clima: fijoT ? "Sin clima" : real && !K.climaListo && !fie ? "Actual" : NOMBRES[c], fiestas: FIESTAS[fie] || "Ninguna" };
