@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-tGbmZWtKZT+xvpm2uch98upl4DwpTy7TEZSrcv7MWSU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-kXVl1XfPEhkL77b4xUZkERYyRZeXuPGSAR0+e3w7JKI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Group trips and bus hire from Santiago</title>
@@ -1208,7 +1208,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
           <div class="guia__txt">
             <h3 data-i="guia_h">Mara goes with you on every trip</h3>
             <p data-i="guia_p">She is the Mark Travels guide and coordinator. She organises the departure, answers your messages and goes with the group.</p>
-            <a class="btn btn--linea" href="#" data-wa="general" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="guia_cta">Ask about a trip</span></a>
+            <a class="btn btn--linea" href="#" data-wa="mara" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="guia_cta">Ask about a trip</span></a>
           </div>
         </div></div>
         <form class="propone" id="propone">
@@ -1797,6 +1797,8 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   "ver_video": "Watch video with sound",
   "wa_guia": "Hello Mark Travels, I would like to suggest a destination for a trip: ",
   "wa_general": "Hello Mark Travels, I found you on the website and I have a question.",
+  "wa_mara": "Hello Mara, I would like to ask about a trip.",
+  "wa_paseo": "Hello Mark Travels, I would like a quote for a group outing.",
   "wa_mendoza": "Hello Mark Travels, I would like to know when the next departure to Mendoza is.",
   "wa_articulo": "Hello Mark Travels, I read “{t}” on the website and I have a question.",
   "cot_inicio": "Hello Mark Travels, I would like a quote.",
@@ -1855,6 +1857,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   "gx_web": "Visit website",
   "gx_wa": "Write on WhatsApp",
   "gx_msg": "Hello GestixPro, I come from the Mark Travels website. I would like a quote for a website.",
+  "cta_paseo": "Get a group quote",
   "cta_salida": "Ask for the next departure",
   "cta_cotizar": "Get a quote",
   "cta_conductor": "Apply as a driver",
@@ -2692,7 +2695,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     "fecha": "2026-12-28",
     "lectura": 4,
     "cat": "Passengers",
-    "cta": "viaje",
+    "cta": "paseo",
     "cover": "img/blog/paseo-en-grupo-bus-o-van.jpg",
     "alt": "Passengers seated in a bus heading towards the mountains at sunset",
     "title": "Group outing this summer: what to know before hiring a bus or a van",
@@ -2751,11 +2754,12 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   function anuncioGx(){
     return '<aside class="gx-ad" aria-label="' + T.gx_pub + '"><span class="gx-pub">' + T.gx_pub + '</span><span class="gx-logo"><span>Gestix<b>Pro</b></span><small>' + T.gx_sub + '</small></span><span class="gx-btns"><a class="gx-btn gx-btn-web" href="https://gestixpro.cl" target="_blank" rel="noopener sponsored">' + T.gx_web + '</a><a class="gx-btn" href="' + urlWa(T.gx_msg, GX_WHATSAPP) + '" target="_blank" rel="noopener sponsored">' + T.gx_wa + '</a></span></aside>';
   }
-  // Cierre de cada artículo según su campo cta: viaje, personal, conductor o, si no tiene, WhatsApp
+  // Cierre de cada artículo según su campo cta: viaje, paseo, personal, conductor o, si no tiene, WhatsApp
   function cierreArt(a){
     var boton = function(attr, icono, texto){ return '<p class="art__cta"><a class="btn btn--rojo" ' + attr + '>' + (icono === "i-wa" ? '<svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>' : "") + texto + (icono === "i-flecha" ? '<svg class="ic ic--va" aria-hidden="true"><use href="#i-flecha"/></svg>' : "") + '</a></p>'; };
     if(a.cta === "personal") return boton('href="#cotizar" data-cerrar data-servicio="personal"', "i-flecha", T.cta_cotizar);
     if(a.cta === "conductor") return boton('href="#conductores" data-cerrar', "i-flecha", T.cta_conductor);
+    if(a.cta === "paseo") return boton('href="' + urlWa(T.wa_paseo) + '" target="_blank" rel="noopener"', "i-wa", T.cta_paseo);
     return boton('href="' + urlWa(a.cta === "viaje" ? T.wa_mendoza : T.wa_articulo.replace("{t}", a.title)) + '" target="_blank" rel="noopener"', "i-wa", a.cta === "viaje" ? T.cta_salida : T.art_cta);
   }
   function abrirArticulo(clave, desde){

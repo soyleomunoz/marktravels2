@@ -317,7 +317,7 @@ def pagina(codigo, clave, todos, landing, es):
     tipo = a.get("cta") or "wa"
     cta = b["ctas"][tipo]
     destino = {"personal": "../?servicio=personal#cotizar", "conductor": "../#conductores",
-               "viaje": wa(numero, js["wa_mendoza"])}.get(tipo) or wa(numero, js["wa_articulo"].replace("{t}", a["title"]))
+               "viaje": wa(numero, js["wa_mendoza"]), "paseo": wa(numero, js["wa_paseo"])}.get(tipo) or wa(numero, js["wa_articulo"].replace("{t}", a["title"]))
     fuera = destino.startswith("http")
     llama = ('<section class="llama" aria-labelledby="llama-t"><h2 id="llama-t">%s</h2><p>%s</p><a class="btn btn--blanco" href="%s"%s>%s%s%s</a></section>' % (
         E(cta["t"]), E(cta["p"]), E(destino), ' target="_blank" rel="noopener"' if fuera else "",

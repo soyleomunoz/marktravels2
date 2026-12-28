@@ -25,7 +25,7 @@ plural ("en Mark Travels hacemos...").
 
 ## 3. Artículo (en `const ARTICLES`, AL INICIO)
 - Clave corta nueva; slug en minúsculas con guiones y sin tildes; fecha de hoy (AAAA-MM-DD); lectura (palabras/200);
-  cat; cta (`viaje`, `personal`, `conductor` o nada); cover `img/blog/<slug>.jpg`; alt; title; resumen (1 o 2 frases).
+  cat; cta (`viaje` = salida a Mendoza, `paseo` = paseo en grupo, `personal`, `conductor` o nada); cover `img/blog/<slug>.jpg`; alt; title; resumen (1 o 2 frases).
 - html: 600 a 900 palabras, subtítulos `<h3>`, listas si ayudan, párrafos cortos, y al final
   `<p class="fuentes">Fuentes: ...</p>` con enlaces a las fuentes oficiales que usaste. Sin guiones largos.
   Es un template literal: sin backticks ni `${` dentro del texto. No agregues WhatsApp ni la publicidad de GestixPro en

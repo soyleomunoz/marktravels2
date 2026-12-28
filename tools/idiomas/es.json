@@ -13,6 +13,11 @@
     "volver": "Volver al blog",
     "ruta": "Ruta de navegación",
     "ctas": {
+      "paseo": {
+        "t": "¿Organizas un paseo en grupo?",
+        "p": "Escríbenos por WhatsApp con la fecha, el destino y cuántas personas van.",
+        "b": "Cotizar un paseo"
+      },
       "viaje": {
         "t": "¿Planeamos tu viaje?",
         "p": "Escríbenos por WhatsApp y te contamos cuándo es la próxima salida a Mendoza.",

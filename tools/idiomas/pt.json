@@ -196,6 +196,8 @@
     "ver_video": "Ver vídeo com som",
     "wa_guia": "Olá, Mark Travels! Gostaria de propor um destino para uma viagem: ",
     "wa_general": "Olá, Mark Travels! Vim pelo site e quero tirar uma dúvida.",
+    "wa_mara": "Olá, Mara! Quero perguntar sobre uma viagem.",
+    "wa_paseo": "Olá, Mark Travels! Quero um orçamento para um passeio em grupo.",
     "wa_mendoza": "Olá, Mark Travels! Quero saber quando é a próxima saída para Mendoza.",
     "wa_articulo": "Olá, Mark Travels! Li “{t}” no site e quero tirar uma dúvida.",
     "cot_inicio": "Olá, Mark Travels! Quero um orçamento.",
@@ -254,6 +256,7 @@
     "gx_web": "Visitar site",
     "gx_wa": "Escrever pelo WhatsApp",
     "gx_msg": "Olá, GestixPro! Vim pelo site da Mark Travels. Quero um orçamento para um site.",
+    "cta_paseo": "Orçar um passeio",
     "cta_salida": "Consultar próxima saída",
     "cta_cotizar": "Pedir orçamento",
     "cta_conductor": "Quero ser motorista",
@@ -355,6 +358,11 @@
     "volver": "Voltar ao blog",
     "ruta": "Trilha de navegação",
     "ctas": {
+      "paseo": {
+        "t": "Vão fazer um passeio em grupo?",
+        "p": "Escreva pelo WhatsApp com a data, o destino e quantas pessoas vão.",
+        "b": "Orçar um passeio"
+      },
       "viaje": {
         "t": "Vamos planejar sua viagem?",
         "p": "Escreva pelo WhatsApp e contamos quando é a próxima saída para Mendoza.",

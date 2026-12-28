@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-MhqGPEQrDpORlGxz0PjSvKbCdPt/HkZ/Gk+z5qfd5Wk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-LRwo3jkQVzIucNi4OYuhzs+e3PQzapR4Pqcugq0hzg4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -1132,7 +1132,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
           <div class="guia__txt">
             <h3 data-i="guia_h">Mara te acompaña en cada viaje</h3>
             <p data-i="guia_p">Es la guía coordinadora de Mark Travels. Organiza la salida, responde tus mensajes y va con el grupo.</p>
-            <a class="btn btn--linea" href="#" data-wa="general" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="guia_cta">Preguntar por un viaje</span></a>
+            <a class="btn btn--linea" href="#" data-wa="mara" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="guia_cta">Preguntar por un viaje</span></a>
           </div>
         </div></div>
         <form class="propone" id="propone">
@@ -1720,6 +1720,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     pausa: "Pausar animaciones", sigue: "Reanudar animaciones", paso_epoca: {"verano": "En verano suele atender las 24 horas.", "fiestas": "En verano suele atender las 24 horas, pero las noches del 24 y del 31 de diciembre suele reducir el horario.", "otono": "En esta época suele atender las 24 horas, pero ya puede cerrar por nieve.", "invierno": "En invierno suele atender de 8:00 a 20:00, hora de Chile. La nieve y el viento pueden cerrarlo por varios días.", "primavera": "En esta época todavía puede cerrar por nieve, a veces por varios días."}, paso_aviso: {"aviso": "Último aviso oficial de Argentina, {f}:", "sin": "Argentina no publica avisos nuevos sobre este paso desde el {f}.", "ver": "Ver los avisos oficiales de Argentina"},
     ahora: "Ahora", mza_rango: "Máx. {a}°  Mín. {b}°", climas: {"despejado": "despejado", "pocas": "algunas nubes", "nubes": "parcialmente nublado", "nublado": "nublado", "llovizna": "llovizna", "lluvia": "lluvia", "nieve": "nieve", "tormenta": "tormenta"},
     ver_video: "Ver video con sonido", wa_guia: "Hola Mark Travels, me gustaría proponer un destino para un viaje: ", wa_general: "Hola Mark Travels, vengo desde la web y quiero hacer una consulta.",
+    wa_mara: "Hola Mara, quiero preguntar por un viaje.", wa_paseo: "Hola Mark Travels, quiero cotizar un paseo en grupo.",
     wa_mendoza: "Hola Mark Travels, quiero saber cuándo es la próxima salida a Mendoza.",
     wa_articulo: "Hola Mark Travels, leí “{t}” en la web y quiero hacer una consulta.",
     cot_inicio: "Hola Mark Travels, quiero cotizar un servicio.",
@@ -1731,7 +1732,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     e: { origen: "Escribe desde dónde salimos.", destino: "Escribe a dónde vamos.", fecha: "Elige una fecha.", fecha_pasada: "Elige una fecha desde hoy en adelante.", nombre: "Escribe tu nombre.", fono: "Escribe un teléfono con al menos 8 números.", carga: "Cuéntanos qué hay que trasladar.", comuna: "Escribe tu comuna.", lic: "Marca al menos una licencia.", anio: "Escribe el año del vehículo.", nacion: "Marca si eres chileno o extranjero.", nacion_fono: "Tu teléfono parece ser de otro origen. Revisa lo que marcaste; si está bien, envía de nuevo." },
     naciones: { cl: "chilena", ext: "extranjera" },
     listo: "Abrimos WhatsApp con tu mensaje. Si no se abrió, <a href=\"{u}\" target=\"_blank\" rel=\"noopener\">ábrelo aquí</a>.",
-    art_lectura: "Lectura de {n} min", art_cta: "Escribir por WhatsApp", cta_salida: "Consultar próxima salida", sal_reserva: "Reserva ahora", sal_precio: "Desde {p} por persona", sal_sin: "Precio por confirmar", sal_msg: "Hola Mark Travels, quiero reservar en el viaje a {d} del {f}. Somos: ", via_sin: "Próxima fecha por confirmar", via_aviso: "Avísenme", via_msg: "Hola Mark Travels, avísenme cuando haya fecha para el viaje a {d}.", via_ult: "Último viaje: {f}", via_ver: "Ver el viaje", via_filtro: ["Filtrar viajes", "Todos", "En Chile", "Fuera de Chile"], cta_cotizar: "Cotizar servicio", cta_conductor: "Postular como conductor",
+    art_lectura: "Lectura de {n} min", art_cta: "Escribir por WhatsApp", cta_salida: "Consultar próxima salida", cta_paseo: "Cotizar un paseo", sal_reserva: "Reserva ahora", sal_precio: "Desde {p} por persona", sal_sin: "Precio por confirmar", sal_msg: "Hola Mark Travels, quiero reservar en el viaje a {d} del {f}. Somos: ", via_sin: "Próxima fecha por confirmar", via_aviso: "Avísenme", via_msg: "Hola Mark Travels, avísenme cuando haya fecha para el viaje a {d}.", via_ult: "Último viaje: {f}", via_ver: "Ver el viaje", via_filtro: ["Filtrar viajes", "Todos", "En Chile", "Fuera de Chile"], cta_cotizar: "Cotizar servicio", cta_conductor: "Postular como conductor",
     gx_pub: "Publicidad", gx_sub: "Agencia Digital", gx_web: "Visitar web", gx_wa: "Escribir por WhatsApp",
     gx_msg: "Hola GestixPro, vengo desde la web de Mark Travels. Quiero cotizar una página web."
   };
@@ -2523,7 +2524,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       fecha: '2026-12-28',
       lectura: 4,
       cat: 'Pasajeros',
-      cta: 'viaje',
+      cta: 'paseo',
       cover: 'img/blog/paseo-en-grupo-bus-o-van.jpg',
       alt: 'Pasajeros sentados en un bus camino a la cordillera al atardecer',
       title: 'Paseo en grupo este verano: qué saber antes de contratar un bus o una van',
@@ -2750,11 +2751,12 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   function anuncioGx(){
     return '<aside class="gx-ad" aria-label="' + T.gx_pub + '"><span class="gx-pub">' + T.gx_pub + '</span><span class="gx-logo"><span>Gestix<b>Pro</b></span><small>' + T.gx_sub + '</small></span><span class="gx-btns"><a class="gx-btn gx-btn-web" href="https://gestixpro.cl" target="_blank" rel="noopener sponsored">' + T.gx_web + '</a><a class="gx-btn" href="' + urlWa(T.gx_msg, GX_WHATSAPP) + '" target="_blank" rel="noopener sponsored">' + T.gx_wa + '</a></span></aside>';
   }
-  // Cierre de cada artículo según su campo cta: viaje, personal, conductor o, si no tiene, WhatsApp
+  // Cierre de cada artículo según su campo cta: viaje, paseo, personal, conductor o, si no tiene, WhatsApp
   function cierreArt(a){
     var boton = function(attr, icono, texto){ return '<p class="art__cta"><a class="btn btn--rojo" ' + attr + '>' + (icono === "i-wa" ? '<svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>' : "") + texto + (icono === "i-flecha" ? '<svg class="ic ic--va" aria-hidden="true"><use href="#i-flecha"/></svg>' : "") + '</a></p>'; };
     if(a.cta === "personal") return boton('href="#cotizar" data-cerrar data-servicio="personal"', "i-flecha", T.cta_cotizar);
     if(a.cta === "conductor") return boton('href="#conductores" data-cerrar', "i-flecha", T.cta_conductor);
+    if(a.cta === "paseo") return boton('href="' + urlWa(T.wa_paseo) + '" target="_blank" rel="noopener"', "i-wa", T.cta_paseo);
     return boton('href="' + urlWa(a.cta === "viaje" ? T.wa_mendoza : T.wa_articulo.replace("{t}", a.title)) + '" target="_blank" rel="noopener"', "i-wa", a.cta === "viaje" ? T.cta_salida : T.art_cta);
   }
   function abrirArticulo(clave, desde){

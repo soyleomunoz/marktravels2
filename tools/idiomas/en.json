@@ -196,6 +196,8 @@
     "ver_video": "Watch video with sound",
     "wa_guia": "Hello Mark Travels, I would like to suggest a destination for a trip: ",
     "wa_general": "Hello Mark Travels, I found you on the website and I have a question.",
+    "wa_mara": "Hello Mara, I would like to ask about a trip.",
+    "wa_paseo": "Hello Mark Travels, I would like a quote for a group outing.",
     "wa_mendoza": "Hello Mark Travels, I would like to know when the next departure to Mendoza is.",
     "wa_articulo": "Hello Mark Travels, I read “{t}” on the website and I have a question.",
     "cot_inicio": "Hello Mark Travels, I would like a quote.",
@@ -254,6 +256,7 @@
     "gx_web": "Visit website",
     "gx_wa": "Write on WhatsApp",
     "gx_msg": "Hello GestixPro, I come from the Mark Travels website. I would like a quote for a website.",
+    "cta_paseo": "Get a group quote",
     "cta_salida": "Ask for the next departure",
     "cta_cotizar": "Get a quote",
     "cta_conductor": "Apply as a driver",
@@ -355,6 +358,11 @@
     "volver": "Back to the blog",
     "ruta": "Breadcrumb",
     "ctas": {
+      "paseo": {
+        "t": "Are you planning a group outing?",
+        "p": "Write to us on WhatsApp with the date, the destination and how many of you are going.",
+        "b": "Get a group quote"
+      },
       "viaje": {
         "t": "Shall we plan your trip?",
         "p": "Write to us on WhatsApp and we will tell you when the next departure to Mendoza is.",
