@@ -50,7 +50,7 @@ window.TEMA_SOL=function(t){var r=Math.PI/180,f=-33.45*r,g=-70.66,e=[],n0=Math.r
   --f:"Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:22px;--r-in:12px;--r-s:10px;
   --sale:cubic-bezier(.23,1,.32,1);--mueve:cubic-bezier(.77,0,.175,1);--cajon:cubic-bezier(.32,.72,0,1);
-  --wrap:1240px;--px:clamp(18px,4vw,40px);--sec:clamp(84px,10vw,148px);--nav:76px;
+  --wrap:1240px;--px:clamp(18px,4vw,40px);--sec:clamp(72px,8.4vw,118px);--nav:76px;
   --senal:#0b6a3a;--blanco:#f6f8f9;
   /* capas: escena 0-5, contenido 6, flotantes 40, menú superior 50 (los modales usan la capa superior del navegador) */
 }
@@ -113,6 +113,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .ic{width:1.25em;height:1.25em;fill:currentColor;flex:none}
 .wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--px));margin-inline:auto;padding-inline:var(--px)}
 .sec{padding-block:var(--sec);position:relative}
+/* Fondos alternados: una sección con --bg2 y la siguiente con --bg. Las que faltan aquí ya lo traen (.cot-s y .blog-s). Sección nueva: seguir el turno. */
+#viajes,#flota,#empresas{background:var(--bg2)}
 .sub{margin-top:18px;max-width:56ch;font-size:1.14rem;line-height:1.55;color:var(--mu)}
 .pto{display:inline-block;width:.2em} /* en Overpass el punto medio no tiene ancho propio */
 .salta{position:fixed;left:12px;top:-80px;z-index:60;background:var(--rojo);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none}

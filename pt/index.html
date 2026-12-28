@@ -223,7 +223,7 @@ var IDIOMA_PAGINA = "pt";
   --f:"Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:22px;--r-in:12px;--r-s:10px;
   --sale:cubic-bezier(.23,1,.32,1);--mueve:cubic-bezier(.77,0,.175,1);--cajon:cubic-bezier(.32,.72,0,1);
-  --wrap:1240px;--px:clamp(18px,4vw,40px);--sec:clamp(84px,10vw,148px);--nav:76px;
+  --wrap:1240px;--px:clamp(18px,4vw,40px);--sec:clamp(72px,8.4vw,118px);--nav:76px;
   --senal:#0b6a3a;--blanco:#f6f8f9;
   /* capas: escena 0-5, contenido 6, flotantes 40, menú superior 50 (los modales usan la capa superior del navegador) */
 }
@@ -286,6 +286,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .ic{width:1.25em;height:1.25em;fill:currentColor;flex:none}
 .wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--px));margin-inline:auto;padding-inline:var(--px)}
 .sec{padding-block:var(--sec);position:relative}
+/* Fondos alternados: una sección con --bg2 y la siguiente con --bg. Las que faltan aquí ya lo traen (.cot-s y .blog-s). Sección nueva: seguir el turno. */
+#viajes,#flota,#empresas{background:var(--bg2)}
 .sub{margin-top:18px;max-width:56ch;font-size:1.14rem;line-height:1.55;color:var(--mu)}
 .pto{display:inline-block;width:.2em} /* en Overpass el punto medio no tiene ancho propio */
 .salta{position:fixed;left:12px;top:-80px;z-index:60;background:var(--rojo);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;text-decoration:none}
@@ -733,19 +735,28 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .viajes__filtro{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .viajes__filtro button{min-height:44px;padding:4px 18px 1px;border:1px solid var(--linea2);border-radius:999px;color:var(--hd);font-weight:600}
 .viajes__filtro button[aria-pressed="true"]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
-.propone{gap:0;margin:0;display:flex;flex-direction:column;justify-content:center;border-radius:var(--r);background:var(--bg2);border:1px solid var(--linea);padding:clamp(26px,3vw,44px)}
-.propone h3{font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.1;letter-spacing:-.02em}
+.viajes__lado{display:grid;gap:clamp(18px,2vw,24px)}
+.propone{gap:0;margin:0;display:flex;flex-direction:column;justify-content:center;border-radius:var(--r);background:var(--bg);border:1px solid var(--linea);padding:clamp(24px,2.4vw,34px)}
+:is(.propone,.guia) h3{font-size:clamp(1.5rem,2.2vw,1.9rem);line-height:1.12;letter-spacing:-.02em}
 .propone>p{margin-top:10px;color:var(--mu);line-height:1.5;max-width:46ch}
-.propone .chips{margin-top:22px}.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.propone .btn{align-self:start;margin-top:24px}
+.propone .chips{margin-top:18px}.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.propone .btn{align-self:start;margin-top:18px}
 @media (hover:hover) and (pointer:fine){.viaje:hover .viaje__foto img{transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){.viaje__foto img{transition:none}}
-@media (min-width:860px){.viajes{grid-template-columns:repeat(var(--col,2),minmax(0,1fr))}.viajes[data-n="1"]{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.propone{grid-column:span var(--resto,1)}}
-/* Guía de los viajes */
-.guia{display:grid;gap:clamp(24px,5vw,72px);align-items:center;margin-top:0}
-.guia video{display:block;width:min(100%,320px);height:auto;aspect-ratio:9/16;margin:auto;border-radius:var(--r);background:#10161c;object-fit:cover}
-.guia h2{font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;max-width:16ch}
-.guia .sub{margin-top:16px;max-width:46ch}.guia .btn{margin-top:26px}
-@media (min-width:800px){.guia{grid-template-columns:minmax(0,320px) minmax(0,1fr)}}
+@media (min-width:860px){.viajes{grid-template-columns:repeat(var(--col,2),minmax(0,1fr))}.viajes__lado{grid-column:span var(--resto,1)}.viajes__lado:not([data-resto="1"]){grid-template-columns:1fr 1fr}}
+@media (min-width:640px) and (max-width:999px){.viajes[data-n="1"]{grid-template-columns:1fr}.viajes[data-n="1"] .viajes__lado{grid-column:auto;grid-template-columns:1fr 1fr}}
+/* con un solo viaje, la foto crece lo justo para terminar a la misma altura que Mara */
+@media (min-width:1000px){.viajes[data-n="1"]{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.viajes__lado[data-resto="1"]{grid-template-rows:auto 1fr}.viajes[data-n="1"] .viaje{display:flex;flex-direction:column}.viajes[data-n="1"] .viaje__foto{flex:1 0 auto;display:grid}.viajes[data-n="1"] .viaje__foto img{height:100%;min-height:100%}}
+/* Guía de los viajes: el video llena el costado de su tarjeta. En tarjetas angostas el botón pasa abajo, a todo el ancho */
+.viajes__lado>*{min-width:0}
+.guia{container-type:inline-size;overflow:hidden;border-radius:var(--r);background:var(--bg);border:1px solid var(--linea)}
+.guia__in{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);height:100%}
+.guia video{display:block;width:100%;height:100%;aspect-ratio:9/16;background:#10161c;object-fit:cover}
+.guia__txt{align-self:center;padding:clamp(20px,2.4vw,34px)}
+.guia p{margin-top:12px;color:var(--mu);line-height:1.5;max-width:46ch}.guia .btn{margin-top:20px}
+@container (max-width:479px){
+  .guia__in{grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr auto}.guia__txt{display:contents}
+  .guia video{grid-row:1/5}.guia h3{grid-area:2/2;padding:18px 18px 0;font-size:1.4rem}.guia p{grid-area:3/2;padding:0 18px;font-size:1rem}.guia .btn{grid-area:5/1/6/3;margin:18px}
+}
 /* ============ Arriendo del bus completo ============ */
 .arr{position:relative;overflow:hidden;border-radius:var(--r);background:var(--bg2);border:1px solid var(--linea)}
 .arr__txt{position:relative;z-index:1;padding:clamp(28px,5vw,64px) clamp(22px,5vw,64px) 0}
@@ -785,7 +796,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 }
 
 /* ============ Flota ============ */
-.flota{position:relative;padding-top:clamp(20px,4vw,48px);overflow:hidden}
+.flota{position:relative;padding-block:var(--sec) clamp(36px,4.4vw,64px);overflow:hidden}
 .flota__foto{margin-top:clamp(18px,2.4vw,34px);overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 5%,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 5%,#000 84%,transparent)}
 .flota__foto::-webkit-scrollbar{display:none}
 .flota__in{position:relative;width:max(100%,940px);max-width:1900px;margin-inline:auto}
@@ -1183,25 +1194,22 @@ html:not([data-pago-paypal="si"]) .pie__medio--paypal,html:not([data-pago-flow="
     <h2 id="h-via" class="rv" data-i="via_h">Viagens em grupo saindo de Santiago</h2>
     <p class="sub rv" style="--d:1" data-i="via_p">Entre na viagem que interessa para ver as datas, a rota e as fotos. Venha sozinho, em casal ou com a família.</p>
     <div class="viajes" id="lista-viajes">
-      <form class="propone" id="propone">
-        <h3 data-i="prop_h">Para onde você quer ir?</h3>
-        <p data-i="prop_p">Conte qual viagem você gostaria de fazer. Levamos em conta para montar as próximas.</p>
-        <fieldset class="chips"><legend class="solo-lector" data-i="prop_l">Destino que você gostaria</legend><div><label><input type="radio" name="propuesta"><span data-i="prop_1">Brasil</span></label><label><input type="radio" name="propuesta"><span data-i="prop_2">Sul do Chile</span></label><label><input type="radio" name="propuesta"><span data-i="prop_3">Norte do Chile</span></label><label><input type="radio" name="propuesta"><span data-i="prop_4">Praia</span></label><label><input type="radio" name="propuesta"><span data-i="prop_5">Neve</span></label><label><input type="radio" name="propuesta"><span data-i="prop_6">Outro lugar</span></label></div></fieldset>
-        <button type="submit" class="btn btn--linea"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="prop_cta">Sugerir um destino</span></button>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Guía ============ -->
-<section class="sec" id="guia" aria-labelledby="h-guia">
-  <div class="wrap">
-    <div class="guia">
-      <video src="../img/viajes/mara.mp4" poster="../img/viajes/mara.webp" width="540" height="960" controls playsinline preload="none" aria-label="Vídeo: Mara, guia da Mark Travels, se apresenta (em espanhol)" data-ia="aria-label:guia_video"></video>
-      <div>
-        <h2 id="h-guia" data-i="guia_h">A Mara acompanha você em cada viagem</h2>
-        <p class="sub" data-i="guia_p">Ela é a guia coordenadora da Mark Travels. Organiza a saída, responde às suas mensagens e vai com o grupo.</p>
-        <a class="btn btn--linea" href="#" data-wa="general" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="guia_cta">Perguntar sobre uma viagem</span></a>
+      <!-- Proponer destino y Mara van juntos, al lado del viaje o en la fila siguiente según cuántos viajes haya -->
+      <div class="viajes__lado">
+        <form class="propone" id="propone">
+          <h3 data-i="prop_h">Para onde você quer ir?</h3>
+          <p data-i="prop_p">Conte qual viagem você gostaria de fazer. Levamos em conta para montar as próximas.</p>
+          <fieldset class="chips"><legend class="solo-lector" data-i="prop_l">Destino que você gostaria</legend><div><label><input type="radio" name="propuesta"><span data-i="prop_1">Brasil</span></label><label><input type="radio" name="propuesta"><span data-i="prop_2">Sul do Chile</span></label><label><input type="radio" name="propuesta"><span data-i="prop_3">Norte do Chile</span></label><label><input type="radio" name="propuesta"><span data-i="prop_4">Praia</span></label><label><input type="radio" name="propuesta"><span data-i="prop_5">Neve</span></label><label><input type="radio" name="propuesta"><span data-i="prop_6">Outro lugar</span></label></div></fieldset>
+          <button type="submit" class="btn btn--linea"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="prop_cta">Sugerir um destino</span></button>
+        </form>
+        <div class="guia" id="guia"><div class="guia__in">
+          <video src="../img/viajes/mara.mp4" poster="../img/viajes/mara.webp" width="540" height="960" controls playsinline preload="none" aria-label="Vídeo: Mara, guia da Mark Travels, se apresenta (em espanhol)" data-ia="aria-label:guia_video"></video>
+          <div class="guia__txt">
+            <h3 data-i="guia_h">A Mara acompanha você em cada viagem</h3>
+            <p data-i="guia_p">Ela é a guia coordenadora da Mark Travels. Organiza a saída, responde às suas mensagens e vai com o grupo.</p>
+            <a class="btn btn--linea" href="#" data-wa="general" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="guia_cta">Perguntar sobre uma viagem</span></a>
+          </div>
+        </div></div>
       </div>
     </div>
   </div>
@@ -1286,7 +1294,7 @@ html:not([data-pago-paypal="si"]) .pie__medio--paypal,html:not([data-pago-flow="
 </section>
 
 <!-- ============ Software propio ============ -->
-<section class="soft-s" id="software" aria-labelledby="h-soft">
+<section class="sec soft-s" id="software" aria-labelledby="h-soft">
   <div class="wrap">
     <h2 id="h-soft" class="rv" data-i="soft_h">Cada viagem é gerida com nosso próprio software</h2>
     <div class="soft">
@@ -2780,7 +2788,7 @@ html:not([data-pago-paypal="si"]) .pie__medio--paypal,html:not([data-pago-flow="
   /* ================= SERVICIOS ================= */
   // Viajes: una tarjeta por destino. Primero los que tienen fecha, de la más próxima a la más lejana.
   (function(){
-    var caja = $("#lista-viajes"), prop = $("#propone"), hoyCl = new Date().toLocaleDateString("en-CA", { timeZone: "America/Santiago" });
+    var caja = $("#lista-viajes"), prop = $("#propone"), lado = $(".viajes__lado", caja), hoyCl = new Date().toLocaleDateString("en-CA", { timeZone: "America/Santiago" });
     function dia(f, o){ return new Date(f + "T12:00:00").toLocaleDateString(T.local, o); }
     var L = Object.keys(DESTINOS).map(function(k){
       var d = DESTINOS[k]; return { k: k, d: d, t: d[IDIOMA], s: d.salidas.filter(function(x){ return x.fecha >= hoyCl; }).sort(function(a, b){ return a.fecha < b.fecha ? -1 : 1; }) };
@@ -2797,9 +2805,9 @@ html:not([data-pago-paypal="si"]) .pie__medio--paypal,html:not([data-pago-flow="
       return '<article class="viaje" data-fuera="' + (x.d.fuera ? 1 : "") + '"><span class="viaje__foto"><img src="' + RAIZ + x.d.foto + '-800.webp" srcset="' + RAIZ + x.d.foto + "-800.webp 800w, " + RAIZ + x.d.foto + '.webp 1600w" sizes="(max-width:859px) 92vw, ' + (L.length < 3 ? "680px" : "430px") + '" width="1600" height="1067" loading="lazy" decoding="async" alt="' + t.alt + '"></span>'
         + '<div class="viaje__dato">' + chapa + '</div><h3><a href="' + url + '">' + nombre + "</a></h3><p>" + t.frase + '</p><div class="viaje__pie">' + pie + '<span class="btn btn--linea" aria-hidden="true">' + T.via_ver + "</span></div></article>"; // el botón de ver es parte del enlace de toda la tarjeta
     }
-    prop.insertAdjacentHTML("beforebegin", L.map(tarjeta).join(""));
-    // La tarjeta de proponer ocupa el espacio que sobra en la última fila
-    function acomodar(){ var n = $$(".viaje:not([hidden])", caja).length, col = n < 3 ? 2 : 3; caja.dataset.n = n; caja.style.setProperty("--col", col); caja.style.setProperty("--resto", col - n % col); }
+    lado.insertAdjacentHTML("beforebegin", L.map(tarjeta).join(""));
+    // Proponer y Mara ocupan el espacio que sobra en la última fila: una columna = uno sobre otro (ahora); dos o más = uno al lado del otro
+    function acomodar(){ var n = $$(".viaje:not([hidden])", caja).length, col = n < 3 ? 2 : 3, resto = col - n % col; caja.dataset.n = n; lado.dataset.resto = resto; caja.style.setProperty("--col", col); caja.style.setProperty("--resto", resto); }
     acomodar();
     // Desde 4 destinos, si hay dentro y fuera de Chile, aparece el filtro
     if(L.length > 3 && L.some(function(x){ return x.d.fuera; }) && L.some(function(x){ return !x.d.fuera; })){

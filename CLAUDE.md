@@ -285,3 +285,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   si no calza), `/pagar/` lo pregunta si no se sabe, y se guarda en localStorage `mark-origen` (cl|ext); `?origen=ext` lo deja marcado. Interruptor de los textos de PayPal: `data-pago-paypal` en <html> (clase `.solo-paypal`),
   en "no" hasta que la cuenta exista. `/pagar/` y `/pago/` están en ES/EN/PT (textos dentro de cada página); `/pagar/crear/` solo en español.
 - Fotos de viajes (pedido de Leonardo, 28 dic 2026): las sube él; Mara se las comparte. No hace falta una página para que ella las suba.
+- Viajes, todo junto (pedido de Leonardo, 28 dic 2026): el viaje, "¿A dónde quieres ir?" y Mara (`#guia`, ahora una tarjeta) van en la misma sección `#viajes`. `.viajes__lado` agrupa proponer y Mara: con un viaje quedan uno
+  sobre otro a la derecha; con más viajes ocupan lo que sobra de la fila (`acomodar()`).
+- Fondos alternados (pedido de Leonardo, 28 dic 2026): cada sección de la portada alterna --bg2 y --bg, partiendo con --bg2 en `#viajes`: viajes, flota, empresas, cotizar y blog con --bg2; arriendo, servicios, software, conductores
+  y preguntas con --bg. Si se agrega, quita o mueve una sección, revisar que el turno se mantenga. Las tarjetas van con el color contrario al de su sección.
