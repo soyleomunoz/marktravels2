@@ -176,11 +176,11 @@ LIBRES = ("http:", "https:", "#", "mailto:", "tel:", "data:", "/", "./", "../", 
 
 
 def subir(texto, prefijo="../"):
-    """Antepone ../ a las rutas relativas (src, href, srcset, url()) fuera de los <script>."""
+    """Antepone ../ a las rutas relativas (src, href, poster, srcset, url()) fuera de los <script>."""
     ruta = lambda v: v if not v or v.startswith(LIBRES) else prefijo + v
     partes = re.split(r"(<script\b.*?</script>)", texto, flags=re.S)
     for i in range(0, len(partes), 2):
-        t = re.sub(r'(\s(?:src|href)=")([^"]*)(")', lambda m: m.group(1) + ruta(m.group(2)) + m.group(3), partes[i])
+        t = re.sub(r'(\s(?:src|href|poster)=")([^"]*)(")', lambda m: m.group(1) + ruta(m.group(2)) + m.group(3), partes[i])
         t = re.sub(r'(\ssrcset=")([^"]*)(")',
                    lambda m: m.group(1) + ", ".join(ruta(x.strip()) for x in m.group(2).split(",")) + m.group(3), t)
         partes[i] = re.sub(r"url\((['\"]?)(assets/|img/)", lambda m: "url(" + m.group(1) + prefijo + m.group(2), t)

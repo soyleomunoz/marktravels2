@@ -741,10 +741,31 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .arr__bus i{position:absolute;right:-4%;bottom:17%;z-index:1;width:min(92%,720px);aspect-ratio:1400/408;background:var(--bus) 0 0/100% 100% no-repeat;filter:var(--bus-f)}
 @media (min-width:1000px){.arr__txt{width:60%;padding-bottom:0}.arr__bus{height:270px;margin-top:-96px}.arr__bus i{width:62%;right:-3%}}
 /* ============ Galería ============ */
-.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
-.galeria img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);aspect-ratio:4/3}
-.galeria img:first-child{grid-column:1/-1;aspect-ratio:16/10}
-@media (min-width:900px){.galeria{grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr}.galeria img:first-child{grid-column:auto;grid-row:1/3;aspect-ratio:auto}}
+/* Fotos en cuadrícula: lago (grande), video, monumento, cuatro chicas y parque (grande) */
+.galeria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(26px,3.4vw,44px)}
+.galeria>*{position:relative;overflow:hidden;display:block;width:100%;height:100%;padding:0;border:0;border-radius:var(--r);background:var(--bg3);aspect-ratio:4/3}
+.galeria img,.galeria video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.galeria button{cursor:zoom-in}.galeria button:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
+.galeria button img{transition:transform .5s var(--sale)}
+.galeria .g-izq img{object-position:0 50%}
+.galeria .g-ancha{grid-column:1/-1}.galeria .g-alta{aspect-ratio:9/14}
+@media (hover:hover) and (pointer:fine){.galeria button:hover img{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.galeria button img{transition:none}}
+@media (min-width:900px){.galeria{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.galeria .g-ancha{grid-column:span 2;grid-row:span 2}.galeria .g-alta{grid-row:span 2;aspect-ratio:auto}.galeria .g-der{grid-column:3/5;grid-row:3/5}}
+/* Guía del viaje */
+.guia{display:grid;gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(48px,7vw,96px)}
+.guia video{display:block;width:min(100%,320px);height:auto;aspect-ratio:9/16;margin:auto;border-radius:var(--r);background:#10161c;object-fit:cover}
+.guia h3{font-size:clamp(1.8rem,3.6vw,2.9rem);line-height:1.08;letter-spacing:-.02em;max-width:16ch}
+.guia .sub{margin-top:16px;max-width:46ch}.guia .btn{margin-top:26px}
+@media (min-width:800px){.guia{grid-template-columns:minmax(0,320px) minmax(0,1fr)}}
+/* Foto en grande */
+.visor:not([open]){display:none}
+.visor{touch-action:pinch-zoom;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(5,8,11,.95);color:#f6f8f9;overflow:hidden}
+.visor img{position:absolute;inset:0;width:100%;height:100%;padding:72px clamp(12px,7vw,96px) 84px;object-fit:contain}
+.visor p{position:absolute;inset:auto 84px 0;margin:0;min-height:76px;display:grid;place-items:center;text-align:center;line-height:1.35;color:#f6f8f9}
+.visor .redondo{position:absolute;z-index:1;width:48px;height:48px;color:#f6f8f9;background:rgba(24,32,40,.9);border-color:rgba(255,255,255,.28)}
+.visor .v-x{top:14px;right:14px}.visor .v-a{left:14px;bottom:14px}.visor .v-s{right:14px;bottom:14px}
+.visor .v-a .ic{transform:scaleX(-1)}
 
 /* ============ Servicios: paneles que se abren ============ */
 .servs-c{margin-top:clamp(28px,4vw,48px)}
@@ -1271,8 +1292,17 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
 <!-- Las fotos salen de FOTOS, en el script -->
 <section class="sec" id="galeria" aria-labelledby="h-gal">
   <div class="wrap">
-    <h2 id="h-gal" class="rv" data-i="gal_h">Photos from our trips</h2>
-    <div class="galeria rv" id="lista-fotos"></div>
+    <h2 id="h-gal" class="rv" data-i="gal_h">Our trip to Mendoza, in pictures</h2>
+    <p class="sub rv" style="--d:1" data-i="gal_p">5 December 2026: hot springs, lunch, a walk around the city and plenty of group photos.</p>
+    <div class="galeria" id="lista-fotos"></div>
+    <div class="guia">
+      <video src="../img/viajes/mara.mp4" poster="../img/viajes/mara.webp" width="540" height="960" controls playsinline preload="none" aria-label="Video: Mara, Mark Travels guide, introduces herself (in Spanish)" data-ia="aria-label:guia_video"></video>
+      <div>
+        <h3 data-i="guia_h">Mara travels with you</h3>
+        <p class="sub" data-i="guia_p">She is the Mark Travels guide and coordinator. She organises the departure, answers your messages and goes with the group.</p>
+        <a class="btn btn--rojo" href="#" data-wa="guia" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="guia_cta">Suggest a destination</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1551,6 +1581,12 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
 </dialog>
 
 <!-- ============ Política de privacidad (Ley 21.719) ============ -->
+<dialog class="visor" id="visor" aria-label="Full-size photo" data-ia="aria-label:visor">
+  <img alt=""><p aria-live="polite"></p>
+  <button class="redondo v-x" type="button" data-cerrar aria-label="Close" data-ia="aria-label:cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <button class="redondo v-a" type="button" aria-label="Previous photo" data-ia="aria-label:visor_ant"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+  <button class="redondo v-s" type="button" aria-label="Next photo" data-ia="aria-label:visor_sig"><svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></button>
+</dialog>
 <dialog class="hoja" id="politica-de-privacidad" aria-labelledby="pp-t">
   <div class="hoja__bar"><strong data-i="pp_t">Privacy policy</strong><button type="button" class="redondo" data-cerrar aria-label="Close" data-ia="aria-label:cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="hoja__scroll pp" tabindex="-1" data-i="pp_html">
@@ -1818,6 +1854,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   /* Textos que usa el JavaScript. En en/ y pt/ los reemplaza tools/generar_idiomas.py ("js" de tools/idiomas/*.json). */
   var T = {
   "local": "en-GB",
+  "wa_guia": "Hello Mark Travels, I would like to suggest a destination for a trip: ",
   "wa_general": "Hello Mark Travels, I found you on the website and I have a question.",
   "wa_mendoza": "Hello Mark Travels, I would like to know when the next departure to Mendoza is.",
   "wa_articulo": "Hello Mark Travels, I read “{t}” on the website and I have a question.",
@@ -1906,8 +1943,18 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   // Ejemplo: { fecha: "2027-01-17", img: "cajon-del-maipo", precio: null, es: ["Cajón del Maipo", "Un día de montaña y río."], en: ["...", "..."], pt: ["...", "..."] }
   // Con la lista vacía se ofrece avisar por WhatsApp. Solo salidas confirmadas por Mark Travels.
   var SALIDAS = [];
-  // Fotos de viajes: la primera va en grande. Con la lista vacía, la sección no se muestra.
-  var FOTOS = [];
+  // Fotos de viajes reales, en img/viajes/<f>.webp y <f>-800.webp (video: <f>.mp4, sin sonido, y <f>.webp de portada). c: g-ancha (2x2), g-alta (vertical), g-der (a la derecha).
+  // Con la lista vacía, la sección no se muestra.
+  var FOTOS = [
+    { f: "mendoza-lago", c: "g-ancha", w: 1600, h: 1200, es: "El grupo junto al lago, con la cordillera de fondo", en: "The group by the lake, with the Andes behind", pt: "O grupo junto ao lago, com a cordilheira ao fundo" },
+    { f: "termas", c: "g-alta", video: true, es: "Piscinas termales entre los cerros", en: "Hot spring pools among the hills", pt: "Piscinas termais entre as montanhas" },
+    { f: "mendoza-monumento", c: "g-alta", w: 1200, h: 1600, es: "Monumento en el Cerro de la Gloria", en: "Monument on Cerro de la Gloria", pt: "Monumento no Cerro de la Gloria" },
+    { f: "mendoza-grupo-noche", c: "", w: 1600, h: 1200, es: "Foto de grupo en el paseo nocturno", en: "Group photo on the evening walk", pt: "Foto do grupo no passeio noturno" },
+    { f: "mendoza-cerro", c: "", w: 1600, h: 1200, es: "El grupo en las escaleras del Cerro de la Gloria", en: "The group on the steps of Cerro de la Gloria", pt: "O grupo nas escadas do Cerro de la Gloria" },
+    { f: "mendoza-letras", c: "", w: 1280, h: 960, es: "Las letras de Mendoza iluminadas", en: "The Mendoza sign lit up at night", pt: "O letreiro de Mendoza iluminado" },
+    { f: "mendoza-almuerzo", c: "g-izq", w: 1600, h: 899, es: "Almuerzo con el grupo", en: "Lunch with the group", pt: "Almoço com o grupo" },
+    { f: "mendoza-parque", c: "g-ancha g-der", w: 1600, h: 1200, es: "El grupo frente al escudo luminoso de la ciudad", en: "The group in front of the illuminated city crest", pt: "O grupo em frente ao brasão iluminado da cidade" }
+  ];
 
   /* ================= UTILIDADES ================= */
   var IDIOMA = window.IDIOMA_PAGINA || "es", RAIZ = IDIOMA === "es" ? "" : "../";
@@ -2773,6 +2820,28 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   apartar([$("#f-cot"), $("#f-cond")], $("#sube")); /* el botón de GestixPro queda siempre visible (pedido de Leonardo) */
   $("#sube").addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: quieto.matches ? "auto" : "smooth" }); });
 
+  /* ================= GALERÍA ================= */
+  function galeria(){
+    var g = $("#lista-fotos"), v = $("#visor"), n = 0, x0 = null; if(!FOTOS.length){ $("#galeria").hidden = true; return; }
+    var SOLO = FOTOS.filter(function(x){ return !x.video; }), B = RAIZ + "img/viajes/";
+    g.innerHTML = FOTOS.map(function(x){
+      return x.video ? '<div class="' + x.c + '"><video src="' + B + x.f + '.mp4" poster="' + B + x.f + '.webp" muted loop playsinline preload="none" aria-label="' + x[IDIOMA] + '"></video></div>'
+        : '<button type="button" class="' + x.c + '" data-foto="' + SOLO.indexOf(x) + '"><img src="' + B + x.f + '-800.webp" srcset="' + B + x.f + "-800.webp 800w, " + B + x.f + '.webp 1600w" sizes="' + (/ancha/.test(x.c) ? "(max-width:899px) 94vw, 600px" : "(max-width:899px) 46vw, 300px") + '" width="' + x.w + '" height="' + x.h + '" loading="lazy" decoding="async" alt="' + x[IDIOMA] + '"></button>';
+    }).join("");
+    // El video se mueve solo mientras se ve, y respeta la pausa y el movimiento reducido.
+    $$("video", g).forEach(function(d){
+      var ve = false; d.muted = true;
+      function ver(){ if(ve && !parado() && !quieto.matches){ var q = d.play(); if(q) q.catch(function(){}); } else d.pause(); }
+      alVer(d, function(e){ ve = e; ver(); }, { threshold: .25 }); document.addEventListener("mt-pausa", ver);
+    });
+    function poner(i){ n = (i + SOLO.length) % SOLO.length; var x = SOLO[n], m = $("img", v); m.src = B + x.f + ".webp"; m.alt = ""; $("p", v).textContent = x[IDIOMA]; }
+    g.addEventListener("click", function(e){ var b = e.target.closest("[data-foto]"); if(b){ poner(+b.getAttribute("data-foto")); abrir(v, b); } });
+    $(".v-a", v).addEventListener("click", function(){ poner(n - 1); }); $(".v-s", v).addEventListener("click", function(){ poner(n + 1); });
+    v.addEventListener("keydown", function(e){ if(e.key === "ArrowLeft") poner(n - 1); else if(e.key === "ArrowRight") poner(n + 1); });
+    v.addEventListener("pointerdown", function(e){ x0 = e.pointerType === "mouse" ? null : e.clientX; });
+    v.addEventListener("pointerup", function(e){ if(x0 === null) return; var d = e.clientX - x0; x0 = null; if(Math.abs(d) > 45) poner(n + (d < 0 ? 1 : -1)); });
+  }
+
   /* ================= SERVICIOS ================= */
   // Próximas salidas y galería
   (function(){
@@ -2789,7 +2858,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     caja.innerHTML = L.length ? tarjeta(L[0], 0) + (L.length > 1 ? '<div class="sal__filas">' + L.slice(1).map(function(x, i){ return tarjeta(x, i + 1); }).join("") + "</div>" : "")
       : '<a class="btn btn--rojo" href="' + urlWa(T.sal_aviso_msg) + '" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span>' + T.sal_aviso + "</span></a>";
     if(!L.length) $("#salidas .sub").textContent = T.sal_vacio;
-    var g = $("#lista-fotos"); if(!FOTOS.length) $("#galeria").hidden = true; else g.innerHTML = FOTOS.map(function(f){ return '<img src="' + RAIZ + f + '" loading="lazy" decoding="async" alt="">'; }).join("");
+    galeria();
   })();
 
   var servs = $$(".serv"), espera = 0;
