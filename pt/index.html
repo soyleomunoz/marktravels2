@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-sTSMPc/5j+q6781QS5phCIvQZVTpq6PHnkiB5p+H1J0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-Kd7I8eFe1gHh8uRSUsglBqVikuKIhdxHZ/R4vX+rEiY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -347,7 +347,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .redondo .ic{width:19px;height:19px}
 /* tres botones: idioma, claro u oscuro (sol o luna, según lo que se ve) y Tema real. De los dos de tema, el relleno es el que está eligiendo la persona */
 [data-theme="light"] .ic--luna,html:not([data-theme="light"]) .ic--sol{display:none}
-[data-modo="real"] [data-tema-real],:is([data-modo="claro"],[data-modo="oscuro"]) .redondo[data-tema]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
+[data-modo="real"]:not([data-simulado]) [data-tema-real],:is([data-modo="claro"],[data-modo="oscuro"]) .redondo[data-tema]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
 .aviso-tema{position:fixed;z-index:46;left:50%;top:calc(var(--nav) + 26px);transform:translate(-50%,-8px);padding:10px 16px 8px;border-radius:999px;background:var(--hd);color:var(--bg);font-weight:700;font-size:.86rem;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--sale)}
 .aviso-tema.ve{opacity:1;transform:translate(-50%,0)}
 .abre-menu{display:none}
@@ -1997,13 +1997,13 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   // Tema, dos botones. data-tema: pasa de claro a oscuro y al revés, y lo deja fijo (mark-tema = "light" o "dark"), con lo que Tema real se apaga.
   // data-tema-real: activa o desactiva Tema real (según la hora y el clima). Sin mark-tema guardado está activado: así parte la primera visita.
   var TXT_MODO = ({
-    es: { light: "Cambiar a tema claro", dark: "Cambiar a tema oscuro", real: "Tema real", si: "activado", no: "desactivado", av: { "": "Tema real: según la hora y el clima", light: "Tema claro", dark: "Tema oscuro", no: "Tema real desactivado" } },
-    en: { light: "Switch to light theme", dark: "Switch to dark theme", real: "Live theme", si: "on", no: "off", av: { "": "Live theme: follows the time and weather", light: "Light theme", dark: "Dark theme", no: "Live theme off" } },
-    pt: { light: "Mudar para tema claro", dark: "Mudar para tema escuro", real: "Tema real", si: "ativado", no: "desativado", av: { "": "Tema real: segue a hora e o clima", light: "Tema claro", dark: "Tema escuro", no: "Tema real desativado" } }
+    es: { light: "Cambiar a tema claro", dark: "Cambiar a tema oscuro", real: "Tema real", si: "activado", no: "desactivado", av: { "": "Tema real: según la hora y el clima", light: "Tema claro", dark: "Tema oscuro", no: "Tema real desactivado", sim: "Tema simulado" } },
+    en: { light: "Switch to light theme", dark: "Switch to dark theme", real: "Live theme", si: "on", no: "off", av: { "": "Live theme: follows the time and weather", light: "Light theme", dark: "Dark theme", no: "Live theme off", sim: "Simulated theme" } },
+    pt: { light: "Mudar para tema claro", dark: "Mudar para tema escuro", real: "Tema real", si: "ativado", no: "desativado", av: { "": "Tema real: segue a hora e o clima", light: "Tema claro", dark: "Tema escuro", no: "Tema real desativado", sim: "Tema simulado" } }
   })[(doc.getAttribute("lang") || "es").slice(0, 2)];
   function otroTema(){ return doc.getAttribute("data-theme") === "light" ? "dark" : "light"; }
   function rotularTema(){
-    var si = doc.getAttribute("data-modo") === "real", t = TXT_MODO[otroTema()];
+    var si = doc.getAttribute("data-modo") === "real" && !doc.hasAttribute("data-simulado"), t = TXT_MODO[otroTema()];
     $$("[data-tema]").forEach(function(b){ b.setAttribute("aria-label", t); b.title = t; });
     $$("[data-tema-real]").forEach(function(b){ b.setAttribute("aria-label", TXT_MODO.real); b.setAttribute("aria-pressed", si); b.title = TXT_MODO.real + ": " + (si ? TXT_MODO.si : TXT_MODO.no); });
   }
@@ -2018,21 +2018,21 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false; cortarLento();
     if(TEMA_ELEGIDO("mark-tema").tema !== antes && !quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
     TEMA_APLICAR(doc);
-    if($(".pruebas") || window.PRUEBA_FIJADA) document.dispatchEvent(new CustomEvent("mt-volver-real")); // borra lo elegido en el Easter Egg; si está abierto, sigue en pantalla hasta que la persona lo cierre
+    if($(".pruebas") || window.PRUEBA_FIJADA || doc.hasAttribute("data-simulado")) document.dispatchEvent(new CustomEvent("mt-volver-real")); // borra lo elegido en el Easter Egg; si está abierto, sigue en pantalla hasta que la persona lo cierre
     pintarBarra(); rotularTema(); avisoTema(txt || TXT_MODO.av[v]);
     try{ document.dispatchEvent(new CustomEvent("mt-modo")); }catch(x){}
   }
   $$("[data-tema]").forEach(function(b){ b.addEventListener("click", function(){ fijarTema(otroTema()); }); });
   $$("[data-tema-real]").forEach(function(b){
     b.addEventListener("click", function(){
-      if(window.PRUEBA_FIJADA){ /* con el Easter Egg confirmado, este botón vuelve todo a lo real */
+      if(doc.hasAttribute("data-simulado")){ /* desde el tema simulado, este botón vuelve a lo real */
         fijarTema(""); return;
       }
       if(doc.getAttribute("data-modo") === "real") fijarTema(doc.getAttribute("data-theme"), TXT_MODO.av.no); else fijarTema("");
     });
   });
   rotularTema();
-  new MutationObserver(rotularTema).observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] });
+  new MutationObserver(rotularTema).observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo", "data-simulado"] });
   // Cambio pausado de tema, para el amanecer y el anochecer: LENTO ms (igual a los 6 s de .tema-lento en el CSS)
   var LENTO = 6000, finLento = 0, mitadLento = 0, barraLenta = 0;
   function cortarLento(){ clearTimeout(finLento); clearTimeout(mitadLento); doc.style.colorScheme = ""; clearInterval(barraLenta); doc.classList.remove("tema-lento"); }
@@ -2330,6 +2330,13 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       if(!quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
       doc.setAttribute("data-theme", t); pintarBarra();
     }
+    // Tema simulado (data-simulado en <html>): lo que se ve no es lo real, porque la persona eligió algo en el Easter Egg. Se calcula cada vez: al deshacer
+    // lo elegido termina solo y vuelve el tema de antes. Por dentro sigue usando data-modo="real", que es el que muestra clima, luna y festividades.
+    function revisarSimulado(){
+      var si = !!(aMano || vientoMano || luzMano || window.TEMA_PRUEBA) || fugazNo !== null || lluviaMano !== null || faseMano !== null || (eventoMano !== null && eventoMano !== (eventoPorFecha() || "")), era = doc.hasAttribute("data-simulado");
+      if(!si && window.MODO_PRUEBA){ window.MODO_PRUEBA = false; temaSegunSol(); }
+      if(si === era) return; doc.toggleAttribute("data-simulado", si); if(si && panelEl) avisoTema(TXT_MODO.av.sim);
+    }
     function cerrarPanel(sigue){ // sigue = true: solo borra lo elegido y deja el menú abierto (al cambiar de tema con los botones de arriba)
       if(!sigue) try{ localStorage.removeItem("mark-pruebas"); }catch(x){}
       window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false; temaSegunSol();
@@ -2341,7 +2348,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       // vuelve todo a lo real
       aMano = ""; vientoMano = false; lluviaMano = fugazNo = null; faseMano = null; eventoMano = null; demoFin = 0; revisarEvento(); contar();
       viento(null); pararHora(); dibujarLuna(faseReal()); poner("despejado");
-      pedir(); if(panelEl && panelEl._marcar) panelEl._marcar();
+      pedir(); revisarSimulado(); if(panelEl && panelEl._marcar) panelEl._marcar();
     }
     /* ==== EVENTOS: Navidad (noches del 24, 25 y 26 de diciembre), Año nuevo (noches del 31, 1 y 2 de enero) Fiestas Patrias (11 al 26 de septiembre, de día y de noche) y San Valentín (13 al 15 de febrero, de día y de noche), todos los años, con la fecha de Chile ====
        Fechas en eventoPorFecha(). Con ?evento=valentin, navidad, nuevo o patrias, o con los botones del panel, se ven en cualquier fecha. */
@@ -2585,7 +2592,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     revisarEvento(); setInterval(revisarEvento, 30000); document.addEventListener("visibilitychange", function(){ if(!document.hidden){ revisarEvento(); contar(); } });
 
     var climaListo;
-    if(aMano){ poner(aMano); return; }
+    if(aMano){ poner(aMano); revisarSimulado(); return; }
     function pedir(){
       if(document.hidden || aMano) return;
       pronostico("mark-clima", "-33.45", "-70.66", function(c){
@@ -2593,7 +2600,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         poner(c.tipo); if(!vientoMano) viento(c.viento); climaListo = true; if(panelEl && panelEl._marcar) panelEl._marcar();
       });
     }
-    pedir(); setInterval(pedir, 15 * 60000);
+    pedir(); setInterval(pedir, 15 * 60000); if(aMano || eventoMano) revisarSimulado();
     document.addEventListener("visibilitychange", pedir);
 
     // Panel de pruebas: solo con ?pruebas=1 en la dirección. Los visitantes nunca lo ven.
@@ -2637,6 +2644,8 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         get rafagaProx(){ return rafagaProx; }, set rafagaProx(v){ rafagaProx = v; },
         get reproducirHora(){ return reproducirHora; },
         get revisarEvento(){ return revisarEvento; },
+        get revisarSimulado(){ return revisarSimulado; },
+        get eventoPorFecha(){ return eventoPorFecha; },
         get temaLento(){ return temaLento; },
         get temaPrueba(){ return temaPrueba; },
         get temaSegunSol(){ return temaSegunSol; },
@@ -2645,7 +2654,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=15"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=16"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }

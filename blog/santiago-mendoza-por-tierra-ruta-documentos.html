@@ -183,7 +183,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .redondo .ic{width:19px;height:19px}
 /* tres botones: idioma, claro u oscuro (sol o luna, según lo que se ve) y Tema real. De los dos de tema, el relleno es el que está eligiendo la persona */
 [data-theme="light"] .ic--luna,html:not([data-theme="light"]) .ic--sol{display:none}
-[data-modo="real"] [data-tema-real],:is([data-modo="claro"],[data-modo="oscuro"]) .redondo[data-tema]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
+[data-modo="real"]:not([data-simulado]) [data-tema-real],:is([data-modo="claro"],[data-modo="oscuro"]) .redondo[data-tema]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
 .aviso-tema{position:fixed;z-index:46;left:50%;top:calc(var(--nav) + 26px);transform:translate(-50%,-8px);padding:10px 16px 8px;border-radius:999px;background:var(--hd);color:var(--bg);font-weight:700;font-size:.86rem;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--sale)}
 .aviso-tema.ve{opacity:1;transform:translate(-50%,0)}
 .abre-menu{display:none}
