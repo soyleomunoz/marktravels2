@@ -2,8 +2,8 @@
   "meta": {
     "lang": "en",
     "og": "en_US",
-    "titulo": "Mark Travels | Passenger, staff and parcel transport in Chile",
-    "desc": "Passenger, staff and parcel transport, tours to Mendoza and special trips inside and outside Chile. Our own fleet and Sernatur registration No. 110049."
+    "titulo": "Mark Travels | Group trips and bus hire from Santiago",
+    "desc": "Weekend departures from Santiago, trips to Mendoza and bus hire for groups. Also staff and parcel transport. Sernatur registration No. 110049."
   },
   "textos": {
     "saltar": "Skip to content",
@@ -16,9 +16,9 @@
     "cta_cotizar": "Get a quote",
     "cta_conductor": "Apply as a driver",
     "sello": "Sernatur registration No. 110049",
-    "h1": "On the road for your people, cargo and trips",
-    "hero_sub": "Passenger, staff and parcel transport, tours and special trips inside and outside Chile, with our own vehicles.",
-    "serv_h": "What do you need to move?",
+    "h1": "Pick your destination, we do the driving",
+    "hero_sub": "Weekend group trips from Santiago, and the whole bus for your own outing.",
+    "serv_h": "What else do you need to move?",
     "serv_sub": "Pick a service and go straight to the quote.",
     "s1_c": "Passengers",
     "s1_t": "Passenger transport",
@@ -152,7 +152,23 @@
     "a7": "With Flow, a Chilean online payment platform. First you get a quote on WhatsApp. Once you accept it, we send you a payment link and you pay on Flow with the methods it offers, such as cards and bank transfer. Flow emails you the receipt.",
     "pie_pagos": "Payment methods",
     "pausa": "Pause animations",
-    "mza_clima": "Weather in Mendoza"
+    "mza_clima": "Weather on the way to Mendoza",
+    "cta_salidas": "See next departures",
+    "cta_arriendo": "Hire the bus",
+    "n_salidas": "Departures",
+    "n_arriendo": "Hire the bus",
+    "sal_h": "Next departures from Santiago",
+    "sal_p": "Pick a date and book on WhatsApp. Come on your own, as a couple or with your family.",
+    "sal_ejemplo": "Draft for review: destinations, dates and photos are examples.",
+    "arr_h": "Are you a group? The whole bus is yours",
+    "arr_p": "For companies, schools, clubs, churches and families. You choose the destination and the date; we bring the bus and the driver.",
+    "arr_det": "Hire of the whole bus for a group.",
+    "arr_cta": "Get a bus quote",
+    "arr_alt": "Blue Mark Travels bus",
+    "gal_h": "Photos from our trips",
+    "gal_ejemplo": "Sample images: real photos from the latest trip will go here.",
+    "q8": "How do I book a seat on a departure?",
+    "a8": "Choose the departure and tap “Book now”. WhatsApp opens with the destination and date; there we confirm seats, price and how to pay."
   },
   "js": {
     "local": "en-GB",
@@ -228,7 +244,12 @@
       "tormenta": "thunderstorm"
     },
     "ahora": "Now",
-    "mza_rango": "H {a}°  L {b}°"
+    "mza_rango": "H {a}°  L {b}°",
+    "sal_reserva": "Book now",
+    "sal_precio": "From {p} per person",
+    "sal_sin": "Price to be confirmed",
+    "sal_msg": "Hello Mark Travels, I would like to book the trip to {d} on {f}. We are: ",
+    "sal_vacio": "We are preparing the next departures. Write to us on WhatsApp and we will let you know."
   },
   "articulos": {
     "traspasos": {

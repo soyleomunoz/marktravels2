@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mark Travels | Transporte de pasajeros, personal y encomiendas en Chile</title>
-<meta name="description" content="Transporte de pasajeros, personal y encomiendas, turismo a Mendoza y viajes especiales dentro y fuera de Chile. Flota propia y registro Sernatur N° 110049.">
+<title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
+<meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal y encomiendas. Registro Sernatur N° 110049.">
 <link rel="canonical" href="https://marktravels.cl/">
 <link rel="alternate" hreflang="es" href="https://marktravels.cl/">
 <link rel="alternate" hreflang="en" href="https://marktravels.cl/en/">
@@ -34,16 +34,16 @@ var IDIOMA_PAGINA = "es";
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="Mark Travels">
-<meta property="og:title" content="Mark Travels | Transporte de pasajeros, personal y encomiendas en Chile">
-<meta property="og:description" content="Transporte de pasajeros, personal y encomiendas, turismo a Mendoza y viajes especiales dentro y fuera de Chile. Flota propia y registro Sernatur N° 110049.">
+<meta property="og:title" content="Mark Travels | Viajes en grupo y arriendo de bus desde Santiago">
+<meta property="og:description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal y encomiendas. Registro Sernatur N° 110049.">
 <meta property="og:url" content="https://marktravels.cl/">
 <meta property="og:image" content="https://marktravels.cl/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mark Travels: conectando destinos, creando experiencias">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mark Travels | Transporte de pasajeros, personal y encomiendas en Chile">
-<meta name="twitter:description" content="Transporte de pasajeros, personal y encomiendas, turismo a Mendoza y viajes especiales dentro y fuera de Chile. Flota propia y registro Sernatur N° 110049.">
+<meta name="twitter:title" content="Mark Travels | Viajes en grupo y arriendo de bus desde Santiago">
+<meta name="twitter:description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal y encomiendas. Registro Sernatur N° 110049.">
 <meta name="twitter:image" content="https://marktravels.cl/og-image.jpg">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="img/favicon-192.png" sizes="192x192">
@@ -59,7 +59,7 @@ var IDIOMA_PAGINA = "es";
       "@id": "https://marktravels.cl/#empresa",
       "name": "Mark Travels",
       "slogan": "Conectando destinos, creando experiencias",
-      "description": "Transporte de pasajeros, personal y encomiendas, turismo a Mendoza y viajes especiales dentro y fuera de Chile. Flota propia y registro Sernatur N° 110049.",
+      "description": "Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal y encomiendas. Registro Sernatur N° 110049.",
       "url": "https://marktravels.cl/",
       "logo": "https://marktravels.cl/img/favicon-512.png",
       "image": "https://marktravels.cl/og-image.jpg",
@@ -632,6 +632,38 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (prefers-reduced-transparency:reduce){.nav.fija .nav__in{background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-contrast:more){:root{--linea:currentColor;--linea2:currentColor}.nav.fija .nav__in{background:var(--bg)}}
 
+/* ============ Próximas salidas: la primera en grande y el resto en filas ============ */
+.ejemplo{display:inline-block;margin-top:18px;padding:.6em .95em .45em;border-radius:var(--r-s);border:1px dashed var(--linea2);color:var(--mu);font-size:.95rem;line-height:1.35}
+.salidas{display:grid;gap:clamp(28px,4vw,56px);margin-top:clamp(26px,3.4vw,44px)}
+.sal__filas{display:grid;gap:26px;align-content:start}
+.sal img{display:block;width:100%;object-fit:cover;border-radius:var(--r)}
+.sal h3{margin-top:14px;font-size:1.36rem;line-height:1.16;letter-spacing:-.015em}
+.sal .senal{font-size:1rem}.sal .senal::first-letter{text-transform:uppercase}
+.sal p{margin:6px 0 0;color:var(--mu);line-height:1.45;max-width:46ch}
+.sal__pie{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px}
+.sal__precio{color:var(--hd);font-weight:700}
+.sal--g img{aspect-ratio:3/2;margin-bottom:22px}
+.sal--g h3{font-size:clamp(1.7rem,2.8vw,2.4rem)}
+.sal--f{display:grid;grid-template-columns:clamp(104px,30%,190px) 1fr;gap:20px;align-items:start}
+.sal--f img{aspect-ratio:1;height:100%;min-height:150px;border-radius:16px}
+.sal--f h3{margin-top:10px}
+@media (min-width:1000px){.salidas{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.sal__filas{gap:0;align-content:space-between}}
+@media (max-width:480px){.sal--f{gap:16px}.sal--f .btn{padding-inline:16px}.sal--f p.sal__que{display:none}}
+/* ============ Arriendo del bus completo ============ */
+.arr{position:relative;overflow:hidden;border-radius:var(--r);background:var(--bg2);border:1px solid var(--linea)}
+.arr__txt{position:relative;z-index:1;padding:clamp(28px,5vw,64px) clamp(22px,5vw,64px) 0}
+.arr h2{max-width:17ch}.arr .sub{max-width:48ch}.arr .btn{margin-top:26px}
+.arr__bus{position:relative;height:clamp(150px,30vw,250px);margin-top:18px}
+.arr__bus::before{content:"";position:absolute;inset:auto 0 0;height:34%;background:var(--asfalto,#39434d);border-top:3px solid rgba(246,248,249,.75)}
+.arr__bus::after{content:"";position:absolute;inset:auto 0 10%;height:4px;background:repeating-linear-gradient(90deg,#f4f5f3 0 58px,transparent 58px 112px);opacity:.8}
+.arr__bus i{position:absolute;right:-4%;bottom:17%;z-index:1;width:min(92%,720px);aspect-ratio:1400/408;background:var(--bus) 0 0/100% 100% no-repeat;filter:var(--bus-f)}
+@media (min-width:1000px){.arr__txt{width:60%;padding-bottom:0}.arr__bus{height:270px;margin-top:-96px}.arr__bus i{width:62%;right:-3%}}
+/* ============ Galería ============ */
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}
+.galeria img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);aspect-ratio:4/3}
+.galeria img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+@media (min-width:900px){.galeria{grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr}.galeria img:first-child{grid-column:auto;grid-row:1/3;aspect-ratio:auto}}
+
 /* ============ Servicios: paneles que se abren ============ */
 .servs-c{margin-top:clamp(28px,4vw,48px)}
 .servs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--px)*-1);padding-inline:var(--px);scroll-padding-inline:var(--px)}
@@ -646,7 +678,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (min-width:900px){
   .servs-c>*{container-type:inline-size}
   .servs{display:block;position:relative;height:clamp(460px,64vh,590px);overflow:visible;margin:0;padding:0}
-  .serv{--g:10px;--C:13.4cqw;--A:calc(100cqw - 4*(var(--C) + var(--g)));position:absolute;inset:0 auto 0 0;height:auto;width:var(--A);border-radius:0;transform:translate3d(calc(var(--i)*(var(--C) + var(--g)) + var(--dx,0px)),0,0);clip-path:inset(0 calc(var(--A) - var(--C)) 0 0 round var(--r));transition:transform .62s var(--cajon),clip-path .62s var(--cajon)}
+  .serv{--g:10px;--C:13.4cqw;--A:calc(100cqw - 3*(var(--C) + var(--g)));position:absolute;inset:0 auto 0 0;height:auto;width:var(--A);border-radius:0;transform:translate3d(calc(var(--i)*(var(--C) + var(--g)) + var(--dx,0px)),0,0);clip-path:inset(0 calc(var(--A) - var(--C)) 0 0 round var(--r));transition:transform .62s var(--cajon),clip-path .62s var(--cajon)}
   .serv.despues{--dx:calc(var(--A) - var(--C))}
   .serv.activo{clip-path:inset(0 0 0 0 round var(--r))}
   .serv img{transform:translate3d(calc((var(--C) - var(--A))/2),0,0);transition:transform .62s var(--cajon)}
@@ -710,9 +742,11 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .clima[data-cielo="noche"]{--c1:#0f1c38;--c2:#29406e}.clima[data-cielo="gris"]{--c1:#465869;--c2:#566a7c}.clima[data-cielo="gris-noche"]{--c1:#1b2631;--c2:#35444f}
 .clima p{margin:0;color:inherit}
 .clima__ya{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:10px}
-.clima__lugar{grid-column:1/3;font-size:1.18rem;font-weight:700;line-height:1.2}
+.clima__lugar{grid-column:1/-1;display:flex;gap:4px;margin:0 0 14px;padding:3px;border-radius:999px;background:rgba(8,18,34,.26)}
+.clima__lugar button{flex:1 1 auto;min-height:38px;padding:3px 12px 0;border-radius:999px;color:#f7f9fb;font-size:.95rem;font-weight:700;line-height:1.1;white-space:nowrap;transition:background-color .2s ease,color .2s ease}
+.clima__lugar button[aria-pressed="true"]{background:#f7f9fb;color:#14283f}
 .clima__temp{grid-column:1;font-size:3.5rem;font-weight:300;line-height:1;letter-spacing:-.03em;padding-top:.12em}
-.clima__ico{grid-column:3;grid-row:1/3;width:104px;height:104px;margin:-12px -8px -10px 0}
+.clima__ico{grid-column:3;grid-row:2;width:104px;height:104px;margin:-12px -8px -10px 0}
 .clima__estado{grid-column:1/3;font-weight:600;line-height:1.3}
 .clima__rango{grid-column:3;font-size:.9rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:pre}
 .clima__horas{display:grid;grid-template-columns:repeat(8,1fr);margin:14px 0 0;padding:13px 0 0;border-top:1px solid rgba(255,255,255,.24);list-style:none;text-align:center;font-variant-numeric:tabular-nums}
@@ -966,11 +1000,11 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   <div class="nav__in">
     <a class="nav__logo" href="#inicio" aria-label="Mark Travels, ir al inicio" data-ia="aria-label:logo_inicio"><svg viewBox="0 0 1000 436" aria-hidden="true"><use href="#logo"/></svg></a>
     <nav class="nav__links" aria-label="Principal" data-ia="aria-label:nav_principal">
-      <a href="#servicios" data-i="n_servicios">Servicios</a>
-      <a href="#flota" data-i="n_flota">Flota</a>
-      <a href="#empresas" data-i="n_empresas">Empresas</a>
+      <a href="#salidas" data-i="n_salidas">Salidas</a>
+      <a href="#arriendo" data-i="n_arriendo">Arrienda el bus</a>
       <a href="#mendoza">Mendoza</a>
-      <a href="#conductores" data-i="n_conductores">Conductores</a>
+      <a href="#flota" data-i="n_flota">Flota</a>
+      <a href="#servicios" data-i="n_servicios">Servicios</a>
       <a href="#blog">Blog</a>
     </nav>
     <div class="nav__der">
@@ -987,10 +1021,12 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   <div class="menu__bar"><span class="nav__logo"><svg viewBox="0 0 1000 436" aria-hidden="true"><use href="#logo"/></svg></span>
     <button type="button" class="redondo" data-cerrar aria-label="Cerrar" data-ia="aria-label:cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <nav aria-label="Menú" data-ia="aria-label:menu">
-    <a href="#servicios" data-i="n_servicios">Servicios</a>
-    <a href="#flota" data-i="n_flota">Flota</a>
-    <a href="#empresas" data-i="n_empresas">Empresas</a>
+    <a href="#salidas" data-i="n_salidas">Salidas</a>
+    <a href="#arriendo" data-i="n_arriendo">Arrienda el bus</a>
     <a href="#mendoza">Mendoza</a>
+    <a href="#flota" data-i="n_flota">Flota</a>
+    <a href="#servicios" data-i="n_servicios">Servicios</a>
+    <a href="#empresas" data-i="n_empresas">Empresas</a>
     <a href="#conductores" data-i="n_conductores">Conductores</a>
     <a href="#blog">Blog</a>
   </nav>
@@ -1030,11 +1066,11 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   <div class="hero__in wrap">
     <div class="hero__txt">
       <p class="sello" style="--k:0"><svg class="ic" aria-hidden="true"><use href="#i-sello"/></svg><span data-i="sello">Registro Sernatur N° 110049</span></p>
-      <h1 id="h1" style="--k:1" data-i="h1">En ruta con tu gente, tu carga y tus viajes</h1>
-      <p class="sub" style="--k:2" data-i="hero_sub">Transporte de pasajeros, personal y encomiendas, turismo y viajes especiales dentro y fuera de Chile, con vehículos propios.</p>
+      <h1 id="h1" style="--k:1" data-i="h1">Elige tu destino, nosotros manejamos</h1>
+      <p class="sub" style="--k:2" data-i="hero_sub">Salidas en grupo desde Santiago los fines de semana y bus completo para el paseo de tu grupo.</p>
       <div class="hero__cta" style="--k:3">
-        <a class="btn btn--rojo" href="#cotizar"><span data-i="cta_cotizar">Cotizar servicio</span><svg class="ic ic--va" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-        <a class="btn btn--linea" href="#conductores" data-i="cta_conductor">Postular como conductor</a>
+        <a class="btn btn--rojo" href="#salidas"><span data-i="cta_salidas">Ver próximas salidas</span><svg class="ic ic--va" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        <a class="btn btn--linea" href="#arriendo" data-i="cta_arriendo">Arrendar el bus</a>
       </div>
     </div>
     <div class="hero__logo">
@@ -1094,11 +1130,92 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
 })();
 </script>
 
+<!-- ============ Próximas salidas ============ -->
+<!-- Las tarjetas las crea el script desde SALIDAS. Una salida cuya fecha ya pasó deja de mostrarse sola. -->
+<section class="sec" id="salidas" aria-labelledby="h-sal">
+  <div class="wrap">
+    <h2 id="h-sal" class="rv" data-i="sal_h">Próximas salidas desde Santiago</h2>
+    <p class="sub rv" style="--d:1" data-i="sal_p">Elige una fecha y reserva por WhatsApp. Puedes venir solo, en pareja o con tu familia.</p>
+    <p class="ejemplo" data-i="sal_ejemplo">Propuesta para revisar: los destinos, las fechas y las fotos son un ejemplo.</p>
+    <div class="salidas" id="lista-salidas"></div>
+  </div>
+</section>
+
+<!-- ============ Arriendo del bus ============ -->
+<section class="sec arr-s" id="arriendo" aria-labelledby="h-arr">
+  <div class="wrap">
+    <div class="arr rv">
+      <div class="arr__txt">
+        <h2 id="h-arr" data-i="arr_h">¿Son un grupo? El bus completo es para ustedes</h2>
+        <p class="sub" data-i="arr_p">Para empresas, colegios, clubes, iglesias y familias. Ustedes eligen el destino y la fecha; nosotros ponemos el bus y el conductor.</p>
+        <a class="btn btn--rojo" href="#cotizar" data-servicio="turismo" data-detalle="Arriendo del bus completo para un grupo." data-ia="data-detalle:arr_det"><span data-i="arr_cta">Cotizar el bus</span><svg class="ic ic--va" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+      </div>
+      <div class="arr__bus" role="img" aria-label="Bus azul de Mark Travels" data-ia="aria-label:arr_alt"><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Mendoza ============ -->
+<section class="sec mza" id="mendoza" aria-labelledby="h-mza">
+  <div class="wrap mza__cab">
+    <div class="mza__txt">
+      <h2 id="h-mza" class="rv" data-i="mza_h">De Santiago a Mendoza, cruzando los Andes</h2>
+      <p class="sub rv" style="--d:1" data-i="mza_p">Estamos realizando viajes a Mendoza, Argentina: unos 360 kilómetros por el paso Los Libertadores, a más de 3.000 metros de altura.</p>
+      <a class="btn btn--linea rv" style="--d:2" href="#" data-wa="mendoza" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="mza_cta">Consultar próxima salida</span></a>
+    </div>
+    <aside class="clima" id="mza-clima" aria-label="Clima en la ruta a Mendoza" data-ia="aria-label:mza_clima" hidden>
+      <div class="clima__ya"><div class="clima__lugar" role="group"><button type="button" aria-pressed="true">Mendoza</button><button type="button" aria-pressed="false" data-i="mza_paso">Paso Los Libertadores</button></div><p class="clima__temp"></p><img class="clima__ico" alt="" width="128" height="128"><p class="clima__estado"></p><p class="clima__rango"></p></div>
+      <ol class="clima__horas"></ol>
+      <a class="clima__fuente" href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a>
+    </aside>
+  </div>
+  <div class="perfil" id="perfil">
+    <svg class="perfil__svg" aria-hidden="true"><defs>
+      <linearGradient id="g-ruta" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dc1620"/><stop offset=".26" stop-color="#dc1620"/><stop offset=".42" style="stop-color:var(--tinta)"/><stop offset=".56" style="stop-color:var(--tinta)"/><stop offset=".74" stop-color="#0b8f4a"/><stop offset="1" stop-color="#0b8f4a"/></linearGradient>
+      <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m-t)"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient></defs>
+      <path class="perfil__area" fill="url(#g-area)"/><g class="perfil__guias"></g><path class="perfil__base"/><path class="perfil__linea" stroke="url(#g-ruta)"/></svg>
+    <div class="perfil__van" aria-hidden="true"><i></i><span class="senal"><b id="altitud">570 m</b></span></div>
+    <ol class="perfil__hitos">
+      <li data-km="0" data-m="570"><strong>Santiago</strong><span>570 m</span></li>
+      <li data-km="80" data-m="820" class="chico"><strong>Los Andes</strong><span>820 m</span></li>
+      <li data-km="155" data-m="3200"><strong data-i="mza_paso">Paso Los Libertadores</strong><span data-i="mza_alt1">3.200 m</span></li>
+      <li data-km="240" data-m="2000" class="chico"><strong>Uspallata</strong><span data-i="mza_alt2">2.000 m</span></li>
+      <li data-km="360" data-m="750"><strong>Mendoza</strong><span>750 m</span></li>
+    </ol>
+  </div>
+  <p class="wrap perfil__nota" data-i="mza_nota">Perfil referencial con altitudes aproximadas.</p>
+</section>
+
+<!-- ============ Galería de viajes ============ -->
+<!-- Las fotos salen de FOTOS, en el script -->
+<section class="sec" id="galeria" aria-labelledby="h-gal">
+  <div class="wrap">
+    <h2 id="h-gal" class="rv" data-i="gal_h">Fotos de nuestros viajes</h2>
+    <p class="ejemplo" data-i="gal_ejemplo">Imágenes de ejemplo: aquí irán las fotos reales del último viaje.</p>
+    <div class="galeria rv" id="lista-fotos"></div>
+  </div>
+</section>
+
+<!-- ============ Flota propia ============ -->
+<section class="flota" id="flota" aria-labelledby="h-flota">
+  <div class="wrap flota__txt rv">
+    <h2 id="h-flota" data-i="flota_h">La flota es nuestra</h2>
+    <p class="sub" data-i="flota_p">Bus y vans propias para mover desde grupos pequeños hasta equipos completos. A las vans las reconoces por la marca Mark en el capó.</p>
+  </div>
+  <div class="flota__foto" id="flota-foto" tabindex="0" role="region" aria-label="Foto de la flota" data-ia="aria-label:flota_foto">
+    <div class="flota__in">
+      <img class="solo-oscuro" src="img/flota-noche-1200.webp" srcset="img/flota-noche-1200.webp 1200w, img/flota-noche.webp 2400w" sizes="max(100vw, 940px)" width="2400" height="577" loading="lazy" decoding="async" alt="Flota de Mark Travels: un bus azul y vans blancas estacionadas frente a la cordillera" data-ia="alt:flota_alt">
+      <img class="solo-claro" src="img/flota-dia-1200.webp" srcset="img/flota-dia-1200.webp 1200w, img/flota-dia.webp 2400w" sizes="max(100vw, 940px)" width="2400" height="577" loading="lazy" decoding="async" alt="Flota de Mark Travels: un bus azul y vans blancas estacionadas frente a la cordillera" data-ia="alt:flota_alt">
+      <svg class="luces solo-oscuro" viewBox="0 0 2400 577" aria-hidden="true"><defs><radialGradient id="g-luz"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".16" stop-color="#fff3d6" stop-opacity=".62"/><stop offset=".45" stop-color="#ffe9bd" stop-opacity=".17"/><stop offset="1" stop-color="#ffe9bd" stop-opacity="0"/></radialGradient></defs><g style="--k:0"><circle cx="492" cy="366" r="38" fill="url(#g-luz)" opacity="0.95"/><circle cx="529" cy="374" r="92" fill="url(#g-luz)"/><ellipse cx="529" cy="503" rx="156" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="740" cy="370" r="80" fill="url(#g-luz)"/><ellipse cx="740" cy="503" rx="136" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="759" cy="358" r="34" fill="url(#g-luz)" opacity="0.95"/></g><g style="--k:1"><circle cx="852" cy="345" r="54" fill="url(#g-luz)"/><ellipse cx="852" cy="503" rx="92" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="1032" cy="337" r="62" fill="url(#g-luz)"/><ellipse cx="1032" cy="503" rx="105" ry="53" fill="url(#g-luz)" opacity=".15"/></g><g style="--k:2"><circle cx="1150" cy="338" r="54" fill="url(#g-luz)"/><ellipse cx="1150" cy="503" rx="92" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="1324" cy="335" r="62" fill="url(#g-luz)"/><ellipse cx="1324" cy="503" rx="105" ry="53" fill="url(#g-luz)" opacity=".15"/></g><g style="--k:3"><circle cx="1445" cy="347" r="58" fill="url(#g-luz)"/><ellipse cx="1445" cy="503" rx="99" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="1637" cy="347" r="62" fill="url(#g-luz)"/><ellipse cx="1637" cy="503" rx="105" ry="53" fill="url(#g-luz)" opacity=".15"/></g><g style="--k:4"><circle cx="1775" cy="349" r="60" fill="url(#g-luz)"/><ellipse cx="1775" cy="503" rx="102" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="1985" cy="353" r="60" fill="url(#g-luz)"/><ellipse cx="1985" cy="503" rx="102" ry="53" fill="url(#g-luz)" opacity=".15"/></g><g style="--k:5"><circle cx="2108" cy="350" r="62" fill="url(#g-luz)"/><ellipse cx="2108" cy="503" rx="105" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="2330" cy="353" r="60" fill="url(#g-luz)"/><ellipse cx="2330" cy="503" rx="102" ry="53" fill="url(#g-luz)" opacity=".15"/></g></svg>
+    </div>
+  </div>
+</section>
+
 <!-- ============ Servicios ============ -->
 <section class="sec" id="servicios" aria-labelledby="h-serv">
   <div class="wrap">
     <div class="rv">
-      <h2 id="h-serv" data-i="serv_h">¿Qué necesitas trasladar?</h2>
+      <h2 id="h-serv" data-i="serv_h">¿Qué más necesitas trasladar?</h2>
       <p class="sub" data-i="serv_sub">Elige un servicio y pasa directo a la cotización.</p>
     </div>
   </div>
@@ -1120,30 +1237,10 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         <div class="serv__txt"><h3 data-i="s3_t">Encomiendas y traspasos</h3><p data-i="s3_p">Retiramos y entregamos encomiendas, y hacemos traspasos de mercadería entre locales.</p><a class="btn btn--blanco btn--chico" href="#cotizar" data-servicio="encomiendas" data-i="cta_cotizar">Cotizar servicio</a></div>
       </article>
       <article class="serv despues" style="--i:3">
-        <img src="img/servicio-turismo.webp" srcset="img/servicio-turismo-600.webp 600w, img/servicio-turismo.webp 1040w" sizes="(max-width:899px) 80vw, 600px" width="1040" height="1040" loading="lazy" decoding="async" alt="Viajeros caminando entre viñedos con la cordillera al fondo" data-ia="alt:s4_alt">
-        <button type="button" class="serv__abre" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-turismo"/></svg><span data-i="s4_c">Turismo</span></button>
-        <div class="serv__txt"><h3 data-i="s4_t">Turismo</h3><p data-i="s4_p">Viajes en grupo para conocer sin manejar, como nuestras salidas a Mendoza, Argentina.</p><a class="btn btn--blanco btn--chico" href="#cotizar" data-servicio="turismo" data-i="cta_cotizar">Cotizar servicio</a></div>
-      </article>
-      <article class="serv despues" style="--i:4">
         <img src="img/servicio-especiales.webp" srcset="img/servicio-especiales-600.webp 600w, img/servicio-especiales.webp 1040w" sizes="(max-width:899px) 80vw, 600px" width="1040" height="1040" loading="lazy" decoding="async" alt="Van en una carretera recta al atardecer" data-ia="alt:s5_alt">
         <button type="button" class="serv__abre" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-especiales"/></svg><span data-i="s5_c">Especiales</span></button>
         <div class="serv__txt"><h3 data-i="s5_t">Viajes especiales</h3><p data-i="s5_p">Viajes particulares dentro y fuera de Chile. Tú defines el destino, la fecha y quiénes van.</p><a class="btn btn--blanco btn--chico" href="#cotizar" data-servicio="especiales" data-i="cta_cotizar">Cotizar servicio</a></div>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ Flota propia ============ -->
-<section class="flota" id="flota" aria-labelledby="h-flota">
-  <div class="wrap flota__txt rv">
-    <h2 id="h-flota" data-i="flota_h">La flota es nuestra</h2>
-    <p class="sub" data-i="flota_p">Bus y vans propias para mover desde grupos pequeños hasta equipos completos. A las vans las reconoces por la marca Mark en el capó.</p>
-  </div>
-  <div class="flota__foto" id="flota-foto" tabindex="0" role="region" aria-label="Foto de la flota" data-ia="aria-label:flota_foto">
-    <div class="flota__in">
-      <img class="solo-oscuro" src="img/flota-noche-1200.webp" srcset="img/flota-noche-1200.webp 1200w, img/flota-noche.webp 2400w" sizes="max(100vw, 940px)" width="2400" height="577" loading="lazy" decoding="async" alt="Flota de Mark Travels: un bus azul y vans blancas estacionadas frente a la cordillera" data-ia="alt:flota_alt">
-      <img class="solo-claro" src="img/flota-dia-1200.webp" srcset="img/flota-dia-1200.webp 1200w, img/flota-dia.webp 2400w" sizes="max(100vw, 940px)" width="2400" height="577" loading="lazy" decoding="async" alt="Flota de Mark Travels: un bus azul y vans blancas estacionadas frente a la cordillera" data-ia="alt:flota_alt">
-      <svg class="luces solo-oscuro" viewBox="0 0 2400 577" aria-hidden="true"><defs><radialGradient id="g-luz"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".16" stop-color="#fff3d6" stop-opacity=".62"/><stop offset=".45" stop-color="#ffe9bd" stop-opacity=".17"/><stop offset="1" stop-color="#ffe9bd" stop-opacity="0"/></radialGradient></defs><g style="--k:0"><circle cx="492" cy="366" r="38" fill="url(#g-luz)" opacity="0.95"/><circle cx="529" cy="374" r="92" fill="url(#g-luz)"/><ellipse cx="529" cy="503" rx="156" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="740" cy="370" r="80" fill="url(#g-luz)"/><ellipse cx="740" cy="503" rx="136" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="759" cy="358" r="34" fill="url(#g-luz)" opacity="0.95"/></g><g style="--k:1"><circle cx="852" cy="345" r="54" fill="url(#g-luz)"/><ellipse cx="852" cy="503" rx="92" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="1032" cy="337" r="62" fill="url(#g-luz)"/><ellipse cx="1032" cy="503" rx="105" ry="53" fill="url(#g-luz)" opacity=".15"/></g><g style="--k:2"><circle cx="1150" cy="338" r="54" fill="url(#g-luz)"/><ellipse cx="1150" cy="503" rx="92" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="1324" cy="335" r="62" fill="url(#g-luz)"/><ellipse cx="1324" cy="503" rx="105" ry="53" fill="url(#g-luz)" opacity=".15"/></g><g style="--k:3"><circle cx="1445" cy="347" r="58" fill="url(#g-luz)"/><ellipse cx="1445" cy="503" rx="99" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="1637" cy="347" r="62" fill="url(#g-luz)"/><ellipse cx="1637" cy="503" rx="105" ry="53" fill="url(#g-luz)" opacity=".15"/></g><g style="--k:4"><circle cx="1775" cy="349" r="60" fill="url(#g-luz)"/><ellipse cx="1775" cy="503" rx="102" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="1985" cy="353" r="60" fill="url(#g-luz)"/><ellipse cx="1985" cy="503" rx="102" ry="53" fill="url(#g-luz)" opacity=".15"/></g><g style="--k:5"><circle cx="2108" cy="350" r="62" fill="url(#g-luz)"/><ellipse cx="2108" cy="503" rx="105" ry="53" fill="url(#g-luz)" opacity=".15"/><circle cx="2330" cy="353" r="60" fill="url(#g-luz)"/><ellipse cx="2330" cy="503" rx="102" ry="53" fill="url(#g-luz)" opacity=".15"/></g></svg>
     </div>
   </div>
 </section>
@@ -1175,37 +1272,6 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   </div>
 </section>
 
-<!-- ============ Mendoza ============ -->
-<section class="sec mza" id="mendoza" aria-labelledby="h-mza">
-  <div class="wrap mza__cab">
-    <div class="mza__txt">
-      <h2 id="h-mza" class="rv" data-i="mza_h">De Santiago a Mendoza, cruzando los Andes</h2>
-      <p class="sub rv" style="--d:1" data-i="mza_p">Estamos realizando viajes a Mendoza, Argentina: unos 360 kilómetros por el paso Los Libertadores, a más de 3.000 metros de altura.</p>
-      <a class="btn btn--linea rv" style="--d:2" href="#" data-wa="mendoza" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="mza_cta">Consultar próxima salida</span></a>
-    </div>
-    <aside class="clima" id="mza-clima" aria-label="Clima en Mendoza" data-ia="aria-label:mza_clima" hidden>
-      <div class="clima__ya"><p class="clima__lugar">Mendoza</p><p class="clima__temp"></p><img class="clima__ico" alt="" width="128" height="128"><p class="clima__estado"></p><p class="clima__rango"></p></div>
-      <ol class="clima__horas"></ol>
-      <a class="clima__fuente" href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a>
-    </aside>
-  </div>
-  <div class="perfil" id="perfil">
-    <svg class="perfil__svg" aria-hidden="true"><defs>
-      <linearGradient id="g-ruta" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dc1620"/><stop offset=".26" stop-color="#dc1620"/><stop offset=".42" style="stop-color:var(--tinta)"/><stop offset=".56" style="stop-color:var(--tinta)"/><stop offset=".74" stop-color="#0b8f4a"/><stop offset="1" stop-color="#0b8f4a"/></linearGradient>
-      <linearGradient id="g-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--m-t)"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient></defs>
-      <path class="perfil__area" fill="url(#g-area)"/><g class="perfil__guias"></g><path class="perfil__base"/><path class="perfil__linea" stroke="url(#g-ruta)"/></svg>
-    <div class="perfil__van" aria-hidden="true"><i></i><span class="senal"><b id="altitud">570 m</b></span></div>
-    <ol class="perfil__hitos">
-      <li data-km="0" data-m="570"><strong>Santiago</strong><span>570 m</span></li>
-      <li data-km="80" data-m="820" class="chico"><strong>Los Andes</strong><span>820 m</span></li>
-      <li data-km="155" data-m="3200"><strong data-i="mza_paso">Paso Los Libertadores</strong><span data-i="mza_alt1">3.200 m</span></li>
-      <li data-km="240" data-m="2000" class="chico"><strong>Uspallata</strong><span data-i="mza_alt2">2.000 m</span></li>
-      <li data-km="360" data-m="750"><strong>Mendoza</strong><span>750 m</span></li>
-    </ol>
-  </div>
-  <p class="wrap perfil__nota" data-i="mza_nota">Perfil referencial con altitudes aproximadas.</p>
-</section>
-
 <!-- ============ Cotizar ============ -->
 <section class="sec cot-s" id="cotizar" aria-labelledby="h-cot">
   <div class="wrap cot">
@@ -1216,10 +1282,10 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
         <fieldset class="chips">
           <legend data-i="f_servicio">¿Qué servicio necesitas?</legend>
           <div>
-            <label><input type="radio" name="servicio" value="pasajeros" checked><span><svg class="ic" aria-hidden="true"><use href="#i-pasajeros"/></svg><b data-i="s1_c">Pasajeros</b></span></label>
+            <label><input type="radio" name="servicio" value="turismo" checked><span><svg class="ic" aria-hidden="true"><use href="#i-turismo"/></svg><b data-i="s4_c">Turismo</b></span></label>
+            <label><input type="radio" name="servicio" value="pasajeros"><span><svg class="ic" aria-hidden="true"><use href="#i-pasajeros"/></svg><b data-i="s1_c">Pasajeros</b></span></label>
             <label><input type="radio" name="servicio" value="personal"><span><svg class="ic" aria-hidden="true"><use href="#i-personal"/></svg><b data-i="s2_c">Personal</b></span></label>
             <label><input type="radio" name="servicio" value="encomiendas"><span><svg class="ic" aria-hidden="true"><use href="#i-encomiendas"/></svg><b data-i="s3_c">Encomiendas</b></span></label>
-            <label><input type="radio" name="servicio" value="turismo"><span><svg class="ic" aria-hidden="true"><use href="#i-turismo"/></svg><b data-i="s4_c">Turismo</b></span></label>
             <label><input type="radio" name="servicio" value="especiales"><span><svg class="ic" aria-hidden="true"><use href="#i-especiales"/></svg><b data-i="s5_c">Especiales</b></span></label>
           </div>
         </fieldset>
@@ -1315,6 +1381,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     <h2 id="h-faq" class="rv" data-i="faq_h">Preguntas frecuentes</h2>
     <div class="faq__l rv">
       <details name="faq" open><summary><span data-i="q1">¿Qué servicios de transporte ofrecen?</span><i></i></summary><div><p data-i="a1">Transporte de pasajeros, transporte de personal para empresas, encomiendas y traspasos, turismo y viajes especiales o particulares, dentro y fuera de Chile.</p></div></details>
+      <details name="faq"><summary><span data-i="q8">¿Cómo reservo un asiento en una salida?</span><i></i></summary><div><p data-i="a8">Elige la salida y toca “Reserva ahora”. Se abre WhatsApp con el destino y la fecha; por ahí te confirmamos los cupos, el valor y la forma de pago.</p></div></details>
       <details name="faq"><summary><span data-i="q2">¿Hacen viajes fuera de Chile?</span><i></i></summary><div><p data-i="a2">Sí. Actualmente estamos realizando viajes a Mendoza, Argentina, y también hacemos viajes especiales a otros destinos. Escríbenos con la fecha y el lugar para revisar tu caso.</p></div></details>
       <details name="faq"><summary><span data-i="q3">¿Están registrados en Sernatur?</span><i></i></summary><div><p data-i="a3">Sí. Mark Travels tiene el registro Sernatur N° 110049. Puedes comprobarlo en el buscador de servicios turísticos de Sernatur.</p></div></details>
       <details name="faq"><summary><span data-i="q4">¿Los vehículos son de la empresa?</span><i></i></summary><div><p data-i="a4">Sí, tenemos flota propia, con bus y vans. También sumamos conductores que trabajan con su propio vehículo.</p></div></details>
@@ -1350,6 +1417,8 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       <nav aria-label="Secciones" data-ia="aria-label:pie_sec">
         <h3 data-i="pie_sec">Secciones</h3>
         <ul class="pie__enl">
+          <li><a href="#salidas" data-i="n_salidas">Salidas</a></li>
+          <li><a href="#arriendo" data-i="n_arriendo">Arrienda el bus</a></li>
           <li><a href="#servicios" data-i="n_servicios">Servicios</a></li>
           <li><a href="#flota" data-i="n_flota">Flota</a></li>
           <li><a href="#empresas" data-i="n_empresas">Empresas</a></li>
@@ -1680,10 +1749,22 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
     modos: { propio: "con vehículo propio", empresa: "con vehículo de la empresa" },
     e: { origen: "Escribe desde dónde salimos.", destino: "Escribe a dónde vamos.", fecha: "Elige una fecha.", fecha_pasada: "Elige una fecha desde hoy en adelante.", nombre: "Escribe tu nombre.", fono: "Escribe un teléfono con al menos 8 números.", carga: "Cuéntanos qué hay que trasladar.", comuna: "Escribe tu comuna.", lic: "Marca al menos una licencia.", anio: "Escribe el año del vehículo." },
     listo: "Abrimos WhatsApp con tu mensaje. Si no se abrió, <a href=\"{u}\" target=\"_blank\" rel=\"noopener\">ábrelo aquí</a>.",
-    art_lectura: "Lectura de {n} min", art_cta: "Escribir por WhatsApp", cta_salida: "Consultar próxima salida", cta_cotizar: "Cotizar servicio", cta_conductor: "Postular como conductor",
+    art_lectura: "Lectura de {n} min", art_cta: "Escribir por WhatsApp", cta_salida: "Consultar próxima salida", sal_reserva: "Reserva ahora", sal_precio: "Desde {p} por persona", sal_sin: "Precio por confirmar", sal_msg: "Hola Mark Travels, quiero reservar en la salida a {d} del {f}. Somos: ", sal_vacio: "Estamos preparando las próximas salidas. Escríbenos por WhatsApp y te avisamos.", cta_cotizar: "Cotizar servicio", cta_conductor: "Postular como conductor",
     gx_pub: "Publicidad", gx_sub: "Agencia Digital", gx_web: "Visitar web", gx_wa: "Escribir por WhatsApp",
     gx_msg: "Hola GestixPro, vengo desde la web de Mark Travels. Quiero cotizar una página web."
   };
+
+  /* ================= SALIDAS Y FOTOS =================
+     Una línea por salida: fecha (AAAA-MM-DD), img (img/salidas/<img>.webp y -480.webp), precio por persona en pesos (null = "Precio por confirmar")
+     y, en cada idioma, destino y una frase. Se ordenan por fecha y las que ya pasaron no se muestran. */
+  var SALIDAS = [
+    { fecha: "2027-01-09", img: "valparaiso", precio: null, es: ["Valparaíso y Viña del Mar", "Cerros de colores, miradores y tarde junto al mar."], en: ["Valparaíso and Viña del Mar", "Colourful hills, viewpoints and an afternoon by the sea."], pt: ["Valparaíso e Viña del Mar", "Morros coloridos, mirantes e tarde à beira-mar."] },
+    { fecha: "2027-01-17", img: "cajon-del-maipo", precio: null, es: ["Cajón del Maipo", "Un día de montaña y río, cerca de Santiago."], en: ["Cajón del Maipo", "A day of mountains and river, close to Santiago."], pt: ["Cajón del Maipo", "Um dia de montanha e rio, perto de Santiago."] },
+    { fecha: "2027-01-23", img: "litoral", precio: null, es: ["Isla Negra y Algarrobo", "Costa, rocas y playa en el litoral central."], en: ["Isla Negra and Algarrobo", "Coast, rocks and beach on the central shore."], pt: ["Isla Negra e Algarrobo", "Costa, pedras e praia no litoral central."] },
+    { fecha: "2027-02-13", img: "colchagua", precio: null, es: ["Santa Cruz y valle de Colchagua", "Viñas y campo para el fin de semana de San Valentín."], en: ["Santa Cruz and Colchagua Valley", "Vineyards and countryside for Valentine's weekend."], pt: ["Santa Cruz e vale de Colchagua", "Vinhedos e campo para o fim de semana de São Valentim."] }
+  ];
+  // Fotos de viajes: la primera va en grande. Con la lista vacía, la sección no se muestra.
+  var FOTOS = ["img/blog/santiago-mendoza-por-tierra-ruta-documentos.jpg", "img/servicio-turismo-600.webp", "img/servicio-pasajeros-600.webp", "img/servicio-especiales-600.webp", "img/salidas/litoral-480.webp"];
 
   /* ================= UTILIDADES ================= */
   var IDIOMA = window.IDIOMA_PAGINA || "es", RAIZ = IDIOMA === "es" ? "" : "../";
@@ -1801,10 +1882,12 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
       var ICO = { despejado: "clear-", pocas: "mostly-clear-", nubes: "partly-cloudy-", nublado: "cloudy", llovizna: "drizzle", lluvia: "rain", nieve: "snow", tormenta: "thunderstorms-rain" };
       function ico(x){ var n = ICO[x.tipo] || "cloudy"; return RAIZ + "img/clima/" + n + (/-$/.test(n) ? (x.dia ? "day" : "night") : "") + ".svg"; }
       function hora(t, o){ o.timeZone = "America/Argentina/Mendoza"; return new Date(t).toLocaleTimeString(T.local, o); }
-      var ojo = new IntersectionObserver(function(e){
-        if(!e.some(function(x){ return x.isIntersecting; })) return; ojo.disconnect();
-        pronostico("mark-mendoza", "-32.89", "-68.84", function(c){
+      // Dos lugares en la misma tarjeta: Mendoza y el paso fronterizo (unos 3.200 m). El segundo se pide recién al tocarlo.
+      var LUGARES = [["mark-mendoza", "-32.89", "-68.84"], ["mark-paso", "-32.83", "-70.09"]], bot = $$(".clima__lugar button", p);
+      function ver(k){
+        pronostico(LUGARES[k][0], LUGARES[k][1], LUGARES[k][2], function(c){
           if(!c || !c.tipo) return;
+          bot.forEach(function(b, i){ b.setAttribute("aria-pressed", i === k ? "true" : "false"); });
           // Con cielo cubierto, MET Norway no indica si es de noche: lo decide la hora de Mendoza
           var h24 = +new Date().toLocaleString("en-GB", { timeZone: "America/Argentina/Mendoza", hour: "2-digit", hour12: false }), noche = /despejado|pocas|nubes/.test(c.tipo) ? !c.dia : (h24 < 7 || h24 >= 20);
           p.dataset.cielo = (/despejado|pocas|nubes/.test(c.tipo) ? "" : "gris") + (noche ? (/despejado|pocas|nubes/.test(c.tipo) ? "noche" : "-noche") : "");
@@ -1817,7 +1900,9 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
           }).join("");
           p.hidden = false;
         });
-      }, { rootMargin: "600px 0px" }); ojo.observe($("#mendoza"));
+      }
+      bot.forEach(function(b, i){ b.addEventListener("click", function(){ ver(i); }); });
+      var ojo = new IntersectionObserver(function(e){ if(!e.some(function(x){ return x.isIntersecting; })) return; ojo.disconnect(); ver(0); }, { rootMargin: "600px 0px" }); ojo.observe($("#mendoza"));
     })();
     // En Navidad el clima real se muestra con nieve; un clima elegido a mano en el panel manda.
     var climaBase = "despejado";
@@ -2664,7 +2749,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   var marca = document.createElement("i"); marca.style.cssText = "position:absolute;top:0;height:24px;width:1px;pointer-events:none"; document.body.appendChild(marca);
   alVer(marca, function(ve){ $("#nav").classList.toggle("fija", !ve); });
   // Celular: los botones flotantes aparecen cuando Servicios llega al 65 % de la pantalla (y se vuelven a ocultar al subir).
-  if($("#servicios")) alVer($("#servicios"), function(ve, e){ document.documentElement.classList.toggle("en-inicio", !(ve || e.boundingClientRect.top < 0)); }, { rootMargin: "1000000px 0px -35% 0px" }); // margen de arriba enorme: también avisa si se salta de golpe más abajo
+  if($("#salidas")) alVer($("#salidas"), function(ve, e){ document.documentElement.classList.toggle("en-inicio", !(ve || e.boundingClientRect.top < 0)); }, { rootMargin: "1000000px 0px -35% 0px" }); // margen de arriba enorme: también avisa si se salta de golpe más abajo
   else document.documentElement.classList.remove("en-inicio");
   var marca2 = marca.cloneNode(); marca2.style.height = "700px"; document.body.appendChild(marca2);
   alVer(marca2, function(ve){ $("#sube").classList.toggle("ve", !ve); });
@@ -2674,6 +2759,23 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   $("#sube").addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: quieto.matches ? "auto" : "smooth" }); });
 
   /* ================= SERVICIOS ================= */
+  // Próximas salidas y galería
+  (function(){
+    var caja = $("#lista-salidas"); if(!caja) return;
+    var hoyCl = new Date(Date.now() - 108e5).toISOString().slice(0, 10), L = SALIDAS.filter(function(x){ return x.fecha >= hoyCl; }).sort(function(a, b){ return a.fecha < b.fecha ? -1 : 1; });
+    function dia(f, o){ return new Date(f + "T12:00:00").toLocaleDateString(T.local, o); }
+    function tarjeta(x, i){
+      var t = x[IDIOMA], b = RAIZ + "img/salidas/" + x.img, corta = dia(x.fecha, { weekday: "short", day: "numeric", month: "short" }).replace(/[.,]/g, "");
+      var msg = T.sal_msg.replace("{d}", t[0]).replace("{f}", dia(x.fecha, { weekday: "long", day: "numeric", month: "long" }).replace(",", ""));
+      var precio = x.precio ? T.sal_precio.replace("{p}", "$" + String(x.precio).replace(/\B(?=(\d{3})+$)/g, ".")) : T.sal_sin;
+      return '<article class="sal ' + (i ? "sal--f" : "sal--g") + '"><img src="' + b + '.webp" srcset="' + b + "-480.webp 480w, " + b + '.webp 980w" sizes="' + (i ? "(max-width:999px) 30vw, 190px" : "(max-width:999px) 92vw, 640px") + '" width="988" height="656" loading="lazy" decoding="async" alt="">'
+        + '<div><time class="senal" datetime="' + x.fecha + '">' + corta + "</time><h3>" + t[0] + '</h3><p class="sal__que">' + t[1] + '</p><div class="sal__pie"><span class="sal__precio">' + precio + '</span><a class="btn ' + (i ? "btn--linea btn--chico" : "btn--rojo") + '" href="' + urlWa(msg) + '" target="_blank" rel="noopener" aria-label="' + T.sal_reserva + ": " + t[0] + '">' + T.sal_reserva + "</a></div></div></article>";
+    }
+    caja.innerHTML = L.length ? tarjeta(L[0], 0) + (L.length > 1 ? '<div class="sal__filas">' + L.slice(1).map(function(x, i){ return tarjeta(x, i + 1); }).join("") + "</div>" : "")
+      : '<p class="sub">' + T.sal_vacio + '</p>';
+    var g = $("#lista-fotos"); if(!FOTOS.length) $("#galeria").hidden = true; else g.innerHTML = FOTOS.map(function(f){ return '<img src="' + RAIZ + f + '" loading="lazy" decoding="async" alt="">'; }).join("");
+  })();
+
   var servs = $$(".serv"), espera = 0;
   function activar(n){
     servs.forEach(function(s, i){ s.classList.toggle("activo", i === n); s.classList.toggle("despues", i > n); $(".serv__abre", s).setAttribute("aria-expanded", i === n); });
@@ -2773,7 +2875,7 @@ html:not([data-pago-flow="si"]) .pie__medios:not(:has(.pie__medio:not(.pie__medi
   $$("[data-paso]", fc).forEach(function(b){ b.addEventListener("click", function(){ var i = fc.elements.personas; i.value = Math.min(500, Math.max(1, (+i.value || 0) + +b.getAttribute("data-paso"))); previa(); }); });
   // Los botones "Cotizar servicio" (y los enlaces ?servicio=personal#cotizar) dejan marcado su servicio
   function elegir(s){ var r = s && $$('input[name="servicio"]', fc).filter(function(x){ return x.value === s; })[0]; if(r){ r.checked = true; porServicio(); } }
-  document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("[data-servicio]"); if(a) elegir(a.getAttribute("data-servicio")); });
+  document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("[data-servicio]"); if(!a) return; elegir(a.getAttribute("data-servicio")); var d = a.getAttribute("data-detalle"), c = fc.elements.detalle; if(d && !c.value){ c.value = d; previa(); } });
   fc.addEventListener("submit", function(e){
     e.preventDefault();
     var malos = validar(fc, { origen: pide("origen"), destino: pide("destino"), fecha: function(v){ return !v ? T.e.fecha : v < hoy() ? T.e.fecha_pasada : ""; }, carga: pide("carga"), nombre: pide("nombre"), fono: fonoOk });

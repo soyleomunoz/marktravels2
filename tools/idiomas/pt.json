@@ -2,8 +2,8 @@
   "meta": {
     "lang": "pt-BR",
     "og": "pt_BR",
-    "titulo": "Mark Travels | Transporte de passageiros, equipes e encomendas no Chile",
-    "desc": "Transporte de passageiros, de equipes e de encomendas, turismo em Mendoza e viagens especiais dentro e fora do Chile. Frota própria e registro Sernatur N° 110049."
+    "titulo": "Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago",
+    "desc": "Saídas de fim de semana de Santiago, viagens a Mendoza e aluguel de ônibus para grupos. Também transporte de equipes e encomendas. Registro Sernatur N° 110049."
   },
   "textos": {
     "saltar": "Ir para o conteúdo",
@@ -16,9 +16,9 @@
     "cta_cotizar": "Pedir orçamento",
     "cta_conductor": "Quero ser motorista",
     "sello": "Registro Sernatur N° 110049",
-    "h1": "Na estrada com sua gente, carga e viagens",
-    "hero_sub": "Transporte de passageiros, equipes e encomendas, turismo e viagens especiais dentro e fora do Chile, com veículos próprios.",
-    "serv_h": "O que você precisa transportar?",
+    "h1": "Escolha o destino, nós dirigimos",
+    "hero_sub": "Saídas em grupo de Santiago nos fins de semana e ônibus completo para o passeio do seu grupo.",
+    "serv_h": "O que mais você precisa transportar?",
     "serv_sub": "Escolha um serviço e vá direto ao orçamento.",
     "s1_c": "Passageiros",
     "s1_t": "Transporte de passageiros",
@@ -152,7 +152,23 @@
     "a7": "Com o Flow, uma plataforma chilena de pagamentos on-line. Primeiro você pede um orçamento pelo WhatsApp. Quando aceita, enviamos um link de pagamento e você paga no Flow com os meios que ele oferece, como cartões e transferência. O Flow envia o comprovante por e-mail.",
     "pie_pagos": "Formas de pagamento",
     "pausa": "Pausar animações",
-    "mza_clima": "Clima em Mendoza"
+    "mza_clima": "Clima no caminho a Mendoza",
+    "cta_salidas": "Ver próximas saídas",
+    "cta_arriendo": "Alugar o ônibus",
+    "n_salidas": "Saídas",
+    "n_arriendo": "Alugue o ônibus",
+    "sal_h": "Próximas saídas de Santiago",
+    "sal_p": "Escolha uma data e reserve pelo WhatsApp. Venha sozinho, em casal ou com a família.",
+    "sal_ejemplo": "Proposta para revisão: destinos, datas e fotos são exemplos.",
+    "arr_h": "São um grupo? O ônibus completo é de vocês",
+    "arr_p": "Para empresas, escolas, clubes, igrejas e famílias. Vocês escolhem o destino e a data; nós levamos o ônibus e o motorista.",
+    "arr_det": "Aluguel do ônibus completo para um grupo.",
+    "arr_cta": "Cotar o ônibus",
+    "arr_alt": "Ônibus azul da Mark Travels",
+    "gal_h": "Fotos das nossas viagens",
+    "gal_ejemplo": "Imagens de exemplo: aqui entrarão as fotos reais da última viagem.",
+    "q8": "Como reservo um lugar em uma saída?",
+    "a8": "Escolha a saída e toque em “Reserve agora”. O WhatsApp abre com o destino e a data; por ali confirmamos os lugares, o valor e a forma de pagamento."
   },
   "js": {
     "local": "pt-BR",
@@ -228,7 +244,12 @@
       "tormenta": "tempestade"
     },
     "ahora": "Agora",
-    "mza_rango": "Máx. {a}°  Mín. {b}°"
+    "mza_rango": "Máx. {a}°  Mín. {b}°",
+    "sal_reserva": "Reserve agora",
+    "sal_precio": "A partir de {p} por pessoa",
+    "sal_sin": "Preço a confirmar",
+    "sal_msg": "Olá Mark Travels, quero reservar a saída para {d} de {f}. Somos: ",
+    "sal_vacio": "Estamos preparando as próximas saídas. Escreva pelo WhatsApp e avisamos você."
   },
   "articulos": {
     "traspasos": {

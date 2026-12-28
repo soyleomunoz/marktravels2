@@ -261,3 +261,7 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   y con cualquier clima. Globos de corazón detrás de la van, flores y regalos en el techo, luces rojas y rosadas, corazones que suben por el cielo (`corazones()`), letrero y saludo (ES/EN/PT).
   Imágenes `globos-corazon.webp` y `carga-valentin.webp`, hechas en Canva ("Eventos (recortes) – Mark Travels", página 4). También ?evento=valentin.
 - Enlace de las festividades (pedido de Leonardo, 27 dic 2026, idea de Marco): dice "Reserva ahora" (EN "Book now", PT "Reserve agora") en todas. No nombrar la van: el viaje puede ser en van, bus u otro vehículo.
+- Enfoque en turismo (pedido de Leonardo, 27 dic 2026, idea de Marco; rama `turismo`, sin publicar hasta que él lo confirme): la portada vende salidas con fecha y el arriendo del bus; empresas, encomiendas y conductores van más abajo.
+  Salidas en `SALIDAS` y fotos de viajes en `FOTOS` (al inicio del script). Salida nueva: una línea en `SALIDAS`, sus fotos en `img/salidas/<img>.webp` (988x656) y `<img>-480.webp`. Las pasadas se ocultan solas; la primera va en grande.
+  Antes de publicar: poner fechas, destinos y precios reales, fotos reales y borrar los dos avisos `.ejemplo` (sal_ejemplo, gal_ejemplo) también en en.json y pt.json.
+  Tarjeta del clima: dos lugares, Mendoza y Paso Los Libertadores (`LUGARES`); muestra el tiempo, no si el paso está abierto. Fotos de destinos hechas en Canva ("Imágenes del sitio – Mark Travels", páginas 11 a 14).
