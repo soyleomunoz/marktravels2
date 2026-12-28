@@ -12,7 +12,7 @@ Cambios puntuales, con la ubicación exacta, sin reescribir archivos completos.
 - Uno de sus principales clientes: supermercados Líder (traslado de personal, encomiendas y traspasos). Solo el nombre, sin su logo.
 - Software propio de gestión de transporte: versión web y app móvil para Android y iPhone.
 - Recibe conductores con vehículo propio o para vehículos de la empresa.
-- WhatsApp +56 9 8669 5299 (`WHATSAPP` al inicio del script de index.html). Instagram https://www.instagram.com/marktravels.cl/
+- WhatsApp +56 9 3745 9478, vigente desde el 27 dic 2026 (`WHATSAPP` al inicio del script de index.html). Instagram https://www.instagram.com/marktravels.cl/
 - Faltan para la política de privacidad: razón social, RUT, domicilio y correo. No inventarlos.
 - Las imágenes de servicios, empresas, software, conductores, van, bus y portadas del blog son ilustrativas (hechas en Canva).
   Si llegan fotos o capturas reales, reemplazarlas con el mismo nombre de archivo y proporción.

@@ -4,5 +4,5 @@
 // Ejemplo: api: "https://marktravels-pagos.tu-cuenta.workers.dev"
 window.MT_PAGOS = {
   api: "",
-  whatsapp: "56986695299"
+  whatsapp: "56937459478"
 };
