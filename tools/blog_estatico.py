@@ -177,7 +177,7 @@ JS_ARTICULO = """(function(){
   }
   function fijarTema(v, txt){ // v = "light", "dark" o "" (Tema real)
     var antes = doc.getAttribute("data-theme");
-    try{ if(v) localStorage.setItem("mark-tema", v); else localStorage.removeItem("mark-tema"); localStorage.removeItem("mark-pruebas"); /* manda sobre el Easter Egg del inicio */ }catch(e){}
+    try{ if(v) localStorage.setItem("mark-tema", v); else localStorage.removeItem("mark-tema"); }catch(e){}
     window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false;
     if(TEMA_ELEGIDO("mark-tema").tema !== antes && !quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
     TEMA_APLICAR(doc);

@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-k3H5yht4jS6YqXSncRNW0rAcbbFjC/nM2RCJH5yQYTg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-sTSMPc/5j+q6781QS5phCIvQZVTpq6PHnkiB5p+H1J0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -2018,7 +2018,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false; cortarLento();
     if(TEMA_ELEGIDO("mark-tema").tema !== antes && !quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
     TEMA_APLICAR(doc);
-    if($(".pruebas") || window.PRUEBA_FIJADA) document.dispatchEvent(new CustomEvent("mt-volver-real")); // estos botones mandan sobre el Easter Egg: lo desactivan y borran lo elegido ahí
+    if($(".pruebas") || window.PRUEBA_FIJADA) document.dispatchEvent(new CustomEvent("mt-volver-real")); // borra lo elegido en el Easter Egg; si está abierto, sigue en pantalla hasta que la persona lo cierre
     pintarBarra(); rotularTema(); avisoTema(txt || TXT_MODO.av[v]);
     try{ document.dispatchEvent(new CustomEvent("mt-modo")); }catch(x){}
   }
@@ -2319,7 +2319,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         if(panelEl){ cerrarPanel(); aviso("Easter Egg Desactivado"); } else { guardar("mark-pruebas", "1"); abrirPanel(); aviso("Easter Egg Activado"); }
       });
     })();
-    document.addEventListener("mt-volver-real", function(){ cerrarPanel(); });
+    document.addEventListener("mt-volver-real", function(){ cerrarPanel(!!panelEl); });
     function aviso(txt){
       var a = $(".aviso-pruebas"); if(!a){ a = document.createElement("div"); a.className = "aviso-pruebas"; a.setAttribute("role", "status"); document.body.appendChild(a); }
       a.textContent = txt; a.classList.remove("ve"); void a.offsetWidth; a.classList.add("ve");
@@ -2330,18 +2330,18 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       if(!quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
       doc.setAttribute("data-theme", t); pintarBarra();
     }
-    function cerrarPanel(){
-      try{ localStorage.removeItem("mark-pruebas"); }catch(x){}
+    function cerrarPanel(sigue){ // sigue = true: solo borra lo elegido y deja el menú abierto (al cambiar de tema con los botones de arriba)
+      if(!sigue) try{ localStorage.removeItem("mark-pruebas"); }catch(x){}
       window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false; temaSegunSol();
       if(PORPARAM || /[?&](clima|evento)=/.test(location.search)){
-        try{ var u = new URL(location.href); u.searchParams.delete("pruebas"); u.searchParams.delete("clima"); u.searchParams.delete("evento"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }catch(x){}
-        PORPARAM = false;
+        try{ var u = new URL(location.href); if(!sigue) u.searchParams.delete("pruebas"); u.searchParams.delete("clima"); u.searchParams.delete("evento"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }catch(x){}
+        if(!sigue) PORPARAM = false;
       }
-      if(panelEl){ panelEl.remove(); panelEl = null; } cuentaRayo(); window.PRUEBA_FIJADA = false;
+      if(panelEl && sigue) panelEl.dataset.real = "1"; else if(panelEl){ panelEl.remove(); panelEl = null; } cuentaRayo(); window.PRUEBA_FIJADA = false;
       // vuelve todo a lo real
       aMano = ""; vientoMano = false; lluviaMano = fugazNo = null; faseMano = null; eventoMano = null; demoFin = 0; revisarEvento(); contar();
       viento(null); pararHora(); dibujarLuna(faseReal()); poner("despejado");
-      pedir();
+      pedir(); if(panelEl && panelEl._marcar) panelEl._marcar();
     }
     /* ==== EVENTOS: Navidad (noches del 24, 25 y 26 de diciembre), Año nuevo (noches del 31, 1 y 2 de enero) Fiestas Patrias (11 al 26 de septiembre, de día y de noche) y San Valentín (13 al 15 de febrero, de día y de noche), todos los años, con la fecha de Chile ====
        Fechas en eventoPorFecha(). Con ?evento=valentin, navidad, nuevo o patrias, o con los botones del panel, se ven en cualquier fecha. */
@@ -2645,7 +2645,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=14"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=15"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }
