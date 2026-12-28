@@ -44,7 +44,7 @@ plural ("en Mark Travels hacemos...").
   imágenes (por ejemplo Canva), créala así. Si no, recorta a 1400x735 la ilustración del servicio que corresponda en img/
   (servicio-encomiendas, servicio-personal, servicio-pasajeros, servicio-especiales, conductores,
   empresas o software), sin repetir la portada de otro artículo.
-- Mendoza: nunca viñedos en las imágenes. Quedan a 30-45 minutos y su visita no está incluida en los viajes; quien los ve cree
+- Mendoza: nunca viñedos en las imágenes ni en el texto. Quedan a 30-45 minutos y su visita no está incluida en los viajes; quien los ve cree
   que sí. Usar las fotos reales de img/viajes/, la cordillera, el camino o la ciudad.
 
 ## 6. Traducciones
