@@ -267,3 +267,4 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Salidas y galería (27 dic 2026): `SALIDAS` se publicó vacía, porque las del borrador eran inventadas. Vacías: Salidas ofrece avisar por WhatsApp (`sal_aviso`) y la galería se oculta. Agregar solo salidas confirmadas y fotos reales.
 - Galería real (28 dic 2026): viaje a Mendoza del 5 dic 2026, fotos y videos que entregó Leonardo; confirmó que todos aceptaron salir. En `img/viajes/`. Tocar una foto la abre en grande (`#visor`: flechas, teclado y deslizar).
   `termas.mp4` va sin sonido y solo mientras se ve. `mara.mp4` (guía coordinadora) es un recorte: se sacó la parte que anunciaba el viaje del 5 de diciembre como futuro.
+- Niños en las fotos (pedido de Leonardo, 28 dic 2026): sus caras van siempre difuminadas, también las de niños ajenos al grupo que salen al fondo. Revisar cada foto nueva antes de publicarla.
