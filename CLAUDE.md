@@ -290,3 +290,5 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Fondos alternados (pedido de Leonardo, 28 dic 2026): cada sección de la portada alterna --bg2 y --bg, partiendo con --bg2 en `#viajes`: viajes, flota, empresas, cotizar y blog con --bg2; arriendo, servicios, software, conductores
   y preguntas con --bg. Si se agrega, quita o mueve una sección, revisar que el turno se mantenga. Las tarjetas van con el color contrario al de su sección.
 - Alineación (pedido de Leonardo, 28 dic 2026): fotos y tarjetas parten y terminan en la línea de la columna (`.wrap`); la foto de `#empresas` ya no se sale hacia la izquierda. No usar márgenes negativos para sacarlas.
+- Video de Mara (pedido de Leonardo, 28 dic 2026): la tarjeta muestra una foto con botón de reproducir (`#ver-mara`) y el video se abre en una ventana (`#video-mara`, `.hoja--video`), grande y completo, con sonido y sin botón de
+  pantalla completa. `mara.mp4` se rehízo desde el original en 720x1280 y termina quieto en el cuadro que eligió Leonardo (la voz alcanza a terminar); `mara.webp` es ese mismo cuadro.
