@@ -6,11 +6,12 @@ name: Generar idiomas y blog
 on:
   push:
     branches: [main]
-    paths: ["index.html", "tools/**", "img/blog/**"]
+    paths: ["index.html", "tools/**", "img/blog/**", "assets/pagos.js", "pagar/**", "pago/**"]
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: generar
@@ -29,8 +30,10 @@ jobs:
           pip install --quiet pillow
           python3 tools/blog_estatico.py
       - name: Subir cambios si los hay
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A en pt blog destinos og 404.html sitemap.xml robots.txt llms.txt
+          git add -A index.html pagar pago en pt blog destinos og 404.html sitemap.xml robots.txt llms.txt
           if git diff --cached --quiet; then
             echo "Todo estaba al día."
             exit 0
@@ -38,4 +41,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Actualiza idiomas, blog y archivos SEO desde index.html"
+          git pull --rebase origin main
           git push
+          # Lo que sube una acción no publica GitHub Pages por sí solo: hay que pedirlo
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
