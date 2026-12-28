@@ -304,6 +304,14 @@
     }
   },
   "articulos": {
+    "grupo": {
+      "slug": "group-outing-bus-or-van",
+      "cat": "Passengers",
+      "fecha_txt": "28 December 2026",
+      "titulo": "Group outing this summer: what to know before hiring a bus or a van",
+      "resumen": "Before hiring transport for an outing, it helps to have a few details clear and ask the right questions. Here is which ones.",
+      "alt": "Passengers seated in a bus heading towards the mountains at sunset"
+    },
     "traspasos": {
       "slug": "store-to-store-transfers",
       "cat": "Parcels",

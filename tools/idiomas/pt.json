@@ -304,6 +304,14 @@
     }
   },
   "articulos": {
+    "grupo": {
+      "slug": "passeio-em-grupo-onibus-ou-van",
+      "cat": "Passageiros",
+      "fecha_txt": "28 de dezembro de 2026",
+      "titulo": "Passeio em grupo neste verão: o que saber antes de contratar um ônibus ou uma van",
+      "resumen": "Antes de contratar o transporte para um passeio, vale ter alguns dados claros e fazer as perguntas certas. Contamos quais.",
+      "alt": "Passageiros sentados em um ônibus a caminho da cordilheira ao entardecer"
+    },
     "traspasos": {
       "slug": "transferencias-entre-lojas",
       "cat": "Encomendas",
