@@ -42,8 +42,10 @@ plural ("en Mark Travels hacemos...").
 - Estilo de las actuales: foto realista al atardecer o de noche, relacionada con el tema, con una estela de luz roja,
   blanca y verde (los colores de la marca) recorriendo un camino; sin texto ni logos. Si tienes una herramienta para generar
   imágenes (por ejemplo Canva), créala así. Si no, recorta a 1400x735 la ilustración del servicio que corresponda en img/
-  (servicio-encomiendas, servicio-personal, servicio-turismo, servicio-pasajeros, servicio-especiales, conductores,
+  (servicio-encomiendas, servicio-personal, servicio-pasajeros, servicio-especiales, conductores,
   empresas o software), sin repetir la portada de otro artículo.
+- Mendoza: nunca viñedos en las imágenes. Quedan a 30-45 minutos y su visita no está incluida en los viajes; quien los ve cree
+  que sí. Usar las fotos reales de img/viajes/, la cordillera, el camino o la ciudad.
 
 ## 6. Traducciones
 - Ficha en `articulos` de tools/idiomas/en.json y pt.json (slug, cat, fecha_txt, titulo, resumen, alt; copia el formato de
