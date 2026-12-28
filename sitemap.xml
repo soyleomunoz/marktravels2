@@ -120,4 +120,28 @@
     <xhtml:link rel="alternate" hreflang="pt" href="https://marktravels.cl/pt/blog/carteira-para-dirigir-van-no-chile.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://marktravels.cl/blog/licencia-para-conducir-van-chile.html"/>
   </url>
+  <url>
+    <loc>https://marktravels.cl/destinos/mendoza.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marktravels.cl/destinos/mendoza.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marktravels.cl/en/destinations/mendoza.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://marktravels.cl/pt/destinos/mendoza.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marktravels.cl/destinos/mendoza.html"/>
+  </url>
+  <url>
+    <loc>https://marktravels.cl/en/destinations/mendoza.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marktravels.cl/destinos/mendoza.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marktravels.cl/en/destinations/mendoza.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://marktravels.cl/pt/destinos/mendoza.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marktravels.cl/destinos/mendoza.html"/>
+  </url>
+  <url>
+    <loc>https://marktravels.cl/pt/destinos/mendoza.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://marktravels.cl/destinos/mendoza.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marktravels.cl/en/destinations/mendoza.html"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://marktravels.cl/pt/destinos/mendoza.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marktravels.cl/destinos/mendoza.html"/>
+  </url>
 </urlset>

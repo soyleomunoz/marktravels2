@@ -262,9 +262,9 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Imágenes `globos-corazon.webp` y `carga-valentin.webp`, hechas en Canva ("Eventos (recortes) – Mark Travels", página 4). También ?evento=valentin.
 - Enlace de las festividades (pedido de Leonardo, 27 dic 2026, idea de Marco): dice "Reserva ahora" (EN "Book now", PT "Reserve agora") en todas. No nombrar la van: el viaje puede ser en van, bus u otro vehículo.
 - Enfoque en turismo (pedido de Leonardo, 27 dic 2026, idea de Marco; publicado el 27 dic 2026): la portada vende salidas con fecha y el arriendo del bus; empresas, encomiendas y conductores van más abajo.
-  Salidas en `SALIDAS` y fotos de viajes en `FOTOS` (al inicio del script). Salida nueva: una línea en `SALIDAS`, sus fotos en `img/salidas/<img>.webp` (988x656) y `<img>-480.webp`. Las pasadas se ocultan solas; la primera va en grande.
+  (Salidas y fotos: ver "Viajes y destinos" al final.)
   Tarjeta del clima: dos lugares, Mendoza y Paso Los Libertadores (`LUGARES`); muestra el tiempo, no si el paso está abierto. Fotos de destinos hechas en Canva ("Imágenes del sitio – Mark Travels", páginas 11 a 14).
-- Salidas y galería (27 dic 2026): `SALIDAS` se publicó vacía, porque las del borrador eran inventadas. Vacías: Salidas ofrece avisar por WhatsApp (`sal_aviso`) y la galería se oculta. Agregar solo salidas confirmadas y fotos reales.
+- Salidas y fotos: agregar solo fechas confirmadas por Mark Travels y fotos reales.
 - Galería real (28 dic 2026): viaje a Mendoza del 5 dic 2026, fotos y videos que entregó Leonardo; confirmó que todos aceptaron salir. En `img/viajes/`. Tocar una foto o el video lo abre en grande (`#visor`): se pasa al siguiente en la misma ventana con flechas, teclado o deslizando, y el video va completo y con sonido (`termas-completo.mp4`; pedido de Leonardo, 28 dic 2026).
   `termas.mp4` es la muestra de la cuadrícula: sin sonido (los navegadores no dejan partir solo con sonido) y solo mientras se ve. `mara.mp4` (guía coordinadora) es un recorte: se sacó la parte que anunciaba el viaje del 5 de diciembre como futuro.
 - Niños en las fotos (pedido de Leonardo, 28 dic 2026): sus caras van siempre difuminadas, también las de niños ajenos al grupo que salen al fondo. Revisar cada foto nueva antes de publicarla.
@@ -274,3 +274,9 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   un aviso que no es de cierre deja de mostrarse a las 3 semanas. Si falla el clima, la tarjeta aparece igual con la información del paso.
 - Camino del inicio en fila (pedido de Leonardo, 28 dic 2026): lo que pasa de derecha a izquierda (adornos de la festividad, letrero y bus) nunca se encima. `enFila()` les da el turno cada 200 ms: agrega `.al-paso` al
   siguiente solo si hay espacio con todos los que van en pantalla; el bus, más rápido, sale solo si no alcanza a nadie. Orden = el del HTML. Elemento nuevo del camino: sumarlo al selector de `enFila()` y no darle animación ni retraso propios.
+- Viajes y destinos (pedido de Leonardo, 28 dic 2026): Mendoza dejó de ocupar la portada y es un viaje más. La portada tiene una sola sección `#viajes`, con una tarjeta por destino y la de proponer otro; el resto va en la
+  página del destino (`destinos/<clave>.html`, `en/destinations/`, `pt/destinos/`), que arma `pagina_destino()` en tools/blog_estatico.py. Mara (`#guia`) quedó en la portada, porque acompaña todos los viajes.
+  Destino nuevo: una ficha en `DESTINOS` (index.html, con los textos en es, en y pt), su foto `<foto>.webp` (1600 px) y `<foto>-800.webp`, y correr el comando. Sin fecha, la tarjeta ofrece "Avísenme"; con fecha en `salidas`, "Reserva ahora".
+  Solo destinos y fechas confirmados: Brasil y otros van como opción para proponer, no como viaje. Desde 4 destinos aparece solo el filtro En Chile / Fuera de Chile.
+  Lo común a todas las páginas está en tools/destinos/comun.css, comun.js y visor.html; lo propio de un destino, en `<clave>.html` (partes costado y ruta), `.css` y `.js`. El clima y el estado del paso ahora están en tools/destinos/mendoza.*.
+  `#mendoza` y `#galeria` llevan a la página de Mendoza, y `#salidas` a `#viajes`.

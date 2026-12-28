@@ -48,9 +48,6 @@
     "soft1_p": "To manage transport from the computer.",
     "soft2_t": "Mobile app",
     "soft2_p": "For Android and iPhone, at hand on the road.",
-    "mza_h": "From Santiago to Mendoza, across the Andes",
-    "mza_p": "We are currently running trips to Mendoza, Argentina: about 360 kilometres through the Los Libertadores pass, more than 3,000 metres above sea level.",
-    "mza_cta": "Ask for the next departure",
     "mza_paso": "Los Libertadores pass",
     "mza_nota": "Indicative profile with approximate altitudes.",
     "cot_h": "Get your quote",
@@ -157,28 +154,36 @@
     "paso_wa": "WhatsApp channel",
     "paso_x": "X account",
     "mza_clima": "Weather on the way to Mendoza",
-    "cta_salidas": "See next departures",
     "cta_arriendo": "Hire the bus",
-    "n_salidas": "Departures",
     "n_arriendo": "Hire the bus",
-    "sal_h": "Next departures from Santiago",
-    "sal_p": "Pick a date and book on WhatsApp. Come on your own, as a couple or with your family.",
     "arr_h": "Are you a group? The whole bus is yours",
     "arr_p": "For companies, schools, clubs, churches and families. You choose the destination and the date; we bring the bus and the driver.",
     "arr_det": "Hire of the whole bus for a group.",
     "arr_cta": "Get a bus quote",
     "arr_alt": "Blue Mark Travels bus",
-    "gal_h": "Our trip to Mendoza, in pictures",
-    "gal_p": "5 December 2026: hot springs, lunch, a walk around the city and plenty of group photos.",
     "guia_video": "Video: Mara, Mark Travels guide, introduces herself (in Spanish)",
-    "guia_h": "Mara travels with you",
+    "guia_h": "Mara goes with you on every trip",
     "guia_p": "She is the Mark Travels guide and coordinator. She organises the departure, answers your messages and goes with the group.",
-    "guia_cta": "Suggest a destination",
+    "guia_cta": "Ask about a trip",
     "visor": "Trip gallery",
     "visor_ant": "Previous",
     "visor_sig": "Next",
-    "q8": "How do I book a seat on a departure?",
-    "a8": "Choose the departure and tap “Book now”. WhatsApp opens with the destination and date; there we confirm seats, price and how to pay."
+    "q8": "How do I book a seat on a trip?",
+    "a8": "Choose the trip and the date, and tap “Book now”. WhatsApp opens with the destination and date; there we confirm seats, price and how to pay.",
+    "n_viajes": "Trips",
+    "cta_viajes": "See the trips",
+    "via_h": "Group trips from Santiago",
+    "via_p": "Open the trip you like to see dates, route and photos. Come on your own, as a couple or with your family.",
+    "prop_h": "Where do you want to go?",
+    "prop_p": "Tell us which trip you would like to do. We take it into account when planning the next ones.",
+    "prop_l": "Destination you would like",
+    "prop_1": "Brazil",
+    "prop_2": "Southern Chile",
+    "prop_3": "Northern Chile",
+    "prop_4": "Beach",
+    "prop_5": "Snow",
+    "prop_6": "Somewhere else",
+    "prop_cta": "Suggest a destination"
   },
   "js": {
     "local": "en-GB",
@@ -255,17 +260,35 @@
       "nieve": "snow",
       "tormenta": "thunderstorm"
     },
-    "paso_epoca": {"verano": "In summer it is usually open 24 hours.", "fiestas": "In summer it is usually open 24 hours, but hours are often reduced on the nights of December 24 and 31.", "otono": "At this time of year it is usually open 24 hours, but snow can already close it.", "invierno": "In winter it usually opens from 8:00 am to 8:00 pm, Chilean time. Snow and wind can close it for several days.", "primavera": "At this time of year snow can still close it, sometimes for several days."},
-    "paso_aviso": {"aviso": "Latest official notice from Argentina, {f}:", "sin": "Argentina has not published new notices about this pass since {f}.", "ver": "See Argentina's official notices"},
+    "paso_epoca": {
+      "verano": "In summer it is usually open 24 hours.",
+      "fiestas": "In summer it is usually open 24 hours, but hours are often reduced on the nights of December 24 and 31.",
+      "otono": "At this time of year it is usually open 24 hours, but snow can already close it.",
+      "invierno": "In winter it usually opens from 8:00 am to 8:00 pm, Chilean time. Snow and wind can close it for several days.",
+      "primavera": "At this time of year snow can still close it, sometimes for several days."
+    },
+    "paso_aviso": {
+      "aviso": "Latest official notice from Argentina, {f}:",
+      "sin": "Argentina has not published new notices about this pass since {f}.",
+      "ver": "See Argentina's official notices"
+    },
     "ahora": "Now",
     "mza_rango": "H {a}°  L {b}°",
     "sal_reserva": "Book now",
     "sal_precio": "From {p} per person",
     "sal_sin": "Price to be confirmed",
     "sal_msg": "Hello Mark Travels, I would like to book the trip to {d} on {f}. We are: ",
-    "sal_vacio": "We are preparing the next weekend departures. Write to us on WhatsApp and we will let you know as soon as we have a date and destination.",
-    "sal_aviso": "Keep me posted",
-    "sal_aviso_msg": "Hello Mark Travels, please let me know about the next weekend departures."
+    "via_sin": "Next date to be confirmed",
+    "via_aviso": "Keep me posted",
+    "via_msg": "Hello Mark Travels, please let me know when there is a date for the trip to {d}.",
+    "via_ult": "Last trip: {f}",
+    "via_filtro": [
+      "Filter trips",
+      "All",
+      "In Chile",
+      "Outside Chile"
+    ],
+    "via_ver": "See the trip"
   },
   "articulos": {
     "traspasos": {
@@ -343,5 +366,13 @@
     "¡Enlace copiado!": "Link copied",
     "No se pudo copiar el enlace": "The link could not be copied",
     "Enlace copiado: pégalo en tu historia, publicación o mensaje de Instagram": "Link copied: paste it into your Instagram story, post or message"
+  },
+  "destino": {
+    "viajes": "Trips",
+    "antes": "Before you travel",
+    "antes_p": "What to check and bring before you leave.",
+    "todos": "See all trips",
+    "otros": "More destinations",
+    "otros_p": "Have a look at the other trips or suggest your own."
   }
 }

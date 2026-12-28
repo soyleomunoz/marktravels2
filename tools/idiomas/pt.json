@@ -48,9 +48,6 @@
     "soft1_p": "Para gerir o transporte pelo computador.",
     "soft2_t": "App móvel",
     "soft2_p": "Para Android e iPhone, sempre à mão na estrada.",
-    "mza_h": "De Santiago a Mendoza, cruzando os Andes",
-    "mza_p": "Estamos realizando viagens para Mendoza, Argentina: cerca de 360 quilômetros pelo passo Los Libertadores, a mais de 3.000 metros de altitude.",
-    "mza_cta": "Consultar próxima saída",
     "mza_paso": "Passo Los Libertadores",
     "mza_nota": "Perfil de referência com altitudes aproximadas.",
     "cot_h": "Peça seu orçamento",
@@ -157,28 +154,36 @@
     "paso_wa": "Canal do WhatsApp",
     "paso_x": "Conta no X",
     "mza_clima": "Clima no caminho a Mendoza",
-    "cta_salidas": "Ver próximas saídas",
     "cta_arriendo": "Alugar o ônibus",
-    "n_salidas": "Saídas",
     "n_arriendo": "Alugue o ônibus",
-    "sal_h": "Próximas saídas de Santiago",
-    "sal_p": "Escolha uma data e reserve pelo WhatsApp. Venha sozinho, em casal ou com a família.",
     "arr_h": "São um grupo? O ônibus completo é de vocês",
     "arr_p": "Para empresas, escolas, clubes, igrejas e famílias. Vocês escolhem o destino e a data; nós levamos o ônibus e o motorista.",
     "arr_det": "Aluguel do ônibus completo para um grupo.",
     "arr_cta": "Cotar o ônibus",
     "arr_alt": "Ônibus azul da Mark Travels",
-    "gal_h": "Como foi nossa viagem a Mendoza",
-    "gal_p": "5 de dezembro de 2026: termas, almoço, passeio pela cidade e muitas fotos em grupo.",
     "guia_video": "Vídeo: Mara, guia da Mark Travels, se apresenta (em espanhol)",
-    "guia_h": "A Mara acompanha você na viagem",
+    "guia_h": "A Mara acompanha você em cada viagem",
     "guia_p": "Ela é a guia coordenadora da Mark Travels. Organiza a saída, responde às suas mensagens e vai com o grupo.",
-    "guia_cta": "Sugerir um destino",
+    "guia_cta": "Perguntar sobre uma viagem",
     "visor": "Galeria da viagem",
     "visor_ant": "Anterior",
     "visor_sig": "Próxima",
-    "q8": "Como reservo um lugar em uma saída?",
-    "a8": "Escolha a saída e toque em “Reserve agora”. O WhatsApp abre com o destino e a data; por ali confirmamos os lugares, o valor e a forma de pagamento."
+    "q8": "Como reservo um lugar em uma viagem?",
+    "a8": "Escolha a viagem e a data e toque em “Reserve agora”. O WhatsApp abre com o destino e a data; por ali confirmamos os lugares, o valor e a forma de pagamento.",
+    "n_viajes": "Viagens",
+    "cta_viajes": "Ver as viagens",
+    "via_h": "Viagens em grupo saindo de Santiago",
+    "via_p": "Entre na viagem que interessa para ver as datas, a rota e as fotos. Venha sozinho, em casal ou com a família.",
+    "prop_h": "Para onde você quer ir?",
+    "prop_p": "Conte qual viagem você gostaria de fazer. Levamos em conta para montar as próximas.",
+    "prop_l": "Destino que você gostaria",
+    "prop_1": "Brasil",
+    "prop_2": "Sul do Chile",
+    "prop_3": "Norte do Chile",
+    "prop_4": "Praia",
+    "prop_5": "Neve",
+    "prop_6": "Outro lugar",
+    "prop_cta": "Sugerir um destino"
   },
   "js": {
     "local": "pt-BR",
@@ -255,17 +260,35 @@
       "nieve": "neve",
       "tormenta": "tempestade"
     },
-    "paso_epoca": {"verano": "No verão costuma funcionar 24 horas.", "fiestas": "No verão costuma funcionar 24 horas, mas nas noites de 24 e 31 de dezembro o horário costuma ser reduzido.", "otono": "Nesta época costuma funcionar 24 horas, mas já pode fechar por causa da neve.", "invierno": "No inverno costuma funcionar das 8:00 às 20:00, horário do Chile. A neve e o vento podem fechá-lo por vários dias.", "primavera": "Nesta época a neve ainda pode fechá-lo, às vezes por vários dias."},
-    "paso_aviso": {"aviso": "Último aviso oficial da Argentina, {f}:", "sin": "A Argentina não publica avisos novos sobre este passo desde {f}.", "ver": "Ver os avisos oficiais da Argentina"},
+    "paso_epoca": {
+      "verano": "No verão costuma funcionar 24 horas.",
+      "fiestas": "No verão costuma funcionar 24 horas, mas nas noites de 24 e 31 de dezembro o horário costuma ser reduzido.",
+      "otono": "Nesta época costuma funcionar 24 horas, mas já pode fechar por causa da neve.",
+      "invierno": "No inverno costuma funcionar das 8:00 às 20:00, horário do Chile. A neve e o vento podem fechá-lo por vários dias.",
+      "primavera": "Nesta época a neve ainda pode fechá-lo, às vezes por vários dias."
+    },
+    "paso_aviso": {
+      "aviso": "Último aviso oficial da Argentina, {f}:",
+      "sin": "A Argentina não publica avisos novos sobre este passo desde {f}.",
+      "ver": "Ver os avisos oficiais da Argentina"
+    },
     "ahora": "Agora",
     "mza_rango": "Máx. {a}°  Mín. {b}°",
     "sal_reserva": "Reserve agora",
     "sal_precio": "A partir de {p} por pessoa",
     "sal_sin": "Preço a confirmar",
     "sal_msg": "Olá Mark Travels, quero reservar a saída para {d} de {f}. Somos: ",
-    "sal_vacio": "Estamos preparando as próximas saídas de fim de semana. Escreva pelo WhatsApp e avisamos assim que tivermos data e destino.",
-    "sal_aviso": "Quero ser avisado",
-    "sal_aviso_msg": "Olá, Mark Travels! Quero ser avisado das próximas saídas de fim de semana."
+    "via_sin": "Próxima data a confirmar",
+    "via_aviso": "Me avisem",
+    "via_msg": "Olá, Mark Travels! Avisem quando houver data para a viagem a {d}.",
+    "via_ult": "Última viagem: {f}",
+    "via_filtro": [
+      "Filtrar viagens",
+      "Todas",
+      "No Chile",
+      "Fora do Chile"
+    ],
+    "via_ver": "Ver a viagem"
   },
   "articulos": {
     "traspasos": {
@@ -343,5 +366,13 @@
     "¡Enlace copiado!": "Link copiado!",
     "No se pudo copiar el enlace": "Não foi possível copiar o link",
     "Enlace copiado: pégalo en tu historia, publicación o mensaje de Instagram": "Link copiado: cole no seu story, publicação ou mensagem do Instagram"
+  },
+  "destino": {
+    "viajes": "Viagens",
+    "antes": "Antes de viajar",
+    "antes_p": "O que convém verificar e levar antes de sair.",
+    "todos": "Ver todas as viagens",
+    "otros": "Há mais destinos",
+    "otros_p": "Veja as outras viagens ou sugira a sua."
   }
 }

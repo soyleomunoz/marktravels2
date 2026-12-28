@@ -34,5 +34,13 @@
         "b": "Escribir por WhatsApp"
       }
     }
+  },
+  "destino": {
+    "viajes": "Viajes",
+    "antes": "Antes de viajar",
+    "antes_p": "Lo que conviene revisar y llevar antes de salir.",
+    "todos": "Ver todos los viajes",
+    "otros": "Hay más destinos",
+    "otros_p": "Revisa los otros viajes o propón el tuyo."
   }
 }

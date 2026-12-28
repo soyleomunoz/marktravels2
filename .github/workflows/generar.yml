@@ -30,7 +30,7 @@ jobs:
           python3 tools/blog_estatico.py
       - name: Subir cambios si los hay
         run: |
-          git add -A en pt blog og 404.html sitemap.xml robots.txt llms.txt
+          git add -A en pt blog destinos og 404.html sitemap.xml robots.txt llms.txt
           if git diff --cached --quiet; then
             echo "Todo estaba al día."
             exit 0

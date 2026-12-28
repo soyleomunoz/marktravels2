@@ -16,7 +16,7 @@
       "Idiomas del sitio: español, inglés (/en/) y portugués (/pt/)"
     ],
     "paginas": [
-      ["Inicio", "", "servicios, flota, empresas, software, viajes a Mendoza, cotización, conductores, blog y preguntas frecuentes"],
+      ["Inicio", "", "viajes en grupo, arriendo del bus, servicios, flota, empresas, software, cotización, conductores, blog y preguntas frecuentes"],
       ["Cotizar un servicio", "#cotizar", "formulario que arma el mensaje y lo abre en WhatsApp"],
       ["Trabajar como conductor", "#conductores", "formulario de postulación con vehículo propio o de la empresa"],
       ["English", "en/", "full site in English"],

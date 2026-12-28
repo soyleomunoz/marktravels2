@@ -15,7 +15,7 @@
 
 ## Páginas principales
 
-- [Inicio](https://marktravels.cl/): servicios, flota, empresas, software, viajes a Mendoza, cotización, conductores, blog y preguntas frecuentes
+- [Inicio](https://marktravels.cl/): viajes en grupo, arriendo del bus, servicios, flota, empresas, software, cotización, conductores, blog y preguntas frecuentes
 - [Cotizar un servicio](https://marktravels.cl/#cotizar): formulario que arma el mensaje y lo abre en WhatsApp
 - [Trabajar como conductor](https://marktravels.cl/#conductores): formulario de postulación con vehículo propio o de la empresa
 - [English](https://marktravels.cl/en/): full site in English
@@ -41,3 +41,15 @@
 - [De Santiago a Mendoza por terra: rota, documentos e dicas](https://marktravels.cl/pt/blog/santiago-a-mendoza-por-terra.html): Cruzar os Andes faz parte do passeio. Confira a rota, os documentos e o que levar antes de sair.
 - [Transporte de equipes por turnos: como organizar bem](https://marktravels.cl/pt/blog/transporte-de-equipes-por-turnos.html): Trajetos curtos, veículos em ordem e avisos a tempo. Esta é a lista para organizar o transporte da sua equipe.
 - [Carteira para dirigir van no Chile: qual você precisa](https://marktravels.cl/pt/blog/carteira-para-dirigir-van-no-chile.html): A classe B serve para carga leve, mas levar passageiros como trabalho exige uma carteira profissional. Veja a diferença.
+
+## Viajes
+
+- [Mendoza](https://marktravels.cl/destinos/mendoza.html): Viaje en grupo a Mendoza desde Santiago: fechas, ruta por Los Libertadores, clima, estado del paso, fotos y qué llevar.
+
+## Trips in English
+
+- [Mendoza](https://marktravels.cl/en/destinations/mendoza.html): Group trip to Mendoza from Santiago: dates, route through Los Libertadores, weather, status of the pass, photos and what to bring.
+
+## Viagens em português
+
+- [Mendoza](https://marktravels.cl/pt/destinos/mendoza.html): Viagem em grupo a Mendoza saindo de Santiago: datas, rota por Los Libertadores, clima, situação do passo, fotos e o que levar.

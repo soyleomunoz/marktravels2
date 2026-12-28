@@ -12,6 +12,7 @@ artículo tiene además su página completa. Genera:
   en/index.html, pt/index.html          (con tools/generar_idiomas.py)
   blog/<slug>.html                      artículos en español
   en/blog/<slug>.html, pt/blog/...      artículos en inglés y portugués
+  destinos/<clave>.html                 página de cada destino (en/destinations/ y pt/destinos/)
   og/blog/<slug>.jpg                    imagen para compartir de cada artículo (1200x630)
   404.html, sitemap.xml, robots.txt, llms.txt
 
@@ -96,7 +97,7 @@ def wa(numero, texto):
     return "https://wa.me/%s?text=%s" % (numero, quote(texto, safe=""))
 
 
-# ── Página de artículo ───────────────────────────────────────────────────────
+# ── Páginas interiores ───────────────────────────────────────────────────────
 CSS_ARTICULO = """/* ============ Página de artículo ============ */
 .ficha{position:relative;overflow:clip;padding-top:calc(var(--nav) + clamp(34px,6vw,72px))}
 .ficha>.cinta{position:absolute;top:0;right:0;width:clamp(150px,31vw,470px);transform:scaleX(-1)}
@@ -232,6 +233,74 @@ def tarjeta(a, arriba):
         slug=a["slug"], r=arriba, f=fuentes, cover=a["cover"], alt=E(a["alt"]), cat=E(a["cat"]), fecha=a["fecha"], txt=E(a["fecha_txt"]), t=E(a["title"]))
 
 
+def envoltorio(d, es, arriba, contenido, *, titulo, desc, url, alternas, og, og_alt, ld, tipo, js, meta="", css="", css_extra="", antes_js=""):
+    """El <head> y el cierre que comparten las páginas de artículo y las de destino."""
+    pf = re.search(r'<html[^>]*?( data-pago-flow="\w+")', es)  # mismo interruptor de Flow que la portada
+    pf = pf.group(1) if pf else ""
+    css = gi.subir("<style>\n" + pieza(es, r'@font-face\{font-family:"Overpass".*?\n') + estilos(es) + css + "</style>", arriba)
+    return f"""<!DOCTYPE html>
+<html lang="{d['meta']['lang']}" data-theme="dark" class="sin-js"{pf}>
+<head>
+<meta charset="UTF-8">
+<!-- Página generada por tools/blog_estatico.py a partir de index.html y tools/idiomas/. No editar a mano. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{E(titulo)} | {E(CFG['nombre'])}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+{alternas}<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#10161c">
+<script>
+{TEMA_SOL_JS}
+(function(d){{ d.classList.remove("sin-js"); TEMA_APLICAR(d); }})(document.documentElement);
+</script>
+<meta property="og:type" content="{tipo}">
+<meta property="og:locale" content="{d['meta']['og']}">
+<meta property="og:site_name" content="{E(CFG['nombre'])}">
+<meta property="og:title" content="{E(titulo)}">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{E(og_alt)}">
+{meta}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(titulo)}">
+<meta name="twitter:description" content="{E(desc)}">
+<meta name="twitter:image" content="{og}">
+<link rel="icon" href="{arriba}favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="{arriba}img/favicon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="{arriba}apple-touch-icon.png">
+<link rel="preload" href="{arriba}assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+{pieza(es, r"<script>/[*] Sin menú contextual.*?</script>")}
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{css}
+{css_extra}</head>
+<body>
+{simbolos(es, contenido + js)}
+{contenido}
+{antes_js}<script>
+{js}
+</script>
+</body>
+</html>
+"""
+
+
+def marco(landing, js, numero, idiomas, pausa=False):
+    """Menú, pie y botones flotantes de la landing, con los enlaces apuntando a la portada de este idioma."""
+    def enlazar(t):
+        t = re.sub(r'<a href="[^"]*" data-lang="(\w+)"', lambda m: '<a href="%s" data-lang="%s"' % (idiomas[m.group(1)], m.group(1)), t)
+        t = re.sub(r'href="#" data-wa="(\w+)"', lambda m: 'href="%s"' % E(wa(numero, js["wa_" + m.group(1)])), t)
+        t = re.sub(r'href="#inicio"', 'href="../"', t)
+        t = re.sub(r'(<a\b[^>]*? href=")#(?=[\w-])', r'\1../#', t)
+        return re.sub(r' data-(?:i|ia|pp|servicio)(?:="[^"]*")?(?=[\s>])', "", t)
+    flotantes = enlazar(pieza(landing, r'<aside class="flotantes".*?</aside>'))
+    if not pausa:       # en los artículos no hay nada que pausar
+        flotantes = re.sub(r'<button [^>]*id="pausa".*?</button>\n?', "", flotantes, flags=re.S)
+    return (enlazar(pieza(landing, r'<header class="nav" id="nav">.*?</header>')), enlazar(pieza(landing, r'<dialog class="menu".*?</dialog>')),
+            enlazar(re.sub(r'<span id="pref-cookies".*?</button></span>', "", pieza(landing, r'<footer class="pie">.*?</footer>'), flags=re.S)), flotantes)
+
+
 def pagina(codigo, clave, todos, landing, es):
     """Un artículo en un idioma. landing = index.html de ese idioma; es = index.html en español."""
     d, a = dic(codigo), todos[codigo][clave]
@@ -242,18 +311,7 @@ def pagina(codigo, clave, todos, landing, es):
     numero = re.search(r'var WHATSAPP = "(\d+)"', es).group(1)
     numero_gx = re.search(r'var GX_WHATSAPP = "(\d+)"', es).group(1)
 
-    # Menú, pie y botones flotantes de la landing, con los enlaces apuntando a la portada de este idioma
-    def enlazar(t):
-        t = re.sub(r'<a href="[^"]*" data-lang="(\w+)"', lambda m: '<a href="%s%sblog/%s.html" data-lang="%s"' % (
-            arriba, carpeta(m.group(1)), todos[m.group(1)][clave]["slug"], m.group(1)), t)
-        t = re.sub(r'href="#" data-wa="(\w+)"', lambda m: 'href="%s"' % E(wa(numero, js["wa_" + m.group(1)])), t)
-        t = re.sub(r'href="#inicio"', 'href="../"', t)
-        t = re.sub(r'(<a\b[^>]*? href=")#(?=[\w-])', r'\1../#', t)
-        return re.sub(r' data-(?:i|ia|pp|servicio)(?:="[^"]*")?(?=[\s>])', "", t)
-    cabecera = enlazar(pieza(landing, r'<header class="nav" id="nav">.*?</header>'))
-    menu = enlazar(pieza(landing, r'<dialog class="menu".*?</dialog>'))
-    pie = enlazar(re.sub(r'<span id="pref-cookies".*?</button></span>', "", pieza(landing, r'<footer class="pie">.*?</footer>'), flags=re.S))
-    flotantes = enlazar(pieza(landing, r'<aside class="flotantes".*?</aside>'))
+    cabecera, menu, pie, flotantes = marco(landing, js, numero, {c: "%s%sblog/%s.html" % (arriba, carpeta(c), todos[c][clave]["slug"]) for c in CODIGOS})
 
     cuerpo, indice = con_ids(a["html"].strip())
     tipo = a.get("cta") or "wa"
@@ -323,61 +381,108 @@ def pagina(codigo, clave, todos, landing, es):
     alternas = "".join('<link rel="alternate" hreflang="%s" href="%s/%sblog/%s.html">\n' % (
         c, SITIO, carpeta(c), todos[c][clave]["slug"]) for c in CODIGOS)
     alternas += '<link rel="alternate" hreflang="x-default" href="%s/blog/%s.html">\n' % (SITIO, todos["es"][clave]["slug"])
-    pf = re.search(r'<html[^>]*?( data-pago-flow="\w+")', es)  # mismo interruptor de Flow que la portada
-    pf = pf.group(1) if pf else ""
-    css = gi.subir("<style>\n" + pieza(es, r'@font-face\{font-family:"Overpass".*?\n') + estilos(es) + CSS_ARTICULO + "</style>", arriba)
     anuncio_css = gi.subir(pieza(es, r'<style id="gx-anuncio-css">.*?</style>'), arriba)
     compartir = pieza(landing, r'<style id="gx-compartir-tema">.*?</style>') + "\n" + pieza(landing, r"<style id=\"gx-compartir-css\">.*?<!-- ═══ fin GestixPro · Compartir ═══ -->")
-    return f"""<!DOCTYPE html>
-<html lang="{d['meta']['lang']}" data-theme="dark" class="sin-js"{pf}>
-<head>
-<meta charset="UTF-8">
-<!-- Página generada por tools/blog_estatico.py a partir de index.html y tools/idiomas/. No editar a mano. -->
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{E(a['title'])} | {E(CFG['nombre'])}</title>
-<meta name="description" content="{E(a['resumen'])}">
-<link rel="canonical" href="{url}">
-{alternas}<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#10161c">
-<script>
-{TEMA_SOL_JS}
-(function(d){{ d.classList.remove("sin-js"); TEMA_APLICAR(d); }})(document.documentElement);
-</script>
-<meta property="og:type" content="article">
-<meta property="og:locale" content="{d['meta']['og']}">
-<meta property="og:site_name" content="{E(CFG['nombre'])}">
-<meta property="og:title" content="{E(a['title'])}">
-<meta property="og:description" content="{E(a['resumen'])}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{og}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{E(a['alt'])}">
-<meta property="article:published_time" content="{a['fecha']}">
-<meta property="article:section" content="{E(a['cat'])}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{E(a['title'])}">
-<meta name="twitter:description" content="{E(a['resumen'])}">
-<meta name="twitter:image" content="{og}">
-<link rel="icon" href="{arriba}favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" href="{arriba}img/favicon-192.png" sizes="192x192">
-<link rel="apple-touch-icon" href="{arriba}apple-touch-icon.png">
-<link rel="preload" href="{arriba}assets/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-{pieza(es, r"<script>/[*] Sin menú contextual.*?</script>")}
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-{css}
-{anuncio_css}
-</head>
-<body>
-{simbolos(es, contenido)}
-{contenido}
-{compartir}
-<script>
-{JS_ARTICULO}
-</script>
-</body>
-</html>
-"""
+    return envoltorio(d, es, arriba, contenido, titulo=a["title"], desc=a["resumen"], url=url, alternas=alternas, og=og, og_alt=a["alt"], ld=ld, tipo="article",
+                      meta='<meta property="article:published_time" content="%s">\n<meta property="article:section" content="%s">\n' % (a["fecha"], E(a["cat"])),
+                      css=CSS_ARTICULO, css_extra=anuncio_css + "\n", antes_js=compartir + "\n", js=JS_ARTICULO)
+
+
+# ── Página de destino ────────────────────────────────────────────────────────
+DEST = RAIZ / "tools/destinos"
+CARPETA_DEST = {"es": "destinos/", "en": "destinations/", "pt": "destinos/"}      # igual a CARPETA en index.html
+TEXTOS_DEST = ("local pausa sigue ver_video ahora mza_rango climas paso_epoca paso_aviso sal_reserva sal_precio sal_sin sal_msg").split()
+
+
+def url_destino(codigo, clave):
+    return "%s/%s%s%s.html" % (SITIO, carpeta(codigo), CARPETA_DEST[codigo], clave)
+
+
+def pagina_destino(codigo, clave, destinos, todos, landing, es):
+    """Página de un destino: título, fechas, fotos y guía salen de su ficha (DESTINOS en index.html).
+    Lo propio de ese destino, si existe, de tools/destinos/<clave>.html (dos partes: costado y ruta), .css y .js."""
+    d, f, js = dic(codigo), destinos[clave], todos["js"][codigo]
+    t, b = f[codigo], d["destino"]
+    arriba = "../" if codigo == "es" else "../../"
+    numero = re.search(r'var WHATSAPP = "(\d+)"', es).group(1)
+    leer = lambda n: (DEST / n).read_text(encoding="utf-8") if (DEST / n).exists() else ""
+
+    def trozo(h):       # traduce y ajusta las rutas de un trozo de HTML
+        h = gi.subir(h, arriba)
+        h = gi.traducir(h, gi.textos(gi.cargar(codigo)), codigo) if codigo != "es" else h
+        return re.sub(r' data-(?:i|ia)="[^"]*"', "", h)
+    propio = trozo(leer(clave + ".html"))
+    costado, _, ruta = propio.partition("<!-- ruta: va debajo, a todo el ancho -->")
+    costado = re.sub(r"<!-- costado.*?-->\s*", "", costado).strip()
+    if not costado:     # sin nada propio, va la foto del destino
+        costado = '<img class="dest__foto" src="%s%s.webp" width="1600" height="1200" fetchpriority="high" alt="%s">' % (arriba, f["foto"], E(t["alt"]))
+    cabecera, menu, pie, flotantes = marco(landing, js, numero, {c: "%s%s%s%s.html" % (arriba, carpeta(c), CARPETA_DEST[c], clave) for c in CODIGOS}, pausa=True)
+    fotos = guia = visor = ""
+    if f["fotos"]:
+        visor = trozo(leer("visor.html"))
+        fotos = """<section class="sec" id="galeria" aria-labelledby="h-gal">
+  <div class="wrap">
+    <h2 id="h-gal">%s</h2>
+    <p class="sub">%s</p>
+    <div class="galeria" id="lista-fotos"></div>
+  </div>
+</section>""" % (E(t["fotos_h"]), E(t["fotos_p"]))
+    if f.get("guia"):
+        guia = tarjeta(todos[codigo][f["guia"]], arriba).replace('<a href="', '<a href="../blog/', 1)
+    contenido = f"""<a class="salta" href="#contenido">{E(todos['saltar'][codigo])}</a>
+{cabecera}
+{menu}
+<main id="contenido">
+<section class="sec mza dest" aria-labelledby="h1">
+  <div class="wrap mza__cab">
+    <div class="mza__txt">
+      <nav class="migas" aria-label="{E(d['blog']['ruta'])}"><a href="../">{E(d['blog']['inicio'])}</a><span aria-hidden="true">/</span><a href="../#viajes">{E(b['viajes'])}</a><span aria-hidden="true">/</span><span>{E(t['nombre'])}</span></nav>
+      <h1 id="h1">{E(t['titulo'])}</h1>
+      <p class="sub">{E(t['intro'])}</p>
+      <div class="dest__fechas" id="fechas"><span class="senal">{E(js['via_sin'])}</span><a class="btn btn--rojo" href="{E(wa(numero, js['via_msg'].replace('{d}', t['nombre'])))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>{E(js['via_aviso'])}</a></div>
+    </div>
+    {costado}
+  </div>
+{ruta.rstrip()}
+</section>
+{fotos}
+<section class="sec antes" aria-labelledby="h-antes">
+  <div class="wrap antes__in">
+    <div>
+      <h2 id="h-antes">{E(b['antes'] if guia else b['otros'])}</h2>
+      <p class="sub">{E(b['antes_p'] if guia else b['otros_p'])}</p>
+      <a class="btn btn--linea" href="../#viajes"><svg class="ic" aria-hidden="true"><use href="#i-volver"/></svg>{E(b['todos'])}</a>
+    </div>
+    {guia}
+  </div>
+</section>
+</main>
+{pie}
+{flotantes}
+{visor}"""
+    guion = "\n".join([
+        JS_ARTICULO, "(function(){", '  "use strict";',
+        "  var IDIOMA = %s, RAIZ = %s, WHATSAPP = %s;" % (json.dumps(codigo), json.dumps(arriba), json.dumps(numero)),
+        "  var T = %s;" % json.dumps({k: js[k] for k in TEXTOS_DEST}, ensure_ascii=False),
+        "  var DESTINO = %s, FOTOS = %s;" % (json.dumps({"nombre": t["nombre"], "salidas": f["salidas"]}, ensure_ascii=False),
+                                             json.dumps([{**{k: v for k, v in x.items() if k not in CODIGOS}, codigo: x[codigo]} for x in f["fotos"]], ensure_ascii=False)),
+        # el pronóstico es el mismo del inicio: se toma de index.html
+        pieza(es, r"    function tipo\(c\)\{.*?\n    \}\n(?=    // En Navidad el clima)") if "pronostico(" in leer(clave + ".js") else "",
+        leer("comun.js"), leer(clave + ".js"), "})();"]).replace("</", "<\\/")
+    url = url_destino(codigo, clave)
+    og = "%s/og/destinos/%s.jpg" % (SITIO, clave)
+    empresa = {"@type": "TravelAgency", "@id": SITIO + "/#empresa", "name": CFG["nombre"], "url": SITIO + "/"}
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "TouristTrip", "name": t["titulo"], "description": t["desc"], "image": og, "url": url, "provider": empresa,
+         "itinerary": {"@type": "Place", "name": t["nombre"] + (", " + t["pais"] if t.get("pais") else "")}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": d["blog"]["inicio"], "item": "%s/%s" % (SITIO, carpeta(codigo))},
+            {"@type": "ListItem", "position": 2, "name": b["viajes"], "item": "%s/%s#viajes" % (SITIO, carpeta(codigo))},
+            {"@type": "ListItem", "position": 3, "name": t["nombre"], "item": url}]}]}
+    alternas = "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (c, url_destino(c, clave)) for c in CODIGOS)
+    alternas += '<link rel="alternate" hreflang="x-default" href="%s">\n' % url_destino("es", clave)
+    return envoltorio(d, es, arriba, contenido, titulo=t["titulo"], desc=t["desc"], url=url, alternas=alternas, og=og, og_alt=t["alt"], ld=ld,
+                      tipo="website", css=leer("comun.css") + leer(clave + ".css"), js=guion)
 
 
 # ── 404 ──────────────────────────────────────────────────────────────────────
@@ -438,6 +543,7 @@ def sitemap(todos):
     hoy = dt.date.today().isoformat()
     grupos = [({c: "%s/%s" % (SITIO, carpeta(c)) for c in CODIGOS}, hoy)]
     grupos += [({c: "%s/%sblog/%s.html" % (SITIO, carpeta(c), todos[c][k]["slug"]) for c in CODIGOS}, a["fecha"]) for k, a in todos["es"].items()]
+    grupos += [({c: url_destino(c, k) for c in CODIGOS}, hoy) for k in todos["destinos"]]
     filas = []
     for urls, fecha in grupos:
         alternas = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (c, u) for c, u in list(urls.items()) + [("x-default", urls["es"])])
@@ -460,24 +566,27 @@ def llms(todos):
     s += ["", "## Páginas principales", ""] + ["- [%s](%s/%s): %s" % (n, SITIO, r, t) for n, r, t in L["paginas"]]
     for c, titulo in (("es", "Blog"), ("en", "Blog in English"), ("pt", "Blog em português")):
         s += ["", "## " + titulo, ""] + ["- [%s](%s/%sblog/%s.html): %s" % (a["title"], SITIO, carpeta(c), a["slug"], a["resumen"]) for a in todos[c].values()]
+    for c, titulo in (("es", "Viajes"), ("en", "Trips in English"), ("pt", "Viagens em português")):
+        s += ["", "## " + titulo, ""] + ["- [%s](%s): %s" % (f[c]["nombre"], url_destino(c, k), f[c]["desc"]) for k, f in todos["destinos"].items()]
     return "\n".join(s) + "\n"
 
 
 # ── Imágenes para compartir ──────────────────────────────────────────────────
-def og_articulos(arts):
-    """Recorta cada portada a 1200x630. Solo rehace la imagen si la portada cambió (og/blog/huellas.json)."""
-    registro = RAIZ / "og/blog/huellas.json"
+def og_recortes(tipo, portadas):
+    """Recorta cada portada a 1200x630 en og/<tipo>/. Solo rehace la imagen si la portada cambió (og/<tipo>/huellas.json)."""
+    registro = RAIZ / "og" / tipo / "huellas.json"
     antes = json.loads(registro.read_text()) if registro.exists() else {}
     ahora, nuevas = {}, 0
-    for a in arts.values():
-        salida, portada = RAIZ / ("og/blog/%s.jpg" % a["slug"]), RAIZ / a["cover"]
-        ahora[a["slug"]] = hashlib.sha1(portada.read_bytes()).hexdigest()
-        if salida.exists() and antes.get(a["slug"]) == ahora[a["slug"]]:
+    for nombre, archivo in portadas.items():
+        salida, portada = RAIZ / "og" / tipo / (nombre + ".jpg"), RAIZ / archivo
+        ahora[nombre] = hashlib.sha1(portada.read_bytes()).hexdigest()
+        if salida.exists() and antes.get(nombre) == ahora[nombre]:
             continue
         from PIL import Image, ImageOps
         salida.parent.mkdir(parents=True, exist_ok=True)
         ImageOps.fit(Image.open(portada).convert("RGB"), (1200, 630), Image.LANCZOS).save(salida, quality=84, optimize=True, progressive=True)
         nuevas += 1
+    registro.parent.mkdir(parents=True, exist_ok=True)
     registro.write_text(json.dumps(ahora, indent=0) + "\n")
     return nuevas
 
@@ -524,6 +633,7 @@ def main():
     es = (RAIZ / "index.html").read_text(encoding="utf-8")
     base = gi.leer_js(es, "const ARTICLES = ")
     todos = {c: gi.articulos(c, base) for c in CODIGOS}
+    todos["destinos"] = gi.leer_js(es, "var DESTINOS = ")
     todos["js"] = {"es": gi.leer_js(es, "var T = "), **{c: dic(c)["js"] for c in gi.IDIOMAS}}
     todos["saltar"] = {"es": "Saltar al contenido", **{c: dic(c)["textos"]["saltar"] for c in gi.IDIOMAS}}
     for c in CODIGOS:
@@ -543,14 +653,24 @@ def main():
         for f in destino.glob("*.html"):     # páginas de artículos que ya no existen
             if f.name not in vigentes:
                 f.unlink()
-    imagenes = og_articulos(todos["es"])
+    for c in CODIGOS:
+        landing = (RAIZ / carpeta(c) / "index.html").read_text(encoding="utf-8")
+        destino = RAIZ / carpeta(c) / CARPETA_DEST[c]
+        destino.mkdir(parents=True, exist_ok=True)
+        for k in todos["destinos"]:
+            (destino / (k + ".html")).write_text(pagina_destino(c, k, todos["destinos"], todos, landing, es), encoding="utf-8")
+        for f in destino.glob("*.html"):     # destinos que ya no existen
+            if f.stem not in todos["destinos"]:
+                f.unlink()
+    imagenes = og_recortes("blog", {a["slug"]: a["cover"] for a in todos["es"].values()})
+    imagenes += og_recortes("destinos", {k: f["foto"] + ".webp" for k, f in todos["destinos"].items()})
     if args.og_home or not all((RAIZ / carpeta(c) / "og-image.jpg").exists() for c in CODIGOS):
         og_inicio()
     (RAIZ / "404.html").write_text(pagina_404(es), encoding="utf-8")
     (RAIZ / "sitemap.xml").write_text(sitemap(todos), encoding="utf-8")
     (RAIZ / "robots.txt").write_text(robots(), encoding="utf-8")
     (RAIZ / "llms.txt").write_text(llms(todos), encoding="utf-8")
-    print("%d páginas de artículo, %d imágenes nuevas; 404, sitemap, robots y llms actualizados" % (n, imagenes))
+    print("%d páginas de artículo, %d de destino, %d imágenes nuevas; 404, sitemap, robots y llms actualizados" % (n, 3 * len(todos["destinos"]), imagenes))
 
 
 if __name__ == "__main__":
