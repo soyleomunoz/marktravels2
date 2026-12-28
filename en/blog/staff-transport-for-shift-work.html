@@ -173,16 +173,17 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .idiomas{position:relative;flex:none}
 .idiomas summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.idiomas summary::-webkit-details-marker{display:none}
 .idiomas[open] summary{border-color:var(--hd)}
+.idiomas summary span{font-weight:700;font-size:.88rem;line-height:1;padding-top:3px}
 .idiomas__lista{position:absolute;top:calc(100% + 10px);right:0;min-width:156px;padding:6px;border-radius:18px;border:1px solid var(--linea2);background:var(--bg2);box-shadow:var(--sombra);transform-origin:100% 0;transition:opacity .18s var(--sale),transform .18s var(--sale)}
 @starting-style{.idiomas[open] .idiomas__lista{opacity:0;transform:translateY(-6px) scale(.97)}}
 .idiomas a{display:flex;align-items:center;min-height:44px;padding:3px 14px 0;border-radius:12px;font-weight:600;font-size:.98rem;line-height:1;text-decoration:none;color:var(--tx);transition:background-color .2s ease,color .2s ease}
 .idiomas a[aria-current]{background:var(--hd);color:var(--bg)}
-.redondo{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--linea2);color:var(--hd);background:color-mix(in srgb,var(--bg) 84%,transparent);transition:transform .16s var(--sale),border-color .2s ease;flex:none}
+.redondo{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--linea2);color:var(--hd);background:color-mix(in srgb,var(--bg) 84%,transparent);transition:transform .16s var(--sale),border-color .2s ease,background-color .2s ease,color .2s ease;flex:none}
 .redondo:active{transform:scale(.94)}
 .redondo .ic{width:19px;height:19px}
-/* tres botones: idioma, claro u oscuro (sol o luna, según lo que se ve) y Tema real (relleno = activado) */
+/* tres botones: idioma, claro u oscuro (sol o luna, según lo que se ve) y Tema real. De los dos de tema, el relleno es el que está eligiendo la persona */
 [data-theme="light"] .ic--luna,html:not([data-theme="light"]) .ic--sol{display:none}
-[data-modo="real"] [data-tema-real]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
+[data-modo="real"] [data-tema-real],:is([data-modo="claro"],[data-modo="oscuro"]) .redondo[data-tema]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
 .aviso-tema{position:fixed;z-index:46;left:50%;top:calc(var(--nav) + 26px);transform:translate(-50%,-8px);padding:10px 16px 8px;border-radius:999px;background:var(--hd);color:var(--bg);font-weight:700;font-size:.86rem;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--sale)}
 .aviso-tema.ve{opacity:1;transform:translate(-50%,0)}
 .abre-menu{display:none}
@@ -339,7 +340,6 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
 <symbol id="i-wa" viewBox="0 0 256 256"><path d="M152.58,145.23l23,11.48A24,24,0,0,1,152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155ZM232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-40,24a8,8,0,0,0-4.42-7.16l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88A40,40,0,0,0,192,152Z" /></symbol>
 <symbol id="i-ig" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,72a24,24,0,1,1,24-24A24,24,0,0,1,128,152ZM176,20H80A60.07,60.07,0,0,0,20,80v96a60.07,60.07,0,0,0,60,60h96a60.07,60.07,0,0,0,60-60V80A60.07,60.07,0,0,0,176,20Zm36,156a36,36,0,0,1-36,36H80a36,36,0,0,1-36-36V80A36,36,0,0,1,80,44h96a36,36,0,0,1,36,36ZM196,76a16,16,0,1,1-16-16A16,16,0,0,1,196,76Z" /></symbol>
 <symbol id="i-real" viewBox="0 0 256 256"><g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="96" r="34" /><path d="M100 34V22M38 96H26M56 52l-9-9M144 52l9-9M56 140l-9 9" /><path d="M92 216h92a42 42 0 1 0-10-82.8A58 58 0 0 0 64 152a32 32 0 0 0 28 64Z" style="fill:var(--bg)" /></g></symbol>
-<symbol id="i-globo" viewBox="0 0 256 256"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,187a113.4,113.4,0,0,1-20.39-35h40.82a116.94,116.94,0,0,1-10,20.77A108.61,108.61,0,0,1,128,207Zm-26.49-59a135.42,135.42,0,0,1,0-40h53a135.42,135.42,0,0,1,0,40ZM44,128a83.49,83.49,0,0,1,2.43-20H77.25a160.63,160.63,0,0,0,0,40H46.43A83.49,83.49,0,0,1,44,128Zm84-79a113.4,113.4,0,0,1,20.39,35H107.59a116.94,116.94,0,0,1,10-20.77A108.61,108.61,0,0,1,128,49Zm50.73,59h30.82a83.52,83.52,0,0,1,0,40H178.75a160.63,160.63,0,0,0,0-40Zm20.77-24H173.71a140.82,140.82,0,0,0-15.5-34.36A84.51,84.51,0,0,1,199.52,84ZM97.79,49.64A140.82,140.82,0,0,0,82.29,84H56.48A84.51,84.51,0,0,1,97.79,49.64ZM56.48,172H82.29a140.82,140.82,0,0,0,15.5,34.36A84.51,84.51,0,0,1,56.48,172Zm101.73,34.36A140.82,140.82,0,0,0,173.71,172h25.81A84.51,84.51,0,0,1,158.21,206.36Z" /></symbol>
 <symbol id="i-sol" viewBox="0 0 256 256"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z" /></symbol>
 <symbol id="i-luna" viewBox="0 0 256 256"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z" /></symbol>
 <symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z" /></symbol>
@@ -361,7 +361,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     </nav>
     <div class="nav__der">
       <details class="idiomas">
-        <summary class="redondo" aria-label="Language" title="Language"><svg class="ic" aria-hidden="true"><use href="#i-globo"/></svg></summary>
+        <summary class="redondo" aria-label="Language: EN" title="Language"><span>EN</span></summary>
         <div class="idiomas__lista"><a href="../../blog/traslado-de-personal-por-turnos.html" data-lang="es" hreflang="es" lang="es">Español</a><a href="../../en/blog/staff-transport-for-shift-work.html" data-lang="en" hreflang="en" lang="en" aria-current="true">English</a><a href="../../pt/blog/transporte-de-equipes-por-turnos.html" data-lang="pt" hreflang="pt" lang="pt">Português</a></div>
       </details>
       <button type="button" class="redondo" data-tema aria-label="Cambiar entre tema claro y oscuro"><svg class="ic ic--sol" aria-hidden="true"><use href="#i-sol"/></svg><svg class="ic ic--luna" aria-hidden="true"><use href="#i-luna"/></svg></button>
