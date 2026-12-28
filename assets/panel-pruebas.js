@@ -170,9 +170,10 @@ window.PANEL_PRUEBAS = function(K){
       }
       b.setAttribute("aria-pressed", (on || esReal) ? "true" : "false");
     });
-    // El primer botón de la barra dice qué se está viendo: Real, Simulado, Claro u Oscuro. Tocarlo pasa de Real a Simulado y al revés; desde Claro u Oscuro, a Real
+    // El primer botón de la barra dice qué se está viendo: Real, Simulado, Claro u Oscuro. Tocarlo alterna entre Real y lo último que había puesto
+    if(fijoT) memoria = { fijo: K.doc.getAttribute("data-theme") };
     var bR = K.$('[data-p="real"]', p), tR = sim ? "Simulado" : !fijoT ? "Real" : K.doc.getAttribute("data-theme") === "light" ? "Claro" : "Oscuro"; if(bR.textContent !== tR) bR.textContent = tR;
-    bR.title = sim ? "Volver a lo real" : fijoT ? "Activar el tema real" : memoria && !fijoT ? "Volver a lo simulado" : "";
+    bR.title = sim || fijoT ? "Volver a lo real" : !memoria ? "" : !memoria.fijo ? "Volver a lo simulado" : memoria.fijo === "light" ? "Volver al tema claro" : "Volver al tema oscuro";
     // La barra muestra lo que está puesto, sin abrir el grupo
     var luz = K.luzMano || (real && K.esc.dataset.luz) || (K.doc.getAttribute("data-theme") === "light" ? "dia" : "noche"), fie = K.evento && K.fiesta > 0 ? K.evento : "";
     var valor = { hora: HORAS[luz], clima: fijoT ? "Sin clima" : real && !K.climaListo && !fie ? "Actual" : NOMBRES[c], fiestas: FIESTAS[fie] || "Ninguna" };
@@ -183,14 +184,16 @@ window.PANEL_PRUEBAS = function(K){
     });
   }
   p._marcar = marcar; var marcaT = setInterval(function(){ if(!p.isConnected) clearInterval(marcaT); else { marcar(); recordar(); } }, 2000);
-  // Lo último que se simuló, para volver a ponerlo con el botón Real / Simulado. Dura mientras el menú esté abierto.
+  // Lo último que no era real: lo simulado, o el tema claro u oscuro fijo ({ fijo: "light" | "dark" }, lo anota marcar()). El primer botón lo vuelve a poner. Dura mientras el menú esté abierto.
   var memoria = null;
   function simulando(){ return K.doc.hasAttribute("data-simulado"); }
   function recordar(){
-    if(simulando()) memoria = { real: p.dataset.real, clima: K.aMano, viento: K.vientoMano, luna: K.faseMano, luz: K.luzMano, tema: window.TEMA_PRUEBA, evento: K.eventoMano, fugazNo: K.fugazNo, lluvia: K.lluviaMano };
+    var t = null; try{ t = localStorage.getItem("mark-tema"); }catch(x){}
+    if(simulando()) memoria = { guardado: t, real: p.dataset.real, clima: K.aMano, viento: K.vientoMano, luna: K.faseMano, luz: K.luzMano, tema: window.TEMA_PRUEBA, evento: K.eventoMano, fugazNo: K.fugazNo, lluvia: K.lluviaMano };
   }
   function volverSimulado(){
     var m = memoria; p.dataset.real = m.real;
+    if(m.guardado){ window.MODO_PRUEBA = true; try{ localStorage.setItem("mark-tema", m.guardado); }catch(x){} } // al cerrar con la X vuelve el tema fijo que había antes de simular
     K.vientoMano = m.viento; if(m.viento) K.viento(VIENTOS[m.viento] || 0);
     K.faseMano = m.luna; K.dibujarLuna(m.luna === null ? K.faseReal() : m.luna);
     K.aMano = m.clima; if(m.clima) K.poner(m.clima);
@@ -227,9 +230,12 @@ window.PANEL_PRUEBAS = function(K){
     if(b.hasAttribute("data-grupo") && reabrio === b.getAttribute("data-grupo")){ reabrio = ""; return; }
     if(b.hasAttribute("data-grupo")){ abrirGrupo(b.getAttribute("aria-expanded") === "true" ? "" : b.getAttribute("data-grupo")); return; }
     var v = b.getAttribute("data-p"), abierto = K.$("[aria-expanded=\"true\"]", p);
-    if(v === "real"){ // Simulado -> Real -> Simulado, con lo mismo que se había elegido
+    if(v === "real"){ // alterna entre Real y lo último que había: Simulado (con lo mismo elegido), Claro u Oscuro
       usado = true; abrirGrupo("");
-      if(!simulando() && !temaFijo() && memoria){ volverSimulado(); return; }
+      if(!simulando() && !temaFijo()){
+        if(!memoria) K.aviso("Elige una hora, un clima o una festividad para simular"); else if(memoria.fijo) K.fijarTema(memoria.fijo); else volverSimulado();
+        return;
+      }
       recordar(); try{ localStorage.removeItem("mark-tema"); }catch(x){} window.MODO_PRUEBA = false; volverReal(null); return;
     }
     // Al elegir una opción (o Real) el submenú se cierra. Los vientos y las estrellas se suman a lo elegido: lo dejan abierto.
