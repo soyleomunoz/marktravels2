@@ -75,12 +75,16 @@ html.en-inicio:is(:has(.pruebas),[data-simulado]) .huevos{opacity:1;transform:no
 @starting-style{html.en-inicio:is(:has(.pruebas),[data-simulado]) .huevos{opacity:0;transform:translate3d(-6px,0,0) scale(.7)}}
 .nav .huevos svg{display:block;width:17px;height:auto;aspect-ratio:20/25;transform-origin:50% 90%;rotate:-9deg}
 .nav .huevos svg+svg{width:15px;margin-left:-1px;rotate:11deg}
-html.en-inicio:is(:has(.pruebas),[data-simulado]) .huevos svg{animation:huevo-a .9s ease-in-out .12s backwards}
-html.en-inicio:is(:has(.pruebas),[data-simulado]) .huevos svg+svg{animation-name:huevo-b;animation-delay:.24s}
+html.en-inicio:is(:has(.pruebas),[data-simulado]) .huevos svg{animation:huevo-a .9s ease-in-out .12s backwards,huevo-salto-a 7s ease-in-out 5s infinite}
+html.en-inicio:is(:has(.pruebas),[data-simulado]) .huevos svg+svg{animation-name:huevo-b,huevo-salto-b;animation-delay:.24s,5.25s}
+html.pausa .huevos svg{animation-play-state:paused!important}
 @keyframes huevo-a{0%{rotate:-9deg}25%{rotate:12deg}50%{rotate:-19deg}75%{rotate:-3deg}100%{rotate:-9deg}}
+/* Cada 7 s se balancean y dan un saltito: primero el rojo y enseguida el verde */
+@keyframes huevo-salto-a{0%,20%,100%{rotate:-9deg;translate:0 0}3%{rotate:9deg}6%{rotate:-20deg;translate:0 0}9%{rotate:4deg;translate:0 var(--salto,-5px)}12%{rotate:-15deg;translate:0 0}16%{rotate:-5deg}}
+@keyframes huevo-salto-b{0%,20%,100%{rotate:11deg;translate:0 0}3%{rotate:-7deg}6%{rotate:22deg;translate:0 0}9%{rotate:-2deg;translate:0 var(--salto,-5px)}12%{rotate:17deg;translate:0 0}16%{rotate:7deg}}
 @keyframes huevo-b{0%{rotate:11deg}25%{rotate:-10deg}50%{rotate:21deg}75%{rotate:5deg}100%{rotate:11deg}}
 /* donde el selector de idioma queda pegado al logo, uno sobre el otro */
-@media (max-width:355px),(min-width:381px) and (max-width:421px){.huevos{left:calc(100% + 2px);bottom:3px;flex-direction:column-reverse;align-items:center}.nav .huevos svg{width:14px}.nav .huevos svg+svg{width:12px;margin:0 0 1px}}
+@media (max-width:355px),(min-width:381px) and (max-width:421px){.huevos{--salto:-2px;left:calc(100% + 2px);bottom:3px;flex-direction:column-reverse;align-items:center}.nav .huevos svg{width:14px}.nav .huevos svg+svg{width:12px;margin:0 0 1px}}
 @media (max-width:355px){.huevos{left:calc(100% + 1px)}.nav .huevos svg{width:12px}.nav .huevos svg+svg{width:10.5px}}
 @media (prefers-reduced-motion:reduce){.huevos{transform:none!important}html .nav .huevos svg{animation:none!important}}
 /* Real / Simulado: mismo ancho con los dos textos, para que la barra no se mueva */
