@@ -170,14 +170,15 @@
     "guia_h": "A Mara acompanha você na viagem",
     "guia_p": "Ela é a guia coordenadora da Mark Travels. Organiza a saída, responde às suas mensagens e vai com o grupo.",
     "guia_cta": "Sugerir um destino",
-    "visor": "Foto ampliada",
-    "visor_ant": "Foto anterior",
-    "visor_sig": "Próxima foto",
+    "visor": "Galeria da viagem",
+    "visor_ant": "Anterior",
+    "visor_sig": "Próxima",
     "q8": "Como reservo um lugar em uma saída?",
     "a8": "Escolha a saída e toque em “Reserve agora”. O WhatsApp abre com o destino e a data; por ali confirmamos os lugares, o valor e a forma de pagamento."
   },
   "js": {
     "local": "pt-BR",
+    "ver_video": "Ver vídeo com som",
     "wa_guia": "Olá, Mark Travels! Gostaria de propor um destino para uma viagem: ",
     "wa_general": "Olá, Mark Travels! Vim pelo site e quero tirar uma dúvida.",
     "wa_mendoza": "Olá, Mark Travels! Quero saber quando é a próxima saída para Mendoza.",

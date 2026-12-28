@@ -170,14 +170,15 @@
     "guia_h": "Mara travels with you",
     "guia_p": "She is the Mark Travels guide and coordinator. She organises the departure, answers your messages and goes with the group.",
     "guia_cta": "Suggest a destination",
-    "visor": "Full-size photo",
-    "visor_ant": "Previous photo",
-    "visor_sig": "Next photo",
+    "visor": "Trip gallery",
+    "visor_ant": "Previous",
+    "visor_sig": "Next",
     "q8": "How do I book a seat on a departure?",
     "a8": "Choose the departure and tap “Book now”. WhatsApp opens with the destination and date; there we confirm seats, price and how to pay."
   },
   "js": {
     "local": "en-GB",
+    "ver_video": "Watch video with sound",
     "wa_guia": "Hello Mark Travels, I would like to suggest a destination for a trip: ",
     "wa_general": "Hello Mark Travels, I found you on the website and I have a question.",
     "wa_mendoza": "Hello Mark Travels, I would like to know when the next departure to Mendoza is.",
