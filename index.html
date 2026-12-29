@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-g1JtTE2Oowa+h3PinnBoxb9TQnXWNgtgKaNMPYXkM94='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-KUJDa1VR7gxKI5BEeZ1nf/ShYyoRjR7WWoEd/qJcLII='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -326,7 +326,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .veh{position:absolute;background-size:100% 100%;background-repeat:no-repeat}
 .rin{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--dm)*1%);aspect-ratio:1;margin:calc(var(--dm)*-.5%) 0 0 calc(var(--dm)*-.5%);background-size:100%;animation:gira .52s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
-.van{z-index:5;width:var(--vw);aspect-ratio:2.413;left:calc(56% - var(--vw)*.5);bottom:calc(var(--calz)*.2)}
+.van{z-index:5;width:var(--vw);aspect-ratio:2.413;left:calc(50% - var(--vw)*.5);bottom:calc(var(--calz)*.2)}
 .van__llega{position:absolute;inset:0;animation:llega 2.1s cubic-bezier(.16,1,.3,1) .15s backwards}
 @keyframes llega{from{transform:translate3d(-130vw,0,0)}}
 .van__caja{position:absolute;inset:0;background:var(--van) 0 0/100% 100% no-repeat;animation:rebote .74s ease-in-out infinite alternate}
@@ -485,7 +485,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @keyframes sube{from{opacity:0;transform:translateY(22px)}}
 
 /* Emblema: el logo redondo de la marca */
-.emblema{width:100%;max-width:min(400px,44vh);aspect-ratio:1;margin-inline:auto;overflow:visible;filter:drop-shadow(0 26px 40px rgba(0,0,0,.42))}
+.emblema{width:100%;max-width:min(360px,39.6vh);aspect-ratio:1;margin-inline:auto;overflow:visible;filter:drop-shadow(0 26px 40px rgba(0,0,0,.42))}
 .emblema .aro{fill:none;stroke-width:13;stroke-dasharray:1;animation:traza var(--t) var(--mueve) var(--dl) backwards}
 @keyframes traza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .emblema .e-sol{animation:asoma 1s var(--sale) .7s backwards}
@@ -704,7 +704,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (max-height:500px) and (pointer:coarse){.volantin{left:62%;top:40%;width:var(--mw)}.volantin:nth-child(2){left:82%;top:62%}.cueca{display:none!important}}
 @media (prefers-reduced-motion:reduce){.fp-pasa{transform:translate3d(4vw,0,0)}.fonda~.cueca{transform:translate3d(calc(4vw + var(--vw)*.56),0,0)}.mastil{display:none}.volantin,.cueca i{animation:none}}
 @media (prefers-reduced-motion:reduce){.trineo{transform:translate3d(52vw,58vh,0)}.pino{transform:translate3d(12vw,0,0)}.pino--2{display:none}}
-@media (min-width:861px) and (prefers-reduced-motion:reduce){.escena[data-evento="navidad"] .pino{transform:translate3d(5vw,0,0)}.escena[data-evento="navidad"] .letrero{transform:translate3d(17vw,0,0)}.trineo{top:0;transform-origin:0 0;transform:translate3d(calc(100vw - var(--tw)*.8 - 16px),calc(min(100vh,1020px)*.6),0) scale(.8)}} /* quieto: árbol y letrero a la izquierda de la van, trineo a la derecha */
+@media (min-width:861px) and (prefers-reduced-motion:reduce){.escena[data-evento="navidad"] .pino{transform:translate3d(5vw,0,0)}.escena[data-evento="navidad"] .letrero{transform:translate3d(17vw,0,0)}.escena[data-evento] .van{left:calc(56% - var(--vw)*.5)}.trineo{top:0;transform-origin:0 0;transform:translate3d(calc(100vw - var(--tw)*.8 - 16px),calc(min(100vh,1020px)*.6),0) scale(.8)}} /* quieto: árbol y letrero a la izquierda de la van, trineo a la derecha */
 @media (prefers-reduced-transparency:reduce){.nav.fija .nav__in{background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-contrast:more){:root{--linea:currentColor;--linea2:currentColor}.nav.fija .nav__in{background:var(--bg)}}
 
@@ -2317,7 +2317,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     })();
     // Fotos del próximo destino delante de la van, solo en computador: el dron de día y el proyector de noche están en assets/proximo.js y .css. Al cambiar alguno, subir VP.
     (function(){
-      var VP = "?v=3", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
+      var VP = "?v=4", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
       function cargar(){
         if(ya || !ancho.matches || !esc.animate && !quieto.matches) return; ya = true;
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/proximo.css" + VP; document.head.appendChild(l);
@@ -2427,7 +2427,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         t += '<i class="' + (van ? "en-van" : "") + '" style="--x:' + x + ";--b:" + b + ";--t:" + (13.44 * (xv + 8.5) / 147.6).toFixed(2) + "s;--w:" + (11 + i * 5 % 7) + "px;--v:" + (i % 2 ? 1 : -1) * (14 + i * 7 % 17) + "px;--g:" + i * 47 % 360 + "deg;--c1:" + C[i % 4][0] + ";--c2:" + C[i % 4][1] + '"><b></b></i>';
       }
       for(var i = 0; i < 26; i++){ var xv = 4 + i * 3.7 + i * 5 % 3; uno(i, xv, xv + "%", "calc(var(--calz)*" + (.06 + (i * 37 % 80) / 100).toFixed(2) + ")"); }
-      [[.1, 1.13], [.2, 1.1], [.3, 1.13], [.42, 1.12], [.56, .985], [.62, .99], [.68, .975], [.93, .47]].forEach(function(q, j){ uno(j + 3, 36 + q[0] * 40, "calc(56% + var(--vw)*" + (q[0] - .5).toFixed(2) + ")", "calc(var(--calz)*.2 + var(--vw)*" + (q[1] * .4144).toFixed(3) + ")", true); });
+      [[.1, 1.13], [.2, 1.1], [.3, 1.13], [.42, 1.12], [.56, .985], [.62, .99], [.68, .975], [.93, .47]].forEach(function(q, j){ uno(j + 3, 30 + q[0] * 40, "calc(50% + var(--vw)*" + (q[0] - .5).toFixed(2) + ")", "calc(var(--calz)*.2 + var(--vw)*" + (q[1] * .4144).toFixed(3) + ")", true); });
       return '<div class="ev sv-petalos"><div>' + t + "</div></div>";
     }
     window.addEventListener("resize", ubicarCielo);

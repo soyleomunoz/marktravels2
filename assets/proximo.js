@@ -46,16 +46,19 @@ window.PROXIMO = function(K){
   }
 
   // Dónde cabe todo: entre la van y el borde derecho, bajo el logo y sobre el camino, sin tapar el logo
+  // La van y las fotos, juntas, quedan al centro de la pantalla: la van se corre a la izquierda (corre) y vuelve al centro cuando no hay fotos (pedido de Leonardo, 29 dic 2026)
   function medir(){
-    var h = hero.getBoundingClientRect(), v = van.getBoundingClientRect(), e = $(".hero__logo .emblema", hero).getBoundingClientRect(), c = $(".calzada", esc).getBoundingClientRect();
-    var W = h.width, vx = v.left - h.left, vy = v.top - h.top, vw = v.width, V = { x: vx, y: vy, w: vw }, B = c.top - h.top + 9, cx = e.left - h.left + e.width / 2, cy = e.top - h.top + e.height / 2, r = e.width / 2 * .985 + 9;
+    var sello = document.querySelector(".flota-gx"), senal = $(".letrero", esc).offsetWidth, izq = Math.max(sello ? sello.getBoundingClientRect().right : 0, K.quieto.matches ? 70 + senal : 0) + 12; // hasta dónde puede llegar por la izquierda
+    var h = hero.getBoundingClientRect(), e = $(".hero__logo .emblema", hero).getBoundingClientRect(), c = $(".calzada", esc).getBoundingClientRect();
+    var W = h.width, v0 = van.offsetLeft, vy = van.offsetTop, vw = van.offsetWidth, vx, V, B = c.top - h.top + 9, cx = e.left - h.left + e.width / 2, cy = e.top - h.top + e.height / 2, r = e.width / 2 * .985 + 9;
     var tope = W - (B > window.innerHeight - 96 ? 98 : 26); // en pantallas bajas, lugar para el botón de WhatsApp
     function techoEn(a, b){ var d = a > cx ? a - cx : b < cx ? cx - b : 0; return d >= r ? 84 : cy + Math.sqrt(r * r - d * d); } // hasta dónde se puede subir entre a y b
-    for(var w = Math.min(330, W * .19); w >= 150; w -= 3) for(var k = 1.62; k > 1.36; k -= .08) for(var sube = 0; sube <= 72; sube += 12){ // lo más grande que quepa: si falta espacio, más solapadas o un poco más arriba, donde el capó se aleja
-      var alto = Math.round((w - 12) * .75 + 6 + 24), s = .82, D = B - sube, L = frenteVan(V, D - alto * .07), R = Math.min(tope, L + w * k), a = { x: R - w, y: D - alto, s: 1 }, b = { x: R - w * k, y: D - alto * s - alto * .07, s: s };
-      if(b.x < L - .5 || a.y < techoEn(a.x, a.x + w) || b.y < techoEn(b.x, b.x + w * s)) continue;
+    // primero, bien centrado (diferencia de hasta 60 px entre los dos lados); si así quedarían muy chicas, lo más centrado que se pueda
+    for(var tol = 60; tol < 2e4; tol *= 200) for(var w = Math.min(360, W * .2); w >= (tol > 60 ? 150 : 185); w -= 3) for(var k = 1.62; k > 1.36; k -= .08) for(var sube = 0; sube <= 72; sube += 12){ // lo más grande que quepa: si falta espacio, más solapadas o un poco más arriba, donde el capó se aleja
+      var alto = Math.round((w - 12) * .75 + 6 + 24), s = .82, D = B - sube, largo = frenteVan({ x: 0, y: vy, w: vw }, D - alto * .07) + w * k; vx = Math.min(v0, Math.max(izq, Math.round((W - largo) / 2))); V = { x: vx, y: vy, w: vw }; var R = vx + largo, L = R - w * k, a = { x: R - w, y: D - alto, s: 1 }, b = { x: R - w * k, y: D - alto * s - alto * .07, s: s };
+      if(R > tope || Math.abs(vx - (W - R)) > tol || a.y < techoEn(a.x, a.x + w) || b.y < techoEn(b.x, b.x + w * s)) continue;
       var dw = Math.max(104, Math.min(vw * .25, w * .66)), dh = dw * 156 / 556, dy = a.y - dh * .8 - 14;
-      for(var dx = a.x - dw * .3; dx <= R - dw; dx += 4) if(dy >= techoEn(dx, dx + dw)) return { V: V, w: w, h: alto, a: a, b: b, R: R, B: D, dw: dw, dh: dh, dx: dx, dy: dy, px0: vx + vw * .57 - dw / 2, py0: vy + vw / 2.413 * .011 - 2 - dh, lx: vx + vw * (.57 + .12 * .56), ly: vy - 2 - vw * .12 * 140 / 257 * .64 + vw / 2.413 * .011, cx: cx };
+      for(var n = 0, x0 = a.x - dw * .3, dx = x0; n < 60; n++, dx = x0 + (n % 2 ? -1 : 1) * Math.ceil(n / 2) * 5) if(dx >= b.x && dx <= R - dw) if(dy >= techoEn(dx, dx + dw)) return { V: V, corre: vx - v0, sx: Math.max(70, Math.min(W * .1, (vx - senal) / 2 + 20)), w: w, h: alto, a: a, b: b, R: R, B: D, dw: dw, dh: dh, dx: dx, dy: dy, px0: vx + vw * .57 - dw / 2, py0: vy + vw / 2.413 * .011 - 2 - dh, lx: vx + vw * (.57 + .12 * .56), ly: vy - 2 - vw * .12 * 140 / 257 * .64 + vw / 2.413 * .011, cx: cx };
     }
     return null;
   }
@@ -70,6 +73,7 @@ window.PROXIMO = function(K){
     var g = $("linearGradient", luz); g.setAttribute("x1", M.lx); g.setAttribute("x2", M.R); g.setAttribute("y1", M.ly); g.setAttribute("y2", M.ly + 60);
     luz.querySelectorAll("circle").forEach(function(c, i){ var t = .14 + (i * .618 % 1) * .5, u = (i * .381 + .2) % 1; c.setAttribute("cx", M.lx + (M.b.x - M.lx) * t * 1.7); c.setAttribute("cy", M.ly + ((M.a.y + 20 - M.ly) * (1 - u) + (M.B - 60 - M.ly) * u) * t); });
     va.style.cssText = "left:" + M.b.x + "px;top:" + M.a.y + "px;width:" + (M.R - M.b.x) + "px;height:" + (M.B - M.a.y) + "px";
+    if(est.on) correr(M.corre, 0);
     puestos(); if(est.on && est.eq === "dron" && !ocupado){ ejeX.style.transform = en(M.dx, 0); ejeY.style.transform = en(0, M.dy); }
   }
   function puestos(){ [0, 1].forEach(function(i){ var p = i === frente ? M.a : M.b; F[i].style.transform = en(p.x, p.y, p.s, est.cine ? 0 : i === frente ? .6 : -2.2); F[i].classList.toggle("atras", i !== frente); F[i].style.zIndex = i === frente ? 2 : 1; }); }
@@ -90,13 +94,20 @@ window.PROXIMO = function(K){
     }));
   }
 
+  // La van retrocede para dar espacio a las fotos, o vuelve al centro
+  var corrida = 0, paso = Promise.resolve();
+  function correr(x, ms){
+    if(x === corrida) return paso; var a = corrida; corrida = x; esc.style.setProperty("--sx", x && M ? M.sx + "px" : "10vw");
+    return paso = mover(van, [{ translate: a + "px 0px" }, { translate: x + "px 0px" }], ms === undefined ? 700 + Math.min(1700, Math.abs(x - a) * 6) : ms);
+  }
+
   // El dron o el proyector sube desde adentro del techo, o se guarda ahí
   function sacar(eq){ var e = eq === "cine" ? proy : parque; techo.dataset.eq = eq; px.dataset.eq = eq; e.style.visibility = "visible"; return mover(e, [{ transform: "translateY(115%)" }, { transform: "translateY(0)" }], 900, SALE); }
   function meter(eq){ var e = eq === "cine" ? proy : parque; return mover(e, [{ transform: "translateY(0)" }, { transform: "translateY(115%)" }], 650).then(function(){ e.style.visibility = "hidden"; delete techo.dataset.eq; }); }
 
   function prender(eq, clave){
     est.cine = eq === "cine";
-    return cargar(clave).then(function(){
+    return Promise.all([cargar(clave), paso]).then(function(){
       puestos();
       if(eq === "cine"){
         mover(luz, [{ opacity: 0 }, { opacity: .7, offset: .16 }, { opacity: .12, offset: .28 }, { opacity: 1 }], 900, "linear");
@@ -131,7 +142,7 @@ window.PROXIMO = function(K){
   // Lleva la escena a lo que corresponde, paso a paso; si algo cambia mientras tanto, sigue con lo nuevo al terminar el paso
   function revisar(){
     var q = toca(); bot.classList.toggle("ve", q.puede); if(ocupado) return;
-    var p = null;
+    var p = null; if(!est.on) correr(q.on && M ? M.corre : 0);
     if(est.on && (!q.on || q.eq !== est.eq || q.clave !== est.clave)) p = apagar(est.eq).then(function(){ est.on = false; });
     else if(est.eq && q.eq !== est.eq) p = meter(est.eq).then(function(){ est.eq = ""; });
     else if(!est.eq && q.eq) p = sacar(q.eq).then(function(){ est.eq = q.eq; });
