@@ -39,7 +39,7 @@ window.CONSTELACIONES = function(K){
   function esGalaxia(){ return vista === "via" || vista === "andromeda"; }
   function lienzo(cl, antes){ var c = document.createElement("canvas"); c.className = "constel " + cl; esc.insertBefore(c, antes); return c; }
   var fondo = lienzo("constel--fondo", $(".estrellas", esc).nextSibling), cv = lienzo("constel--frente", $(".cinta", esc)), c = cv.getContext("2d");
-  var W = 0, H = 0, R = 1, movil = false, ZONAS = [], van = null, lugar = null, alto = null, texto = null, emblema = null, techo = 0, banda = null, fin = false, saliendo = false;
+  var W = 0, H = 0, R = 1, movil = false, ZONAS = [], van = null, lugar = null, alto = null, gal = null, texto = null, emblema = null, techo = 0, banda = null, fin = false, saliendo = false;
   function azar(s){ return function(){ s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
   // ---- dónde cabe cada cosa, sin tapar el título ni el logo
   function medir(){
@@ -55,6 +55,7 @@ window.CONSTELACIONES = function(K){
     lugar = buscarLugar(h, E, V, N.b, luna && caja($(".luna", esc)), caja);
     // los planetas van a la altura de la luna; si hay una luna elegida a mano y no caben a su lado, al lugar de las galaxias
     var Q = caja($(".luna", esc)); alto = Q && Q.r > Q.x ? buscarLugar(h, E, V, N.b, luna && Q, caja, (Q.y + Q.b) / 2) : null; if(!alto || alto.r < 45) alto = lugar;
+    gal = { x: alto.x, y: Math.min(alto.y, lugar.y), r: lugar.r }; // las galaxias, también arriba, a la altura de la luna
     if(movil){
       ZONAS.push({ x: E.r + 16, y: N.b + (luna ? 96 : 26), r: W - 10, b: arriba - 6 });
     } else {
@@ -94,7 +95,7 @@ window.CONSTELACIONES = function(K){
   // un poco adelantado para que el objeto se vea bien casi todo su turno. El cambio es un fundido de 2,4 s entre la posición vieja y la nueva, las dos avanzando: ni salto ni retroceso
   var FUNDE = 2400, partio = -1;
   function abrir(){
-    var o = lista[actual]; if(!o) return; var x = lugar.x, b = lugar.y + lugar.r, turno = esGalaxia() ? D * 2 : D;
+    var o = lista[actual]; if(!o) return; var x = gal.x, b = gal.y + tamano() * .4, turno = esGalaxia() ? D * 2 : D;
     if(o.k){ x = alto.x; b = alto.y + alto.r; }
     if(o.l){ var q = colocar(o, ZONAS).caja; x = (q.x + q.r) / 2; b = q.b; } if(b < cresta()) return; // por encima de las cimas nada lo tapa
     var M = perfil(); sierras().forEach(function(q){
@@ -112,7 +113,7 @@ window.CONSTELACIONES = function(K){
     var g = fondo.getContext("2d"), z = azar(20261228), i; g.setTransform(R, 0, 0, R, 0, 0); g.clearRect(0, 0, W, H);
     function gau(){ return (z() + z() + z() + z() - 2) * .87; }
     // la franja cruza todo el cielo, algo inclinada, y pasa por el lugar de los planetas: ahí queda el centro de la galaxia
-    var suelo = van.b, via = vista === "via", fu = vista === "planetas" || vista === "andromeda" ? .5 : 1, nucleo = .5, gi = movil ? -.66 : -.2, cx0 = lugar.x, cy0 = movil ? lugar.y : Math.min(lugar.y, techo + (van.y - techo) * .55), me = (Math.max(cx0, W - cx0) + W * .1) / Math.cos(gi);
+    var suelo = van.b, via = vista === "via", fu = vista === "planetas" || vista === "andromeda" ? .5 : 1, nucleo = .5, gi = movil ? -.66 : -.2, cx0 = gal.x, cy0 = gal.y, me = (Math.max(cx0, W - cx0) + W * .1) / Math.cos(gi);
     var A = [cx0 - Math.cos(gi) * me, cy0 - Math.sin(gi) * me], dx = 2 * me * Math.cos(gi), dy = 2 * me * Math.sin(gi), L = 2 * me, nx = -dy / L, ny = dx / L, an = (movil ? Math.max(84, W * .24) : suelo * .17) * (via ? 1.15 : 1); banda = { x: cx0, y: cy0, nx: nx, ny: ny, an: an * .75 };
     function en(t, d){ return [A[0] + dx * t + nx * d, A[1] + dy * t + ny * d]; }
     function mancha(q, rad, col, a){ var m = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], rad); m.addColorStop(0, "rgba(" + col + "," + a + ")"); m.addColorStop(1, "rgba(" + col + ",0)"); g.fillStyle = m; g.fillRect(q[0] - rad, q[1] - rad, rad * 2, rad * 2); }
@@ -169,7 +170,7 @@ window.CONSTELACIONES = function(K){
     var si = !!o && encima(), clave = si ? tx(o.n) + tx(o.d) : ""; hov += ((si ? 1 : 0) - hov) * .3; if(hov < .01) hov = 0; if(K.quieto.matches) hov = si ? 1 : 0; if(clave === dicho) return; dicho = clave; ficha.classList.toggle("si", si); if(!si) return;
     ficha.firstChild.textContent = tx(o.n); ficha.lastChild.textContent = tx(o.d);
     // junto a lo que describe, en el primer lado donde no tape el logo, los textos ni el menú
-    var q = cv.getBoundingClientRect(), z = zona.via ? { x: lugar.x - 20, r: lugar.x + 20, y: banda.y - banda.an * .6, b: banda.y + banda.an * .6 } : zona.giro !== undefined ? { x: zona.x - zona.bx, r: zona.x + zona.bx, y: zona.y - zona.by, b: zona.y + zona.by } : zona, w = ficha.offsetWidth, h = ficha.offsetHeight, mx = (z.x + z.r) / 2, my = (z.y + z.b) / 2, m = 8;
+    var q = cv.getBoundingClientRect(), z = zona.via ? { x: gal.x - 20, r: gal.x + 20, y: banda.y - banda.an * .6, b: banda.y + banda.an * .6 } : zona.giro !== undefined ? { x: zona.x - zona.bx, r: zona.x + zona.bx, y: zona.y - zona.by, b: zona.y + zona.by } : zona, w = ficha.offsetWidth, h = ficha.offsetHeight, mx = (z.x + z.r) / 2, my = (z.y + z.b) / 2, m = 8;
     var evita = [].map.call(document.querySelectorAll(".hero__logo .emblema,.hero__txt h1,.hero__txt .sub,.hero__cta>*,.nav,.pruebas,.cuentas"), function(n){ return n.getBoundingClientRect(); }).concat([{ left: z.x + q.left, right: z.r + q.left, top: z.y + q.top, bottom: z.b + q.top, width: 1 }]), alto = Math.min(window.innerHeight, q.bottom), mejor = null;
     [[mx - w / 2, z.b + 10], [mx - w / 2, z.y - h - 10], [z.r + 10, my - h / 2], [z.x - w - 10, my - h / 2], [mx - w / 2, z.b - h - 8], [mx - w / 2, my - h / 2]].forEach(function(p){
       var x = Math.max(m, Math.min(window.innerWidth - w - m, p[0] + q.left)), y = Math.max(m, Math.min(alto - h - m, p[1] + q.top)), c = { left: x, top: y, right: x + w, bottom: y + h }, n = evita.reduce(function(t, e){ return t + (e.width && cruza(c, e) ? (Math.min(c.right, e.right) - Math.max(c.left, e.left)) * (Math.min(c.bottom, e.bottom) - Math.max(c.top, e.top)) : 0); }, 0); if(!mejor || n < mejor.n - 40) mejor = { x: x, y: y, n: n };
@@ -318,12 +319,12 @@ window.CONSTELACIONES = function(K){
     // el valle se abre cuando lo anterior empieza a irse (o, en una galaxia, cada dos datos)
     if(partio < 0){ partio = vuelta; abrir(); } else if(u > D - 1.7 && partio === vuelta){ partio = vuelta + 1; if(!esGalaxia() || partio % 2 === 0){ var ac = actual; actual = (actual + 1) % lista.length; abrir(); actual = ac; } }
     if(esGalaxia()){ // la galaxia queda; el nombre y los datos se turnan
-      zona = null; var va = suave((t - inicio) / 2); if(vista === "andromeda") andromeda(lugar.x, lugar.y, tamano(), t, va, GIRO()); else if(va > .4) zona = { via: 1 };
+      zona = null; var va = suave((t - inicio) / 2); if(vista === "andromeda") andromeda(gal.x, gal.y, tamano(), t, va, GIRO()); else if(va > .4) zona = { via: 1 };
       fichar(o); return;
     }
     zona = null;
     satelite(t);
-    if(o.g) andromeda(lugar.x, lugar.y, tamano(), t, suave(u / 1.4) * (1 - suave((u - D + 1.5) / 1.4)), GIRO());
+    if(o.g) andromeda(gal.x, gal.y, tamano(), t, suave(u / 1.4) * (1 - suave((u - D + 1.5) / 1.4)), GIRO());
     else if(o.k) planeta(o, alto.x, alto.y, alto.r * (o.k === "saturno" ? .6 : .97), u, D); /* todos en el mismo lugar; Saturno, más chico para que quepan sus anillos */ else figura(o, ZONAS, u, D);
     fichar(o);
     var s = Math.max(0, Math.ceil(D - u)); if(s !== cuentaS && !saliendo){ cuentaS = s; K.cuenta(s, tx(o.n), siguiente); }
