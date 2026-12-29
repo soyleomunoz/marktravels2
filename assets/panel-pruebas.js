@@ -28,6 +28,9 @@ window.PANEL_PRUEBAS = function(K){
     + '<div class="pruebas__barra"><div class="pruebas__lado"><button type="button" class="pruebas__fijar" aria-label="Fijar el menú, siempre visible"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M238.15,78.54,177.46,17.86a20,20,0,0,0-28.3,0L97.2,70c-12.43-3.33-36.68-5.72-61.74,14.5a20,20,0,0,0-1.6,29.73l45.46,45.47-39.8,39.8a12,12,0,0,0,17,17l39.8-39.81,45.47,45.46A20,20,0,0,0,155.91,228c.46,0,.93,0,1.4-.05A20,20,0,0,0,171.87,220c4.69-6.23,11-16.13,14.44-28s3.45-22.88.16-33.4l51.7-51.87A20,20,0,0,0,238.15,78.54Zm-74.26,68.79a12,12,0,0,0-2.23,13.84c3.43,6.86,6.9,21-6.28,40.65L54.08,100.53c21.09-14.59,39.53-6.64,41-6a11.67,11.67,0,0,0,13.81-2.29l54.43-54.61,55,55Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M235.33,104l-53.47,53.65c4.56,12.67,6.45,33.89-13.19,60A15.93,15.93,0,0,1,157,224c-.38,0-.75,0-1.13,0a16,16,0,0,1-11.32-4.69L96.29,171,53.66,213.66a8,8,0,0,1-11.32-11.32L85,159.71l-48.3-48.3A16,16,0,0,1,38,87.63c25.42-20.51,49.75-16.48,60.4-13.14L152,20.7a16,16,0,0,1,22.63,0l60.69,60.68A16,16,0,0,1,235.33,104Z"/></svg></button>'
     + '<button type="button" class="pruebas__mover" aria-label="Mover el menú: arrástralo o usa las flechas del teclado" title="Mover"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M87.51,64.49a12,12,0,0,1,0-17l32-32a12,12,0,0,1,17,0l32,32a12,12,0,0,1-17,17L140,53V96a12,12,0,0,1-24,0V53L104.49,64.49A12,12,0,0,1,87.51,64.49Zm64,127L140,203V160a12,12,0,0,0-24,0v43l-11.51-11.52a12,12,0,0,0-17,17l32,32a12,12,0,0,0,17,0l32-32a12,12,0,0,0-17-17Zm89-72-32-32a12,12,0,0,0-17,17L203,116H160a12,12,0,0,0,0,24h43l-11.52,11.51a12,12,0,0,0,17,17l32-32A12,12,0,0,0,240.49,119.51ZM53,140H96a12,12,0,0,0,0-24H53l11.52-11.51a12,12,0,1,0-17-17l-32,32a12,12,0,0,0,0,17l32,32a12,12,0,1,0,17-17Z"/></svg></button>'
     + '<button type="button" class="pruebas__volver" aria-label="Volver el menú a su lugar" title="Volver a su lugar" hidden><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg></button></div>'
+    // Accesos rápidos (pedido de Leonardo, 28 dic 2026): día o noche de un toque, y sacar o volver a poner los textos y botones del inicio
+    + '<i class="pruebas__sep"></i><div class="pruebas__lado pruebas__rapido"><button type="button" class="pruebas__dn" role="switch" aria-label="Noche" aria-checked="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm8,24a64,64,0,1,0,64,64A64.07,64.07,0,0,0,128,64ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M235.54,150.21a104.84,104.84,0,0,1-37,52.91A104,104,0,0,1,32,120,103.09,103.09,0,0,1,52.88,57.48a104.84,104.84,0,0,1,52.91-37,8,8,0,0,1,10,10,88.08,88.08,0,0,0,109.8,109.8,8,8,0,0,1,10,10Z"/></svg></button>'
+    + '<button type="button" class="pruebas__txt" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M212,56V88a12,12,0,0,1-24,0V68H140V188h20a12,12,0,0,1,0,24H96a12,12,0,0,1,0-24h20V68H68V88a12,12,0,0,1-24,0V56A12,12,0,0,1,56,44H200A12,12,0,0,1,212,56Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M216.07,224.88a12,12,0,0,1-16.95-.81L140,159v29h20a12,12,0,0,1,0,24H96a12,12,0,0,1,0-24h20V132.64L68,79.84V88a12,12,0,0,1-24,0V56a11.75,11.75,0,0,1,.23-2.31l-5.11-5.62A12,12,0,1,1,56.88,31.93l160,176A12,12,0,0,1,216.07,224.88ZM116,68v.57a12,12,0,1,0,24,0V68h48V88a12,12,0,0,0,24,0V56a12,12,0,0,0-12-12H116.6a12,12,0,0,0-.6,24Z"/></svg></button></div>'
     + '<i class="pruebas__sep"></i><div class="pruebas__medio">' + boton("real", "Real") + abre("hora", "Hora") + abre("clima", "Clima") + abre("fiestas", "Festividades") + '</div>'
     + '<i class="pruebas__sep"></i><div class="pruebas__lado"><button type="button" class="pruebas__cerrar" aria-label="Cerrar el Easter Egg" title="Cerrar (Esc)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
     + '<button type="button" class="pruebas__ok" aria-label="Aplicar: dejar puesto lo elegido y ocultar el menú" title="Aplicar (Enter)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></div>';
@@ -35,7 +38,16 @@ window.PANEL_PRUEBAS = function(K){
     K.$$("[data-grupo]", p).forEach(function(b){ var si = b.getAttribute("data-grupo") === id; b.setAttribute("aria-expanded", si ? "true" : "false"); K.$("#pr-" + b.getAttribute("data-grupo"), p).hidden = !si; });
   }
   p.innerHTML = html; document.body.appendChild(p); K.panelEl = p; window.PRUEBA_FIJADA = false;
-  var ok = K.$(".pruebas__ok", p);
+  var ok = K.$(".pruebas__ok", p), dn = K.$(".pruebas__dn", p), txt = K.$(".pruebas__txt", p), cieloDeNoche = "";
+  // Textos: solo los esconde (clase sin-textos en <html>), sin mover nada. Vuelven con otro toque, al cerrar el menú o al recargar; con el visto verde quedan como estén
+  function pintarTextos(){ var no = K.doc.classList.contains("sin-textos"), t = no ? "Mostrar los textos y botones del inicio" : "Ocultar los textos y botones del inicio"; txt.setAttribute("aria-pressed", no ? "true" : "false"); txt.setAttribute("aria-label", t); txt.title = t; }
+  txt.addEventListener("click", function(){ K.doc.classList.toggle("sin-textos"); usado = true; pintarTextos(); });
+  // Día o noche: hace lo mismo que Hora > Día o Noche. La aurora y las constelaciones no existen de día: al volver a la noche, vuelven
+  dn.addEventListener("click", function(){
+    var noche = K.doc.getAttribute("data-theme") === "dark", antes = nocturno(K.aMano) ? K.aMano : "";
+    K.$('[data-p="' + (noche ? "dia" : "noche") + '"]', p).click();
+    if(noche) cieloDeNoche = antes; else { if(cieloDeNoche && K.aMano === "despejado"){ K.aMano = cieloDeNoche; K.poner(K.aMano); recordar(); marcar(); } cieloDeNoche = ""; }
+  });
   // Dos huevos de Pascua junto al logo que abre el menú, visibles solo mientras está activo (el CSS los muestra con :has(.pruebas))
   var logoNav = K.$(".nav .nav__logo");
   if(logoNav && !K.$(".huevos", logoNav)){
@@ -175,6 +187,7 @@ window.PANEL_PRUEBAS = function(K){
       b.setAttribute("aria-pressed", (on || esReal) ? "true" : "false");
     });
     K.$("[data-vistas]", p).hidden = fijoT || c !== "constelaciones"; K.$$("[data-ver]", p).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-ver") === K.cieloVista ? "true" : "false"); });
+    var osc = K.doc.getAttribute("data-theme") === "dark"; dn.setAttribute("aria-checked", osc ? "true" : "false"); dn.title = osc ? "Pasar a día" : "Pasar a noche"; dn.disabled = traba;
     // El primer botón de la barra dice qué se está viendo: Real, Simulado, Claro u Oscuro. Tocarlo alterna entre Real y lo último que había puesto
     if(fijoT) memoria = { fijo: K.doc.getAttribute("data-theme") };
     var bR = K.$('[data-p="real"]', p), tR = sim ? "Simulado" : !fijoT ? "Real" : K.doc.getAttribute("data-theme") === "light" ? "Claro" : "Oscuro"; if(bR.textContent !== tR) bR.textContent = tR;
@@ -231,7 +244,7 @@ window.PANEL_PRUEBAS = function(K){
   p.addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b || b.disabled) return;
     if(b.classList.contains("pruebas__cerrar")){ K.cerrarPanel(); K.aviso("Easter Egg Desactivado"); return; }
-    if(b === ok || b === pincho || b === mover || b === volver) return;
+    if(b === dn || b === txt || b === ok || b === pincho || b === mover || b === volver) return;
     if(b.hasAttribute("data-grupo") && reabrio === b.getAttribute("data-grupo")){ reabrio = ""; return; }
     if(b.hasAttribute("data-grupo")){ abrirGrupo(b.getAttribute("aria-expanded") === "true" ? "" : b.getAttribute("data-grupo")); return; }
     if(b.hasAttribute("data-ver")){ // qué ver en Constelaciones
@@ -315,5 +328,5 @@ window.PANEL_PRUEBAS = function(K){
       if(!u.searchParams.has("pruebas")){ u.searchParams.set("pruebas", "1"); a.href = u.toString(); }
     }catch(x){}
   }, true);
-  setTimeout(marcar, 50);
+  pintarTextos(); setTimeout(marcar, 50);
 };
