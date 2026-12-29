@@ -1,7 +1,7 @@
 /* Mark Travels · clima "Constelaciones" del Easter Egg. Se descarga solo al elegirlo (constelaciones() en index.html).
    Las estrellas van en su posición real (ascensión recta en horas, declinación en grados, magnitud), giradas como se ven desde Chile:
    mirando al norte quedan al revés que en los mapas europeos; la Cruz del Sur, mirando al sur, queda derecha.
-   Vistas (fila "Ver" del menú): todo, constelaciones, planetas, via (Vía Láctea) y andromeda. ver(v) cambia de una a otra con un fundido.
+   Vistas (fila "Ver" del menú): todo, constelaciones, planetas, via (Vía Láctea), andromeda y estacion (Estación Espacial Internacional). ver(v) cambia de una a otra con un fundido.
    K: vista (la inicial), esc (escena), $, doc, quieto, parado(), idioma, lunaFija() (hay una fase de luna elegida a mano), cuenta(seg, texto, siguiente). */
 window.CONSTELACIONES = function(K){
   var esc = K.esc, $ = K.$, I = { es: 0, en: 1, pt: 2 }[K.idioma] || 0, FUENTE = 'Overpass,"Helvetica Neue",Arial,sans-serif';
@@ -34,9 +34,13 @@ window.CONSTELACIONES = function(K){
   // Galaxias: el nombre queda y los datos se turnan
   var AND = { n: ["Andrómeda", "Andromeda", "Andrômeda"], g: 1, dos: 1, d: ["La galaxia grande más cercana a la nuestra", "The nearest large galaxy to ours", "A grande galáxia mais próxima da nossa"], mas: [["Su luz tardó 2,5 millones de años en llegar", "Its light took 2.5 million years to get here", "Sua luz levou 2,5 milhões de anos para chegar"], ["Se ve a simple vista en un cielo muy oscuro", "Visible to the naked eye under very dark skies", "Visível a olho nu em um céu bem escuro"]] };
   var VIA = { n: ["Vía Láctea", "Milky Way", "Via Láctea"], dos: 1, d: ["Nuestra galaxia, vista desde adentro", "Our galaxy, seen from the inside", "Nossa galáxia, vista de dentro"], mas: [["Tiene más de 100 mil millones de estrellas", "It has more than 100 billion stars", "Tem mais de 100 bilhões de estrelas"], ["El Sol tarda unos 230 millones de años en darle la vuelta", "The Sun takes about 230 million years to go around it", "O Sol leva cerca de 230 milhões de anos para dar uma volta nela"]] };
-  function datos(o){ return [o].concat(o.mas.map(function(d){ return { n: o.n, d: d, dos: 1 }; })); }
+  // Estación Espacial y su astronauta: fotogramas hechos en Blender con los modelos 3D de la NASA (tools/estacion/), no dibujos
+  var NASA = ["Modelos 3D: NASA", "3D models: NASA", "Modelos 3D: NASA"],
+      EST = { n: ["Estación Espacial Internacional", "International Space Station", "Estação Espacial Internacional"], e: 1, dos: 1, cr: NASA, d: ["Da una vuelta a la Tierra cada 90 minutos", "It circles the Earth every 90 minutes", "Dá uma volta na Terra a cada 90 minutos"], mas: [["Es casi tan grande como una cancha de fútbol", "It is nearly as big as a football pitch", "É quase do tamanho de um campo de futebol"], ["Siempre ha tenido personas a bordo desde el año 2000", "It has had people on board ever since 2000", "Sempre teve pessoas a bordo desde o ano 2000"]] },
+      AST = { n: ["Astronauta", "Astronaut", "Astronauta"], cr: NASA, d: ["Su mochila a chorro le permite volar sin cable", "The jetpack lets astronauts fly without a tether", "Sua mochila a jato permite voar sem cabo"] };
+  function datos(o){ return [o].concat(o.mas.map(function(d){ return { n: o.n, d: d, dos: 1, cr: o.cr }; })); }
   var vista = K.vista || "todo", inicio = 0, cambioT = 0, detenido = false;
-  function esGalaxia(){ return vista === "via" || vista === "andromeda"; }
+  function esGalaxia(){ return vista === "via" || vista === "andromeda" || vista === "estacion"; } // lo que se queda en pantalla
   function lienzo(cl, antes){ var c = document.createElement("canvas"); c.className = "constel " + cl; esc.insertBefore(c, antes); return c; }
   var fondo = lienzo("constel--fondo", $(".estrellas", esc).nextSibling), cv = lienzo("constel--frente", $(".cinta", esc)), c = cv.getContext("2d");
   var W = 0, H = 0, R = 1, movil = false, ZONAS = [], van = null, lugar = null, alto = null, gal = null, texto = null, emblema = null, techo = 0, banda = null, fin = false, saliendo = false;
@@ -113,7 +117,7 @@ window.CONSTELACIONES = function(K){
     var g = fondo.getContext("2d"), z = azar(20261228), i; g.setTransform(R, 0, 0, R, 0, 0); g.clearRect(0, 0, W, H);
     function gau(){ return (z() + z() + z() + z() - 2) * .87; }
     // la franja cruza todo el cielo, algo inclinada, y pasa por el lugar de los planetas: ahí queda el centro de la galaxia
-    var suelo = van.b, via = vista === "via", fu = vista === "planetas" || vista === "andromeda" ? .5 : 1, nucleo = .5, gi = movil ? -.66 : -.2, cx0 = gal.x, cy0 = gal.y, me = (Math.max(cx0, W - cx0) + W * .1) / Math.cos(gi);
+    var suelo = van.b, via = vista === "via", fu = vista === "planetas" || vista === "andromeda" || vista === "estacion" ? .5 : 1, nucleo = .5, gi = movil ? -.66 : -.2, cx0 = gal.x, cy0 = gal.y, me = (Math.max(cx0, W - cx0) + W * .1) / Math.cos(gi);
     var A = [cx0 - Math.cos(gi) * me, cy0 - Math.sin(gi) * me], dx = 2 * me * Math.cos(gi), dy = 2 * me * Math.sin(gi), L = 2 * me, nx = -dy / L, ny = dx / L, an = (movil ? Math.max(84, W * .24) : suelo * .17) * (via ? 1.15 : 1); banda = { x: cx0, y: cy0, nx: nx, ny: ny, an: an * .75 };
     function en(t, d){ return [A[0] + dx * t + nx * d, A[1] + dy * t + ny * d]; }
     function mancha(q, rad, col, a){ var m = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], rad); m.addColorStop(0, "rgba(" + col + "," + a + ")"); m.addColorStop(1, "rgba(" + col + ",0)"); g.fillStyle = m; g.fillRect(q[0] - rad, q[1] - rad, rad * 2, rad * 2); }
@@ -169,7 +173,7 @@ window.CONSTELACIONES = function(K){
   function fichar(o){
     if(detenido) return;
     var si = !!o && encima(), clave = si ? tx(o.n) + tx(o.d) : ""; hov += ((si ? 1 : 0) - hov) * .3; if(hov < .01) hov = 0; if(K.quieto.matches) hov = si ? 1 : 0; if(clave === dicho) return; dicho = clave; ficha.classList.toggle("si", si); if(!si) return;
-    ficha.firstChild.textContent = tx(o.n); ficha.children[1].textContent = tx(o.d); ficha.children[2].textContent = !o.k ? "" : tx(window.matchMedia("(hover:hover)").matches ? ["Doble clic para acercarte", "Double-click to get closer", "Clique duplo para se aproximar"] : ["Toca dos veces para acercarte", "Double-tap to get closer", "Toque duas vezes para se aproximar"]);
+    ficha.firstChild.textContent = tx(o.n); ficha.children[1].textContent = tx(o.d); ficha.children[2].textContent = o.cr ? tx(o.cr) : !o.k ? "" : tx(window.matchMedia("(hover:hover)").matches ? ["Doble clic para acercarte", "Double-click to get closer", "Clique duplo para se aproximar"] : ["Toca dos veces para acercarte", "Double-tap to get closer", "Toque duas vezes para se aproximar"]);
     // junto a lo que describe, en el primer lado donde no tape el logo, los textos ni el menú
     var q = cv.getBoundingClientRect(), z = zona.via ? { x: gal.x - 20, r: gal.x + 20, y: banda.y - banda.an * .6, b: banda.y + banda.an * .6 } : zona.giro !== undefined ? { x: zona.x - zona.bx, r: zona.x + zona.bx, y: zona.y - zona.by, b: zona.y + zona.by } : zona, w = ficha.offsetWidth, h = ficha.offsetHeight, mx = (z.x + z.r) / 2, my = (z.y + z.b) / 2, m = 8;
     var evita = [].map.call(document.querySelectorAll(".hero__logo .emblema,.hero__txt h1,.hero__txt .sub,.hero__cta>*,.nav,.pruebas,.cuentas"), function(n){ return n.getBoundingClientRect(); }).concat([{ left: z.x + q.left, right: z.r + q.left, top: z.y + q.top, bottom: z.b + q.top, width: 1 }]), alto = Math.min(window.innerHeight, q.bottom), mejor = null;
@@ -299,6 +303,35 @@ window.CONSTELACIONES = function(K){
       if(!movil && hov && !dentro(texto, X, Y, 20) && !dentro(emblema, X, Y, 26)) letra(q[4], X, Y - S * .055 - 7, 12, 600, "#dbe6f2", "center", hov);
     });
   }
+  // ---- Estación Espacial Internacional: gira muy lento, ida y vuelta, fundiendo cada cuadro con el siguiente. El astronauta la rodea en su órbita: grande al pasar
+  // por delante, chico por detrás (con perspectiva real), y da una vuelta sobre sí mismo en cada órbita
+  var CUA = {}, EF = { n: 41, col: 5, w: 760, h: 420 }, AF = { n: 180, col: 15, w: 200, h: 232 }, llegoE = -1;
+  function cuadros(n){ // la hoja de fotogramas; null mientras se descarga
+    var q = CUA[n]; if(q) return q.im || null; q = CUA[n] = {}; var i = new Image();
+    i.onload = function(){ function ya(x){ q.im = x; if(!fin) fija(); } if(window.createImageBitmap) createImageBitmap(i).then(ya, function(){ ya(i); }); else ya(i); };
+    i.onerror = function(){ setTimeout(function(){ delete CUA[n]; }, 8000); }; i.src = (K.raiz || "") + "img/estacion/" + n + (W < 900 ? "-m" : "") + ".webp"; return null;
+  }
+  function cuadro(im, F, f, x, y, w, giro, a){
+    var kw = im.width / F.col, kh = kw * F.h / F.w, h = w * F.h / F.w, i = Math.floor(f), u = f - i; c.save(); c.translate(x, y); c.rotate(giro);
+    [[i, 1], [i + 1, u]].forEach(function(q){ if(q[1] < .02) return; var j = ((q[0] % F.n) + F.n) % F.n; c.globalAlpha = a * q[1]; c.drawImage(im, (j % F.col) * kw, Math.floor(j / F.col) * kh, kw, kh, -w / 2, -h / 2, w, h); }); c.restore();
+  }
+  // dónde va: en el espacio libre entre el título y el logo; con la escoba (sin textos), grande y al centro del cielo. Pasa de un lugar a otro de a poco
+  var LE = null;
+  function lugarE(){
+    if(K.doc.classList.contains("sin-textos")) return movil ? { x: W * .5, y: techo + W * .42, S: W * .94, g: 0 } : { x: W * .57, y: techo + (van.y - techo) * .4, S: Math.min(W * .52, (van.y - techo) * 1.25, 800), g: .06 };
+    if(movil) return { x: gal.x - 4, y: gal.y + 6, S: Math.min(W * .66, 290), g: 0 };
+    var z = ZONAS[1] || ZONAS[0], an = z.r - z.x; return { x: (z.x + z.r) / 2 + 6, y: Math.min((z.y + z.b) / 2, z.y + 90), S: Math.max(270, Math.min(an * 1.14, 480)), g: .43 };
+  }
+  function estacion(t, a, o){ // devuelve lo que se describe: la estación o, si el mouse está sobre él, el astronauta
+    var im = cuadros("estacion"), as = cuadros("astronauta"); if(!im || !as){ llegoE = t; return o; } if(llegoE >= 0 && !K.quieto.matches) a *= suave((t - llegoE) / 1.4); if(a <= 0){ LE = null; return o; }
+    var m = lugarE(); if(!LE || K.quieto.matches) LE = m; else ["x", "y", "S", "g"].forEach(function(q){ LE[q] += (m[q] - LE[q]) * .07; });
+    var S = LE.S, x = LE.x + Math.sin(t * .09) * 5, y = LE.y + Math.sin(t * .13 + 1) * 4, gi = LE.g + .02 * Math.sin(t * .07);
+    var w = t * 2 * Math.PI / 46 + .5, z = Math.sin(w), k = 1.9 / (1.9 - z), libre = K.doc.classList.contains("sin-textos"), ax = x + Math.cos(w) * ((movil ? .34 : .4) - (libre ? 0 : .3 * Math.max(0, z) * Math.max(0, Math.cos(w)))) * S * k /* sin meterse tras el logo ni salirse */, ay = y + (z * .19 + Math.cos(w) * (movil ? .05 : .1)) * S * k, ah = S * .135 * k, f = 90 - (w - Math.PI / 2) / (2 * Math.PI) * AF.n, giro = .13 * Math.sin(w + .8) + .05 * Math.sin(t * .31);
+    function hombre(){ cuadro(as, AF, ((f % AF.n) + AF.n) % AF.n, ax, ay, ah * AF.w / AF.h, giro, a); }
+    if(z < 0) hombre(); cuadro(im, EF, (.5 - .5 * Math.cos(t * 2 * Math.PI / 80 + 1.2)) * (EF.n - 1.001), x, y, S, gi, a); if(z >= 0) hombre();
+    if(a < .4) return o; zona = { x: ax - ah * .36, r: ax + ah * .36, y: ay - ah * .46, b: ay + ah * .46 }; if(encima()) return AST;
+    zona = { x: x, y: y, giro: gi - .4, rx: S * .5, ry: S * .17, bx: S * .46, by: S * .27 }; return o;
+  }
   // ---- satélites: un punto que cruza firme, sin titilar, y se apaga al entrar en la sombra de la Tierra. Uno de cada tres es un tren
   function satelite(t){
     var CICLO = 17, i = Math.floor((t + 12) / CICLO), u = (t + 12) - i * CICLO, z = azar(i * 7919 + 11); z(); z(); if(u > 11 || i < 0) return;
@@ -313,8 +346,8 @@ window.CONSTELACIONES = function(K){
   // ---- secuencia
   var D = 12, lista = [], actual = 0, desde = 0, vuelta = 0, reloj = 0, cuentaS = -1;
   function armar(){
-    lista = []; if(vista !== "todo"){ lista = vista === "planetas" ? PLA : vista === "via" ? datos(VIA) : vista === "andromeda" ? datos(AND) : FIG; actual %= lista.length; return; }
-    FIG.forEach(function(f, i){ lista.push(f); if(i % 2) lista.push(PLA[(i >> 1) % PLA.length]); if(i === 3) lista.push(AND); });
+    lista = []; if(vista !== "todo"){ lista = vista === "planetas" ? PLA : vista === "via" ? datos(VIA) : vista === "andromeda" ? datos(AND) : vista === "estacion" ? datos(EST) : FIG; actual %= lista.length; return; }
+    FIG.forEach(function(f, i){ lista.push(f); if(i % 2) lista.push(PLA[(i >> 1) % PLA.length]); if(i === 3) lista.push(AND); if(i === 5) lista.push(EST); });
   }
   function siguiente(){ var u = reloj - desde; if(u < D - 1.5) desde = reloj - (D - 1.5); }
   function tamano(){ return movil ? lugar.r * 2.5 : Math.max(300, Math.min(lugar.r * 3.1, 470)); } // Andrómeda pasa por detrás del logo y de las montañas
@@ -327,12 +360,13 @@ window.CONSTELACIONES = function(K){
     // el valle se abre cuando lo anterior empieza a irse (o, en una galaxia, cada dos datos)
     if(partio < 0){ partio = vuelta; abrir(); } else if(u > D - 1.7 && partio === vuelta){ partio = vuelta + 1; if(!esGalaxia() || partio % 2 === 0){ var ac = actual; actual = (actual + 1) % lista.length; abrir(); actual = ac; } }
     if(esGalaxia()){ // la galaxia queda; el nombre y los datos se turnan
-      zona = null; var va = suave((t - inicio) / 2); if(vista === "andromeda") andromeda(gal.x, gal.y, tamano(), t, va, GIRO()); else if(va > .4) zona = { via: 1 };
+      zona = null; var va = suave((t - inicio) / 2); if(vista === "andromeda") andromeda(gal.x, gal.y, tamano(), t, va, GIRO()); else if(vista === "estacion") o = estacion(t, va, o); else if(va > .4) zona = { via: 1 };
       fichar(o); return;
     }
     zona = null;
     satelite(t);
     if(o.g) andromeda(gal.x, gal.y, tamano(), t, suave(u / 1.4) * (1 - suave((u - D + 1.5) / 1.4)), GIRO());
+    else if(o.e) o = estacion(t, suave(u / 1.4) * (1 - suave((u - D + 1.5) / 1.4)), o);
     else if(o.k) planeta(o, alto.x, alto.y, alto.r * (o.k === "saturno" ? .6 : .97), u, D); /* todos en el mismo lugar; Saturno, más chico para que quepan sus anillos */ else figura(o, ZONAS, u, D);
     fichar(o);
     var s = Math.max(0, Math.ceil(D - u)); if(s !== cuentaS && !saliendo && !detenido && D < 1e5){ cuentaS = s; K.cuenta(s, tx(o.n), siguiente); }
@@ -363,5 +397,6 @@ window.CONSTELACIONES = function(K){
   function detener(si){ detenido = si; if(si){ ficha.classList.remove("si"); dicho = ""; mouse = null; hov = 0; } if(si && !K.quieto.matches){ K.cuenta(null); cuentaS = -1; } }
   function poner(k){ for(var i = 0; i < lista.length; i++){ var j = (actual + i) % lista.length; if(lista[j].k === k){ actual = j; vuelta++; partio = vuelta; desde = reloj - 3; dibujar(reloj); return; } } } // pasa a ese planeta, si está en esta vista
   if(K.astro) PLA.forEach(function(p){ K.astro(p.k, 60); }); // se adelanta la descarga de sus imágenes
+  if(vista === "todo") setTimeout(function(){ if(!fin && vista === "todo"){ cuadros("estacion"); cuadros("astronauta"); } }, 6000); // su turno llega después: se adelanta la descarga
   return { ver: ver, vista: function(){ return vista; }, poner: poner, planeta: planetaVisto, detener: detener, fin: function(){ saliendo = true; clearTimeout(cambioT); cv.style.transition = cv.style.opacity = ""; if(ro) ro.disconnect(); K.cuenta(null); esc.classList.remove("con-luna"); [].forEach.call(esc.querySelectorAll(".sierra"), function(n){ n.style.transform = ""; }); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); ["pointermove", "pointerdown"].forEach(function(t){ document.removeEventListener(t, apunta); }); K.doc.removeEventListener("pointerleave", apunta); [fondo, cv].forEach(function(x){ x.classList.add("se-va"); }); setTimeout(function(){ fin = true; fondo.remove(); cv.remove(); }, K.quieto.matches ? 0 : 1900); }, _ir: function(i, u){ actual = i % lista.length; vuelta = i; desde = reloj - u; } }; // _ir: para revisar una figura a mano
 };

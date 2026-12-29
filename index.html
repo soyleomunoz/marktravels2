@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-aezgRce+HHLeFXjcCU0A6fgSeDEcOfhF5H6TbRq/cr4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-3URJ3L5KiZL19gFfDq+iOSxxTDcLEfG07mqbpEYqwXg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -2015,14 +2015,14 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       cuentaRayo();
     }
     // Constelaciones (solo en el menú de prueba): el dibujo está en assets/constelaciones.js y se descarga al elegirlo. Al cambiar ese archivo, subir VC.
-    var cieloEl = null, cieloOn = false, VC = "?v=10", cieloVista = (/[?&]ver=(constelaciones|planetas|via|andromeda)/.exec(location.search) || [])[1] || "todo"; // qué se ve: todo, constelaciones, planetas, via o andromeda (fila "Ver" del menú)
+    var cieloEl = null, cieloOn = false, VC = "?v=11", cieloVista = (/[?&]ver=(constelaciones|planetas|via|andromeda|estacion)/.exec(location.search) || [])[1] || "todo"; // qué se ve: todo, constelaciones, planetas, via, andromeda o estacion (fila "Ver" del menú)
     function verCielo(v){ cieloVista = v; if(cieloEl) cieloEl.ver(v); }
     function constelaciones(on){
       if(on === cieloOn) return; cieloOn = on;
       if(!on){ if(cieloEl){ cieloEl.fin(); cieloEl = null; } return; }
       function ya(){
         if(!cieloOn || cieloEl) return;
-        cieloEl = window.CONSTELACIONES({ vista: cieloVista, esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, lunaFija: function(){ return faseMano !== null; },
+        cieloEl = window.CONSTELACIONES({ raiz: RAIZ, vista: cieloVista, esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, lunaFija: function(){ return faseMano !== null; },
           cuenta: function(seg, txt, sig){ mostrarCuenta("cielo", panelEl ? seg : null, txt, sig); },
           astro: function(k, r){ return astrosEl ? astrosEl.chico(k, r) : panelEl || cargandoPanel || window.PRUEBA_FIJADA ? (astrosNo ? false : null) : false; } });
       }
@@ -2643,7 +2643,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); astros(); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=34"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=35"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }

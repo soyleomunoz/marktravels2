@@ -4,7 +4,7 @@ window.PANEL_PRUEBAS = function(K){
   var NOMBRES = { despejado: "Despejado", pocas: "Pocas nubes", nubes: "Nubes", nublado: "Nublado", llovizna: "Llovizna", lluvia: "Lluvia", nieve: "Nieve", tormenta: "Tormenta", aurora: "Aurora boreal", constelaciones: "Espacio" };
   function nocturno(v){ return v === "aurora" || v === "constelaciones"; } // climas que solo existen de noche y solo en este menú
   // Con Constelaciones puesto, la fila "Ver" elige qué mostrar en el cielo (pedido de Leonardo, 28 dic 2026)
-  var VISTAS = { todo: "Todo", constelaciones: "Constelaciones", planetas: "Planetas", via: "Vía Láctea", andromeda: "Andrómeda" };
+  var VISTAS = { todo: "Todo", constelaciones: "Constelaciones", planetas: "Planetas", via: "Vía Láctea", andromeda: "Andrómeda", estacion: "Estación" };
   var FASES = [["", "La de hoy"], [.5, "Llena"], [.1, "Creciente"], [.25, "Cuarto creciente"], [.75, "Cuarto menguante"]];
   var p = document.createElement("div"); p.className = "pruebas"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Easter Egg");
   // Cuatro botones fijos (pedido de Leonardo, 27 dic 2026): Real, Hora, Clima y Festividades. Los tres últimos abren su grupo encima, uno a la vez.
@@ -63,7 +63,7 @@ window.PANEL_PRUEBAS = function(K){
   }
   // Descripción de cada ícono al pasar el mouse (pedido de Leonardo, 28 dic 2026)
   var DICE = { amanecer: "Reproduce el amanecer en 20 segundos", atardecer: "Reproduce el anochecer en 20 segundos", luna: "Fases de la luna", despejado: "Cielo despejado", nubes: "Pocas nubes, nubes o nublado", lluvia: "Llovizna, lluvia o tormenta con rayos",
-    nieve: "Nieve", aurora: "Aurora boreal", constelaciones: "Constelaciones, planetas y galaxias", viento: "Viento suave o fuerte", estrellas: "Estrella fugaz o lluvia de estrellas",
+    nieve: "Nieve", aurora: "Aurora boreal", constelaciones: "Constelaciones, planetas, galaxias y la Estación Espacial", viento: "Viento suave o fuerte", estrellas: "Estrella fugaz o lluvia de estrellas",
     valentin: "San Valentín: 13 al 15 de febrero", patrias: "Fiestas Patrias: 11 al 26 de septiembre", navidad: "Navidad: noches del 24 al 26 de diciembre", nuevo: "Año nuevo: noches del 31 de diciembre al 2 de enero" };
   function pintarCeldas(){
     Object.keys(CELDAS).forEach(function(g){ K.$$("#pr-" + g + " .celda", p).forEach(function(b, i){
