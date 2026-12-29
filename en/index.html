@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-y/jlc/rUemghtjKnwaZjOkiP6/BFGQqWCJWMHJT9W2w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-xD/2O/hD3wIFGTKILnDXj6M7vxFxhmUHhmqKGXe5p8k='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Group trips and bus hire from Santiago</title>
@@ -475,6 +475,13 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .aurora.se-va{opacity:0}
 @media (min-width:900px){.aurora{--mt:linear-gradient(180deg,rgba(0,0,0,.5),#000 16%,#000 70%,transparent);--mx:linear-gradient(90deg,rgba(0,0,0,.4) 0,rgba(0,0,0,.4) 38%,#000 55%);-webkit-mask-image:var(--mt),var(--mx);mask-image:var(--mt),var(--mx);-webkit-mask-composite:source-in;mask-composite:intersect}} /* más suave detrás del texto */
 html:not([data-modo="real"]) .aurora,[data-theme="light"]:not(.tema-lento) .aurora{display:none}
+/* Constelaciones: solo en el menú de prueba. Dos lienzos que crea assets/constelaciones.js: la Vía Láctea detrás de las montañas y las figuras delante. Las montañas bajan para dejar cielo libre */
+.constel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:var(--noche,1);transition:opacity 1.8s linear}.constel--fondo{z-index:1}.constel--frente{z-index:3}
+@starting-style{.constel{opacity:0}}.constel.se-va{opacity:0}
+html:not([data-modo="real"]) .constel,[data-theme="light"]:not(.tema-lento) .constel{display:none}
+.sierra{translate:0 0;transition:translate 2.6s cubic-bezier(.45,0,.2,1),--nieve-acu 2.4s ease-out}
+[data-theme="dark"][data-modo="real"] .escena[data-clima="constelaciones"] .sierra{translate:0 48%}
+.escena[data-clima="constelaciones"]:not(.con-luna) .luna{--velo:0}
 /* Estrella fugaz: solo tema real, de noche y despejado. La crea lanzarFugaz(): <i> es la estela y <b> la cabeza, que destella al final. --fc: tono de la estela */
 .fugaz{position:absolute;z-index:1;width:var(--fl);height:var(--fg);transform-origin:0 50%;opacity:0;pointer-events:none}
 .fugaz i{position:absolute;inset:0;border-radius:9px;transform-origin:0 50%;background:linear-gradient(90deg,#f7f8f4,rgba(var(--fc),.62) 14%,rgba(var(--fc),0))}
@@ -487,7 +494,7 @@ html:not([data-modo="real"]) .aurora,[data-theme="light"]:not(.tema-lento) .auro
 .nubes{inset:0 0 auto;height:62%;z-index:1;color:var(--nube)}
 .nube{position:absolute;left:0;top:calc(var(--y)*1%);width:calc(var(--s)*clamp(190px,25vw,420px));aspect-ratio:2.5;animation:nube calc(var(--t) / var(--viento,1)) linear calc(var(--d) / var(--viento,1)) infinite;will-change:transform;display:none}
 @keyframes nube{from{transform:translate3d(105vw,0,0)}to{transform:translate3d(-110%,0,0)}}
-.escena[data-clima]:not([data-clima="aurora"]) .nubes{display:block}
+.escena[data-clima]:not([data-clima="aurora"],[data-clima="constelaciones"]) .nubes{display:block}
 .escena:is([data-clima="pocas"],[data-nieve-evento]) .nube:nth-child(-n+2),.escena[data-clima="nubes"] .nube:nth-child(-n+3),.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]:not([data-nieve-evento])) .nube{display:block;opacity:var(--nube-o)}
 @starting-style{.escena:is([data-clima="pocas"],[data-nieve-evento]) .nube:nth-child(-n+2),.escena[data-clima="nubes"] .nube:nth-child(-n+3),.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]:not([data-nieve-evento])) .nube{opacity:0}}
 .cielo::after{content:"";position:absolute;inset:0;background:var(--gris-cielo);opacity:0;transition:opacity 1.8s linear}
@@ -523,7 +530,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .escena[data-clima="nieve"] .nieve{display:block;opacity:1}
 @starting-style{.escena[data-clima="nieve"] .nieve{opacity:0}}
 @property --nieve-acu{syntax:"<number>";inherits:true;initial-value:0}
-.sierra{--nieve-acu:0;transition:--nieve-acu 2.4s ease-out}
+.sierra{--nieve-acu:0}
 .escena[data-clima="nieve"] .sierra{--nieve-acu:1}.escena[data-clima="nieve"] .sierra--lejos{--nieve-acu:.82} /* nieve acumulada en las cimas (tools/nieve_cimas.py) */
 .nieve i{position:absolute;left:-25%;right:-25%;top:-30%;bottom:-30%;rotate:calc(var(--viento,1) * 7deg - 5deg)}
 /* caída y vaivén en una sola animación: dos anidadas las calculaba el procesador; así las mueve la tarjeta gráfica */
@@ -731,7 +738,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 [data-theme="light"] .sv-cielo svg{opacity:0!important}
 [data-theme="dark"] :is(.sv-vuelo__o,.sv-petalos>div),.escena[data-clima="tormenta"] :is(.sv-vuelo__o,.sv-petalos>div){opacity:0}
 @media (max-height:760px){.sv-vuelo{top:3.5vh}}
-.escena:is([data-clima="nubes"],[data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"],[data-clima="aurora"]) .sv-cielo{opacity:0} /* solo con cielo limpio */
+.escena:is([data-clima="nubes"],[data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"],[data-clima="aurora"],[data-clima="constelaciones"]) .sv-cielo{opacity:0} /* solo con cielo limpio */
 @media (max-width:1023px),(max-height:640px){.sv-cielo{display:none!important}}
 @media (max-width:860px){.sv-puesto,.sv-vuelo,.sv-petalos{display:none!important}}
 @media (max-height:500px) and (pointer:coarse){.sv-vuelo,.sv-petalos{display:none!important}}
@@ -2111,7 +2118,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   (function(){
     var esc = $(".escena");
     if(!esc) return;
-    var TIPOS = ["despejado", "pocas", "nubes", "nublado", "llovizna", "lluvia", "nieve", "tormenta", "aurora"];
+    var TIPOS = ["despejado", "pocas", "nubes", "nublado", "llovizna", "lluvia", "nieve", "tormenta", "aurora", "constelaciones"];
     // MET Norway (gratis también para uso comercial, licencia CC BY 4.0; pide citar la fuente y no consultar antes de 3 horas).
     // Entrega el pronóstico hora por hora: se guarda 3 horas en localStorage y cada vez se toma la hora actual.
     function tipo(c){
@@ -2139,7 +2146,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     var climaBase = "despejado";
     function poner(t){ if(TIPOS.indexOf(t) < 0) return; climaBase = t; aplicarClima(); }
     function aplicarClima(){ var t = evento === "navidad" && !aMano && fiesta > .3 ? "nieve" : climaBase;
-      if(evento === "navidad" && t === "nieve" && fiesta > 0) esc.dataset.nieveEvento = !aMano && climaBase !== "despejado" ? "si" : "nubes"; /* nieve con pocas nubes */ else delete esc.dataset.nieveEvento; if(t === "despejado") esc.removeAttribute("data-clima"); else esc.setAttribute("data-clima", t); rayos(t === "tormenta" && !parado()); aurora(t === "aurora"); }
+      if(evento === "navidad" && t === "nieve" && fiesta > 0) esc.dataset.nieveEvento = !aMano && climaBase !== "despejado" ? "si" : "nubes"; /* nieve con pocas nubes */ else delete esc.dataset.nieveEvento; if(t === "despejado") esc.removeAttribute("data-clima"); else esc.setAttribute("data-clima", t); rayos(t === "tormenta" && !parado()); aurora(t === "aurora"); constelaciones(t === "constelaciones"); }
     // Viento real (km/h): las nubes avanzan más rápido y la lluvia se inclina más. 1 = calma; tope 3,5.
     function viento(kmh){
       var f = typeof kmh === "number" ? Math.min(3.5, 1 + Math.max(0, kmh - 5) / 12) : 1, h = esc.closest(".hero") || esc;
@@ -2177,6 +2184,19 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       clearTimeout(rayoT); rayoProx = 0;
       if(on && relampago && !quieto.matches) programarRayo();
       cuentaRayo();
+    }
+    // Constelaciones (solo en el menú de prueba): el dibujo está en assets/constelaciones.js y se descarga al elegirlo. Al cambiar ese archivo, subir VC.
+    var cieloEl = null, cieloOn = false, VC = "?v=1";
+    function constelaciones(on){
+      if(on === cieloOn) return; cieloOn = on;
+      if(!on){ if(cieloEl){ cieloEl.fin(); cieloEl = null; } return; }
+      function ya(){
+        if(!cieloOn || cieloEl) return;
+        cieloEl = window.CONSTELACIONES({ esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, lunaFija: function(){ return faseMano !== null; },
+          cuenta: function(seg, txt, sig){ mostrarCuenta("cielo", panelEl ? seg : null, txt, sig); } });
+      }
+      if(window.CONSTELACIONES){ ya(); return; }
+      var j = document.createElement("script"); j.src = RAIZ + "assets/constelaciones.js" + VC; j.onload = ya; j.onerror = function(){ j.remove(); }; document.head.appendChild(j);
     }
     // Aurora boreal (solo en el menú de prueba): tres cortinas que ondulan y se pliegan, dibujadas en un lienzo chico que el navegador agranda y suaviza.
     var auroraEl = null;
@@ -2276,7 +2296,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     // Cancelar (contador del menú de prueba): apaga las estrellas en el clima que se está viendo. Vuelven al elegir un clima, Real o Lluvia de estrellas, o al cerrar el menú.
     var fugazNo = null;
     function claveClima(){ return esc.dataset.clima || "despejado"; }
-    function puedeFugaz(){ return !!esc.animate && !quieto.matches && !parado() && evento !== "nuevo" && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && (!esc.dataset.clima || esc.dataset.clima === "aurora") && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6); }
+    function puedeFugaz(){ return !!esc.animate && !quieto.matches && !parado() && evento !== "nuevo" && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && (!esc.dataset.clima || esc.dataset.clima === "aurora" || esc.dataset.clima === "constelaciones") && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6); }
     function apagarFugaz(){ fugazNo = claveClima(); lluviaMano = null; revisarFugaz(); }
     function cancelarFugaz(){ var ll = hayLluvia(); apagarFugaz(); aviso(ll ? "Lluvia de estrellas cancelada" : "Estrella fugaz cancelada"); }
     function revisarFugaz(){
@@ -2339,10 +2359,10 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     // clave: "hora" (amanecer o atardecer), "rayo" o "fugaz"; seg null quita ese contador
     function mostrarCuenta(clave, seg, txt, lanzar, cancelar){
       chips = chips || {};
-      if(seg === null){ if(chips[clave]){ chips[clave].remove(); delete chips[clave]; } if(cuentas && !cuentas.children.length){ cuentas.remove(); cuentas = null; } return; }
+      if(seg === null || seg === undefined){ if(chips[clave]){ chips[clave].remove(); delete chips[clave]; } if(cuentas && !cuentas.children.length){ cuentas.remove(); cuentas = null; } return; }
       if(!cuentas){ cuentas = document.createElement("div"); cuentas.className = "cuentas"; if(panelEl) cuentas.classList.toggle("tenue", panelEl.classList.contains("tenue")); document.body.appendChild(cuentas); }
       var c = chips[clave];
-      if(!c){ c = chips[clave] = document.createElement("div"); c.className = "cuenta-hora"; c.innerHTML = '<small aria-hidden="true"></small><span><b aria-hidden="true"></b></span>'; if(lanzar){ var bl = document.createElement("button"); bl.type = "button"; bl.textContent = "Lanzar"; bl.addEventListener("click", lanzar); c.lastChild.appendChild(bl); } if(cancelar){ var bc = document.createElement("button"); bc.type = "button"; bc.className = "cancela"; bc.textContent = "Cancelar"; bc.addEventListener("click", cancelar); c.lastChild.appendChild(bc); } if(clave === "hora") cuentas.insertBefore(c, cuentas.firstChild); else cuentas.appendChild(c); }
+      if(!c){ c = chips[clave] = document.createElement("div"); c.className = "cuenta-hora"; c.innerHTML = '<small aria-hidden="true"></small><span><b aria-hidden="true"></b></span>'; if(lanzar){ var bl = document.createElement("button"); bl.type = "button"; bl.textContent = clave === "cielo" ? "Siguiente" : "Lanzar"; bl.addEventListener("click", lanzar); c.lastChild.appendChild(bl); } if(cancelar){ var bc = document.createElement("button"); bc.type = "button"; bc.className = "cancela"; bc.textContent = "Cancelar"; bc.addEventListener("click", cancelar); c.lastChild.appendChild(bc); } if(clave === "hora") cuentas.insertBefore(c, cuentas.firstChild); else cuentas.appendChild(c); }
       c.firstChild.textContent = txt; $("b", c).textContent = seg + " s";
       if(panelEl && panelEl._ubicar) panelEl._ubicar(); else cuentas.style.bottom = "140px";
     }
@@ -2761,7 +2781,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=20"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=21"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }

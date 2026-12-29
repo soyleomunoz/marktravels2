@@ -1,7 +1,8 @@
 /* Mark Travels · menú de prueba (Hora, Clima y Festividades). Se descarga solo al abrirlo: 5 toques en el logo o ?pruebas=1.
    K trae las variables y funciones del clima que viven en index.html (ver abrirPanel): leer y escribir K.algo cambia el valor allá. */
 window.PANEL_PRUEBAS = function(K){
-  var NOMBRES = { despejado: "Despejado", pocas: "Pocas nubes", nubes: "Nubes", nublado: "Nublado", llovizna: "Llovizna", lluvia: "Lluvia", nieve: "Nieve", tormenta: "Tormenta", aurora: "Aurora boreal" };
+  var NOMBRES = { despejado: "Despejado", pocas: "Pocas nubes", nubes: "Nubes", nublado: "Nublado", llovizna: "Llovizna", lluvia: "Lluvia", nieve: "Nieve", tormenta: "Tormenta", aurora: "Aurora boreal", constelaciones: "Constelaciones" };
+  function nocturno(v){ return v === "aurora" || v === "constelaciones"; } // climas que solo existen de noche y solo en este menú
   var FASES = [["", "La de hoy"], [.5, "Llena"], [.1, "Creciente"], [.25, "Cuarto creciente"], [.75, "Cuarto menguante"]];
   var p = document.createElement("div"); p.className = "pruebas"; p.setAttribute("role", "group"); p.setAttribute("aria-label", "Easter Egg");
   // Cuatro botones fijos (pedido de Leonardo, 27 dic 2026): Real, Hora, Clima y Festividades. Los tres últimos abren su grupo encima, uno a la vez.
@@ -17,7 +18,7 @@ window.PANEL_PRUEBAS = function(K){
   function grupo(id, dentro){ return '<div class="pruebas__grupo" id="pr-' + id + '" hidden>' + dentro + '</div>'; }
   function abre(id, txt){ return '<button type="button" data-grupo="' + id + '" aria-expanded="false" aria-controls="pr-' + id + '"><small>' + txt + '</small><b></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>'; }
   var html = grupo("hora", fila(HORAS) + '<div class="pruebas__fila"><span class="pruebas__t">Luna</span>' + FASES.map(function(f){ return boton("luna", f[1], ' data-fase="' + f[0] + '"'); }).join("") + '</div>')
-    + grupo("clima", fila({ despejado: NOMBRES.despejado, pocas: NOMBRES.pocas, nubes: NOMBRES.nubes, nublado: NOMBRES.nublado, llovizna: NOMBRES.llovizna, lluvia: NOMBRES.lluvia, tormenta: NOMBRES.tormenta, nieve: NOMBRES.nieve, aurora: NOMBRES.aurora })
+    + grupo("clima", fila({ despejado: NOMBRES.despejado, pocas: NOMBRES.pocas, nubes: NOMBRES.nubes, nublado: NOMBRES.nublado, llovizna: NOMBRES.llovizna, lluvia: NOMBRES.lluvia, tormenta: NOMBRES.tormenta, nieve: NOMBRES.nieve, aurora: NOMBRES.aurora, constelaciones: NOMBRES.constelaciones })
       + '<div class="pruebas__fila"><span class="pruebas__t">Sumar</span>' + boton("suave", "Viento suave", ' class="es-suma"') + boton("fuerte", "Viento fuerte", ' class="es-suma"') + boton("fugaz", "Estrella fugaz", ' class="es-suma"') + boton("estrellas", "Lluvia de estrellas", ' class="es-suma"') + '</div>')
     + grupo("fiestas", fila(FIESTAS))
     // Tres secciones (pedido de Leonardo, 27 dic 2026): pincho y mover | opciones | cerrar y aplicar
@@ -244,13 +245,13 @@ window.PANEL_PRUEBAS = function(K){
     var eraFijo = temaFijo(), prendido = b.getAttribute("aria-pressed") === "true"; if(v && v !== "real") probarReal();
     if(esEstrella && !K.puedeFugaz()){ if(eraFijo){ window.MODO_PRUEBA = false; window.TEMA_PRUEBA = null; K.temaSegunSol(); } K.aviso(K.doc.classList.contains("pausa") ? "Animaciones en pausa" : "Solo de noche y despejado"); return; }
     if(v) usado = true;
-    var sigue = K.aMano === "aurora" && (v === "noche" || v === "luna"); // con aurora, cambiar la luna no quita las estrellas elegidas
+    var sigue = nocturno(K.aMano) && (v === "noche" || v === "luna"); // con aurora o constelaciones, cambiar la luna no quita las estrellas elegidas
     if(v && !esEstrella && !VIENTOS[v] && !FIESTAS[v] && !sigue) estrellasPorDefecto(); // al elegir hora o clima vuelve la estrella fugaz, si se dan las condiciones
     if(v && !VIENTOS[v] && !esEstrella){ abrirGrupo(""); if(e.detail === 0 && abierto && v !== "real") abierto.focus(); }
     if((v === "dia" || v === "noche" || v === "luna" || v === "real") && K.luzMano){ K.pararHora(); marcar(); }
     if(v === "dia" || v === "noche"){
       p.dataset.real = ""; K.temaPrueba(v === "dia" ? "light" : "dark");
-      if(v === "dia" && K.aMano === "aurora"){ K.aMano = "despejado"; K.poner(K.aMano); } /* la aurora también */
+      if(v === "dia" && nocturno(K.aMano)){ K.aMano = "despejado"; K.poner(K.aMano); } /* la aurora y las constelaciones también */
       if(v === "dia" && K.faseMano !== null){ K.faseMano = null; K.dibujarLuna(K.faseReal()); } /* la luna solo de noche */
       marcar(); return;
     }
@@ -269,7 +270,7 @@ window.PANEL_PRUEBAS = function(K){
       estrellasPorDefecto(); K.eventoMano = v; K.demoFin = v === "nuevo" ? Date.now() + 20000 : 0; K.aMano = v === "navidad" ? "nieve" : "despejado"; K.poner(K.aMano);
       window.TEMA_PRUEBA = "dark"; if(K.doc.getAttribute("data-theme") !== "dark") K.temaLento("dark"); K.revisarEvento(); K.actualizarFiesta(); K.contar(); marcar(); return;
     }
-    // Aurora boreal y Lluvia de estrellas nunca van junto a una festividad: al elegirlas, la festividad se quita
+    // Aurora boreal, Constelaciones y Lluvia de estrellas nunca van junto a una festividad: al elegirlas, la festividad se quita
     function sinFiesta(){ if(K.evento){ K.eventoMano = ""; K.revisarEvento(); } }
     if(esEstrella){ // una u otra; otro toque la apaga
       var estaba = b.getAttribute("aria-pressed") === "true"; if(v === "estrellas") sinFiesta(); p.dataset.real = "";
@@ -286,9 +287,9 @@ window.PANEL_PRUEBAS = function(K){
       if(K.faseMano !== null && K.doc.getAttribute("data-theme") !== "dark") K.temaPrueba("dark");
       marcar(); return;
     }
-    if(v === "aurora") sinFiesta();
+    if(nocturno(v)) sinFiesta();
     p.dataset.real = ""; K.aMano = v; K.poner(v);
-    if(v === "aurora" && !K.luzMano && K.doc.getAttribute("data-theme") !== "dark"){ window.TEMA_PRUEBA = "dark"; K.temaLento("dark"); } // solo se ve de noche
+    if(nocturno(v) && !K.luzMano && K.doc.getAttribute("data-theme") !== "dark"){ window.TEMA_PRUEBA = "dark"; K.temaLento("dark"); } // solo se ve de noche
     marcar();
   });
   // Cada opción elegida queda en la memoria; deshacer lo elegido a mano la borra
