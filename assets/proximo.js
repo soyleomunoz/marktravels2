@@ -37,17 +37,25 @@ window.PROXIMO = function(K){
   }
   function en(x, y, s, g){ return "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + (s || 1) + ") rotate(" + (g || 0) + "deg)"; }
 
+  // Silueta de la van por delante (alto y largo, de 0 a 1): capó y parabrisas van en diagonal. Con ella las fotos nunca la tocan (pedido de Leonardo, 29 dic 2026)
+  var SIL = [[0, .62], [.07, .702], [.2, .77], [.32, .823], [.38, .848], [.44, .88], [.51, .948], [.57, .985], [.63, .996], [1, 1]], AIRE = 23; // AIRE: separación en px; incluye el vaivén de las fotos y el rebote de la van
+  function frenteVan(v, y){ // desde qué x puede partir algo que termina en y
+    var f = (y + AIRE * .6 - v.y) / (v.w / 2.413), i = 1; if(f <= 0) return v.x + v.w * .62;
+    while(i < SIL.length - 1 && SIL[i][0] < f) i++;
+    var a = SIL[i - 1], b = SIL[i]; return v.x + v.w * (a[1] + (b[1] - a[1]) * Math.min(1, (f - a[0]) / (b[0] - a[0]))) + AIRE;
+  }
+
   // Dónde cabe todo: entre la van y el borde derecho, bajo el logo y sobre el camino, sin tapar el logo
   function medir(){
     var h = hero.getBoundingClientRect(), v = van.getBoundingClientRect(), e = $(".hero__logo .emblema", hero).getBoundingClientRect(), c = $(".calzada", esc).getBoundingClientRect();
-    var W = h.width, vx = v.left - h.left, vy = v.top - h.top, vw = v.width, L = vx + vw * .9, B = c.top - h.top + 9, cx = e.left - h.left + e.width / 2, cy = e.top - h.top + e.height / 2, r = e.width / 2 * .985 + 9;
+    var W = h.width, vx = v.left - h.left, vy = v.top - h.top, vw = v.width, V = { x: vx, y: vy, w: vw }, B = c.top - h.top + 9, cx = e.left - h.left + e.width / 2, cy = e.top - h.top + e.height / 2, r = e.width / 2 * .985 + 9;
     var tope = W - (B > window.innerHeight - 96 ? 98 : 26); // en pantallas bajas, lugar para el botón de WhatsApp
     function techoEn(a, b){ var d = a > cx ? a - cx : b < cx ? cx - b : 0; return d >= r ? 84 : cy + Math.sqrt(r * r - d * d); } // hasta dónde se puede subir entre a y b
-    for(var w = Math.min(330, W * .19); w >= 150; w -= 3){
-      var alto = Math.round((w - 12) * .75 + 6 + 24), R = Math.min(tope, L + w * 1.62), s = .82, a = { x: R - w, y: B - alto, s: 1 }, b = { x: R - w * 1.62, y: B - alto * s - alto * .07, s: s };
-      if(b.x < vx + vw * .84 || a.y < techoEn(a.x, a.x + w) || b.y < techoEn(b.x, b.x + w * s)) continue;
+    for(var w = Math.min(330, W * .19); w >= 150; w -= 3) for(var k = 1.62; k > 1.36; k -= .08) for(var sube = 0; sube <= 72; sube += 12){ // lo más grande que quepa: si falta espacio, más solapadas o un poco más arriba, donde el capó se aleja
+      var alto = Math.round((w - 12) * .75 + 6 + 24), s = .82, D = B - sube, L = frenteVan(V, D - alto * .07), R = Math.min(tope, L + w * k), a = { x: R - w, y: D - alto, s: 1 }, b = { x: R - w * k, y: D - alto * s - alto * .07, s: s };
+      if(b.x < L - .5 || a.y < techoEn(a.x, a.x + w) || b.y < techoEn(b.x, b.x + w * s)) continue;
       var dw = Math.max(104, Math.min(vw * .25, w * .66)), dh = dw * 156 / 556, dy = a.y - dh * .8 - 14;
-      for(var dx = a.x - dw * .3; dx <= R - dw; dx += 4) if(dy >= techoEn(dx, dx + dw)) return { w: w, h: alto, a: a, b: b, R: R, B: B, dw: dw, dh: dh, dx: dx, dy: dy, px0: vx + vw * .57 - dw / 2, py0: vy + vw / 2.413 * .011 - 2 - dh, lx: vx + vw * (.57 + .12 * .56), ly: vy - 2 - vw * .12 * 140 / 257 * .64 + vw / 2.413 * .011, cx: cx };
+      for(var dx = a.x - dw * .3; dx <= R - dw; dx += 4) if(dy >= techoEn(dx, dx + dw)) return { V: V, w: w, h: alto, a: a, b: b, R: R, B: D, dw: dw, dh: dh, dx: dx, dy: dy, px0: vx + vw * .57 - dw / 2, py0: vy + vw / 2.413 * .011 - 2 - dh, lx: vx + vw * (.57 + .12 * .56), ly: vy - 2 - vw * .12 * 140 / 257 * .64 + vw / 2.413 * .011, cx: cx };
     }
     return null;
   }
@@ -138,10 +146,12 @@ window.PROXIMO = function(K){
     if(ocupado || !est.on) return; ocupado = true; var a = frente, b = 1 - frente, A = M.a, Z = M.b, p;
     if(est.eq === "cine") p = mover(fotos, [{ opacity: 1 }, { opacity: 0 }], 260, "linear").then(function(){ frente = b; puestos(); return mover(fotos, [{ opacity: 0 }, { opacity: .6, offset: .3 }, { opacity: .35, offset: .42 }, { opacity: 1 }], 620, "linear"); });
     else {
-      var lado = M.w * .24;
+      var lado = M.w * .24, alza = lado; // sube a la vez que se abre, siguiendo la diagonal del capó
+      while(lado > 0 && Z.x - lado < frenteVan(M.V, Z.y - alza + M.h * Z.s * 1.04)) lado -= 2;
+      lado = Math.max(0, lado);
       setTimeout(function(){ F[b].style.zIndex = 2; F[a].style.zIndex = 1; F[a].classList.add("atras"); F[b].classList.remove("atras"); }, 430);
       mover(F[a], [{ transform: en(A.x, A.y, 1, .6) }, { transform: en(A.x + 10, A.y - 2, .94, 1.4), offset: .43 }, { transform: en(Z.x, Z.y, Z.s, -2.2) }], 1000, SUAVE);
-      p = mover(F[b], [{ transform: en(Z.x, Z.y, Z.s, -2.2) }, { transform: en(Z.x - lado, Z.y - 3, Z.s * 1.04, -4), offset: .43 }, { transform: en(A.x, A.y, 1, .6) }], 1000, SUAVE).then(function(){ frente = b; });
+      p = mover(F[b], [{ transform: en(Z.x, Z.y, Z.s, -2.2) }, { transform: en(Z.x - lado, Z.y - alza, Z.s * 1.04, -4), offset: .43 }, { transform: en(A.x, A.y, 1, .6) }], 1000, SUAVE).then(function(){ frente = b; });
     }
     p.then(function(){ ocupado = false; puestos(); revisar(); });
   }
