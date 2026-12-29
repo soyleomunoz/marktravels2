@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-3u/LpzzTMyGj/CamP4LYDkhlBzcSYp2VLxwQjE1ABys='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-z84/RUKaXMcrlE9lSKoqb/wdIHY3BSj5ZGjfZ640jy0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -2277,8 +2277,8 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     function apagarFugaz(){ fugazNo = claveClima(); lluviaMano = null; revisarFugaz(); }
     function cancelarFugaz(){ var ll = hayLluvia(); apagarFugaz(); aviso(ll ? "Lluvia de estrellas cancelada" : "Estrella fugaz cancelada"); }
     function revisarFugaz(){
-      // Con aurora boreal vienen apagadas: solo si se eligen en el menú (lluviaMano deja de ser null)
-      var on = puedeFugaz() && (claveClima() === "aurora" ? lluviaMano !== null : fugazNo !== claveClima());
+      // Con aurora boreal y en Espacio (todas sus vistas) vienen apagadas: solo si se eligen en el menú (lluviaMano deja de ser null)
+      var on = puedeFugaz() && (claveClima() === "aurora" || claveClima() === "constelaciones" ? lluviaMano !== null : fugazNo !== claveClima());
       if(on === !!fugazProx) return;
       clearTimeout(fugazT); fugazProx = 0; if(on) programarFugaz();
       cuentaFugaz(); if(panelEl && panelEl._marcar) panelEl._marcar();

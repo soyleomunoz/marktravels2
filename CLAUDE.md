@@ -371,3 +371,4 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Estrella fugaz (pedido de Leonardo, 29 dic 2026): mantiene su brillo hasta el 82 % del recorrido y se apaga recién casi al final, sin detenerse.
 - Aurora boreal sin luna (pedido de Leonardo, 29 dic 2026; reemplaza "se combina con fases de la luna"): con aurora la luna nunca se ve. Elegir Aurora borra la fase elegida, y tocar Luna con aurora puesta solo muestra el aviso "Con aurora boreal no hay luna".
 - Submenú del Easter Egg, cierre automático (pedido de Leonardo, 29 dic 2026): se cierra solo a los 5 s sin elegir nada (`esperaGrupo()`), también con el menú fijo. La cuenta parte de nuevo al elegir, mover el mouse o tocar dentro del menú.
+- Estrella fugaz en Espacio (pedido de Leonardo, 29 dic 2026): en Espacio y en todas sus vistas viene apagada, igual que con aurora; solo se activa a mano con Estrellas. Al volver a entrar a Espacio parte apagada otra vez.
