@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-j0VXgfcu7v639d46vZM5Db0L08pdI3W+BZqw0vA978o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-kUoI/YjePdR1LUfpJjzf/1pAdK6dvNA1XqUv4Cl7+qU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -487,7 +487,7 @@ html:not([data-modo="real"]) .aurora,[data-theme="light"]:not(.tema-lento) .auro
 .cielo-ficha{position:fixed;z-index:58;left:0;top:0;max-width:min(270px,calc(100vw - 16px));padding:9px 13px 8px;border-radius:12px;background:rgba(14,20,27,.92);border:1px solid rgba(255,255,255,.2);color:#f6f4ec;font-size:.88rem;line-height:1.3;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s ease-out,visibility 0s .15s}.cielo-ficha.si{opacity:1;visibility:visible;transition:opacity .15s ease-out}.cielo-ficha b{display:block;font-size:1.02rem}.cielo-ficha span{color:#c9d3db}.cielo-ficha em{display:block;margin-top:4px;font-style:normal;font-size:.78rem;color:#9fb0bd}.cielo-ficha em:empty{display:none}
 .astro{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .6s linear}.astro.se-va{opacity:0}.escena.de-cerca .luna{opacity:0!important;transition:none}.escena.de-cerca .constel--frente{opacity:0!important;transition:opacity .3s linear}html:not(.en-inicio) .cielo-ficha{opacity:0;visibility:hidden}
 html:not([data-modo="real"]) .constel,[data-theme="light"]:not(.tema-lento) .constel{display:none}
-.escena[data-clima="constelaciones"]:not(.con-luna) .luna{--velo:0}
+.escena[data-clima="constelaciones"]:not(.con-luna) .luna,.escena[data-clima="aurora"] .luna{--velo:0} /* con aurora nunca hay luna */
 /* Estrella fugaz: solo tema real, de noche y despejado. La crea lanzarFugaz(): <i> es la estela y <b> la cabeza, que destella al final. --fc: tono de la estela */
 .fugaz{position:absolute;z-index:1;width:var(--fl);height:var(--fg);transform-origin:0 50%;opacity:0;pointer-events:none}
 .fugaz i{position:absolute;inset:0;border-radius:9px;transform-origin:0 50%;background:linear-gradient(90deg,#f7f8f4,rgba(var(--fc),.62) 14%,rgba(var(--fc),0))}
@@ -2789,7 +2789,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); astros(); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=39"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=40"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }

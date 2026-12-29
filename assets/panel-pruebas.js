@@ -358,12 +358,14 @@ window.PANEL_PRUEBAS = function(K){
       p.dataset.real = ""; K.reproducirHora(v, marcar); marcar(); return;
     }
     if(v === "luna"){
+      if(K.esc.getAttribute("data-clima") === "aurora"){ K.aviso("Con aurora boreal no hay luna"); return; }
       var fz = b.getAttribute("data-fase"); K.faseMano = fz === "" ? null : +fz; K.dibujarLuna(K.faseMano === null ? K.faseReal() : K.faseMano); if(K.faseMano !== null) p.dataset.real = "";
       if(K.faseMano !== null && K.doc.getAttribute("data-theme") !== "dark") K.temaPrueba("dark");
       marcar(); return;
     }
     if(nocturno(v)) sinFiesta();
     if(v === "constelaciones" && K.esc.getAttribute("data-clima") !== v) K.cieloVista = "todo"; // Espacio siempre parte mostrando de todo, no la última vista usada
+    if(v === "aurora" && K.faseMano !== null){ K.faseMano = null; K.dibujarLuna(K.faseReal()); } // con aurora nunca hay luna
     p.dataset.real = ""; K.aMano = v; K.poner(v);
     if(nocturno(v) && !K.luzMano){ // solo se ven de noche. Al anochecer o al amanecer, la luz del cielo las tapa: pasa a noche cerrada
       if(K.esc.dataset.luz) K.temaPrueba("dark"); else if(K.doc.getAttribute("data-theme") !== "dark"){ window.TEMA_PRUEBA = "dark"; K.temaLento("dark"); }
