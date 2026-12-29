@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-RrBRqR9Cg81lAGiMKbkrKpee4Q6ceFLCNdAtLj8cCHE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-tdbWHnp/c9/zupRUlDFGONDL4pxI80P9k/tBeFgjuKM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -366,14 +366,14 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .escena[data-luz="amanecer"] .luz-horizonte{opacity:calc(var(--brillo,1) * var(--lh));background:radial-gradient(120% 70% at 30% 88%,rgba(255,200,120,.8),rgba(255,150,120,.4) 36%,rgba(170,140,200,.16) 60%,transparent 78%)}
 .escena[data-luz="atardecer"] .luz-horizonte{opacity:calc(var(--brillo,1) * var(--lh))}
 /* Luna: solo de noche, con su fase real */
-.luna{position:absolute;z-index:2;top:calc(var(--nav) + 6vh);left:51%;width:clamp(80px,7.2vw,116px);aspect-ratio:1;overflow:visible;pointer-events:none;transition:opacity .6s ease;filter:drop-shadow(0 0 12px rgba(240,238,220,.32))}
+.luna{position:absolute;z-index:2;top:calc(var(--nav) + 6vh);left:51%;width:clamp(92px,8.4vw,136px);aspect-ratio:1;overflow:visible;pointer-events:none;transition:opacity .6s ease;filter:drop-shadow(0 0 12px rgba(240,238,220,.32))}
 .luna__sombra{fill:rgba(244,245,243,.07)}
 @property --velo{syntax:"<number>";inherits:true;initial-value:1}
 .luna,.estrellas{transition:--velo 1.8s linear}
 .luna{opacity:calc(var(--noche,1) * var(--velo,1))}
 [data-theme="light"]:not(.tema-lento) .luna{display:none}
 .escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]:not([data-nieve-evento])) .luna{--velo:.25}
-@media (max-width:899px){.luna{left:auto;right:14%;top:calc(var(--nav) + 4vh);width:68px}}
+@media (max-width:899px){.luna{left:auto;right:14%;top:calc(var(--nav) + 4vh);width:78px}}
 @media (max-height:500px) and (pointer:coarse){.luna{right:38%;top:calc(var(--nav) + 6px)}} /* en horizontal, lejos de la cinta y de las aves */
 /* Tormenta eléctrica real: destellos y rayos de vez en cuando */
 .relampago{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:rgba(235,240,255,.22)}
@@ -2014,7 +2014,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       cuentaRayo();
     }
     // Constelaciones (solo en el menú de prueba): el dibujo está en assets/constelaciones.js y se descarga al elegirlo. Al cambiar ese archivo, subir VC.
-    var cieloEl = null, cieloOn = false, VC = "?v=6", cieloVista = (/[?&]ver=(constelaciones|planetas|via|andromeda)/.exec(location.search) || [])[1] || "todo"; // qué se ve: todo, constelaciones, planetas, via o andromeda (fila "Ver" del menú)
+    var cieloEl = null, cieloOn = false, VC = "?v=7", cieloVista = (/[?&]ver=(constelaciones|planetas|via|andromeda)/.exec(location.search) || [])[1] || "todo"; // qué se ve: todo, constelaciones, planetas, via o andromeda (fila "Ver" del menú)
     function verCielo(v){ cieloVista = v; if(cieloEl) cieloEl.ver(v); }
     function constelaciones(on){
       if(on === cieloOn) return; cieloOn = on;

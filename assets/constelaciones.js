@@ -39,7 +39,7 @@ window.CONSTELACIONES = function(K){
   function esGalaxia(){ return vista === "via" || vista === "andromeda"; }
   function lienzo(cl, antes){ var c = document.createElement("canvas"); c.className = "constel " + cl; esc.insertBefore(c, antes); return c; }
   var fondo = lienzo("constel--fondo", $(".estrellas", esc).nextSibling), cv = lienzo("constel--frente", $(".cinta", esc)), c = cv.getContext("2d");
-  var W = 0, H = 0, R = 1, movil = false, ZONAS = [], van = null, lugar = null, texto = null, emblema = null, techo = 0, banda = null, fin = false, saliendo = false;
+  var W = 0, H = 0, R = 1, movil = false, ZONAS = [], van = null, lugar = null, alto = null, texto = null, emblema = null, techo = 0, banda = null, fin = false, saliendo = false;
   function azar(s){ return function(){ s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
   // ---- dónde cabe cada cosa, sin tapar el título ni el logo
   function medir(){
@@ -53,12 +53,15 @@ window.CONSTELACIONES = function(K){
     texto = { x: T.x, y: arriba, r: T.r, b: caja($(".hero__cta")).b }; emblema = E; techo = N.b; van = V; var luna = K.lunaFija();
     esc.classList.toggle("con-luna", luna); ZONAS = [];
     lugar = buscarLugar(h, E, V, N.b, luna && caja($(".luna", esc)), caja);
+    // los planetas van a la altura de la luna; si hay una luna elegida a mano y no caben a su lado, al lugar de las galaxias
+    var Q = caja($(".luna", esc)); alto = Q && Q.r > Q.x ? buscarLugar(h, E, V, N.b, luna && Q, caja, (Q.y + Q.b) / 2) : null; if(!alto || alto.r < 45) alto = lugar;
     if(movil){
       ZONAS.push({ x: E.r + 16, y: N.b + (luna ? 96 : 26), r: W - 10, b: arriba - 6 });
     } else {
-      // dos lugares entre el texto y el logo: al lado del título, o más abajo, en el valle. Cada constelación usa el que la deja más grande
-      var LU = luna && caja($(".luna", esc)), der = T.x; [].forEach.call($(".hero__cta").children, function(n){ der = Math.max(der, caja(n).r); }); [].forEach.call($(".hero__txt").children, function(n){ var q = caja(n); if(q.y > T.b - 4 && q.b > q.y && !n.classList.contains("hero__cta")){ var g = document.createRange(); g.selectNodeContents(n); der = Math.max(der, caja(g).r); } });
-      ZONAS.push({ x: T.r + 8, y: LU ? LU.b + 6 : N.b + 16, r: E.x + 12, b: V.y - 70 }, { x: der + 16, y: Math.max(T.b + 6, LU ? LU.b + 6 : 0), r: E.x + 24, b: V.y - 36 });
+      // todas arriba, partiendo a la misma altura: al lado del título completo o, las más anchas, al lado de su primera línea. Cada constelación usa el lugar que la deja más grande
+      var LU = luna && caja($(".luna", esc)), y0 = LU ? LU.b + 6 : N.b + 16, ls = [], o1 = cv.getBoundingClientRect(); [].forEach.call(rg.getClientRects(), function(q){ var u = ls[ls.length - 1]; if(u && Math.abs(u.y - (q.top - o1.top)) < 8) u.r = Math.max(u.r, q.right - o1.left); else ls.push({ y: q.top - o1.top, h: q.height, r: q.right - o1.left }); });
+      ZONAS.push({ x: T.r + 8, y: y0, r: E.x + 12, b: V.y - 70 });
+      if(ls.length > 1 && ls[0].r < T.r - 30){ var b1 = ls[1].y + ls[1].h * .1, er = (E.r - E.x) / 2 + 8, dy = Math.max(0, (E.y + E.b) / 2 - b1); ZONAS.push({ x: ls[0].r + 14, y: y0, r: (E.x + E.r) / 2 - Math.sqrt(Math.max(0, er * er - dy * dy)), b: b1 }); }
     }
     pintarFondo(); if(K.quieto.matches) abrir();
   }
@@ -73,14 +76,14 @@ window.CONSTELACIONES = function(K){
   }
   function sierras(){ return [].map.call(esc.querySelectorAll(".sierra:not(.sierra--sale)"), function(n){ var w = n.firstElementChild.getBoundingClientRect().width, cs = getComputedStyle(n); return { n: n, w: w, ml: parseFloat(cs.marginLeft) || 0, base: H - (parseFloat(cs.bottom) || 0) }; }); }
   function cresta(){ return Math.min.apply(0, sierras().map(function(q){ return q.base - q.w * .4; })); }
-  function buscarLugar(h, E, V, nav, L, caja){
+  function buscarLugar(h, E, V, nav, L, caja, fijo){ // fijo: altura del centro
     var o = [], S = sierras(), M = perfil(), ex = (E.x + E.r) / 2, ey = (E.y + E.b) / 2, er = (E.r - E.x) / 2 + 12, tope = movil ? 96 : Math.min(150, V.y * .22), mejor = null, x, y;
     var orig = cv.getBoundingClientRect(); [].forEach.call($(".hero__txt").children, function(n){
       if(n.classList.contains("hero__cta")){ [].forEach.call(n.children, function(k){ o.push(caja(k)); }); return; }
       var g = document.createRange(); g.selectNodeContents(n); [].forEach.call(g.getClientRects(), function(q){ if(q.width > 2) o.push({ x: q.left - orig.left, y: q.top - orig.top + q.height * .12, r: q.right - orig.left, b: q.bottom - orig.top - q.height * .1 }); });
     });
-    for(y = nav + 30; y < (movil ? texto.y : V.y - 40); y += 6) for(x = movil ? W * .3 : (texto.x + texto.r) / 2; x < (movil ? W - 30 : ex); x += 6){
-      var r = Math.min(tope, y - nav - 4, (movil ? W + 8 : 1e9) - x, Math.hypot(x - ex, y - ey) - er, (V.y - y) / .8); if(L) r = Math.min(r, Math.hypot(x - (L.x + L.r) / 2, y - (L.y + L.b) / 2) - (L.r - L.x) / 2 - 8); if(mejor && r <= mejor.r) continue;
+    for(y = fijo || nav + 30; y < (fijo ? fijo + 1 : movil ? texto.y : V.y - 40); y += 6) for(x = movil ? W * .3 : (texto.x + texto.r) / 2; x < (movil ? W - 30 : ex); x += 6){
+      var r = Math.min(tope, y - nav + (fijo ? 18 : -4), (movil ? W + 8 : 1e9) - x, Math.hypot(x - ex, y - ey) - er, (V.y - y) / .8); if(L) r = Math.min(r, Math.hypot(x - (L.x + L.r) / 2, y - (L.y + L.b) / 2) - (L.r - L.x) / 2 - 8); if(mejor && r <= mejor.r) continue;
       o.forEach(function(q){ r = Math.min(r, Math.hypot(Math.max(q.x - x, 0, x - q.r), Math.max(q.y - y, 0, y - q.b)) - 14); }); if(r < 20 || (mejor && r <= mejor.r)) continue;
       if(!movil) S.forEach(function(q){ for(var a = .2; a < 3; a += .2){ var i = Math.round((M.v + Math.cos(a) * r * .9 / q.w) * 1000), cima = q.base - M.h[(i % 925 + 925) % 925] * q.w; while(r > 20 && y + Math.sin(a) * r * .9 > cima) r -= 3; } });
       if(!mejor || r > mejor.r) mejor = { x: x, y: y, r: r };
@@ -92,6 +95,7 @@ window.CONSTELACIONES = function(K){
   var FUNDE = 2400, partio = -1;
   function abrir(){
     var o = lista[actual]; if(!o) return; var x = lugar.x, b = lugar.y + lugar.r, turno = esGalaxia() ? D * 2 : D;
+    if(o.k){ x = alto.x; b = alto.y + alto.r; }
     if(o.l){ var q = colocar(o, ZONAS).caja; x = (q.x + q.r) / 2; b = q.b; } if(b < cresta()) return; // por encima de las cimas nada lo tapa
     var M = perfil(); sierras().forEach(function(q){
       var pa = .925 * q.w;
@@ -193,7 +197,7 @@ window.CONSTELACIONES = function(K){
     var o = proyectar(f), w = z.r - z.x, h = z.b - z.y, angosta = !movil && w < 300;
     // en el hueco angosto, Orión deja lugar a la derecha para el nombre de Las Tres Marías
     var margen = movil ? 14 : 12, aire = 0, k = Math.min((w - margen * 2 - aire) / o.w, (h - 24) / o.h, (movil ? 176 : 360) / Math.max(o.w, o.h));
-    var cx = (z.x + z.r) / 2, alto = o.h * k, cy = z.y + 12 + alto / 2 + (angosta ? 0 : Math.max(0, (h - 24 - alto) / 2));
+    var cx = (z.x + z.r) / 2, alto = o.h * k, cy = z.y + 12 + alto / 2 + (movil ? Math.max(0, (h - 24 - alto) / 2) : 0);
     var p = o.p.map(function(q){ return [cx - aire / 2 + q[0] * k, cy + q[1] * k]; }), muestra = p.slice();
     f.l.forEach(function(ca){ for(var i = 1; i < ca.length; i++) for(var j = 1; j < 10; j++) muestra.push([p[ca[i - 1]][0] + (p[ca[i]][0] - p[ca[i - 1]][0]) * j / 10, p[ca[i - 1]][1] + (p[ca[i]][1] - p[ca[i - 1]][1]) * j / 10]); });
     c.font = "600 12px " + FUENTE;
@@ -320,7 +324,7 @@ window.CONSTELACIONES = function(K){
     zona = null;
     satelite(t);
     if(o.g) andromeda(lugar.x, lugar.y, tamano(), t, suave(u / 1.4) * (1 - suave((u - D + 1.5) / 1.4)), GIRO());
-    else if(o.k) planeta(o, lugar.x, lugar.y, lugar.r * (o.k === "saturno" ? .6 : .97), u, D); /* todos en el mismo lugar; Saturno, más chico para que quepan sus anillos */ else figura(o, ZONAS, u, D);
+    else if(o.k) planeta(o, alto.x, alto.y, alto.r * (o.k === "saturno" ? .6 : .97), u, D); /* todos en el mismo lugar; Saturno, más chico para que quepan sus anillos */ else figura(o, ZONAS, u, D);
     fichar(o);
     var s = Math.max(0, Math.ceil(D - u)); if(s !== cuentaS && !saliendo){ cuentaS = s; K.cuenta(s, tx(o.n), siguiente); }
   }
