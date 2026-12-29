@@ -1,3 +1,3 @@
-Mapas de la Luna, Marte, Júpiter, Saturno (con sus anillos) y Venus: Solar System Scope, https://www.solarsystemscope.com/textures/
+Mapas de la Luna, Mercurio, Venus, Marte, Júpiter, Saturno (con sus anillos), Urano y Neptuno: Solar System Scope, https://www.solarsystemscope.com/textures/
 Hechos con datos de la NASA. Licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
-Cambios: recortados, achicados y convertidos a WebP; el color de Marte se suavizó.
+Cambios: recortados, achicados y convertidos a WebP; el color de Marte se suavizó y el de Urano se oscureció.

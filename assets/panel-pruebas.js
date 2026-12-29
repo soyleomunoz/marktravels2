@@ -356,6 +356,7 @@ window.PANEL_PRUEBAS = function(K){
       marcar(); return;
     }
     if(nocturno(v)) sinFiesta();
+    if(v === "constelaciones" && K.esc.getAttribute("data-clima") !== v) K.cieloVista = "todo"; // Espacio siempre parte mostrando de todo, no la última vista usada
     p.dataset.real = ""; K.aMano = v; K.poner(v);
     if(nocturno(v) && !K.luzMano){ // solo se ven de noche. Al anochecer o al amanecer, la luz del cielo las tapa: pasa a noche cerrada
       if(K.esc.dataset.luz) K.temaPrueba("dark"); else if(K.doc.getAttribute("data-theme") !== "dark"){ window.TEMA_PRUEBA = "dark"; K.temaLento("dark"); }

@@ -17,7 +17,10 @@ luna: { n: ["Luna", "Moon", "Lua"], d: ["Cada círculo es un cráter, la huella 
     marte: { n: ["Marte", "Mars", "Marte"], d: ["El valle Marineris, casi tan largo como Chile, y sus grandes volcanes", "Valles Marineris, almost as long as Chile, and its great volcanoes", "O vale Marineris, quase tão longo quanto o Chile, e seus grandes vulcões"], mira: [0, -88, 8], det: [-155, -35, -50, 50], rel: 1.5, vaiven: 1, aire: [.014, .86, .62, .48], luz: [-.6, -.1, .66] },
     jupiter: { gas: 1, n: ["Júpiter", "Jupiter", "Júpiter"], d: ["La Gran Mancha Roja es una tormenta más grande que la Tierra", "The Great Red Spot is a storm bigger than Earth", "A Grande Mancha Vermelha é uma tempestade maior que a Terra"], polo: [3, 6, -2], poloM: [3, 6, 14], lon: 12, lonM: -8, rel: 0, vel: -.14, luz: [-.5, -.12, .8] },
     saturno: { gas: 1, n: ["Saturno", "Saturn", "Saturno"], d: ["Sus anillos son millones de trozos de hielo y roca", "Its rings are millions of chunks of ice and rock", "Seus anéis são milhões de pedaços de gelo e rocha"], polo: [20, 17, 58], poloM: [11, 17, 13], lon: 0, rel: 0, vel: -.2, anillos: 1, tam: .86, luz: [-.72, .28, .62], luzM: [-.55, -.13, .82] },
-    venus: { gas: 1, n: ["Venus", "Venus", "Vênus"], d: ["Siempre cubierto por nubes espesas y amarillas", "Always covered in thick, yellow clouds", "Sempre coberto por nuvens espessas e amarelas"], polo: [4, 0, 20], lon: -40, rel: 0, vel: -.35, aire: [.02, 1, .9, .66], luz: [-.55, -.1, .74] }
+    venus: { gas: 1, n: ["Venus", "Venus", "Vênus"], d: ["Siempre cubierto por nubes espesas y amarillas", "Always covered in thick, yellow clouds", "Sempre coberto por nuvens espessas e amarelas"], polo: [4, 0, 20], lon: -40, rel: 0, vel: -.35, aire: [.02, 1, .9, .66], luz: [-.55, -.1, .74] },
+    mercurio: { n: ["Mercurio", "Mercury", "Mercúrio"], polo: [2, 0, 12], lon: -30, rel: 1.3, paso: 2600, vaiven: 1, brillo: 1.5, luz: [-.66, .06, .56] },
+    urano: { gas: 1, n: ["Urano", "Uranus", "Urano"], polo: [24, 76, 100], lon: 0, rel: 0, vel: -.2, aire: [.014, .62, .86, .9], brillo: 1.35, luz: [-.55, -.1, .78] }, // gira acostado
+    neptuno: { gas: 1, n: ["Neptuno", "Neptune", "Netuno"], polo: [-8, 20, 24], lon: 58, rel: 0, vel: -.2, aire: [.016, .36, .52, 1], brillo: 1.35, luz: [-.55, -.1, .78] }
   };
   function tx(a){ return a[I]; }
   function suave(x){ x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10); }
@@ -56,9 +59,9 @@ luna: { n: ["Luna", "Moon", "Lua"], d: ["Cada círculo es un cráter, la huella 
     "if(plano>0.&&r>1.-px){float q=(r-1.)/.24;s+=(1.-s.a)*vec4(.94,.93,.86,1.)*.17*exp(-q*q-.8*q)*plano;}" + // el resplandor de la luna chica (drop-shadow de .luna)
     "if(conAnillos){float z=-dot(d,N.xy)/N.z;vec3 q=vec3(d,z);float ro=length(q);vec4 a=aro(ro);if(a.a>0.){bool ante=r>=1.||z>0.;float som=1.;float pl=dot(q,L);if(pl<0.)som=mix(.06,1.,smoothstep(.985,1.02,length(q-L*pl)));vec4 t=vec4(a.rgb*som*a.a,a.a);if(ante)s=t+s*(1.-t.a);else s=s+t*(1.-s.a);}}" +
     "s.rgb*=mix(1.,mix(.3,1.,smoothstep(.2,1.,(alt-gl_FragCoord.y)/arriba)),sube);sal=s*alfa;}"; // arriba, más oscuro: el menú se tiene que leer
-  var ORDEN = ["luna", "saturno", "marte", "jupiter", "venus"], IMGS = {}, act = null, ocupado = false, muerto = false, ficha = document.createElement("div"), ultimo = null, tocoE = 0, dedo = 0 /* último toque: el dblclick que el navegador agrega después no cuenta */, tFicha = 0;
+  var ORDEN = ["luna", "saturno", "marte", "jupiter", "venus", "mercurio", "urano", "neptuno"], IMGS = {}, act = null, ocupado = false, muerto = false, ficha = document.createElement("div"), ultimo = null, tocoE = 0, dedo = 0 /* último toque: el dblclick que el navegador agrega después no cuenta */, tFicha = 0;
   ficha.className = "cielo-ficha"; ficha.innerHTML = "<b></b><span></span><em></em>"; document.body.appendChild(ficha);
-  var CHICA = { luna: 1, "luna-cerca": 1, "marte-cerca": 1 }, MO = Math.min(screen.width, screen.height) < 600 ? "-m" : ""; // en celular, versiones livianas
+  var CHICA = { luna: 1, "luna-cerca": 1, "marte-cerca": 1, mercurio: 1 }, MO = Math.min(screen.width, screen.height) < 600 ? "-m" : ""; // en celular, versiones livianas
   function imagen(n){ return IMGS[n] || (IMGS[n] = new Promise(function(si, no){ var i = new Image(); i.onload = function(){ (i.decode ? i.decode() : Promise.resolve()).then(function(){ si(i); }, function(){ si(i); }); }; i.onerror = function(){ delete IMGS[n]; no(); }; i.src = K.raiz + "img/planetas/" + n + (CHICA[n] ? MO : "") + ".webp"; })); }
   function mapas(k){ return Promise.all([imagen(k)].concat(ASTROS[k].anillos ? [imagen("anillos")] : [])); }
   function pedir(k){ var m = mapas(k); if(ASTROS[k].det) m.then(function(){ imagen(k + "-cerca").catch(function(){}); }, function(){}); return m; } // primero el mapa, para partir altiro; el detalle llega durante el acercamiento
@@ -85,7 +88,7 @@ luna: { n: ["Luna", "Moon", "Lua"], d: ["Cada círculo es un cráter, la huella 
         gl.uniform2f(U.C, q.x * D, (q.H - q.y) * D); gl.uniform1f(U.R, q.r * D); gl.uniform1f(U.alfa, q.alfa); gl.uniform1f(U.rel, A.rel * e); gl.uniform1f(U.det, q.det); gl.uniform1f(U.alt, h); gl.uniform1f(U.arriba, ($(".nav").getBoundingClientRect().height || 70) * 1.7 * D); gl.uniform1f(U.sube, e);
         gl.uniform1f(U.gas, A.gas || 0); gl.uniform1f(U.plano, q.k === "luna" ? 1 - e : 0); gl.uniform1f(U.brillo, mez(A.brillo || 1, 1, e));
         ["X", "N", "Z"].forEach(function(n, i){ gl.uniform3fv(U[n], M[i]); }); gl.uniform3fv(U.L, L); gl.uniform4f(U.caja, (b[0] + 180) / 360, (90 - b[3]) / 180, (b[1] - b[0]) / 360, (b[3] - b[2]) / 180);
-        gl.uniform4f(U.aire, a[0], a[1], a[2], a[3]); gl.uniform2f(U.paso, 1 / 6000, 1 / 3000); gl.uniform1i(U.conAnillos, A.anillos ? 1 : 0); gl.uniform1i(U.mapa, 0); gl.uniform1i(U.cerca, 1); gl.uniform1i(U.anillo, 2);
+        gl.uniform4f(U.aire, a[0], a[1], a[2], a[3]); gl.uniform2f(U.paso, 1 / (A.paso || 6000), 2 / (A.paso || 6000)); gl.uniform1i(U.conAnillos, A.anillos ? 1 : 0); gl.uniform1i(U.mapa, 0); gl.uniform1i(U.cerca, 1); gl.uniform1i(U.anillo, 2);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       },
       soltar: function(){ var x = gl.getExtension("WEBGL_lose_context"); if(x) x.loseContext(); }
