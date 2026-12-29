@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-oTzwkaF95EHXqYW08HN4hbXI0k9Ozdy/JEQREHIuRTo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-8YP3r2HTraWjh8qWqnrUyCGOvPwU1BFRu0vWGLQoNU8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -364,7 +364,7 @@ html.pausa :is(.escena,.perfil__van) :not(.van__llega),html.pausa .escena *::bef
 /* Claro y Oscuro fijos: como antes del clima. Sin nubes, lluvia, relámpagos ni luz de amanecer o atardecer; en oscuro, estrellas y luna enteras */
 html:not([data-modo="real"]) .escena :is(.nubes,.lluvia,.nieve,.relampago,.luz-horizonte,.velo-texto,.cielo-hora){display:none}
 html:not([data-modo="real"]) .escena .cielo::after{display:none}
-html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
+html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1!important;--noche:1!important}
 /* En el amanecer y el atardecer el cielo pasa por tonos medios: un velo suave del color del tema detrás del texto y del menú lo mantiene legible */
 .velo-texto{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,var(--bg) 0,transparent 15%),linear-gradient(90deg,var(--bg) 0,var(--bg) 14%,transparent 60%)}
 .escena[data-luz] .velo-texto{opacity:calc(var(--brillo,0) * .8)}
@@ -2664,6 +2664,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     revisarEvento(); setInterval(revisarEvento, 30000); document.addEventListener("visibilitychange", function(){ if(!document.hidden){ revisarEvento(); contar(); } });
 
     var climaListo;
+    var astrosEl = null, astrosNo = false, astrosPide = false; miraLuna(); // antes de la salida de ?clima, que corta aquí
     if(aMano){ poner(aMano); if(aMano === "aurora" || aMano === "constelaciones") temaPrueba("dark"); /* solo existen de noche */ revisarSimulado(); return; }
     function pedir(){
       if(document.hidden || aMano) return;
@@ -2677,19 +2678,17 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
 
     // Panel de pruebas: solo con ?pruebas=1 en la dirección. Los visitantes nunca lo ven.
     // Luna de cerca con doble clic (todos los visitantes) y planetas (solo con el Easter Egg): assets/planetas.js, que se descarga al verse la luna o al abrir el menú. Al cambiarlo, subir el ?v= de abajo.
-    var astrosEl = null, astrosNo = false;
-    var astrosPide = false;
     function astros(){
       if(astrosEl || astrosPide) return; astrosPide = true;
       function ya(){ astrosEl = window.PLANETAS({ esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, raiz: RAIZ, aviso: aviso, todo: function(){ return !!(panelEl || window.PRUEBA_FIJADA); }, cielo: function(){ return cieloEl; }, fase: function(){ return faseMano !== null ? faseMano : faseReal(); }, nombre: function(t, sig){ mostrarCuenta("astro", t && panelEl ? "" : null, t, sig); } }); }
       if(window.PLANETAS){ ya(); return; }
-      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=9"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
+      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=10"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
     }
-    (function miraLuna(){ // de noche, apenas se arma la página (sin esperar a que bajen todas las imágenes)
+    function miraLuna(){ // de noche, apenas se arma la página (sin esperar a que bajen todas las imágenes)
       if(astrosEl || astrosPide) return; if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", function(){ setTimeout(miraLuna, 700); }, { once: true }); return; }
       if(doc.getAttribute("data-theme") === "dark"){ astros(); return; }
       var o = new MutationObserver(function(){ if(doc.getAttribute("data-theme") === "dark"){ o.disconnect(); astros(); } }); o.observe(doc, { attributes: true, attributeFilter: ["data-theme"] });
-    })();
+    }
     function abrirPanel(){
       if(panelEl || cargandoPanel) return; cargandoPanel = true;
       var K = { get $(){ return $; },

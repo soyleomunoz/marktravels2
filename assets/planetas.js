@@ -112,8 +112,9 @@ luna: { n: ["Luna", "Moon", "Lua"], d: ["Cada círculo es un cráter, la huella 
     if(!K.doc.classList.contains("sin-textos")) [].forEach.call($(".hero__txt").children, function(n){ var g = document.createRange(); g.selectNodeContents(n); [].forEach.call(n.classList.contains("hero__cta") ? [].map.call(n.children, function(q){ return q.getBoundingClientRect(); }) : g.getClientRects(), function(q){ if(q.width < 2) return; r = Math.min(r, Math.hypot(Math.max(0, x - (q.right - o.left)), Math.max(0, q.top + q.height * .1 - o.top - y)) - 16); }); });
     return { x: x, y: y, r: Math.max(150, r) * (ASTROS[k].tam || 1) };
   }
-  function lunaChica(){ // dónde está la luna chica, si se ve
-    var l = $(".luna", esc), s = getComputedStyle(l), q = l.getBoundingClientRect(), o = esc.getBoundingClientRect(); if(s.display === "none" || !q.width || (parseFloat(s.getPropertyValue("--velo")) || 0) * (esc.style.getPropertyValue("--noche") === "" ? 1 : +esc.style.getPropertyValue("--noche")) < .5) return null;
+  function lunaChica(){ // dónde está la luna chica, si se ve (los valores que tiene la luna misma: con Oscuro fijo son siempre 1, sin importar la hora ni las nubes reales)
+    function num(n){ var v = parseFloat(s.getPropertyValue(n)); return isNaN(v) ? 1 : v; }
+    var l = $(".luna", esc), s = getComputedStyle(l), q = l.getBoundingClientRect(), o = esc.getBoundingClientRect(); if(s.display === "none" || !q.width || num("--velo") * num("--noche") < .3) return null;
     return { k: "luna", x: q.left + q.width / 2 - o.left, y: q.top + q.height / 2 - o.top, r: q.width * 20 / 48 };
   }
   function origen(k){ if(k === "luna") return lunaChica(); var p = K.cielo() && K.cielo().planeta(); return p && p.k === k ? p : null; }
