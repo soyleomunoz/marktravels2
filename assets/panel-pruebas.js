@@ -242,7 +242,7 @@ window.PANEL_PRUEBAS = function(K){
     var titulo = { hora: "Hora", clima: "Clima", fiestas: "Festividades" }, icono = { hora: luz === "amanecer" || luz === "atardecer" ? luz : "hora", clima: c === "despejado" ? "pocas" : c, fiestas: fie || "fiestas" };
     K.$$("[data-grupo]", p).forEach(function(b){
       var g = b.getAttribute("data-grupo"); ponerIcono(b, icono[g], titulo[g] + ": " + valor[g]);
-      b.disabled = traba && g !== "fiestas"; b.toggleAttribute("data-activo", !b.disabled && (g === "fiestas" ? !!fie : g === "hora" ? !!(window.TEMA_PRUEBA || K.luzMano || K.faseMano !== null) : !!(K.aMano || K.vientoMano || K.lluviaMano)));
+      b.disabled = traba && g !== "fiestas"; b.toggleAttribute("data-activo", !b.disabled && (g === "fiestas" ? !!fie : g === "hora" ? !!(K.luzMano || K.faseMano !== null) /* solo lo elegido dentro de Hora; día o noche tiene su propio botón */ : !!(K.aMano || K.vientoMano || K.lluviaMano)));
       if(b.disabled && b.getAttribute("aria-expanded") === "true") abrirGrupo("");
     });
     pintarCeldas();
@@ -275,16 +275,16 @@ window.PANEL_PRUEBAS = function(K){
     setTimeout(function(){ K.revisarFugaz(); if(lluvia && K.fugazProx) K.programarFugaz(); if(p.isConnected) marcar(); }, 0);
   }
   // ev: null = evento según la fecha; "" = sin evento
-  // conHora: conserva lo que se está viendo, día o noche y la luna; solo el clima vuelve a lo real
+  // conHora: conserva si se está viendo día o noche; el clima y la luna vuelven a lo real
   function sinHoy(){ return K.eventoPorFecha() ? "" : null; } // al apagar una festividad: en su fecha, quitarla es simular; en otra fecha, es volver a lo real
   function volverReal(ev, conHora){
-    var vista = K.doc.getAttribute("data-theme"), fase = conHora ? K.faseMano : null, sol = window.TEMA_SOL ? window.TEMA_SOL(Date.now()).tema : vista;
-    var tema = conHora && (vista !== sol || fase !== null) ? vista : null;
+    var vista = K.doc.getAttribute("data-theme"), sol = window.TEMA_SOL ? window.TEMA_SOL(Date.now()).tema : vista;
+    var tema = conHora && vista !== sol ? vista : null;
     var habia = !!K.evento || !!ev; // al quitar una festividad, el paso a la hora real también es gradual
     p.dataset.real = tema ? "" : "1"; K.aMano = ""; K.climaListo = false; K.eventoMano = ev; K.demoFin = 0; K.revisarEvento(); K.contar();
     window.TEMA_PRUEBA = tema; K.pararHora(); if(!tema) K.temaSegunSol(habia);
     K.vientoMano = false; K.viento(null); estrellasPorDefecto();
-    K.faseMano = fase; K.dibujarLuna(fase === null ? K.faseReal() : fase);
+    K.faseMano = null; K.dibujarLuna(K.faseReal());
     K.poner("despejado");
     K.pedir(); marcar(); setTimeout(marcar, 1500); setTimeout(marcar, 6000);
   }
