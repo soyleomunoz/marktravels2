@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-/QvJUjRtYlJ0f7Jh1lwlqzwDw2sExkSanY83M8mOs84='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-YeFggjObkzvstoIt0yKYcZBiOjTZatu42j1R+1tJLM8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -1995,7 +1995,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       cuentaRayo();
     }
     // Constelaciones (solo en el menú de prueba): el dibujo está en assets/constelaciones.js y se descarga al elegirlo. Al cambiar ese archivo, subir VC.
-    var cieloEl = null, cieloOn = false, VC = "?v=15", cieloVista = (/[?&]ver=(constelaciones|planetas|via|andromeda|estacion)/.exec(location.search) || [])[1] || "todo"; // qué se ve: todo, constelaciones, planetas, via, andromeda o estacion (fila "Ver" del menú)
+    var cieloEl = null, cieloOn = false, VC = "?v=16", cieloVista = (/[?&]ver=(constelaciones|planetas|via|andromeda|estacion)/.exec(location.search) || [])[1] || "todo"; // qué se ve: todo, constelaciones, planetas, via, andromeda o estacion (fila "Ver" del menú)
     function verCielo(v){ cieloVista = v; if(cieloEl) cieloEl.ver(v); }
     function constelaciones(on){
       if(on === cieloOn) return; cieloOn = on;
@@ -2565,7 +2565,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       if(astrosEl || astrosPide) return; astrosPide = true;
       function ya(){ astrosEl = window.PLANETAS({ esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, raiz: RAIZ, aviso: aviso, todo: function(){ return !!(panelEl || window.PRUEBA_FIJADA); }, cielo: function(){ return cieloEl; }, fase: function(){ return faseMano !== null ? faseMano : faseReal(); }, nombre: function(t, sig){ mostrarCuenta("astro", t && panelEl ? "" : null, t, sig); } }); }
       if(window.PLANETAS){ ya(); return; }
-      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=7"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
+      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=8"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
     }
     (function miraLuna(){ // de noche, apenas se arma la página (sin esperar a que bajen todas las imágenes)
       if(astrosEl || astrosPide) return; if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", function(){ setTimeout(miraLuna, 700); }, { once: true }); return; }
