@@ -1,5 +1,5 @@
 /* Mark Travels · Fotos del próximo destino delante de la van (solo computador). Lo carga index.html junto con assets/proximo.js.
-   De día las lleva un dron; de noche, o con lluvia, nieve o viento fuerte, las muestra un proyector. Los dos salen del mismo lugar del techo. */
+   De día las lleva un dron; de noche las muestra un proyector. Los dos salen del mismo lugar del techo. */
 .px{position:absolute;inset:0;z-index:3;pointer-events:none}
 .px *{position:absolute}
 .escena.con-px .letrero{z-index:4} /* el letrero y el bus pasan por delante de las fotos */
@@ -21,10 +21,10 @@
 @keyframes px-helice{to{transform:scaleX(.94)}}
 
 .px-sube{left:0;top:0;width:0;height:0}
-.px.vuela .px-sube{animation:px-sube 3.4s ease-in-out infinite alternate}
+.px[data-eq="dron"].vuela .px-sube{animation:px-sube 3.4s ease-in-out infinite alternate}
 @keyframes px-sube{to{transform:translate3d(0,-5px,0)}}
 .px-cuelga{left:0;top:0;width:0;height:0;transform-origin:var(--gx) var(--gy)}
-.px.vuela .px-cuelga{animation:px-mece 2.9s ease-in-out infinite alternate}
+.px[data-eq="dron"].vuela .px-cuelga{animation:px-mece 2.9s ease-in-out infinite alternate}
 @keyframes px-mece{from{transform:rotate(-.9deg)}to{transform:rotate(1.1deg)}}
 .px-hilos{left:0;top:0;overflow:visible;width:1px;height:1px;fill:none;stroke:#3b454d;stroke-width:1.2}
 .px[data-eq="cine"] .px-hilos{display:none}
@@ -37,26 +37,29 @@
 .px[data-eq="dron"] .px-f{background:#fdfdfb;border-radius:3px;box-shadow:0 14px 24px -12px rgba(22,34,46,.55),0 0 0 1px rgba(22,34,46,.08)}
 .px[data-eq="dron"] .px-f img{left:6px;top:6px;width:calc(100% - 12px);border-radius:1px}
 .px[data-eq="dron"] .px-f figcaption{color:#1c262e}
-/* de noche: imagen de luz, sin marco y con el borde suave */
-.px[data-eq="cine"] .px-f img{-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+/* de noche: imagen de luz, sin marco y con el borde apenas suave, para que la luz llegue justo a las esquinas */
+.px[data-eq="cine"] .px-f img{-webkit-mask:linear-gradient(90deg,transparent,#000 1.2%,#000 98.8%,transparent),linear-gradient(transparent,#000 1.6%,#000 98.4%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 1.2%,#000 98.8%,transparent),linear-gradient(transparent,#000 1.6%,#000 98.4%,transparent);mask-composite:intersect}
 .px[data-eq="cine"] .px-f figcaption{color:var(--hd);text-shadow:0 0 6px var(--bg),0 0 2px var(--bg)}
 .px[data-eq="cine"].vuela .px-fotos{animation:px-cine 5.3s linear infinite}
 @keyframes px-cine{0%,13%,17%,46%,49%,78%,82%,100%{opacity:1}15%,80%{opacity:.93}47.5%{opacity:.9}}
 .px-fotos{left:0;top:0;width:0;height:0}
 .px-luz{left:0;top:0;width:100%;height:100%;overflow:visible;opacity:0}
-.px-luz circle{fill:#fff6de;opacity:0;animation:px-polvo 5s linear infinite}
-@keyframes px-polvo{0%,100%{opacity:0;transform:none}50%{opacity:.75;transform:translate(10px,-7px)}}
-[data-theme="light"] .px-luz circle{display:none}
+.px-luz svg{left:0;top:0;width:100%;height:100%;overflow:visible}
 
 /* Zona que se puede tocar: lleva a la página del destino */
 .px-va{position:absolute;z-index:7;border-radius:12px;display:none}
 .px-va.ve{display:block}
 .px-va:focus-visible{outline:3px solid var(--rojo-tx);outline-offset:4px}
 
-/* Botón para mostrar u ocultar: relleno = se ven */
+/* El equipo: doble clic lo guarda, con sus fotos */
+.px-ap{position:absolute;z-index:8;display:none;cursor:pointer;-webkit-user-select:none;user-select:none}
+.px-ap.ve{display:block}
+@media (hover:hover){.px-ap:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);padding:7px 10px 5px;border-radius:9px;background:var(--hd);color:var(--bg);font:600 .76rem/1.2 Overpass,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;pointer-events:none}}
+
+/* Botón que saca o guarda el equipo que toca, dron o proyector: relleno = está afuera, con sus fotos */
 .flota-fotos{display:none;bottom:calc(clamp(14px,2vw,24px) + 98px + env(safe-area-inset-bottom))}
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){html.en-inicio .flota-fotos.ve{display:grid}}
 .flota-fotos[aria-pressed="true"]{background:var(--hd);color:var(--bg)}
 .flota-fotos:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);padding:7px 10px 5px;border-radius:9px;background:var(--hd);color:var(--bg);font:600 .76rem/1.2 Overpass,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.escena.con-px:not([data-evento]) .letrero{transform:translate3d(var(--sx,10vw),0,0)}.px *,.px-techo *{animation:none!important;transition:none!important}}
-@media not all and (min-width:1024px){.px,.px-techo,.px-va{display:none!important}}
+@media not all and (min-width:1024px){.px,.px-techo,.px-va,.px-ap{display:none!important}}
