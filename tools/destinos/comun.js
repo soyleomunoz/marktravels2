@@ -7,9 +7,9 @@
   function parado(){ return doc.classList.contains("pausa"); }
   (function(){
     var b = $("#pausa"); if(!b) return; try{ if(localStorage.getItem("mark-pausa") === "1") doc.classList.add("pausa"); }catch(e){}
-    function pintar(){ var p = parado(), t = p ? T.sigue : T.pausa; b.setAttribute("aria-label", t); b.title = t; $("use", b).setAttribute("href", p ? "#i-sigue" : "#i-pausa"); }
+    function pintar(){ var p = parado() || quieto.fija, t = p ? T.sigue : T.pausa; b.setAttribute("aria-label", t); b.dataset.tip = t; $("use", b).setAttribute("href", p ? "#i-sigue" : "#i-pausa"); }
     pintar();
-    b.addEventListener("click", function(){ var p = doc.classList.toggle("pausa"); try{ if(p) localStorage.setItem("mark-pausa", "1"); else localStorage.removeItem("mark-pausa"); }catch(e){} pintar(); document.dispatchEvent(new CustomEvent("mt-pausa")); });
+    b.addEventListener("click", function(){ if(quieto.fija){ try{ localStorage.setItem("mark-fija", "no"); localStorage.removeItem("mark-pausa"); }catch(e){} location.replace(location.href.split("#")[0].replace(/[?&]fija=1/, "")); return; } var p = doc.classList.toggle("pausa"); try{ if(p) localStorage.setItem("mark-pausa", "1"); else localStorage.removeItem("mark-pausa"); }catch(e){} pintar(); document.dispatchEvent(new CustomEvent("mt-pausa")); });
   })();
   function abrir(d, desde){
     if(!d.open) d.showModal(); doc.style.overflow = "hidden";
