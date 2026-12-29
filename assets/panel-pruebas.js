@@ -26,8 +26,8 @@ window.PANEL_PRUEBAS = function(K){
     hora: [uno("amanecer", "Amanecer"), uno("atardecer", "Anochecer"), ["Luna", "luna", FASES.map(function(f, i){ return ['[data-p="luna"][data-fase="' + f[0] + '"]', ["De hoy", "Llena", "Creciente", "C. creciente", "C. menguante"][i]]; })]],
     clima: [uno("despejado", "Despejado"),
       ["Nubes", "nubes", [['[data-p="pocas"]', "Pocas nubes"], ['[data-p="nubes"]', "Nubes"], ['[data-p="nublado"]', "Nublado"]]],
-      ["Lluvia", "lluvia", [['[data-p="llovizna"]', "Llovizna"], ['[data-p="lluvia"]', "Lluvia"]]],
-      uno("tormenta", "Tormenta"), uno("nieve", "Nieve"), uno("aurora", "Aurora"),
+      ["Lluvia", "lluvia", [['[data-p="llovizna"]', "Llovizna"], ['[data-p="lluvia"]', "Lluvia"], ['[data-p="tormenta"]', "Tormenta"]]],
+      uno("nieve", "Nieve"), uno("aurora", "Aurora"),
       ["Espacio", "constelaciones", Object.keys(VISTAS).map(function(k){ return ['[data-ver="' + k + '"]', k === "todo" ? "Espacio" : VISTAS[k]]; })],
       ["Viento", "viento", [['[data-p="suave"]', "Viento suave"], ['[data-p="fuerte"]', "Viento fuerte"]], 1],
       ["Estrellas", "estrellas", [['[data-p="fugaz"]', "Estrella fugaz"], ['[data-p="estrellas"]', "Lluvia fugaz"]], 1]],
@@ -62,13 +62,14 @@ window.PANEL_PRUEBAS = function(K){
     for(var i = 0; i < q[2].length; i++) if(K.$(".pruebas__motor " + q[2][i][0], p).getAttribute("aria-pressed") === "true") return i; return -1;
   }
   // Descripción de cada ícono al pasar el mouse (pedido de Leonardo, 28 dic 2026)
-  var DICE = { amanecer: "Reproduce el amanecer en 20 segundos", atardecer: "Reproduce el anochecer en 20 segundos", luna: "Fases de la luna", despejado: "Cielo despejado", nubes: "Pocas nubes, nubes o nublado", lluvia: "Llovizna o lluvia",
-    tormenta: "Tormenta con rayos", nieve: "Nieve", aurora: "Aurora boreal", constelaciones: "Constelaciones, planetas y galaxias", viento: "Viento suave o fuerte", estrellas: "Estrella fugaz o lluvia de estrellas",
+  var DICE = { amanecer: "Reproduce el amanecer en 20 segundos", atardecer: "Reproduce el anochecer en 20 segundos", luna: "Fases de la luna", despejado: "Cielo despejado", nubes: "Pocas nubes, nubes o nublado", lluvia: "Llovizna, lluvia o tormenta con rayos",
+    nieve: "Nieve", aurora: "Aurora boreal", constelaciones: "Constelaciones, planetas y galaxias", viento: "Viento suave o fuerte", estrellas: "Estrella fugaz o lluvia de estrellas",
     valentin: "San Valentín: 13 al 15 de febrero", patrias: "Fiestas Patrias: 11 al 26 de septiembre", navidad: "Navidad: noches del 24 al 26 de diciembre", nuevo: "Año nuevo: noches del 31 de diciembre al 2 de enero" };
   function pintarCeldas(){
     Object.keys(CELDAS).forEach(function(g){ K.$$("#pr-" + g + " .celda", p).forEach(function(b, i){
       var q = CELDAS[g][i], n = actual(q), on = n >= 0 && !(q[1] === "luna" && K.faseMano === null), t = on ? q[2][n][1] : q[0], s = K.$("span", b);
       b.setAttribute("aria-pressed", on ? "true" : "false"); if(s.textContent !== t) s.textContent = t;
+      if(q[1] === "lluvia"){ var ic = on && n === 2 ? "tormenta" : "lluvia"; if(b._k !== ic){ b._k = ic; K.$("svg", b).innerHTML = IC[ic]; } } // con tormenta, el ícono del rayo
       b.toggleAttribute("data-apagada", q[1] === "estrellas" && !on && K.$('.pruebas__motor [data-p="fugaz"]', p).getAttribute("aria-disabled") === "true");
       var sig = !on ? "" : q[1] === "constelaciones" || !q[3] ? q[2][(n + 1) % q[2].length][1] : n < q[2].length - 1 ? q[2][n + 1][1] : "apagar";
       b.dataset.tip = b.hasAttribute("data-apagada") ? "Estrellas: solo de noche y despejado" : on && q[2].length > 1 ? t + ". Otro toque: " + sig : DICE[q[1]];

@@ -20,7 +20,7 @@
 /* un grupo abierto a la vez, encima de la barra: ícono, nombre y, si tiene variantes, un punto por cada una */
 .pruebas__grupo{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:0;min-width:100%;padding:1px 0 5px;margin-bottom:5px;border-bottom:1px solid var(--linea2);transition:opacity .18s var(--sale),transform .18s var(--sale)}
 @starting-style{.pruebas__grupo{opacity:0;transform:translate3d(0,6px,0)}}
-.pruebas .celda{position:relative;flex:0 0 calc(20% - 2px);grid-auto-rows:max-content;align-content:center;gap:6px;height:54px;padding-bottom:3px;color:var(--mu);font-size:.66rem;font-weight:600}
+.pruebas .celda{position:relative;flex:0 0 calc(25% - 2px);grid-auto-rows:max-content;align-content:center;gap:6px;height:54px;padding-bottom:3px;color:var(--mu);font-size:.66rem;font-weight:600}
 .pruebas .celda svg{width:21px;height:21px;color:var(--hd)}
 .pruebas .celda span{white-space:nowrap;letter-spacing:-.01em}
 .pruebas .celda[aria-pressed="true"]{background:var(--hd);color:var(--bg)}.pruebas .celda[aria-pressed="true"] svg{color:inherit}
