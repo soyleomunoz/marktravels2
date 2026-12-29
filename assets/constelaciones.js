@@ -42,7 +42,7 @@ window.CONSTELACIONES = function(K){
       EST = { n: ["Estación Espacial Internacional", "International Space Station", "Estação Espacial Internacional"], iss: 1 /* no "e": en las constelaciones son sus estrellas */, dos: 1, cr: NASA, d: ["Da una vuelta a la Tierra cada 90 minutos", "It circles the Earth every 90 minutes", "Dá uma volta na Terra a cada 90 minutos"], mas: [["Es casi tan grande como una cancha de fútbol", "It is nearly as big as a football pitch", "É quase do tamanho de um campo de futebol"], ["Siempre ha tenido personas a bordo desde el año 2000", "It has had people on board ever since 2000", "Sempre teve pessoas a bordo desde o ano 2000"]] },
       AST = { n: ["Astronauta", "Astronaut", "Astronauta"], cr: NASA, d: ["Su mochila a chorro le permite volar sin cable", "The jetpack lets astronauts fly without a tether", "Sua mochila a jato permite voar sem cabo"] };
   function datos(o){ return [o].concat(o.mas.map(function(d){ return { n: o.n, d: d, dos: 1, cr: o.cr }; })); }
-  var vista = K.vista || "todo", inicio = 0, cambioT = 0, detenido = false;
+  var vista = K.vista || "todo", pedida = vista, cambiando = false, inicio = 0, cambioT = 0, detenido = false;
   function esGalaxia(){ return vista === "via" || vista === "andromeda" || vista === "estacion"; } // lo que se queda en pantalla
   function lienzo(cl, antes){ var c = document.createElement("canvas"); c.className = "constel " + cl; esc.insertBefore(c, antes); return c; }
   var fondo = lienzo("constel--fondo", $(".estrellas", esc).nextSibling), cv = lienzo("constel--frente", $(".cinta", esc)), c = cv.getContext("2d");
@@ -181,7 +181,7 @@ window.CONSTELACIONES = function(K){
   }
   function cruza(a, b){ return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
   function fichar(o){
-    if(detenido) return;
+    if(detenido || cambiando) return;
     var si = !!o && encima() && !((o.k || o.cr) && !window.matchMedia("(hover:hover)").matches), /* en celular, los que se agrandan no llevan ficha */ clave = si ? tx(o.n) + tx(o.d) + (o.cr && grandeE ? "+" : "") : ""; hov += ((si ? 1 : 0) - hov) * .3; if(hov < .01) hov = 0; if(K.quieto.matches) hov = si ? 1 : 0; if(clave === dicho) return; dicho = clave; ficha.classList.toggle("si", si); if(!si) return;
     ficha.firstChild.textContent = tx(o.n); var ra = window.matchMedia("(hover:hover)").matches; ficha.children[2].textContent = ""; // planetas, estación y astronauta: solo el nombre y qué se puede hacer
     ficha.children[1].textContent = !o.k && !o.cr ? tx(o.d) : tx(!o.cr || !grandeE ? (ra ? ["Doble clic para acercarte", "Double-click to get closer", "Clique duplo para se aproximar"] : ["Toca dos veces para acercarte", "Double-tap to get closer", "Toque duas vezes para se aproximar"]) : ra ? ["Doble clic o Esc para alejarte", "Double-click or Esc to move away", "Clique duplo ou Esc para se afastar"] : ["Toca dos veces para alejarte", "Double-tap to move away", "Toque duas vezes para se afastar"]);
@@ -403,7 +403,7 @@ window.CONSTELACIONES = function(K){
     // el valle se abre cuando lo anterior empieza a irse (o, en una galaxia, cada dos datos)
     if(partio < 0){ partio = vuelta; abrir(); } else if(u > D - 1.7 && partio === vuelta){ partio = vuelta + 1; if(!esGalaxia() || partio % 2 === 0){ var ac = actual; actual = (actual + 1) % lista.length; abrir(); actual = ac; } }
     if(esGalaxia()){ // la galaxia queda; el nombre y los datos se turnan
-      brillar(false); zona = null; var va = suave((t - inicio) / 2); if(vista === "andromeda") andromeda(gal.x, gal.y, tamano(), t, va, GIRO()); else if(vista === "estacion") o = estacion(t, va, o); else if(va > .4) zona = { via: 1 };
+      brillar(false); zona = null; var va = suave((t - inicio) / 1.2); if(vista === "andromeda") andromeda(gal.x, gal.y, tamano(), t, va, GIRO()); else if(vista === "estacion") o = estacion(t, va, o); else if(va > .4) zona = { via: 1 };
       fichar(o); return;
     }
     zona = null;
@@ -414,7 +414,7 @@ window.CONSTELACIONES = function(K){
     else if(o.iss) o = estacion(t, suave(u / 1.4) * (1 - suave((u - D + 1.5) / 1.4)), o);
     else if(o.k) planeta(o, alto.x, alto.y, alto.r * (o.k === "saturno" ? .6 : .97), u, D); /* todos en el mismo lugar; Saturno, más chico para que quepan sus anillos */ else figura(o, ZONAS, u, D);
     fichar(o);
-    var s = Math.max(0, Math.ceil(D - u)); if(s !== cuentaS && !saliendo && !detenido && !grandeE && D < 1e5){ cuentaS = s; K.cuenta(s, tx(o.n), siguiente); }
+    var s = Math.max(0, Math.ceil(D - u)); if(s !== cuentaS && !saliendo && !cambiando && !detenido && !grandeE && D < 1e5){ cuentaS = s; K.cuenta(s, tx(o.n), siguiente); }
   }
   medir(); armar(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(!fin){ medir(); armar(); fija(); } });
   function fija(){ if(!K.quieto.matches) return; vuelta = 0; desde = inicio = 0; D = 1e6; dibujar(7); }
@@ -429,13 +429,15 @@ window.CONSTELACIONES = function(K){
     if(K.lunaFija() !== luna || (medido < 3 && reloj > medido + 1)){ medido++; luna = K.lunaFija(); medir(); } // la entrada de la van y del texto termina a los 2 s
     dibujar(reloj);
   })(performance.now());
-  function ver(v){ // el cielo de fondo y lo que se ve adelante se funden con lo nuevo
-    if(v === vista || saliendo) return; vista = v; grandeE = false; pE = 0; zE = null; clearTimeout(cambioT); K.cuenta(null); cuentaS = -1; var ya = K.quieto.matches;
-    cv.style.transition = "opacity .5s linear"; cv.style.opacity = 0;
+  // Mientras lo de antes se va, se sigue dibujando lo de antes: vista cambia recién en el relevo (si cambiara altiro, lo nuevo se asomaría un instante y volvería a irse)
+  function ver(v){
+    if(v === pedida || saliendo) return; pedida = v; cambiando = true; clearTimeout(cambioT); K.cuenta(null); ficha.classList.remove("si"); dicho = ""; var ya = K.quieto.matches;
+    cv.style.transition = "opacity .3s linear"; cv.style.opacity = 0;
     cambioT = setTimeout(function(){
-      if(saliendo) return; var viejo = fondo; fondo = lienzo("constel--fondo", viejo.nextSibling); viejo.classList.add("se-va"); setTimeout(function(){ viejo.remove(); }, ya ? 0 : 1900);
-      brillar(false); fondo.style.opacity = ""; actual = vuelta = 0; partio = -1; medir(); armar(); desde = inicio = reloj; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); if(ya) fija(); else dibujar(reloj); cv.style.opacity = "";
-    }, ya ? 0 : 520);
+      if(saliendo) return; vista = pedida; cambiando = grandeE = false; pE = 0; zE = null; cuentaS = -1;
+      brillar(false); var viejo = fondo; viejo.style.transitionDuration = ".9s"; fondo = lienzo("constel--fondo", viejo.nextSibling); fondo.style.transitionDuration = ".9s"; viejo.classList.add("se-va"); setTimeout(function(){ viejo.remove(); }, ya ? 0 : 1000);
+      actual = vuelta = 0; partio = -1; medir(); armar(); desde = inicio = reloj - (K.parado() ? 3 : 0); /* en pausa no hay entrada: aparece puesto */ c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); if(ya) fija(); else dibujar(reloj); cv.style.opacity = "";
+    }, ya ? 0 : 320);
   }
   // el planeta que se ve ahora (para acercarse a él, assets/planetas.js); detener(true): queda quieto mientras se mira de cerca
   function planetaVisto(){ var o = lista[actual]; return !saliendo && o && o.k && zona && zona.rx ? { k: o.k, x: zona.x, y: zona.y, r: zona.rr || zona.ry } : null; }
@@ -443,5 +445,5 @@ window.CONSTELACIONES = function(K){
   function poner(k){ for(var i = 0; i < lista.length; i++){ var j = (actual + i) % lista.length; if(lista[j].k === k){ actual = j; vuelta++; partio = vuelta; desde = reloj - 3; dibujar(reloj); return; } } } // pasa a ese planeta, si está en esta vista
   if(K.astro) PLA.forEach(function(p){ K.astro(p.k, 60); }); // se adelanta la descarga de sus imágenes
   if(vista === "todo") setTimeout(function(){ if(!fin && !saliendo && vista === "todo"){ cuadros("estacion"); cuadros("astronauta"); } }, lista[0].iss ? 0 : 2500); // se adelanta la descarga
-  return { ver: ver, tocaEstacion: tocaE, estacionGrande: function(){ return grandeE; }, ampliarEstacion: ampliar, vista: function(){ return vista; }, poner: poner, planeta: planetaVisto, detener: detener, fin: function(){ saliendo = true; clearTimeout(cambioT); cv.style.transition = cv.style.opacity = ""; if(ro) ro.disconnect(); K.cuenta(null); esc.classList.remove("con-luna"); [].forEach.call(esc.querySelectorAll(".sierra"), function(n){ n.style.transform = ""; }); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); ["pointermove", "pointerdown"].forEach(function(t){ document.removeEventListener(t, apunta); }); K.doc.removeEventListener("pointerleave", apunta); brillar(false); fondo.style.opacity = ""; [fondo, cv].forEach(function(x){ x.classList.add("se-va"); }); setTimeout(function(){ fin = true; fondo.remove(); cv.remove(); }, K.quieto.matches ? 0 : 1900); }, _lista: function(){ return lista.map(function(o){ return tx(o.n); }); }, _ir: function(i, u){ actual = i % lista.length; vuelta = i; desde = reloj - u; } }; // _ir: para revisar una figura a mano
+  return { ver: ver, tocaEstacion: tocaE, estacionGrande: function(){ return grandeE; }, ampliarEstacion: ampliar, vista: function(){ return pedida; }, poner: poner, planeta: planetaVisto, detener: detener, fin: function(){ saliendo = true; clearTimeout(cambioT); cv.style.transition = cv.style.opacity = ""; if(ro) ro.disconnect(); K.cuenta(null); esc.classList.remove("con-luna"); [].forEach.call(esc.querySelectorAll(".sierra"), function(n){ n.style.transform = ""; }); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); ["pointermove", "pointerdown"].forEach(function(t){ document.removeEventListener(t, apunta); }); K.doc.removeEventListener("pointerleave", apunta); brillar(false); fondo.style.opacity = ""; [fondo, cv].forEach(function(x){ x.classList.add("se-va"); }); setTimeout(function(){ fin = true; fondo.remove(); cv.remove(); }, K.quieto.matches ? 0 : 1900); }, _lista: function(){ return lista.map(function(o){ return tx(o.n); }); }, _ir: function(i, u){ actual = i % lista.length; vuelta = i; desde = reloj - u; } }; // _ir: para revisar una figura a mano
 };
