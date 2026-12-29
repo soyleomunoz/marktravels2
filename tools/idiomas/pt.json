@@ -144,11 +144,8 @@
     "pie_sern": "N° 110049",
     "flotantes": "Atalhos",
     "compartir_t": "Compartilhar",
-    "pf_t": "Pagamento on-line com Flow.",
-    "pf_p": "Quando você aceitar o orçamento, enviamos pelo WhatsApp um link para pagar no Flow com os meios que ele oferece, como cartões e transferência.",
     "q7": "Como pago um serviço?",
-    "a7": "Com o Flow, uma plataforma chilena de pagamentos on-line. Primeiro você pede um orçamento pelo WhatsApp. Quando aceita, enviamos um link de pagamento e você paga no Flow com os meios que ele oferece, como cartões e transferência. O Flow envia o comprovante por e-mail.",
-    "pie_pagos": "Formas de pagamento",
+    "a7": "Por enquanto, por transferência bancária. Primeiro você pede um orçamento pelo WhatsApp; quando aceita, enviamos por lá mesmo os dados da conta.",
     "pausa": "Pausar animações",
     "paso_h": "O passo para Mendoza está aberto?",
     "paso_conf": "Ele pode fechar de uma hora para outra. Antes de viajar, confira a situação do dia nos canais oficiais do Chile (em espanhol):",
@@ -189,11 +186,6 @@
     "prop_5": "Neve",
     "prop_6": "Outro lugar",
     "prop_cta": "Sugerir um destino",
-    "pf_ext": "Se você é estrangeiro, pode escolher: PayPal em dólares ou Flow em pesos chilenos.",
-    "a7_ext": "Se você é estrangeiro, o mesmo link permite escolher entre pagar em dólares com PayPal ou em pesos chilenos com Flow. O Flow aceita Visa e Mastercard de outros países, mas alguns são recusados; se isso acontecer, use o PayPal.",
-    "f_nacion": "Você é chileno ou estrangeiro?",
-    "f_nac_cl": "Chileno/a",
-    "f_nac_ext": "Estrangeiro/a",
     "pronto": "Em breve"
   },
   "js": {
@@ -229,8 +221,7 @@
       "lic": "Carteiras",
       "vehiculo": "Veículo",
       "exp": "Experiência",
-      "modo": "Modalidade",
-      "nacion": "Nacionalidade"
+      "modo": "Modalidade"
     },
     "origen": "origem",
     "destino": "destino",
@@ -249,9 +240,7 @@
       "carga": "Conte o que precisa ser transportado.",
       "comuna": "Escreva sua comuna.",
       "lic": "Marque pelo menos uma carteira.",
-      "anio": "Escreva o ano do veículo.",
-      "nacion": "Marque se você é chileno ou estrangeiro.",
-      "nacion_fono": "Seu telefone parece ser de outra origem. Confira o que marcou; se estiver certo, envie de novo."
+      "anio": "Escreva o ano do veículo."
     },
     "listo": "Abrimos o WhatsApp com a sua mensagem. Se não abriu, <a href=\"{u}\" target=\"_blank\" rel=\"noopener\">abra aqui</a>.",
     "art_lectura": "Leitura de {n} min",
@@ -305,11 +294,7 @@
       "No Chile",
       "Fora do Chile"
     ],
-    "via_ver": "Ver a viagem",
-    "naciones": {
-      "cl": "chilena",
-      "ext": "estrangeira"
-    }
+    "via_ver": "Ver a viagem"
   },
   "articulos": {
     "grupo": {

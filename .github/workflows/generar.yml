@@ -6,7 +6,7 @@ name: Generar idiomas y blog
 on:
   push:
     branches: [main]
-    paths: ["index.html", "tools/**", "img/blog/**", "assets/pagos.js", "pagar/**", "pago/**"]
+    paths: ["index.html", "tools/**", "img/blog/**"]
   workflow_dispatch:
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A index.html pagar pago en pt blog destinos og 404.html sitemap.xml robots.txt llms.txt
+          git add -A index.html en pt blog destinos og 404.html sitemap.xml robots.txt llms.txt
           if git diff --cached --quiet; then
             echo "Todo estaba al día."
             exit 0

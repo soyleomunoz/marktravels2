@@ -144,11 +144,8 @@
     "pie_sern": "No. 110049",
     "flotantes": "Quick links",
     "compartir_t": "Share",
-    "pf_t": "Online payment with Flow.",
-    "pf_p": "Once you accept the quote, we send you a link on WhatsApp to pay on Flow with the methods it offers, such as cards and bank transfer.",
     "q7": "How do I pay for a service?",
-    "a7": "With Flow, a Chilean online payment platform. First you get a quote on WhatsApp. Once you accept it, we send you a payment link and you pay on Flow with the methods it offers, such as cards and bank transfer. Flow emails you the receipt.",
-    "pie_pagos": "Payment methods",
+    "a7": "For now, by bank transfer. First you get a quote on WhatsApp; once you accept it, we send you the account details there.",
     "pausa": "Pause animations",
     "paso_h": "Is the pass to Mendoza open?",
     "paso_conf": "It can close at short notice. Before you travel, check the day's status on Chile's official channels (in Spanish):",
@@ -189,11 +186,6 @@
     "prop_5": "Snow",
     "prop_6": "Somewhere else",
     "prop_cta": "Suggest a destination",
-    "pf_ext": "If you are a foreign visitor, you can choose: PayPal in US dollars or Flow in Chilean pesos.",
-    "a7_ext": "If you are a foreign visitor, the same link lets you choose between paying in US dollars with PayPal or in Chilean pesos with Flow. Flow takes Visa and Mastercard from other countries, but some are declined; if that happens, use PayPal.",
-    "f_nacion": "Are you Chilean or a foreign visitor?",
-    "f_nac_cl": "Chilean",
-    "f_nac_ext": "Foreign visitor",
     "pronto": "Coming soon"
   },
   "js": {
@@ -229,8 +221,7 @@
       "lic": "Licences",
       "vehiculo": "Vehicle",
       "exp": "Experience",
-      "modo": "Type",
-      "nacion": "Nationality"
+      "modo": "Type"
     },
     "origen": "origin",
     "destino": "destination",
@@ -249,9 +240,7 @@
       "carga": "Tell us what needs to be moved.",
       "comuna": "Enter your district.",
       "lic": "Select at least one licence.",
-      "anio": "Enter the year of the vehicle.",
-      "nacion": "Tell us whether you are Chilean or a foreign visitor.",
-      "nacion_fono": "Your phone number seems to say otherwise. Check your choice; if it is right, send again."
+      "anio": "Enter the year of the vehicle."
     },
     "listo": "We opened WhatsApp with your message. If it did not open, <a href=\"{u}\" target=\"_blank\" rel=\"noopener\">open it here</a>.",
     "art_lectura": "{n} min read",
@@ -305,11 +294,7 @@
       "In Chile",
       "Outside Chile"
     ],
-    "via_ver": "See the trip",
-    "naciones": {
-      "cl": "Chilean",
-      "ext": "foreign visitor"
-    }
+    "via_ver": "See the trip"
   },
   "articulos": {
     "grupo": {

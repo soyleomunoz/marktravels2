@@ -246,10 +246,9 @@ def tarjeta(a, arriba):
 
 def envoltorio(d, es, arriba, contenido, *, titulo, desc, url, alternas, og, og_alt, ld, tipo, js, meta="", css="", css_extra="", antes_js=""):
     """El <head> y el cierre que comparten las páginas de artículo y las de destino."""
-    pf = "".join(re.findall(r' data-pago-\w+="\w+"', re.search(r"<html[^>]*>", es).group(0)))  # mismos interruptores de Flow y PayPal que la portada
     css = gi.subir("<style>\n" + pieza(es, r'@font-face\{font-family:"Overpass".*?\n') + estilos(es) + css + "</style>", arriba)
     return f"""<!DOCTYPE html>
-<html lang="{d['meta']['lang']}" data-theme="dark" class="sin-js"{pf}>
+<html lang="{d['meta']['lang']}" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
 <!-- Página generada por tools/blog_estatico.py a partir de index.html y tools/idiomas/. No editar a mano. -->

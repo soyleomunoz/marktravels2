@@ -148,16 +148,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   en la portada y en el blog (pedido de Leonardo, 27 dic 2026). No volver a agregarlo.
 - La lluvia y la nieve ya no se mueven al inclinar el celular (pedido de Leonardo, 27 dic 2026): se quitaron el botón de visitantes, el del panel y el uso del sensor.
   Solo el viento las inclina. No volver a agregarlo.
-- Pagos con Flow (pedido de Leonardo, 25 dic 2026): apagados hasta tener cuenta. Guía en pagos/README.md. Piezas: assets/pagos.js (dirección del
-  puente, vacía = apagado), pagar/ (cliente abre su link), pagar/crear/ (interna, crea links firmados con clave), pago/ (resultado) y
-  pagos/worker/ (Cloudflare Worker con las llaves de Flow; prueba: node pagos/worker/test.mjs). Las páginas de pago están solo en español.
-- Información de pago con Flow (pedido de Leonardo, 25 dic 2026): pregunta frecuente q7 y bloque `.pago-flow` bajo el formulario de cotización,
-  en ES/EN/PT. Interruptor único: `data-pago-flow="si"` en la etiqueta <html> de index.html; con "no" se oculta en todo el sitio.
-  Logo: img/flow/flow-logo.png, el que entregó Leonardo (25 dic) con el fondo verde quitado (letras blancas sobre transparente, forma sin cambios).
-  Se muestra como máscara CSS en .pago-flow__logo con background var(--hd): blanco en oscuro y tinta oscura en claro.
-- Pie de página, franja "Medios de pago" (pedido de Leonardo, 25 dic 2026): `.pie__medios` entre las columnas y la línea final. Para sumar otra pasarela,
-  agregar otro `<li class="pie__medio">` con su logo (en img/<pasarela>/). Flow es `.pie__medio--flow`, sigue data-pago-flow, y la franja se oculta si queda vacía.
-  El pie es oscuro en ambos temas, así que el logo va blanco (#f4f5f3).
 - Nieve acumulada en las cimas (pedido de Leonardo, 25 dic 2026): con clima nieve (real o del panel) las dos cordilleras muestran nieve en las puntas, que aparece y se va en 2,4 s. Son dos capas del símbolo #monte (nieve y sombra) generadas por tools/nieve_cimas.py desde la silueta, sin cambiarla; colores --m-nieve y --m-nieve-s por tema.
 - Botón flotante "Desarrollado por GestixPro" (pedido de Leonardo, 25 dic 2026): en escritorio visible siempre; en celular oculto solo en el inicio y visible en el resto. Ya no se aparta al ver los botones de enviar.
 - Eventos Navidad y Año nuevo (pedido de Leonardo, 27 dic 2026): se activan solos todos los años con la fecha de Chile (`eventoPorFecha()` en index.html):
@@ -280,10 +270,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   Solo destinos y fechas confirmados: Brasil y otros van como opción para proponer, no como viaje. Desde 4 destinos aparece solo el filtro En Chile / Fuera de Chile.
   Lo común a todas las páginas está en tools/destinos/comun.css, comun.js y visor.html; lo propio de un destino, en `<clave>.html` (partes costado y ruta), `.css` y `.js`. El clima y el estado del paso ahora están en tools/destinos/mendoza.*.
   `#mendoza` y `#galeria` llevan a la página de Mendoza, y `#salidas` a `#viajes`.
-- Pagos según origen (pedido de Leonardo, 28 dic 2026; amplía las notas de Flow): chilenos pagan con Flow en pesos; extranjeros eligen entre PayPal en dólares y Flow en pesos. Apagados hasta tener las cuentas. Guía en pagos/README.md.
-  No usar Stripe: no abre cuentas a empresas chilenas (se reemplazó por PayPal el mismo día). Como en Camping El Edén, el origen lo dice la persona: `#c-nacion` en el formulario (se marca solo según el teléfono, avisa una vez
-  si no calza), `/pagar/` lo pregunta si no se sabe, y se guarda en localStorage `mark-origen` (cl|ext); `?origen=ext` lo deja marcado. Interruptor de los textos de PayPal: `data-pago-paypal` en <html> (clase `.solo-paypal`),
-  en "no" hasta que la cuenta exista. `/pagar/` y `/pago/` están en ES/EN/PT (textos dentro de cada página); `/pagar/crear/` solo en español.
 - Fotos de viajes (pedido de Leonardo, 28 dic 2026): las sube él; Mara se las comparte. No hace falta una página para que ella las suba.
 - Viajes, todo junto (pedido de Leonardo, 28 dic 2026): el viaje, "¿A dónde quieres ir?" y Mara (`#guia`, ahora una tarjeta) van en la misma sección `#viajes`. `.viajes__lado` agrupa proponer y Mara: con un viaje quedan uno
   sobre otro a la derecha; con más viajes ocupan lo que sobra de la fila (`acomodar()`).
@@ -293,10 +279,9 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Video de Mara (pedido de Leonardo, 28 dic 2026): la tarjeta muestra una foto con botón de reproducir (`#ver-mara`) y el video se abre en una ventana (`#video-mara`, `.hoja--video`), grande y completo, con sonido y sin botón de
   pantalla completa. `mara.mp4` se rehízo desde el original en 720x1280 y termina quieto en el cuadro que eligió Leonardo (la voz alcanza a terminar); `mara.webp` es ese mismo cuadro.
 - Mara arriba y "¿A dónde quieres ir?" abajo, dentro de `.viajes__lado` (pedido de Leonardo, 28 dic 2026; cambia el orden de la nota "Viajes, todo junto").
-- Logo de PayPal en el pie (pedido de Leonardo, 28 dic 2026, para que Marco lo vea aunque aún no se pueda usar): `data-pago-paypal="logo"` muestra solo el logo (`img/paypal/paypal-logo.png`, el que entregó); "si" suma los textos; "no" oculta todo.
 - Regla de seguridad (pedido de Leonardo, 28 dic 2026): cada página lleva una Content-Security-Policy en un <meta>, que pone `tools/seguridad.py` al final de `tools/blog_estatico.py`. El navegador solo ejecuta los scripts del sitio
-  (autorizados por su huella) y solo se comunica con el propio sitio y api.met.no; las páginas de pago, solo con el puente. **Si se cambia un <script> de cualquier página, también de pagar/ y pago/, y no se corre el comando, ese
-  script queda bloqueado** hasta que la acción lo corrija. No editar el <meta> a mano ni usar onclick="..." u otros atributos on*. El puente (assets/pagos.js) y TRACKING se autorizan solos al completarlos; otra dirección externa se agrega en `politica()`.
+  (autorizados por su huella) y solo se comunica con el propio sitio y api.met.no. **Si se cambia un <script> de cualquier página, y no se corre el comando, ese
+  script queda bloqueado** hasta que la acción lo corrija. No editar el <meta> a mano ni usar onclick="..." u otros atributos on*. TRACKING se autoriza solo al completarlo; otra dirección externa se agrega en `politica()`.
 - Encomiendas próximamente (reunión con Marco del 27 dic 2026; Leonardo: "Sí, hazlos", 28 dic): la tarjeta de Servicios lleva `.serv--pronto` y la etiqueta `.pronto` (data-i "pronto"), sin botón de cotizar; en Empresas, etiqueta `.pronto--linea`; la opción Encomiendas salió del formulario; meta, FAQ a1, pie y JSON-LD ya no la ofrecen. Para volver a activarla: quitar la etiqueta, devolver el botón con data-servicio="encomiendas" y el radio del formulario.
 - **Mendoza sin viñedos (regla general, pedido de Leonardo, 28 dic 2026, por indicación de Mara):** nunca usar imágenes de viñedos para Mendoza, ni en la web ni en publicaciones, historias, videos o anuncios. Quedan a 30-45 minutos y su
   visita no está incluida: quien viaja cree que sí al ver la foto. Usar las fotos reales del viaje (`img/viajes/`), la cordillera, el camino o la ciudad. La regla es solo para los viñedos de Mendoza. Tampoco nombrarlos en los textos del viaje ni del blog (28 dic 2026). En general, no mostrar nada que el viaje no incluya.
@@ -371,3 +356,6 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
 - Video de Mara sin controles al abrir (pedido de Leonardo, 29 dic 2026): los del navegador oscurecían la imagen. Usa controles propios (`.vmando`: pausa, avance, tiempo y sonido), escondidos hasta que la persona hace clic en el video (o usa Tab); se van solos a los 3,5 s. Si el navegador no deja partir solo, aparecen con el botón de reproducir. No volver a poner el atributo `controls`.
 - X del video de Mara (pedido de Leonardo, 29 dic 2026): solo la X blanca con sombra, sin círculo ni borde rojo. El borde rojo era el foco automático al abrir: ahora el foco parte en la ventana.
 - Botón para subir (pedido de Leonardo, 29 dic 2026): una vez que aparece se ve siempre hasta el final de la página, también sobre los formularios (antes se escondía ahí en celular). No volver a apartarlo.
+- Medios de pago (pedido de Leonardo, 29 dic 2026, por indicación de Marco): por ahora solo transferencia bancaria. Se eliminaron Flow y PayPal de todo el sitio: logos, textos, franja del pie, pregunta "chileno o extranjero" del
+  formulario, política de privacidad y las páginas pagar/, pago/ y pagos/. No volver a mostrarlos. Todo quedó en el historial, en el commit 9898081, por si se retoma. La pregunta frecuente q7 dice que se paga por transferencia y que los datos
+  de la cuenta se envían por WhatsApp. Marco quedó de enviarlos: no publicarlos en la web ni en el repo sin que Leonardo lo pida, y nunca inventarlos.

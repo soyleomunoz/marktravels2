@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
+<html lang="pt-BR" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-rSN0QmRbxbBW/5RkI1zkfDUUWIaDxLnjqi8L5qq3S40='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-MUF/fx5T1gA1CWVw4joZkTF588RDaD1ZLp1HwnZfsjs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -190,7 +190,7 @@ var IDIOMA_PAGINA = "pt";
           "name": "Como pago um serviço?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Com o Flow, uma plataforma chilena de pagamentos on-line. Primeiro você pede um orçamento pelo WhatsApp. Quando aceita, enviamos um link de pagamento e você paga no Flow com os meios que ele oferece, como cartões e transferência. O Flow envia o comprovante por e-mail."
+            "text": "Por enquanto, por transferência bancária. Primeiro você pede um orçamento pelo WhatsApp; quando aceita, enviamos por lá mesmo os dados da conta."
           }
         },
         {
@@ -948,12 +948,6 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
 .check input{width:24px;height:24px;margin:0;accent-color:var(--rojo);flex:none}
 .check span{padding-top:3px;line-height:1.3}
 .btn--envia{justify-self:start;min-height:58px;padding-inline:32px;font-size:1.08rem}
-html:not([data-pago-flow="si"]) :is(.pago-flow,.pago-flow-faq){display:none!important}
-html:not([data-pago-paypal="si"]) .solo-paypal{display:none!important} /* data-pago-paypal en <html>: "no" = nada, "logo" = solo el logo en el pie (para mostrarlo antes de tener la cuenta), "si" = logo y textos */
-.pago-flow{display:flex;align-items:center;gap:14px;margin-top:18px;padding:14px 16px;border:1px solid var(--linea2);border-radius:16px;max-width:58ch}
-.pago-flow__logo{flex:none;display:block;width:72px;aspect-ratio:312/144;background:var(--hd);-webkit-mask:url(../img/flow/flow-logo.png) center/contain no-repeat;mask:url(../img/flow/flow-logo.png) center/contain no-repeat}
-.pago-flow-faq .pago-flow__logo{width:58px;margin:4px 0 22px}
-.pago-flow p{margin:0;font-size:.95rem;line-height:1.45;color:var(--mu)}.pago-flow b{color:var(--hd)}
 .legal{font-size:.95rem;color:var(--mu);max-width:58ch}.legal a{color:var(--hd);text-underline-offset:3px}
 .listo{display:flex;gap:10px;align-items:flex-start;color:var(--verde-tx);font-weight:600;line-height:1.45}.listo .ic{width:24px;height:24px;margin-top:-1px}.listo a{color:inherit}
 .cot__vista>p{font-weight:700;color:var(--hd);margin-bottom:12px}
@@ -1026,15 +1020,6 @@ html:not([data-pago-paypal="si"]) .solo-paypal{display:none!important} /* data-p
 .pie li a{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding-top:3px}
 .pie .senal{margin-top:20px;font-size:.95rem}
 .pie__enl{columns:2;column-gap:28px;display:block!important}.pie__enl li{break-inside:avoid}
-.pie__medios{margin-top:clamp(32px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
-.pie__medios h3{margin:0;font-size:.95rem}
-.pie__medios ul{display:flex!important;flex-wrap:wrap;align-items:center;gap:12px}
-.pie__medio{display:grid;place-items:center;height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px}
-.pie__medio .pago-flow__logo{display:block;width:62px;aspect-ratio:312/144;background:#f4f5f3;-webkit-mask:url(../img/flow/flow-logo.png) center/contain no-repeat;mask:url(../img/flow/flow-logo.png) center/contain no-repeat}
-/* cada pasarela es un <li class="pie__medio"> con su interruptor en <html> (data-pago-flow, data-pago-paypal); sin ninguna, la franja se oculta */
-html:not([data-pago-flow="si"]) .pie__medio--flow{display:none}
-html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not([data-pago-flow="si"]) .pie__medios{display:none}
-.pie__medio--paypal{background:#f4f5f3;border-color:transparent}.pie__medio--paypal img{width:86px;height:auto} /* con sus colores: el azul oscuro no se lee sobre el pie, por eso va en fondo claro */
 .pie__fin{margin-top:clamp(28px,4vw,44px);border-top:1px solid rgba(255,255,255,.12);padding-block:22px 96px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:.93rem;color:#97a4b0}
 .pie__fin button{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .pie__fin a[data-pp]{text-decoration:underline;text-underline-offset:3px}
@@ -1430,24 +1415,11 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
           <div class="campo"><label for="c-nombre" data-i="f_nombre">Nome</label><input id="c-nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre"><p class="error" id="e-nombre"></p></div>
           <div class="campo"><label for="c-fono" data-i="f_fono">Telefone</label><input id="c-fono" name="fono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required aria-describedby="e-fono"><p class="error" id="e-fono"></p></div>
         </div>
-        <!-- Decide los medios de pago: Flow (chilenos) o PayPal y Flow a elección (extranjeros). El mismo dato lo usa /pagar/ -->
-        <fieldset class="chips chips--nacion" id="c-nacion" data-para="pasajeros turismo especiales" aria-describedby="e-nacion">
-          <legend data-i="f_nacion">Você é chileno ou estrangeiro?</legend>
-          <div>
-            <label><input type="radio" name="nacion" value="cl"><span><b data-i="f_nac_cl">Chileno/a</b></span></label>
-            <label><input type="radio" name="nacion" value="ext"><span><b data-i="f_nac_ext">Estrangeiro/a</b></span></label>
-          </div>
-          <p class="error" id="e-nacion"></p>
-        </fieldset>
         <div class="campo"><label for="c-detalle"><span data-i="f_detalle">Detalhes do serviço</span> <small data-i="f_opcional">(opcional)</small></label><textarea id="c-detalle" name="detalle" rows="3"></textarea></div>
         <button class="btn btn--rojo btn--envia" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="f_enviar">Enviar pelo WhatsApp</span></button>
         <p class="legal" data-i="f_legal">Nada fica salvo neste site: a mensagem sai do seu WhatsApp. Leia a <a href="#politica-de-privacidad" data-pp>política de privacidade</a>.</p>
         <p class="listo" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><span></span></p>
       </form>
-      <div class="pago-flow" data-pago-flow-bloque>
-        <span class="pago-flow__logo" role="img" aria-label="Flow"></span>
-        <p><b data-i="pf_t">Pagamento on-line com Flow.</b> <span data-i="pf_p">Quando você aceitar o orçamento, enviamos pelo WhatsApp um link para pagar no Flow com os meios que ele oferece, como cartões e transferência.</span> <span class="solo-paypal" data-i="pf_ext">Se você é estrangeiro, pode escolher: PayPal em dólares ou Flow em pesos chilenos.</span></p>
-      </div>
     </div>
     <aside class="cot__vista rv" aria-label="Prévia da mensagem" data-ia="aria-label:f_vista">
       <p data-i="f_vista">Prévia da mensagem</p>
@@ -1519,7 +1491,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       <details name="faq"><summary><span data-i="q3">Vocês têm registro no Sernatur?</span><i></i></summary><div><p data-i="a3">Sim. A Mark Travels tem o registro N° 110049 no Sernatur, o serviço nacional de turismo do Chile. Você pode conferir no buscador de serviços turísticos do Sernatur.</p></div></details>
       <details name="faq"><summary><span data-i="q4">Os veículos são da empresa?</span><i></i></summary><div><p data-i="a4">Sim, temos frota própria, com ônibus e vans. Também trabalhamos com motoristas que usam o próprio veículo.</p></div></details>
       <details name="faq"><summary><span data-i="q5">Como peço um orçamento?</span><i></i></summary><div><p data-i="a5">Preencha o formulário com a origem, o destino e a data. O WhatsApp abre com a mensagem pronta e você envia pelo celular ou computador.</p></div></details>
-      <details name="faq" class="pago-flow-faq"><summary><span data-i="q7">Como pago um serviço?</span><i></i></summary><div><p data-i="a7">Com o Flow, uma plataforma chilena de pagamentos on-line. Primeiro você pede um orçamento pelo WhatsApp. Quando aceita, enviamos um link de pagamento e você paga no Flow com os meios que ele oferece, como cartões e transferência. O Flow envia o comprovante por e-mail.</p><p class="solo-paypal" data-i="a7_ext">Se você é estrangeiro, o mesmo link permite escolher entre pagar em dólares com PayPal ou em pesos chilenos com Flow. O Flow aceita Visa e Mastercard de outros países, mas alguns são recusados; se isso acontecer, use o PayPal.</p><span class="pago-flow__logo" role="img" aria-label="Flow"></span></div></details>
+      <details name="faq"><summary><span data-i="q7">Como pago um serviço?</span><i></i></summary><div><p data-i="a7">Por enquanto, por transferência bancária. Primeiro você pede um orçamento pelo WhatsApp; quando aceita, enviamos por lá mesmo os dados da conta.</p></div></details>
       <details name="faq"><summary><span data-i="q6">Como posso trabalhar como motorista?</span><i></i></summary><div><p data-i="a6">Inscreva-se na seção Motoristas. Você pode se candidatar com seu próprio veículo ou para dirigir um da empresa, informando quais carteiras tem válidas.</p></div></details>
     </div>
   </div>
@@ -1571,13 +1543,6 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         </ul>
       </div>
     </div>
-    <div class="pie__medios">
-      <h3 data-i="pie_pagos">Formas de pagamento</h3>
-      <ul aria-label="Formas de pagamento" data-ia="aria-label:pie_pagos">
-        <li class="pie__medio pie__medio--flow"><span class="pago-flow__logo" role="img" aria-label="Flow"></span></li>
-        <li class="pie__medio pie__medio--paypal"><img src="../img/paypal/paypal-logo.png" width="233" height="60" loading="lazy" decoding="async" alt="PayPal"></li>
-      </ul>
-    </div>
     <div class="pie__fin">
       <span>© <span id="anio">2026</span> <span style="color:#ff4d55">M</span><span style="color:#f4f5f3">AR</span><span style="color:#2fb870">K</span> <span style="color:#f4f5f3">Travels</span>. <span data-i="derechos">Todos os direitos reservados.</span></span>
       <span><a href="#politica-de-privacidad" data-pp data-i="pp_t">Política de privacidade</a><span id="pref-cookies" hidden> <span class="pto">·</span> <button type="button" data-i="ck_pref">Preferências de cookies</button></span></span>
@@ -1615,13 +1580,13 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   <div class="hoja__bar"><strong data-i="pp_t">Política de privacidade</strong><button type="button" class="redondo" data-cerrar aria-label="Fechar" data-ia="aria-label:cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="hoja__scroll pp" tabindex="-1" data-i="pp_html">
     <h2 id="pp-t">Política de privacidade</h2>
-    <p>Última atualização: 28 de dezembro de 2026. A versão em espanhol desta política é a oficial.</p>
+    <p>Última atualização: 29 de dezembro de 2026. A versão em espanhol desta política é a oficial.</p>
     <ul class="indice"><li><a href="#pp-1">Responsável</a></li><li><a href="#pp-2">Dados coletados</a></li><li><a href="#pp-3">Para que são usados</a></li><li><a href="#pp-4">Base legal</a></li><li><a href="#pp-5">Dados sensíveis</a></li><li><a href="#pp-6">Formulários e WhatsApp</a></li><li><a href="#pp-7">Cookies e publicidade</a></li><li><a href="#pp-8">Fornecedores</a></li><li><a href="#pp-9">Conservação e segurança</a></li><li><a href="#pp-10">Seus direitos</a></li><li><a href="#pp-11">Mudanças e contato</a></li></ul>
     <h3 id="pp-1">1. Responsável pelo tratamento</h3>
     <p>O responsável pelos dados pessoais tratados neste site é a <strong>Mark Travels</strong> (nome comercial), empresa de transporte e turismo de Santiago, Chile, com registro Sernatur N° 110049. Contato: WhatsApp +56 9 3745 9478 e Instagram @marktravels.cl.</p>
     <h3 id="pp-2">2. Dados coletados</h3>
     <ul>
-      <li><strong>Formulário de orçamento:</strong> nome, telefone, empresa (se você informar), serviço, origem, destino, data, hora, quantidade de pessoas ou carga, se você é chileno ou estrangeiro e os detalhes que escrever.</li>
+      <li><strong>Formulário de orçamento:</strong> nome, telefone, empresa (se você informar), serviço, origem, destino, data, hora, quantidade de pessoas ou carga e os detalhes que escrever.</li>
       <li><strong>Formulário de motoristas:</strong> nome, telefone, comuna, carteiras válidas, tipo e ano do seu veículo, se for com um, e a experiência que contar.</li>
       <li><strong>WhatsApp e Instagram:</strong> se você nos escrever, recebemos seu número ou usuário, seu nome de perfil e o que enviar.</li>
       <li><strong>Registros técnicos da hospedagem:</strong> o provedor do site pode registrar o endereço IP, o navegador e a data da visita, por segurança e funcionamento.</li>
@@ -1637,7 +1602,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     <h3 id="pp-6">6. Formulários e WhatsApp</h3>
     <p>Os formulários não enviam nem guardam dados em um servidor deste site. Com o que você escreve, seu navegador monta uma mensagem e abre o WhatsApp; nada é enviado até que você envie pelo aplicativo. WhatsApp e Instagram são serviços da Meta e seguem suas próprias condições e políticas de privacidade.</p>
     <h3 id="pp-7">7. Cookies e publicidade</h3>
-    <div data-tracking="off"><p>Este site não usa cookies de publicidade nem de análise. Só guarda no seu navegador preferências técnicas, como o idioma, o modo de cor escolhido ou se você indicou que é chileno ou estrangeiro.</p></div>
+    <div data-tracking="off"><p>Este site não usa cookies de publicidade nem de análise. Só guarda no seu navegador preferências técnicas, como o idioma ou o modo de cor escolhido.</p></div>
     <div data-tracking="on" hidden><p>Com o seu consentimento, este site usa ferramentas de medição e publicidade que instalam cookies ou identificadores semelhantes. Se você recusar, elas não são carregadas. Você pode mudar sua escolha quando quiser em “Preferências de cookies”, no rodapé.</p></div>
     <h3 id="pp-8">8. Fornecedores e transferências internacionais</h3>
     <ul>
@@ -1645,8 +1610,6 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       <li><strong>MET Norway</strong> (Instituto Meteorológico da Noruega): fornece o clima de Santiago e de Mendoza mostrado no site, com licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>. Ao fazer o pedido, pode registrar o endereço IP do visitante; a localização não é enviada.</li>
       <li><strong>Imagens do céu</strong>: a Lua e os planetas usam mapas da <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, com licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>, adaptados para este site; a Estação Espacial e o astronauta foram feitos com modelos 3D da NASA. Estão hospedadas neste site e não recebem dados.</li>
       <li><strong>WhatsApp LLC e Meta Platforms:</strong> mensagens e rede social, quando você decide nos escrever.</li>
-      <li><strong>Flow</strong> (Chile): se você paga on-line em pesos chilenos, recebe seu e-mail, o valor e os dados do seu meio de pagamento.</li>
-      <li class="solo-paypal"><strong>PayPal</strong> (Estados Unidos): se você paga on-line em dólares, recebe o valor e os dados que você informar para pagar.</li>
       <li data-tracking="on" data-provider="meta"><strong>Meta Platforms, Inc.:</strong> medição e publicidade, somente com o seu consentimento.</li>
       <li data-tracking="on" data-provider="google"><strong>Google LLC:</strong> medição e publicidade, somente com o seu consentimento.</li>
     </ul>
@@ -1912,8 +1875,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     "lic": "Carteiras",
     "vehiculo": "Veículo",
     "exp": "Experiência",
-    "modo": "Modalidade",
-    "nacion": "Nacionalidade"
+    "modo": "Modalidade"
   },
   "origen": "origem",
   "destino": "destino",
@@ -1932,9 +1894,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     "carga": "Conte o que precisa ser transportado.",
     "comuna": "Escreva sua comuna.",
     "lic": "Marque pelo menos uma carteira.",
-    "anio": "Escreva o ano do veículo.",
-    "nacion": "Marque se você é chileno ou estrangeiro.",
-    "nacion_fono": "Seu telefone parece ser de outra origem. Confira o que marcou; se estiver certo, envie de novo."
+    "anio": "Escreva o ano do veículo."
   },
   "listo": "Abrimos o WhatsApp com a sua mensagem. Se não abriu, <a href=\"{u}\" target=\"_blank\" rel=\"noopener\">abra aqui<\/a>.",
   "art_lectura": "Leitura de {n} min",
@@ -1988,11 +1948,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     "No Chile",
     "Fora do Chile"
   ],
-  "via_ver": "Ver a viagem",
-  "naciones": {
-    "cl": "chilena",
-    "ext": "estrangeira"
-  }
+  "via_ver": "Ver a viagem"
 };
 
   /* ================= DESTINOS =================
@@ -3113,15 +3069,6 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
 
   // Cotización
   var fc = $("#f-cot"), vista = $("#vista");
-  // Chileno o extranjero: lo marca la persona (o el enlace ?origen=ext de un aviso); mientras no lo haga, lo sugiere su teléfono.
-  // Se recuerda en "mark-origen", que también lee /pagar/ para ofrecer Flow (cl) o PayPal y Flow (ext).
-  var fn = $("#c-nacion"), nacionMano = false, nacionVista = "";
-  function nacion(){ return fc.elements.nacion.value; }
-  function ponerNacion(o){ if(o === "cl" || o === "ext") fc.elements.nacion.value = o; }
-  function guardarNacion(){ try{ localStorage.setItem("mark-origen", nacion()); }catch(e){} }
-  function origenFono(t){ t = t.replace(/[\s().-]/g, ""); return /^(\+|00)56/.test(t) || /^56\d{9}$/.test(t) || /^[29]\d{8}$/.test(t) ? "cl" : /^(\+|00)\d/.test(t) ? "ext" : ""; }
-  (function(){ var q = new URLSearchParams(location.search).get("origen"), g = ""; try{ g = localStorage.getItem("mark-origen") || ""; }catch(e){} var o = q === "cl" || q === "ext" ? q : g; if(o){ ponerNacion(o); nacionMano = true; if(o === q) guardarNacion(); } })();
-  fc.elements.fono.addEventListener("change", function(){ if(!nacionMano && origenFono(this.value)){ ponerNacion(origenFono(this.value)); error(fn, ""); previa(); } });
   fc.elements.fecha.min = hoy();
   function servicio(){ return fc.elements.servicio.value; }
   function porServicio(){ var s = servicio(); $$("[data-para]", fc).forEach(function(x){ x.hidden = x.getAttribute("data-para").split(" ").indexOf(s) < 0; }); previa(); }
@@ -3135,12 +3082,11 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     if(v("empresa")) r.push([L.empresa, v("empresa")]);
     if(v("nombre")) r.push([L.nombre, v("nombre")]);
     if(v("fono")) r.push([L.fono, v("fono")]);
-    if(nacion() && visible(fn)) r.push([L.nacion, T.naciones[nacion()]]);
     if(v("detalle")) r.push([L.detalle, v("detalle")]);
     return r;
   }
   function previa(){ vista.innerHTML = esc(T.cot_inicio) + "\n\n" + lineasCot().map(function(x){ return "<b>" + esc(x[0]) + ":</b> " + esc(x[1]); }).join("\n"); }
-  fc.addEventListener("input", function(e){ if(e.target.name === "servicio") porServicio(); else previa(); if(e.target.name === "nacion"){ nacionMano = true; error(fn, ""); guardarNacion(); } if(e.target.getAttribute("aria-invalid")) error(e.target, ""); });
+  fc.addEventListener("input", function(e){ if(e.target.name === "servicio") porServicio(); else previa(); if(e.target.getAttribute("aria-invalid")) error(e.target, ""); });
   $("#cambia").addEventListener("click", function(){ var a = fc.elements.origen, b = fc.elements.destino, x = a.value; a.value = b.value; b.value = x; this.classList.toggle("gira"); previa(); });
   $$("[data-paso]", fc).forEach(function(b){ b.addEventListener("click", function(){ var i = fc.elements.personas; i.value = Math.min(500, Math.max(1, (+i.value || 0) + +b.getAttribute("data-paso"))); previa(); }); });
   // Los botones "Cotizar servicio" (y los enlaces ?servicio=personal#cotizar) dejan marcado su servicio
@@ -3149,13 +3095,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   fc.addEventListener("submit", function(e){
     e.preventDefault();
     var malos = validar(fc, { origen: pide("origen"), destino: pide("destino"), fecha: function(v){ return !v ? T.e.fecha : v < hoy() ? T.e.fecha_pasada : ""; }, carga: pide("carga"), nombre: pide("nombre"), fono: fonoOk });
-    if(visible(fn)){
-      var dice = origenFono(fc.elements.fono.value), clave = nacion() + fc.elements.fono.value, choca = nacion() && dice && dice !== nacion() && nacionVista !== clave;
-      if(!error(fn, !nacion() ? T.e.nacion : choca ? T.e.nacion_fono : "")) malos.push($("input:checked", fn) || $("input", fn));
-      if(choca) nacionVista = clave; // se avisa una vez; si la persona insiste, manda lo que marcó
-    }
     if(malos.length){ malos[0].focus(); return; }
-    if(visible(fn)) guardarNacion();
     enviar(fc, T.cot_inicio + "\n\n" + lineasCot().map(function(x){ return "*" + x[0] + ":* " + x[1]; }).join("\n"));
   });
   porServicio(); elegir(new URLSearchParams(location.search).get("servicio"));

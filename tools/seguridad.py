@@ -7,7 +7,7 @@ lograra meter un script ajeno en una página, el navegador lo bloquea.
 - Los <script> escritos dentro de cada página se autorizan por su huella (sha256). Si cambia una letra, cambia la huella:
   por eso hay que correr tools/blog_estatico.py después de cualquier cambio (lo llama al final). La acción
   "Generar idiomas y blog" lo hace sola si alguien lo olvida.
-- El puente de pagos (assets/pagos.js) y las herramientas de TRACKING (index.html) se autorizan solos cuando se completan.
+- Las herramientas de TRACKING (index.html) se autorizan solas cuando se completan.
 - Dirección externa nueva (otra API, un mapa, un video de YouTube): agregarla en politica().
 """
 import base64
@@ -21,10 +21,8 @@ SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
 
 
 def externos():
-    """Direcciones que dependen de la configuración: pagos y medición."""
+    """Direcciones que dependen de la configuración: la medición."""
     script, conectar, img = [], ["https://api.met.no"], []
-    api = re.search(r'^\s*api:\s*"(https://[^/"]+)', (RAIZ / "assets/pagos.js").read_text(encoding="utf-8"), re.M)
-    pagos = [api.group(1)] if api else []
     t = re.search(r"TRACKING = \{(.*?)\}", (RAIZ / "index.html").read_text(encoding="utf-8"), re.S)
     if not t:
         raise SystemExit("seguridad.py: no se encontró TRACKING en index.html")
@@ -39,13 +37,11 @@ def externos():
         script += ["https://www.googletagmanager.com", "https://www.googleadservices.com", "https://*.doubleclick.net"]
         conectar += google
         img += google
-    return script, conectar, img, pagos
+    return script, conectar, img
 
 
-def politica(html, ruta, ext):
-    script, conectar, img, pagos = ext
-    if ruta.split("/")[0] in ("pagar", "pago"):     # las páginas de pago solo hablan con el puente
-        script, conectar, img = [], pagos, []
+def politica(html, ext):
+    script, conectar, img = ext
     huellas = []
     for atr, cuerpo in SCRIPT.findall(html):
         if "src=" in atr or "ld+json" in atr:
@@ -70,7 +66,7 @@ def politica(html, ruta, ext):
 def paginas():
     for p in sorted(RAIZ.rglob("*.html")):
         r = p.relative_to(RAIZ).as_posix()
-        if not re.match(r"(tools|pagos|node_modules|\.)", r):
+        if not re.match(r"(tools|node_modules|\.)", r):
             yield p, r
 
 
@@ -79,7 +75,7 @@ def main():
     for p, r in paginas():
         antes = p.read_text(encoding="utf-8")
         html = MARCA.sub("", antes)
-        meta = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % politica(html, r, ext)
+        meta = '<meta http-equiv="Content-Security-Policy" content="%s">\n' % politica(html, ext)
         nuevo, k = re.subn(r'(<meta charset="[^"]*">\n)', lambda m: m.group(1) + meta, html, count=1, flags=re.I)
         if not k:
             raise SystemExit("seguridad.py: %s no tiene <meta charset> en su propia línea" % r)

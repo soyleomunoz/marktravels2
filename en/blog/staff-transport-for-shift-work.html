@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
+<html lang="en" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-eaVvp/RNUCj+FtpHqDNObbpdSqUiGc6kaVw5eCibvbg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
@@ -247,15 +247,6 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .pie li a{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding-top:3px}
 .pie .senal{margin-top:20px;font-size:.95rem}
 .pie__enl{columns:2;column-gap:28px;display:block!important}.pie__enl li{break-inside:avoid}
-.pie__medios{margin-top:clamp(32px,4vw,48px);display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
-.pie__medios h3{margin:0;font-size:.95rem}
-.pie__medios ul{display:flex!important;flex-wrap:wrap;align-items:center;gap:12px}
-.pie__medio{display:grid;place-items:center;height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px}
-.pie__medio .pago-flow__logo{display:block;width:62px;aspect-ratio:312/144;background:#f4f5f3;-webkit-mask:url(../../img/flow/flow-logo.png) center/contain no-repeat;mask:url(../../img/flow/flow-logo.png) center/contain no-repeat}
-/* cada pasarela es un <li class="pie__medio"> con su interruptor en <html> (data-pago-flow, data-pago-paypal); sin ninguna, la franja se oculta */
-html:not([data-pago-flow="si"]) .pie__medio--flow{display:none}
-html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not([data-pago-flow="si"]) .pie__medios{display:none}
-.pie__medio--paypal{background:#f4f5f3;border-color:transparent}.pie__medio--paypal img{width:86px;height:auto} /* con sus colores: el azul oscuro no se lee sobre el pie, por eso va en fondo claro */
 .pie__fin{margin-top:clamp(28px,4vw,44px);border-top:1px solid rgba(255,255,255,.12);padding-block:22px 96px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:.93rem;color:#97a4b0}
 .pie__fin button{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .pie__fin a[data-pp]{text-decoration:underline;text-underline-offset:3px}
@@ -468,13 +459,6 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
           <li><span style="display:inline-flex;align-items:center;gap:10px;min-height:36px;padding-top:3px"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Santiago, Chile</span></li>
         </ul>
       </div>
-    </div>
-    <div class="pie__medios">
-      <h3>Payment methods</h3>
-      <ul aria-label="Payment methods">
-        <li class="pie__medio pie__medio--flow"><span class="pago-flow__logo" role="img" aria-label="Flow"></span></li>
-        <li class="pie__medio pie__medio--paypal"><img src="../../img/paypal/paypal-logo.png" width="233" height="60" loading="lazy" decoding="async" alt="PayPal"></li>
-      </ul>
     </div>
     <div class="pie__fin">
       <span>© <span id="anio">2026</span> <span style="color:#ff4d55">M</span><span style="color:#f4f5f3">AR</span><span style="color:#2fb870">K</span> <span style="color:#f4f5f3">Travels</span>. <span>All rights reserved.</span></span>
