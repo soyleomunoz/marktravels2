@@ -196,6 +196,13 @@ window.PANEL_PRUEBAS = function(K){
     if(e.type === "pointerdown" && e.pointerType !== "mouse" && dentro(e)) tenue(true, 5000); // en celular, 5 s después del último toque
   }
   ["pointerover", "pointerdown", "focusin"].forEach(function(t){ document.addEventListener(t, atento); }); K.doc.addEventListener("mouseleave", atento);
+  // Un clic o toque fuera del menú cierra el submenú, también con el menú fijo. En los contadores, recién con el clic: están encima del submenú y se correrían bajo el dedo antes de apretarlos
+  function afuera(e){
+    if(!p.isConnected){ document.removeEventListener("pointerdown", afuera); document.removeEventListener("click", afuera); return; }
+    if(p.contains(e.target) || (e.type === "pointerdown" && K.cuentas && K.cuentas.contains(e.target))) return;
+    if(K.$("[aria-expanded=\"true\"]", p)) abrirGrupo("");
+  }
+  document.addEventListener("pointerdown", afuera); document.addEventListener("click", afuera);
   function pintarPincho(){ var t = fijo ? "Menú fijo. Toca para soltarlo o arrástralo para moverlo" : "Fijar el menú. Arrástralo para moverlo"; pincho.setAttribute("aria-pressed", fijo ? "true" : "false"); pincho.setAttribute("aria-label", t); pincho.dataset.tip = t; }
   pincho.addEventListener("click", function(){
     if(arrastro){ arrastro = false; return; } // se arrastró: solo se movió
