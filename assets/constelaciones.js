@@ -35,7 +35,7 @@ window.CONSTELACIONES = function(K){
   var AND = { n: ["Andrómeda", "Andromeda", "Andrômeda"], g: 1, dos: 1, d: ["La galaxia grande más cercana a la nuestra", "The nearest large galaxy to ours", "A grande galáxia mais próxima da nossa"], mas: [["Su luz tardó 2,5 millones de años en llegar", "Its light took 2.5 million years to get here", "Sua luz levou 2,5 milhões de anos para chegar"], ["Se ve a simple vista en un cielo muy oscuro", "Visible to the naked eye under very dark skies", "Visível a olho nu em um céu bem escuro"]] };
   var VIA = { n: ["Vía Láctea", "Milky Way", "Via Láctea"], dos: 1, d: ["Nuestra galaxia, vista desde adentro", "Our galaxy, seen from the inside", "Nossa galáxia, vista de dentro"], mas: [["Tiene más de 100 mil millones de estrellas", "It has more than 100 billion stars", "Tem mais de 100 bilhões de estrelas"], ["El Sol tarda unos 230 millones de años en darle la vuelta", "The Sun takes about 230 million years to go around it", "O Sol leva cerca de 230 milhões de anos para dar uma volta nela"]] };
   function datos(o){ return [o].concat(o.mas.map(function(d){ return { n: o.n, d: d, dos: 1 }; })); }
-  var vista = K.vista || "todo", inicio = 0, cambioT = 0;
+  var vista = K.vista || "todo", inicio = 0, cambioT = 0, detenido = false;
   function esGalaxia(){ return vista === "via" || vista === "andromeda"; }
   function lienzo(cl, antes){ var c = document.createElement("canvas"); c.className = "constel " + cl; esc.insertBefore(c, antes); return c; }
   var fondo = lienzo("constel--fondo", $(".estrellas", esc).nextSibling), cv = lienzo("constel--frente", $(".cinta", esc)), c = cv.getContext("2d");
@@ -158,7 +158,7 @@ window.CONSTELACIONES = function(K){
     c.textAlign = al; c.textBaseline = "alphabetic"; c.globalAlpha = a; c.shadowColor = "rgba(8,14,20,.9)"; c.shadowBlur = 7; c.fillStyle = col; c.fillText(t, x, y); c.shadowBlur = 0; return c.measureText(t).width;
   }
   // ---- descripción: nada se muestra solo. Al pasar el mouse por encima (o tocar, en celular) aparece una ficha fuera del lienzo, por delante de todo
-  var ficha = document.createElement("div"), mouse = null, zona = null, hov = 0, dicho = "", tocoT = 0; ficha.className = "cielo-ficha"; ficha.innerHTML = "<b></b><span></span>"; document.body.appendChild(ficha);
+  var ficha = document.createElement("div"), mouse = null, zona = null, hov = 0, dicho = "", tocoT = 0; ficha.className = "cielo-ficha"; ficha.innerHTML = "<b></b><span></span><em></em>"; document.body.appendChild(ficha);
   function encima(){
     if(!mouse || !zona || saliendo) return false; var o = cv.getBoundingClientRect(), x = mouse.x - o.left, y = mouse.y - o.top; if(y > van.y || dentro(texto, x, y, 0) && zona.via || Math.hypot(x - (emblema.x + emblema.r) / 2, y - (emblema.y + emblema.b) / 2) < (emblema.r - emblema.x) / 2) return false;
     if(zona.via) return Math.abs((x - banda.x) * banda.nx + (y - banda.y) * banda.ny) < banda.an;
@@ -167,8 +167,9 @@ window.CONSTELACIONES = function(K){
   }
   function cruza(a, b){ return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
   function fichar(o){
+    if(detenido) return;
     var si = !!o && encima(), clave = si ? tx(o.n) + tx(o.d) : ""; hov += ((si ? 1 : 0) - hov) * .3; if(hov < .01) hov = 0; if(K.quieto.matches) hov = si ? 1 : 0; if(clave === dicho) return; dicho = clave; ficha.classList.toggle("si", si); if(!si) return;
-    ficha.firstChild.textContent = tx(o.n); ficha.lastChild.textContent = tx(o.d);
+    ficha.firstChild.textContent = tx(o.n); ficha.children[1].textContent = tx(o.d); ficha.children[2].textContent = !o.k ? "" : tx(window.matchMedia("(hover:hover)").matches ? ["Doble clic para acercarte", "Double-click to get closer", "Clique duplo para se aproximar"] : ["Toca dos veces para acercarte", "Double-tap to get closer", "Toque duas vezes para se aproximar"]);
     // junto a lo que describe, en el primer lado donde no tape el logo, los textos ni el menú
     var q = cv.getBoundingClientRect(), z = zona.via ? { x: gal.x - 20, r: gal.x + 20, y: banda.y - banda.an * .6, b: banda.y + banda.an * .6 } : zona.giro !== undefined ? { x: zona.x - zona.bx, r: zona.x + zona.bx, y: zona.y - zona.by, b: zona.y + zona.by } : zona, w = ficha.offsetWidth, h = ficha.offsetHeight, mx = (z.x + z.r) / 2, my = (z.y + z.b) / 2, m = 8;
     var evita = [].map.call(document.querySelectorAll(".hero__logo .emblema,.hero__txt h1,.hero__txt .sub,.hero__cta>*,.nav,.pruebas,.cuentas"), function(n){ return n.getBoundingClientRect(); }).concat([{ left: z.x + q.left, right: z.r + q.left, top: z.y + q.top, bottom: z.b + q.top, width: 1 }]), alto = Math.min(window.innerHeight, q.bottom), mejor = null;
@@ -337,7 +338,7 @@ window.CONSTELACIONES = function(K){
     if(fin) return;
     if(K.quieto.matches){ fija(); return; }
     if(document.hidden || !cv.clientHeight || $("#inicio").classList.contains("quieta") || K.doc.getAttribute("data-theme") !== "dark" && !K.doc.classList.contains("tema-lento")){ setTimeout(function(){ antes = performance.now(); requestAnimationFrame(paso); }, 400); return; }
-    requestAnimationFrame(paso); if(K.parado()){ antes = ahora; return; } if(ahora - antes < (movil ? 40 : 30)) return; // unos 30 cuadros por segundo, 24 en celular
+    requestAnimationFrame(paso); if(K.parado() || detenido){ antes = ahora; return; } if(ahora - antes < (movil ? 40 : 30)) return; // unos 30 cuadros por segundo, 24 en celular
     reloj += Math.min(.2, (ahora - antes) / 1000); antes = ahora;
     if(K.lunaFija() !== luna || (medido < 3 && reloj > medido + 1)){ medido++; luna = K.lunaFija(); medir(); var q = lista[actual]; armar(); actual = Math.max(0, lista.indexOf(q)); } // la entrada de la van y del texto termina a los 2 s
     dibujar(reloj);
@@ -350,5 +351,8 @@ window.CONSTELACIONES = function(K){
       actual = vuelta = 0; partio = -1; medir(); armar(); desde = inicio = reloj; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); if(ya) fija(); else dibujar(reloj); cv.style.opacity = "";
     }, ya ? 0 : 520);
   }
-  return { ver: ver, fin: function(){ saliendo = true; clearTimeout(cambioT); cv.style.transition = cv.style.opacity = ""; if(ro) ro.disconnect(); K.cuenta(null); esc.classList.remove("con-luna"); [].forEach.call(esc.querySelectorAll(".sierra"), function(n){ n.style.transform = ""; }); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); ["pointermove", "pointerdown"].forEach(function(t){ document.removeEventListener(t, apunta); }); K.doc.removeEventListener("pointerleave", apunta); [fondo, cv].forEach(function(x){ x.classList.add("se-va"); }); setTimeout(function(){ fin = true; fondo.remove(); cv.remove(); }, K.quieto.matches ? 0 : 1900); }, _ir: function(i, u){ actual = i % lista.length; vuelta = i; desde = reloj - u; } }; // _ir: para revisar una figura a mano
+  // el planeta que se ve ahora (para acercarse a él, assets/planetas.js); detener(true): queda quieto mientras se mira de cerca
+  function planetaVisto(){ var o = lista[actual]; return !saliendo && o && o.k && zona && zona.rx ? { k: o.k, x: zona.x, y: zona.y, r: zona.ry * .97 } : null; }
+  function detener(si){ detenido = si; if(si){ ficha.classList.remove("si"); dicho = ""; mouse = null; hov = 0; } if(si && !K.quieto.matches){ K.cuenta(null); cuentaS = -1; } }
+  return { ver: ver, planeta: planetaVisto, detener: detener, fin: function(){ saliendo = true; clearTimeout(cambioT); cv.style.transition = cv.style.opacity = ""; if(ro) ro.disconnect(); K.cuenta(null); esc.classList.remove("con-luna"); [].forEach.call(esc.querySelectorAll(".sierra"), function(n){ n.style.transform = ""; }); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); ["pointermove", "pointerdown"].forEach(function(t){ document.removeEventListener(t, apunta); }); K.doc.removeEventListener("pointerleave", apunta); [fondo, cv].forEach(function(x){ x.classList.add("se-va"); }); setTimeout(function(){ fin = true; fondo.remove(); cv.remove(); }, K.quieto.matches ? 0 : 1900); }, _ir: function(i, u){ actual = i % lista.length; vuelta = i; desde = reloj - u; } }; // _ir: para revisar una figura a mano
 };
