@@ -38,6 +38,7 @@ TEMA_SOL_JS = 'window.TEMA_SOL=function(t){var r=Math.PI/180,f=-33.45*r,g=-70.66
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import generar_idiomas as gi  # noqa: E402
+import marca_agua  # noqa: E402
 
 RAIZ = gi.RAIZ
 CFG = json.loads((RAIZ / "tools/blog.config.json").read_text(encoding="utf-8"))
@@ -606,7 +607,10 @@ def og_recortes(tipo, portadas):
             continue
         from PIL import Image, ImageOps
         salida.parent.mkdir(parents=True, exist_ok=True)
-        ImageOps.fit(Image.open(portada).convert("RGB"), (1200, 630), Image.LANCZOS).save(salida, quality=84, optimize=True, progressive=True)
+        im = ImageOps.fit(Image.open(portada).convert("RGB"), (1200, 630), Image.LANCZOS)
+        if tipo == "destinos":      # el recorte pierde la marca de agua de la foto: lleva la suya
+            im = marca_agua.poner(im, .11)
+        im.save(salida, quality=84, optimize=True, progressive=True)
         nuevas += 1
     registro.parent.mkdir(parents=True, exist_ok=True)
     registro.write_text(json.dumps(ahora, indent=0) + "\n")
@@ -678,6 +682,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--og-home", action="store_true", help="rehace og-image.jpg")
     args = ap.parse_args()
+    marcas = marca_agua.main({f["foto"] + ".webp" for f in gi.leer_js((RAIZ / "index.html").read_text(encoding="utf-8"), "var DESTINOS = ").values()})
+    if marcas:
+        print("Marca de agua nueva en %d imágenes" % marcas)
     letreros()      # antes que los idiomas: cambia index.html
     gi.main()
     es = (RAIZ / "index.html").read_text(encoding="utf-8")

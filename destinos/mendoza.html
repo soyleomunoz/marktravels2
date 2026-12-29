@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-m+DCmOfnJXvDu4YV92uKPqlgl2XoYWdBhHA4wGaEedE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-9hCjLj8z2y3NI5fCtKH6C+XoY9iZvMGgoG/435wJJXw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/blog_estatico.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>De Santiago a Mendoza, cruzando los Andes | Mark Travels</title>
@@ -301,7 +301,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .galeria img,.galeria video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .galeria button{cursor:zoom-in}.galeria button:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
 .galeria button img{transition:transform .5s var(--sale)}
-.galeria .g-izq img{object-position:0 50%}
+.galeria .g-izq img{object-position:0 50%}.galeria .g-alta img{object-position:100% 100%} /* que el recorte no se lleve la marca de agua */
 .galeria .g-ancha{grid-column:1/-1}.galeria .g-alta{aspect-ratio:9/14}
 @media (hover:hover) and (pointer:fine){.galeria button:hover img{transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){.galeria button img{transition:none}}
@@ -701,9 +701,10 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
   function galeria(){
     var g = $("#lista-fotos"), v = $("#visor"), n = 0, x0 = null; if(!g) return;
     var B = RAIZ + "img/viajes/", im = $("img", v), vi = $("video", v);
+    // g-izq: solo la versión de 800 px, que ya viene recortada con su marca de agua a la vista (RECORTES en tools/marca_agua.py)
     g.innerHTML = FOTOS.map(function(x, i){
       return x.video ? '<button type="button" class="' + x.c + '" data-foto="' + i + '" aria-label="' + T.ver_video + ": " + x[IDIOMA] + '"><video src="' + B + x.f + '.mp4" poster="' + B + x.f + '.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><\/video><span class="g-play"><svg class="ic" aria-hidden="true"><use href="#i-sigue"/><\/svg><\/span><\/button>'
-        : '<button type="button" class="' + x.c + '" data-foto="' + i + '"><img src="' + B + x.f + '-800.webp" srcset="' + B + x.f + "-800.webp 800w, " + B + x.f + '.webp 1600w" sizes="' + (/ancha/.test(x.c) ? "(max-width:899px) 94vw, 600px" : "(max-width:899px) 46vw, 300px") + '" width="' + x.w + '" height="' + x.h + '" loading="lazy" decoding="async" alt="' + x[IDIOMA] + '"><\/button>';
+        : '<button type="button" class="' + x.c + '" data-foto="' + i + '"><img src="' + B + x.f + '-800.webp"' + (/g-izq/.test(x.c) ? "" : ' srcset="' + B + x.f + "-800.webp 800w, " + B + x.f + '.webp 1600w" sizes="' + (/ancha/.test(x.c) ? "(max-width:899px) 94vw, 600px" : "(max-width:899px) 46vw, 300px") + '"') + ' width="' + x.w + '" height="' + x.h + '" loading="lazy" decoding="async" alt="' + x[IDIOMA] + '"><\/button>';
     }).join("");
     // El video se mueve solo mientras se ve, y respeta la pausa y el movimiento reducido.
     $$("video", g).forEach(function(d){

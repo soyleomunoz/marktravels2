@@ -32,9 +32,10 @@
   function galeria(){
     var g = $("#lista-fotos"), v = $("#visor"), n = 0, x0 = null; if(!g) return;
     var B = RAIZ + "img/viajes/", im = $("img", v), vi = $("video", v);
+    // g-izq: solo la versión de 800 px, que ya viene recortada con su marca de agua a la vista (RECORTES en tools/marca_agua.py)
     g.innerHTML = FOTOS.map(function(x, i){
       return x.video ? '<button type="button" class="' + x.c + '" data-foto="' + i + '" aria-label="' + T.ver_video + ": " + x[IDIOMA] + '"><video src="' + B + x.f + '.mp4" poster="' + B + x.f + '.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="g-play"><svg class="ic" aria-hidden="true"><use href="#i-sigue"/></svg></span></button>'
-        : '<button type="button" class="' + x.c + '" data-foto="' + i + '"><img src="' + B + x.f + '-800.webp" srcset="' + B + x.f + "-800.webp 800w, " + B + x.f + '.webp 1600w" sizes="' + (/ancha/.test(x.c) ? "(max-width:899px) 94vw, 600px" : "(max-width:899px) 46vw, 300px") + '" width="' + x.w + '" height="' + x.h + '" loading="lazy" decoding="async" alt="' + x[IDIOMA] + '"></button>';
+        : '<button type="button" class="' + x.c + '" data-foto="' + i + '"><img src="' + B + x.f + '-800.webp"' + (/g-izq/.test(x.c) ? "" : ' srcset="' + B + x.f + "-800.webp 800w, " + B + x.f + '.webp 1600w" sizes="' + (/ancha/.test(x.c) ? "(max-width:899px) 94vw, 600px" : "(max-width:899px) 46vw, 300px") + '"') + ' width="' + x.w + '" height="' + x.h + '" loading="lazy" decoding="async" alt="' + x[IDIOMA] + '"></button>';
     }).join("");
     // El video se mueve solo mientras se ve, y respeta la pausa y el movimiento reducido.
     $$("video", g).forEach(function(d){
