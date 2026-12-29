@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-qxmyBVF2cmjl3r5FlY5rh7NMHl1fpbifMbnjIP8AlEU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-yWBluaUb9jAMKoD4382kVEsE7Dq7LdyymFYfSkzx2Zw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/blog_estatico.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>De Santiago a Mendoza, cruzando os Andes | Mark Travels</title>
@@ -184,6 +184,10 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 [data-modo="real"]:not([data-simulado]) [data-tema-real],:is([data-modo="claro"],[data-modo="oscuro"]) .redondo[data-tema]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
 .aviso-tema{position:fixed;z-index:46;left:50%;top:calc(var(--nav) + 26px);transform:translate(-50%,-8px);padding:10px 16px 8px;border-radius:999px;background:var(--hd);color:var(--bg);font-weight:700;font-size:.86rem;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s var(--sale)}
 .aviso-tema.ve{opacity:1;transform:translate(-50%,0)}
+/* Leyenda de los botones redondos, al instante (sin la espera del title del navegador): van con data-tip, nunca title */
+.nav .redondo,.menu__pie .redondo{position:relative}
+@media (hover:hover) and (pointer:fine){[data-tip]:is(.nav .redondo,.menu__pie .redondo,#pausa):hover::after{content:attr(data-tip);position:absolute;z-index:5;top:calc(100% + 8px);left:50%;translate:-50% 0;padding:7px 10px 5px;border-radius:9px;background:var(--hd);color:var(--bg);font:600 .76rem/1.2 Overpass,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;white-space:nowrap;pointer-events:none}
+.menu__pie .redondo[data-tip]:hover::after,#pausa[data-tip]:hover::after{top:auto;bottom:calc(100% + 8px)}#pausa[data-tip]:hover::after{left:0;translate:none}.menu__pie .redondo:last-child[data-tip]:hover::after{left:auto;right:0;translate:none}.idiomas[open] .redondo::after{display:none!important}}
 .abre-menu{display:none}
 .abre-menu i{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:currentColor;top:16px}.abre-menu i+i{top:23px}
 @media (hover:hover) and (pointer:fine){
@@ -426,13 +430,13 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     </nav>
     <div class="nav__der">
       <details class="idiomas">
-        <summary class="redondo" aria-label="Idioma: PT" title="Idioma"><span>PT</span></summary>
+        <summary class="redondo" aria-label="Idioma: PT" data-tip="Idioma"><span>PT</span></summary>
         <div class="idiomas__lista"><a href="../../destinos/mendoza.html" data-lang="es" hreflang="es" lang="es">Español</a><a href="../../en/destinations/mendoza.html" data-lang="en" hreflang="en" lang="en">English</a><a href="../../pt/destinos/mendoza.html" data-lang="pt" hreflang="pt" lang="pt" aria-current="true">Português</a></div>
       </details>
       <button type="button" class="redondo" data-tema aria-label="Cambiar entre tema claro y oscuro"><svg class="ic ic--sol" aria-hidden="true"><use href="#i-sol"/></svg><svg class="ic ic--luna" aria-hidden="true"><use href="#i-luna"/></svg></button>
       <button type="button" class="redondo" data-tema-real aria-label="Tema real"><svg class="ic" aria-hidden="true"><use href="#i-real"/></svg></button>
       <a class="btn btn--rojo btn--chico" href="../#cotizar">Pedir orçamento</a>
-      <button type="button" class="redondo abre-menu" id="abre-menu" aria-haspopup="dialog" aria-label="Abrir menu"><i></i><i></i></button>
+      <button type="button" class="redondo abre-menu" id="abre-menu" aria-haspopup="dialog" aria-label="Abrir menu" data-tip="Abrir menu"><i></i><i></i></button>
     </div>
   </div>
 </header>
@@ -603,8 +607,8 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
   function otroTema(){ return doc.getAttribute("data-theme") === "light" ? "dark" : "light"; }
   function rotularTema(){
     var si = doc.getAttribute("data-modo") === "real", t = TXT_MODO[otroTema()];
-    $$("[data-tema]").forEach(function(b){ b.setAttribute("aria-label", t); b.title = t; });
-    $$("[data-tema-real]").forEach(function(b){ b.setAttribute("aria-label", TXT_MODO.real); b.setAttribute("aria-pressed", si); b.title = TXT_MODO.real + ": " + (si ? TXT_MODO.si : TXT_MODO.no); });
+    $$("[data-tema]").forEach(function(b){ b.setAttribute("aria-label", t); b.dataset.tip = t; });
+    $$("[data-tema-real]").forEach(function(b){ b.setAttribute("aria-label", TXT_MODO.real); b.setAttribute("aria-pressed", si); b.dataset.tip = TXT_MODO.real + ": " + (si ? TXT_MODO.si : TXT_MODO.no); });
   }
   function avisoTema(txt){
     var a = $(".aviso-tema"); if(!a){ a = document.createElement("div"); a.className = "aviso-tema"; a.setAttribute("role", "status"); document.body.appendChild(a); }

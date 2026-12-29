@@ -167,8 +167,8 @@ JS_ARTICULO = """(function(){
   function otroTema(){ return doc.getAttribute("data-theme") === "light" ? "dark" : "light"; }
   function rotularTema(){
     var si = doc.getAttribute("data-modo") === "real", t = TXT_MODO[otroTema()];
-    $$("[data-tema]").forEach(function(b){ b.setAttribute("aria-label", t); b.title = t; });
-    $$("[data-tema-real]").forEach(function(b){ b.setAttribute("aria-label", TXT_MODO.real); b.setAttribute("aria-pressed", si); b.title = TXT_MODO.real + ": " + (si ? TXT_MODO.si : TXT_MODO.no); });
+    $$("[data-tema]").forEach(function(b){ b.setAttribute("aria-label", t); b.dataset.tip = t; });
+    $$("[data-tema-real]").forEach(function(b){ b.setAttribute("aria-label", TXT_MODO.real); b.setAttribute("aria-pressed", si); b.dataset.tip = TXT_MODO.real + ": " + (si ? TXT_MODO.si : TXT_MODO.no); });
   }
   function avisoTema(txt){
     var a = $(".aviso-tema"); if(!a){ a = document.createElement("div"); a.className = "aviso-tema"; a.setAttribute("role", "status"); document.body.appendChild(a); }
