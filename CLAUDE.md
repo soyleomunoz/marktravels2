@@ -363,3 +363,4 @@ carga antes de "Aceptar" y la política muestra la versión que corresponde.
   una galaxia (Vía Láctea o Andrómeda), una constelación y la estación, en orden al azar. En Planetas y en Constelaciones también al azar, y nada se repite hasta que hayan pasado los demás. También cambia con qué parte cada vez (`bolsa()`, `entrada()` y `armar()` en constelaciones.js).
   La marca de la estación es `iss`, nunca `e`: ese nombre lo usan las constelaciones para sus estrellas, y por eso en vez de cada constelación se veía la estación.
   La Vía Láctea ahora tiene su turno en Todo (`brillar()` funde un segundo cielo con ella brillante). Se sumaron Mercurio, Urano y Neptuno, chicos y de cerca (mapas de Solar System Scope, CC BY 4.0). La Tierra no va: el cielo se mira desde ella.
+- X del Easter Egg en rojo (pedido de Leonardo, 29 dic 2026): fondo rojo de la marca con la X blanca, para que contraste con el visto verde.

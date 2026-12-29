@@ -13,7 +13,7 @@
 .pruebas__sep{flex:none;width:1px;height:20px;margin:0 3px;background:var(--linea2)}
 .pruebas__barra button[data-activo],.pruebas__txt[aria-pressed="true"]{background:var(--hd);color:var(--bg)}
 .pruebas button[aria-expanded="true"]{box-shadow:inset 0 0 0 1.5px var(--hd)}.pruebas button[data-activo][aria-expanded="true"]{box-shadow:0 0 0 2px var(--vidrio),0 0 0 3.5px var(--hd)}
-.pruebas .pruebas__ok{background:#0a7239;color:#fff}
+.pruebas .pruebas__ok{background:#0a7239;color:#fff}.pruebas .pruebas__cerrar{background:var(--rojo);color:#fff} /* cerrar en rojo y aceptar en verde */
 .pruebas__fijar{cursor:grab!important;touch-action:none;-webkit-user-select:none;user-select:none}.pruebas.moviendo,.pruebas.moviendo .pruebas__fijar{cursor:grabbing!important}
 .pruebas__fijar svg:last-child,.pruebas__fijar[aria-pressed="true"] svg:first-child,.pruebas__dn[aria-checked="false"] svg:last-child,.pruebas__dn[aria-checked="true"] svg:first-child{display:none}
 .pruebas__fijar[aria-pressed="true"] svg:last-child{display:block}
@@ -31,7 +31,7 @@
 /* transparente con el mouse o el dedo fuera, y grupo escondido hasta volver al menú; el pincho lo deja fijo */
 .pruebas,.cuentas{transition:opacity .22s ease-out,visibility 0s}
 .pruebas.tenue{opacity:.46}.cuentas.tenue{opacity:.66}
-@media (hover:hover){.pruebas.tenue:hover,.cuentas.tenue:has(:hover){opacity:1}.pruebas button:not(:disabled,[aria-pressed="true"],[data-activo],.pruebas__ok,[data-p]):hover{background:var(--linea2)}}
+@media (hover:hover){.pruebas.tenue:hover,.cuentas.tenue:has(:hover){opacity:1}.pruebas button:not(:disabled,[aria-pressed="true"],[data-activo],.pruebas__ok,.pruebas__cerrar,[data-p]):hover{background:var(--linea2)}}
 .pruebas.plegado .pruebas__grupo,.pruebas.moviendo .pruebas__grupo{display:none}
 .pruebas.abajo{flex-direction:column-reverse}.pruebas.abajo .pruebas__grupo{padding:5px 0 1px;margin:5px 0 0;border-bottom:0;border-top:1px solid var(--linea2)}
 /* descripción de cada ícono, al instante */
