@@ -72,7 +72,7 @@ window.PANEL_PRUEBAS = function(K){
       if(q[1] === "lluvia"){ var ic = on && n === 2 ? "tormenta" : "lluvia"; if(b._k !== ic){ b._k = ic; K.$("svg", b).innerHTML = IC[ic]; } } // con tormenta, el ícono del rayo
       b.toggleAttribute("data-apagada", q[1] === "estrellas" && !on && K.$('.pruebas__motor [data-p="fugaz"]', p).getAttribute("aria-disabled") === "true");
       var sig = !on ? "" : q[1] === "constelaciones" || !q[3] ? q[2][(n + 1) % q[2].length][1] : n < q[2].length - 1 ? q[2][n + 1][1] : "apagar";
-      b.dataset.tip = b.hasAttribute("data-apagada") ? "Estrellas: solo de noche y despejado" : on && q[2].length > 1 ? t + ". Otro toque: " + sig : DICE[q[1]];
+      b.dataset.tip = b.hasAttribute("data-apagada") ? "Estrellas: solo de noche, despejado o con pocas nubes" : on && q[2].length > 1 ? t + ". Otro toque: " + sig : DICE[q[1]];
       K.$$("u", b).forEach(function(u, k){ u.className = on && k === n ? "si" : ""; });
     }); });
   }
@@ -330,7 +330,7 @@ window.PANEL_PRUEBAS = function(K){
     // Las estrellas solo se ven de noche y con el cielo despejado: si no, un aviso breve
     var esEstrella = v === "estrellas" || v === "fugaz";
     var eraFijo = temaFijo(), prendido = b.getAttribute("aria-pressed") === "true"; if(v && v !== "real") probarReal();
-    if(esEstrella && !K.puedeFugaz()){ if(eraFijo){ window.MODO_PRUEBA = false; window.TEMA_PRUEBA = null; K.temaSegunSol(); } K.aviso(K.doc.classList.contains("pausa") ? "Animaciones en pausa" : "Solo de noche y despejado"); return; }
+    if(esEstrella && !K.puedeFugaz()){ if(eraFijo){ window.MODO_PRUEBA = false; window.TEMA_PRUEBA = null; K.temaSegunSol(); } K.aviso(K.doc.classList.contains("pausa") ? "Animaciones en pausa" : "Solo de noche, despejado o con pocas nubes"); return; }
     if(v) usado = true;
     var sigue = nocturno(K.aMano) && (v === "noche" || v === "luna"); // con aurora o constelaciones, cambiar la luna no quita las estrellas elegidas
     if(v && !esEstrella && !VIENTOS[v] && !FIESTAS[v] && !sigue) estrellasPorDefecto(); // al elegir hora o clima vuelve la estrella fugaz, si se dan las condiciones

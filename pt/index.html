@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-eAk5fi/283qjDLqVGfL/Lb7MqZSTtNiEQwAWY/ew04w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-m24S8yH1GaGzD5JzPZgi67adCGnt6Dk0TpOTfY9bA+s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -490,7 +490,7 @@ html:not([data-modo="real"]) .aurora,[data-theme="light"]:not(.tema-lento) .auro
 .astro{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .6s linear}.astro.se-va{opacity:0}.escena.de-cerca .luna{opacity:0!important;transition:none}.escena.de-cerca .constel--frente{opacity:0!important;transition:opacity .3s linear}html:not(.en-inicio) .cielo-ficha{opacity:0;visibility:hidden}
 html:not([data-modo="real"]) .constel,[data-theme="light"]:not(.tema-lento) .constel{display:none}
 .escena[data-clima="constelaciones"]:not(.con-luna) .luna,.escena[data-clima="aurora"] .luna{--velo:0} /* con aurora nunca hay luna */
-/* Estrella fugaz: solo tema real, de noche y despejado. La crea lanzarFugaz(): <i> es la estela y <b> la cabeza, que destella al final. --fc: tono de la estela */
+/* Estrella fugaz: solo tema real, de noche, despejado o con pocas nubes. La crea lanzarFugaz(): <i> es la estela y <b> la cabeza, que destella al final. --fc: tono de la estela */
 .fugaz{position:absolute;z-index:1;width:var(--fl);height:var(--fg);transform-origin:0 50%;opacity:0;pointer-events:none}
 .fugaz i{position:absolute;inset:0;border-radius:9px;transform-origin:0 50%;background:linear-gradient(90deg,#f7f8f4,rgba(var(--fc),.62) 14%,rgba(var(--fc),0))}
 .fugaz b{position:absolute;left:0;top:50%;width:calc(var(--fg)*5);height:calc(var(--fg)*5);margin:calc(var(--fg)*-2.5) 0 0 calc(var(--fg)*-2.5);border-radius:50%;background:radial-gradient(circle,#fbfbf7 0 20%,rgba(var(--fc),.5) 34%,rgba(var(--fc),0) 70%)}
@@ -2264,12 +2264,13 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         antes = ahora; dibujar((ahora - t0) / 1000);
       })(performance.now());
     }
-    // Estrella fugaz: con el tema real, de noche y despejado. La primera a los 5 s y después una cada 20 a 45 s al azar
+    // Estrella fugaz: con el tema real, de noche, con cielo despejado o pocas nubes (pasa por detrás de ellas). La primera a los 5 s y después una cada 20 a 45 s al azar
     // (cada 8 a 20 s con el panel de pruebas abierto, que muestra el contador y el botones Lanzar y Cancelar).
     // Lluvia de estrellas, todos los años: Eta Acuáridas (4 al 7 de mayo) y Gemínidas (12 al 15 de diciembre): cada 4 a 9 s, a veces de a dos,
     // y una ráfaga de 4 o 5 seguidas más o menos una vez por minuto (rafagaProx: desde cuándo puede salir la próxima).
-    var fugazT = 0, fugazProx = 0, fugazCuenta, fugazVista = false, fugazPanel = false, lluviaMano = null, /* null: según la fecha */ rafagaProx = Date.now() + 12000, rafagaFin = 0;
-    function hayLluvia(){ var m = fechaChile().md; return lluviaMano !== null ? lluviaMano : (m >= 504 && m <= 507) || (m >= 1212 && m <= 1215); }
+    var fugazT = 0, fugazProx = 0, fugazCuenta, fugazVista = false, fugazPanel = false, lluviaMano = null, /* null: según la fecha y la suerte */ rafagaProx = Date.now() + 12000, rafagaFin = 0;
+    var lluviaSuerte = Math.random() < .25; // las demás noches, una de cada cuatro visitas ve lluvia de estrellas; el resto, estrellas fugaces sueltas
+    function hayLluvia(){ var m = fechaChile().md; return lluviaMano !== null ? lluviaMano : lluviaSuerte || (m >= 504 && m <= 507) || (m >= 1212 && m <= 1215); }
     function cuentaFugaz(){
       if(fugazProx && fugazPanel !== !!panelEl && fugazVista) programarFugaz(); // al abrir o cerrar el panel cambia el ritmo
       fugazPanel = !!panelEl; clearInterval(fugazCuenta);
@@ -2323,7 +2324,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     // Cancelar (contador del menú de prueba): apaga las estrellas en el clima que se está viendo. Vuelven al elegir un clima, Real o Lluvia de estrellas, o al cerrar el menú.
     var fugazNo = null;
     function claveClima(){ return esc.dataset.clima || "despejado"; }
-    function puedeFugaz(){ return !!esc.animate && !quieto.matches && !parado() && evento !== "nuevo" && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && (!esc.dataset.clima || esc.dataset.clima === "aurora" || esc.dataset.clima === "constelaciones") && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6); }
+    function puedeFugaz(){ return !!esc.animate && !quieto.matches && !parado() && evento !== "nuevo" && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && (!esc.dataset.clima || esc.dataset.clima === "pocas" || esc.dataset.clima === "aurora" || esc.dataset.clima === "constelaciones") && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6); }
     function apagarFugaz(){ fugazNo = claveClima(); lluviaMano = null; revisarFugaz(); }
     function cancelarFugaz(){ var ll = hayLluvia(); apagarFugaz(); aviso(ll ? "Lluvia de estrellas cancelada" : "Estrella fugaz cancelada"); }
     function revisarFugaz(){
@@ -2887,7 +2888,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); astros(); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=41"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=42"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }
