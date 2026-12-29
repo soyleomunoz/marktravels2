@@ -1,0 +1,158 @@
+/* Mark Travels · Fotos del próximo destino delante de la van (pedido de Leonardo, 29 dic 2026). Solo computador; lo carga index.html.
+   Dos fotos solapadas que se alternan cada 7 s, siempre del destino final que muestra el letrero (DESTINOS[k].inicio).
+   De día las lleva un dron que sale del techo de la van. De noche, y de día con lluvia, nieve, tormenta o viento fuerte, las muestra un proyector
+   que sale del mismo lugar del techo. En las festividades no aparecen. Al cambiar este archivo o el .css, subir VP en index.html. */
+window.PROXIMO = function(K){
+  "use strict";
+  var $ = K.$, esc = K.esc, doc = K.doc, T = K.T, hero = esc.closest(".hero"), van = $(".van", esc), caja = $(".van__caja", esc);
+  var MALO = { llovizna: 1, lluvia: 1, tormenta: 1, nieve: 1 }, SUAVE = "cubic-bezier(.45,0,.25,1)", SALE = "cubic-bezier(.16,1,.3,1)";
+  var est = { eq: "", on: false, clave: "" }, ocupado = false, M = null, frente = 0, reloj = 0, quiere = K.leer("mark-fotos") !== "no";
+  function nodo(html){ var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; }
+  function fondo(n){ return ' style="background-image:url(' + K.raiz + "img/proximo/" + n + '.webp)"'; }
+  var DRON = "<b" + fondo("dron") + '></b><b class="h"' + fondo("dron-helices") + "></b><s></s><s></s>";
+
+  var polvo = ""; for(var i = 0; i < 14; i++) polvo += '<circle r="' + (.7 + (i * 7 % 5) * .2).toFixed(1) + '" style="animation-delay:-' + (i * 1.37 % 5).toFixed(2) + 's"/>';
+  var px = nodo('<div class="px"><svg class="px-luz"><defs><linearGradient id="px-g" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3cf" stop-opacity=".78"/><stop offset=".3" stop-color="#fff3cf" stop-opacity=".3"/><stop offset="1" stop-color="#fff3cf" stop-opacity=".07"/></linearGradient></defs><polygon fill="url(#px-g)"/>' + polvo + "</svg>"
+    + '<div class="px-sube"><div class="px-cuelga"><div class="px-fotos"><svg class="px-hilos"><path/></svg><figure class="px-f"><img alt=""><figcaption></figcaption></figure><figure class="px-f"><img alt=""><figcaption></figcaption></figure></div></div>'
+    + '<div class="px-x"><div class="px-y"><div class="px-dron" style="visibility:hidden">' + DRON + "</div></div></div></div></div>");
+  var techo = nodo('<div class="px-techo"><i class="px-proy"' + fondo("proyector") + '></i><div class="px-dron" style="position:absolute">' + DRON + '</div><i class="px-base"></i></div>');
+  esc.insertBefore(px, $(".calzada", esc).nextSibling); caja.insertBefore(techo, caja.firstChild); esc.classList.add("con-px");
+  var luz = $(".px-luz", px), rayo = $("polygon", luz), hilos = $(".px-hilos path", px), fotos = $(".px-fotos", px), F = px.querySelectorAll(".px-f"),
+      ejeX = $(".px-x", px), ejeY = $(".px-y", px), vuelo = $(".px-dron", ejeY), parque = $(".px-dron", techo), proy = $(".px-proy", techo);
+  ejeX.style.cssText = ejeY.style.cssText = "left:0;top:0"; fotos.style.opacity = 0;
+
+  // Enlace a la página del destino (la escena es solo dibujo: el enlace va aparte, para mouse y teclado) y botón para mostrar u ocultar
+  var va = nodo('<a class="px-va" href="#"></a>'); hero.appendChild(va);
+  var bot = nodo('<button type="button" class="flota-pausa flota-fotos" id="ver-fotos"><svg class="ic" aria-hidden="true"><use href="#i-fotos"/></svg></button>'); $("#pausa").before(bot);
+  function rotular(){ var t = quiere ? T.px_ocultar : T.px_ver; bot.setAttribute("aria-label", t); bot.dataset.tip = t; bot.setAttribute("aria-pressed", quiere); }
+  bot.addEventListener("click", function(){ quiere = !quiere; K.guardar("mark-fotos", quiere ? "si" : "no"); rotular(); revisar(); }); rotular();
+
+  function espera(ms){ return new Promise(function(r){ setTimeout(r, K.quieto.matches ? 0 : ms); }); }
+  // Anima y deja puesto el último estado, para poder partir desde ahí la próxima vez
+  function mover(el, cuadros, ms, curva, atras){
+    var fin = cuadros[cuadros.length - 1]; function dejar(){ for(var p in fin) if(p !== "offset" && p !== "easing") el.style[p] = fin[p]; }
+    if(K.quieto.matches || !ms){ dejar(); return Promise.resolve(); }
+    var a = el.animate(cuadros, { duration: ms, easing: curva || SUAVE, delay: atras || 0, fill: "both" });
+    return new Promise(function(r){ a.onfinish = a.oncancel = function(){ dejar(); a.onfinish = a.oncancel = null; a.cancel(); r(); }; });
+  }
+  function en(x, y, s, g){ return "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) scale(" + (s || 1) + ") rotate(" + (g || 0) + "deg)"; }
+
+  // Dónde cabe todo: entre la van y el borde derecho, bajo el logo y sobre el camino, sin tapar el logo
+  function medir(){
+    var h = hero.getBoundingClientRect(), v = van.getBoundingClientRect(), e = $(".hero__logo .emblema", hero).getBoundingClientRect(), c = $(".calzada", esc).getBoundingClientRect();
+    var W = h.width, vx = v.left - h.left, vy = v.top - h.top, vw = v.width, L = vx + vw * .9, B = c.top - h.top + 9, cx = e.left - h.left + e.width / 2, cy = e.top - h.top + e.height / 2, r = e.width / 2 * .985 + 9;
+    var tope = W - (B > window.innerHeight - 96 ? 98 : 26); // en pantallas bajas, lugar para el botón de WhatsApp
+    function techoEn(a, b){ var d = a > cx ? a - cx : b < cx ? cx - b : 0; return d >= r ? 84 : cy + Math.sqrt(r * r - d * d); } // hasta dónde se puede subir entre a y b
+    for(var w = Math.min(330, W * .19); w >= 150; w -= 3){
+      var alto = Math.round((w - 12) * .75 + 6 + 24), R = Math.min(tope, L + w * 1.62), s = .82, a = { x: R - w, y: B - alto, s: 1 }, b = { x: R - w * 1.62, y: B - alto * s - alto * .07, s: s };
+      if(b.x < vx + vw * .84 || a.y < techoEn(a.x, a.x + w) || b.y < techoEn(b.x, b.x + w * s)) continue;
+      var dw = Math.max(104, Math.min(vw * .25, w * .66)), dh = dw * 156 / 556, dy = a.y - dh * .8 - 14;
+      for(var dx = a.x - dw * .3; dx <= R - dw; dx += 4) if(dy >= techoEn(dx, dx + dw)) return { w: w, h: alto, a: a, b: b, R: R, B: B, dw: dw, dh: dh, dx: dx, dy: dy, px0: vx + vw * .57 - dw / 2, py0: vy + vw / 2.413 * .011 - 2 - dh, lx: vx + vw * (.57 + .12 * .56), ly: vy - 2 - vw * .12 * 140 / 257 * .64 + vw / 2.413 * .011, cx: cx };
+    }
+    return null;
+  }
+  function ubicar(){
+    M = medir(); if(!M) return;
+    px.style.setProperty("--w", M.w + "px"); px.style.setProperty("--h", M.h + "px"); esc.style.setProperty("--dw", M.dw.toFixed(1) + "px");
+    var gx = M.dx + M.dw * .479, gy = M.dy + M.dh * .8, m = M.w * M.b.s;
+    px.style.setProperty("--gx", gx.toFixed(1) + "px"); px.style.setProperty("--gy", gy.toFixed(1) + "px");
+    hilos.setAttribute("d", [[M.a.x + M.w * .16, M.a.y + 3], [M.a.x + M.w * .84, M.a.y + 3], [M.b.x + m * .16, M.b.y + 3]].map(function(p){ return "M" + gx + " " + gy + "L" + p.join(" "); }).join(""));
+    // haz: del lente a las esquinas de las dos fotos
+    rayo.setAttribute("points", [[M.lx, M.ly - 3], [M.R, M.a.y + 6], [M.R, M.B - 28], [M.b.x, M.b.y + (M.h - 26) * M.b.s], [M.lx, M.ly + 3]].map(function(p){ return p.map(Math.round).join(); }).join(" "));
+    var g = $("linearGradient", luz); g.setAttribute("x1", M.lx); g.setAttribute("x2", M.R); g.setAttribute("y1", M.ly); g.setAttribute("y2", M.ly + 60);
+    luz.querySelectorAll("circle").forEach(function(c, i){ var t = .14 + (i * .618 % 1) * .5, u = (i * .381 + .2) % 1; c.setAttribute("cx", M.lx + (M.b.x - M.lx) * t * 1.7); c.setAttribute("cy", M.ly + ((M.a.y + 20 - M.ly) * (1 - u) + (M.B - 60 - M.ly) * u) * t); });
+    va.style.cssText = "left:" + M.b.x + "px;top:" + M.a.y + "px;width:" + (M.R - M.b.x) + "px;height:" + (M.B - M.a.y) + "px";
+    puestos(); if(est.on && est.eq === "dron" && !ocupado){ ejeX.style.transform = en(M.dx, 0); ejeY.style.transform = en(0, M.dy); }
+  }
+  function puestos(){ [0, 1].forEach(function(i){ var p = i === frente ? M.a : M.b; F[i].style.transform = en(p.x, p.y, p.s, est.cine ? 0 : i === frente ? .6 : -2.2); F[i].classList.toggle("atras", i !== frente); F[i].style.zIndex = i === frente ? 2 : 1; }); }
+
+  // Lo que corresponde mostrar ahora
+  function toca(){
+    var real = doc.getAttribute("data-modo") === "real", cl = real ? esc.dataset.clima : "", noche = doc.getAttribute("data-theme") !== "light", k = K.destino();
+    if(!K.ancho.matches || !M || !k || !K.destinos[k] || esc.dataset.evento || cl === "constelaciones") return { eq: "", on: false, clave: "", puede: false };
+    return { eq: noche || MALO[cl] || real && esc.dataset.viento === "fuerte" ? "cine" : "dron", on: quiere, clave: k + (noche ? "|noche" : "|dia"), puede: true };
+  }
+  function cargar(clave){
+    var k = clave.split("|"), d = K.destinos[k[0]], t = d[K.idioma], L = d.inicio && d.inicio[k[1]];
+    if(!L) L = (d.fotos || []).filter(function(f){ return !f.video && f.w > f.h; }).slice(0, 2).map(function(f){ var o = { f: f.f }; o[K.idioma] = t.nombre; return o; });
+    if(L.length < 2) return Promise.reject();
+    va.href = K.carpeta + k[0] + ".html"; va.setAttribute("aria-label", T.px_va.replace("{d}", t.nombre)); frente = 0;
+    return Promise.all(L.slice(0, 2).map(function(f, i){
+      var im = $("img", F[i]); $("figcaption", F[i]).textContent = f[K.idioma] + (f.ref ? ". " + T.px_ref : ""); im.src = K.raiz + "img/viajes/" + f.f + "-800.webp"; return im.decode();
+    }));
+  }
+
+  // El dron o el proyector sube desde adentro del techo, o se guarda ahí
+  function sacar(eq){ var e = eq === "cine" ? proy : parque; techo.dataset.eq = eq; px.dataset.eq = eq; e.style.visibility = "visible"; return mover(e, [{ transform: "translateY(115%)" }, { transform: "translateY(0)" }], 900, SALE); }
+  function meter(eq){ var e = eq === "cine" ? proy : parque; return mover(e, [{ transform: "translateY(0)" }, { transform: "translateY(115%)" }], 650).then(function(){ e.style.visibility = "hidden"; delete techo.dataset.eq; }); }
+
+  function prender(eq, clave){
+    est.cine = eq === "cine";
+    return cargar(clave).then(function(){
+      puestos();
+      if(eq === "cine"){
+        mover(luz, [{ opacity: 0 }, { opacity: .7, offset: .16 }, { opacity: .12, offset: .28 }, { opacity: 1 }], 900, "linear");
+        return espera(520).then(function(){ return mover(fotos, [{ opacity: 0, transform: "none" }, { opacity: .55, offset: .2 }, { opacity: .2, offset: .34 }, { opacity: 1, transform: "none" }], 800, "linear"); });
+      }
+      parque.classList.add("gira"); vuelo.classList.add("gira");
+      return espera(650).then(function(){
+        ejeX.style.transform = en(M.px0, 0); ejeY.style.transform = en(0, M.py0); vuelo.style.visibility = "visible"; parque.style.visibility = "hidden";
+        var alza = M.py0 - 16;
+        return mover(ejeY, [{ transform: en(0, M.py0) }, { transform: en(0, alza) }], 520, "ease-out").then(function(){
+          mover(vuelo, [{ transform: "rotate(0deg)" }, { transform: "rotate(6deg)", offset: .3 }, { transform: "rotate(4deg)", offset: .7 }, { transform: "rotate(0deg)" }], 2200, "ease-in-out");
+          mover(ejeX, [{ transform: en(M.px0, 0) }, { transform: en(M.dx, 0) }], 2100);
+          return mover(ejeY, [{ transform: en(0, alza) }, { transform: en(0, M.dy) }], 1150, SUAVE, 1050);
+        });
+      }).then(function(){ // las fotos se descuelgan
+        fotos.style.transformOrigin = "var(--gx) var(--gy)";
+        return mover(fotos, [{ opacity: 0, transform: "scale(.3,.12)" }, { opacity: 1, offset: .35 }, { opacity: 1, transform: "scale(1)" }], 720, SALE);
+      });
+    }).then(function(){ px.classList.add("vuela"); va.classList.add("ve"); reloj = 0; });
+  }
+  function apagar(eq){
+    va.classList.remove("ve"); px.classList.remove("vuela");
+    if(eq === "cine"){ mover(fotos, [{ opacity: 1 }, { opacity: 0 }], 420, "linear"); return mover(luz, [{ opacity: 1 }, { opacity: 0 }], 520, "linear", 180); }
+    return mover(fotos, [{ opacity: 1, transform: "scale(1)" }, { opacity: 1, offset: .7 }, { opacity: 0, transform: "scale(.3,.12)" }], 480).then(function(){
+      if(!M) return; var alza = M.py0 - 16;
+      mover(vuelo, [{ transform: "rotate(0deg)" }, { transform: "rotate(-6deg)", offset: .35 }, { transform: "rotate(0deg)" }], 1900, "ease-in-out");
+      mover(ejeY, [{ transform: en(0, M.dy) }, { transform: en(0, alza) }], 950);
+      return mover(ejeX, [{ transform: en(M.dx, 0) }, { transform: en(M.px0, 0) }], 1800).then(function(){ return mover(ejeY, [{ transform: en(0, alza) }, { transform: en(0, M.py0) }], 520, "ease-in-out"); });
+    }).then(function(){ vuelo.style.visibility = "hidden"; parque.style.visibility = "visible"; parque.classList.remove("gira"); vuelo.classList.remove("gira"); });
+  }
+
+  // Lleva la escena a lo que corresponde, paso a paso; si algo cambia mientras tanto, sigue con lo nuevo al terminar el paso
+  function revisar(){
+    var q = toca(); bot.classList.toggle("ve", q.puede); if(ocupado) return;
+    var p = null;
+    if(est.on && (!q.on || q.eq !== est.eq || q.clave !== est.clave)) p = apagar(est.eq).then(function(){ est.on = false; });
+    else if(est.eq && q.eq !== est.eq) p = meter(est.eq).then(function(){ est.eq = ""; });
+    else if(!est.eq && q.eq) p = sacar(q.eq).then(function(){ est.eq = q.eq; });
+    else if(!est.on && q.on) p = prender(q.eq, q.clave).then(function(){ est.on = true; est.clave = q.clave; });
+    if(!p) return;
+    ocupado = true;
+    p.then(function(){ ocupado = false; if(M) ubicar(); revisar(); }, function(){ ocupado = false; setTimeout(revisar, 15000); }); // si una foto no carga, se intenta de nuevo más tarde
+  }
+
+  // Cada 7 s cambian de lugar: colgadas del dron se cruzan; en el proyector, como una diapositiva, se va una y entra la otra
+  function alternar(){
+    if(ocupado || !est.on) return; ocupado = true; var a = frente, b = 1 - frente, A = M.a, Z = M.b, p;
+    if(est.eq === "cine") p = mover(fotos, [{ opacity: 1 }, { opacity: 0 }], 260, "linear").then(function(){ frente = b; puestos(); return mover(fotos, [{ opacity: 0 }, { opacity: .6, offset: .3 }, { opacity: .35, offset: .42 }, { opacity: 1 }], 620, "linear"); });
+    else {
+      var lado = M.w * .24;
+      setTimeout(function(){ F[b].style.zIndex = 2; F[a].style.zIndex = 1; F[a].classList.add("atras"); F[b].classList.remove("atras"); }, 430);
+      mover(F[a], [{ transform: en(A.x, A.y, 1, .6) }, { transform: en(A.x + 10, A.y - 2, .94, 1.4), offset: .43 }, { transform: en(Z.x, Z.y, Z.s, -2.2) }], 1000, SUAVE);
+      p = mover(F[b], [{ transform: en(Z.x, Z.y, Z.s, -2.2) }, { transform: en(Z.x - lado, Z.y - 3, Z.s * 1.04, -4), offset: .43 }, { transform: en(A.x, A.y, 1, .6) }], 1000, SUAVE).then(function(){ frente = b; });
+    }
+    p.then(function(){ ocupado = false; puestos(); revisar(); });
+  }
+  var encima = false; va.addEventListener("pointerenter", function(){ encima = true; }); va.addEventListener("pointerleave", function(){ encima = false; });
+  setInterval(function(){
+    if(!est.on || ocupado || encima || document.hidden || K.parado() || K.quieto.matches || hero.classList.contains("quieta")) return;
+    if((reloj += .5) >= 7){ reloj = 0; alternar(); }
+  }, 500);
+
+  var t = 0; function luego(){ clearTimeout(t); t = setTimeout(function(){ if(!ocupado) ubicar(); revisar(); }, 180); }
+  var o = new MutationObserver(luego); o.observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] }); o.observe(esc, { attributes: true, attributeFilter: ["data-clima", "data-viento", "data-evento"] });
+  document.addEventListener("mt-destino", luego); K.ancho.addEventListener("change", luego); new ResizeObserver(luego).observe(hero);
+  ubicar(); revisar();
+};

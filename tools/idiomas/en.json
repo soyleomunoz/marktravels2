@@ -256,6 +256,10 @@
     "cta_conductor": "Apply as a driver",
     "pausa": "Pause animations",
     "sigue": "Resume animations",
+    "px_ver": "Show photos of the destination",
+    "px_ocultar": "Hide photos of the destination",
+    "px_va": "See the trip to {d}",
+    "px_ref": "Reference image",
     "climas": {
       "despejado": "clear",
       "pocas": "a few clouds",

@@ -256,6 +256,10 @@
     "cta_conductor": "Quero ser motorista",
     "pausa": "Pausar animações",
     "sigue": "Retomar animações",
+    "px_ver": "Mostrar fotos do destino",
+    "px_ocultar": "Ocultar fotos do destino",
+    "px_va": "Ver a viagem a {d}",
+    "px_ref": "Imagem de referência",
     "climas": {
       "despejado": "céu limpo",
       "pocas": "algumas nuvens",
