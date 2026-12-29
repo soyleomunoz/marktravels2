@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-t4IdC0v+BFaQJEkdJimIEQE8V1aj3K7nRHmpcmHxqV8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-1KSg7yvRoSozVMcTS6plPiPFHsA3+wshfVqmpOgtud0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Group trips and bus hire from Santiago</title>
@@ -2243,11 +2243,11 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       e.style.cssText = "--fl:" + largo.toFixed(0) + "px;--fg:" + grosor.toFixed(1) + "px;--fc:" + (Math.random() < .5 ? "150,232,196" : "168,208,250") + ";left:" + x0.toFixed(0) + "px;top:calc(var(--nav) + " + Math.round(h * Math.random() * (corta ? (enRafaga ? .1 : .05) : .01)) + "px)";
       esc.insertBefore(e, $(".estrellas", esc));
       var giro = "rotate(" + (-g).toFixed(2) + "deg) translateX(";
-      // no se detiene nunca: sigue avanzando mientras se apaga de a poco, y la cabeza y la estela se achican con ella (antes frenaba de golpe y parecía chocar)
+      // no se detiene nunca: sigue avanzando con todo su brillo y se apaga recién casi al final (último 18 %) sin dejar de moverse; la cabeza y la estela se achican con ella (antes frenaba de golpe y parecía chocar)
       var largoV = d * 1.12, dur = viaje * 1.12 * 1.1, ms = { duration: dur, easing: "linear" };
-      e.animate([{ transform: giro + "0px)", opacity: 0 }, { opacity: brillo * .9, offset: .12 }, { opacity: brillo, offset: .4 }, { opacity: brillo * .62, offset: .62 }, { opacity: brillo * .2, offset: .84 }, { transform: giro + (-largoV).toFixed(0) + "px)", opacity: 0 }], ms).onfinish = function(){ e.remove(); };
-      e.firstChild.animate([{ transform: "scaleX(.15)" }, { transform: "scaleX(1)", offset: .25 }, { transform: "scaleX(1)", offset: .55 }, { transform: "scaleX(.45)" }], ms);
-      e.lastChild.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(" + (grande ? 1.25 : 1.1) + ")", opacity: 1, offset: .45 }, { transform: "scale(.7)", opacity: .7, offset: .7 }, { transform: "scale(.2)", opacity: 0 }], ms);
+      e.animate([{ transform: giro + "0px)", opacity: 0 }, { opacity: brillo * .9, offset: .12 }, { opacity: brillo, offset: .3 }, { opacity: brillo, offset: .82 }, { opacity: brillo * .55, offset: .92 }, { transform: giro + (-largoV).toFixed(0) + "px)", opacity: 0 }], ms).onfinish = function(){ e.remove(); };
+      e.firstChild.animate([{ transform: "scaleX(.15)" }, { transform: "scaleX(1)", offset: .25 }, { transform: "scaleX(1)", offset: .82 }, { transform: "scaleX(.45)" }], ms);
+      e.lastChild.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(" + (grande ? 1.25 : 1.1) + ")", opacity: 1, offset: .82 }, { transform: "scale(.8)", opacity: .75, offset: .92 }, { transform: "scale(.2)", opacity: 0 }], ms);
     }
     function rafagaFugaz(){
       rafagaProx = Date.now() + (panelEl ? 18000 + Math.random() * 12000 : 50000 + Math.random() * 20000); rafagaFin = Date.now() + 2600; // de a una ráfaga
