@@ -60,7 +60,7 @@ window.CONSTELACIONES = function(K){
       var LU = luna && caja($(".luna", esc)), der = T.x; [].forEach.call($(".hero__cta").children, function(n){ der = Math.max(der, caja(n).r); }); [].forEach.call($(".hero__txt").children, function(n){ var q = caja(n); if(q.y > T.b - 4 && q.b > q.y && !n.classList.contains("hero__cta")){ var g = document.createRange(); g.selectNodeContents(n); der = Math.max(der, caja(g).r); } });
       ZONAS.push({ x: T.r + 8, y: LU ? LU.b + 6 : N.b + 16, r: E.x + 12, b: V.y - 70 }, { x: der + 16, y: Math.max(T.b + 6, LU ? LU.b + 6 : 0), r: E.x + 24, b: V.y - 36 });
     }
-    pintarFondo(); valle(movil && lugar.y + lugar.r < cresta() ? null : lugar.x);
+    pintarFondo(); if(K.quieto.matches) abrir();
   }
   // ---- el lugar de los planetas y las galaxias: el círculo más grande que cabe entre el texto y el logo, con el valle de las montañas abierto ahí
   var MONTE = null; // perfil del símbolo #monte (0 = base, 1 = alto igual al ancho) y v, el centro de su valle más ancho
@@ -71,7 +71,7 @@ window.CONSTELACIONES = function(K){
     var v = 0, mejor = 1e9; for(i = 0; i < 925; i += 3){ var su = 0; for(var j = -90; j <= 90; j += 6) su += Math.max(0, h[(i + j + 925) % 925]) * (1 + (90 - Math.abs(j)) / 90); if(su < mejor){ mejor = su; v = i; } }
     return MONTE = { h: h, v: v / 1000 };
   }
-  function sierras(){ return [].map.call(esc.querySelectorAll(".sierra"), function(n){ var w = n.firstElementChild.getBoundingClientRect().width, cs = getComputedStyle(n); return { n: n, w: w, ml: parseFloat(cs.marginLeft) || 0, base: H - (parseFloat(cs.bottom) || 0) }; }); }
+  function sierras(){ return [].map.call(esc.querySelectorAll(".sierra:not(.sierra--sale)"), function(n){ var w = n.firstElementChild.getBoundingClientRect().width, cs = getComputedStyle(n); return { n: n, w: w, ml: parseFloat(cs.marginLeft) || 0, base: H - (parseFloat(cs.bottom) || 0) }; }); }
   function cresta(){ return Math.min.apply(0, sierras().map(function(q){ return q.base - q.w * .4; })); }
   function buscarLugar(h, E, V, nav, L, caja){
     var o = [], S = sierras(), M = perfil(), ex = (E.x + E.r) / 2, ey = (E.y + E.b) / 2, er = (E.r - E.x) / 2 + 12, tope = movil ? 96 : Math.min(150, V.y * .22), mejor = null, x, y;
@@ -87,22 +87,22 @@ window.CONSTELACIONES = function(K){
     }
     return mejor || { x: movil ? W * .75 : (texto.r + E.x) / 2, y: nav + 90, r: 50 };
   }
-  // ---- las montañas se deslizan despacio hasta dejar su valle en x y ahí esperan. No cambian de forma ni de altura; al salir de Espacio siguen su camino desde donde quedaron
-  var DESLIZA = 7000, corre = 0, meta = null;
-  function valle(x){
-    if(x === null ? meta === null : meta !== null && Math.abs(meta - x) < 3) return; cancelAnimationFrame(corre); meta = x;
-    if(x === null){ esc.classList.remove("sierra-fija"); [].forEach.call(esc.querySelectorAll(".sierra"), function(n){ n.style.transform = ""; }); return; }
-    if(K.quieto.matches){ sierras().forEach(function(q){ var pa = .925 * q.w, d = perfil().v * q.w + q.ml - x; q.n.style.transform = "translate3d(" + -(((d % pa) + pa) % pa) + "px,0,0)"; }); return; } // sin movimiento: quedan puestas de inmediato
-    esc.classList.add("sierra-fija"); var M = perfil(), lote = sierras().map(function(q){
-      var an = q.n.getAnimations ? q.n.getAnimations().filter(function(a){ return a.animationName === "pasa"; })[0] : null; if(!an) return null;
-      var dur = an.effect.getComputedTiming().duration, t = an.currentTime || 0, p = (t / dur) % 1, m = (M.v * q.w + q.ml - x) / (1.85 * q.w), d = ((m - p) % .5 + .5) % .5; if(d > .25) d -= .5; /* cada vuelta avanza dos dibujos */ if(t + d * dur < 0) t += dur;
-      return { an: an, t: t, d: d * dur };
-    }).filter(Boolean), t0 = performance.now();
-    (function paso(){
-      var k = Math.min(1, (performance.now() - t0) / DESLIZA), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2; lote.forEach(function(q){ q.an.currentTime = q.t + q.d * e; });
-      if(k < 1 && meta === x) corre = requestAnimationFrame(paso);
-    })();
+  // ---- las montañas nunca se detienen: su avance hace parecer que la van se mueve. Cada vez que aparece algo parten de nuevo con su valle más ancho en ese lugar,
+  // un poco adelantado para que el objeto se vea bien casi todo su turno. El cambio es un fundido de 2,4 s entre la posición vieja y la nueva, las dos avanzando: ni salto ni retroceso
+  var FUNDE = 2400, partio = -1;
+  function abrir(){
+    var o = lista[actual]; if(!o) return; var x = lugar.x, b = lugar.y + lugar.r, turno = esGalaxia() ? D * 2 : D;
+    if(o.l){ var q = colocar(o, ZONAS).caja; x = (q.x + q.r) / 2; b = q.b; } if(b < cresta()) return; // por encima de las cimas nada lo tapa
+    var M = perfil(); sierras().forEach(function(q){
+      var pa = .925 * q.w;
+      if(K.quieto.matches){ var d = M.v * q.w + q.ml - x; q.n.style.transform = "translate3d(" + -(((d % pa) + pa) % pa) + "px,0,0)"; return; } // sin movimiento: quedan puestas
+      var an = pasa(q.n); if(!an) return; var dur = an.effect.getComputedTiming().duration, t = an.currentTime || 0, vel = 2 * pa / dur, meta = x + vel * turno * 1000 * .42, p = (M.v * q.w + q.ml - meta) / (2 * pa); p = ((p % .5) + .5) % .5;
+      var va = (((t / dur) % .5) - p) * 2 * pa; va = Math.abs(va) > pa / 2 ? pa - Math.abs(va) : Math.abs(va); if(va < 12) return; // ya está casi ahí
+      var vieja = q.n.cloneNode(true); vieja.classList.add("sierra--sale"); q.n.parentNode.insertBefore(vieja, q.n.nextSibling); var av = pasa(vieja); if(av) av.currentTime = t; an.currentTime = p * dur;
+      vieja.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FUNDE, easing: "ease-in-out", fill: "forwards" }).onfinish = function(){ vieja.remove(); };
+    });
   }
+  function pasa(n){ return n.getAnimations ? n.getAnimations().filter(function(a){ return a.animationName === "pasa"; })[0] : null; }
   // ---- Vía Láctea y miles de estrellas débiles: se pinta una sola vez
   function pintarFondo(){
     var g = fondo.getContext("2d"), z = azar(20261228), i; g.setTransform(R, 0, 0, R, 0, 0); g.clearRect(0, 0, W, H);
@@ -311,6 +311,8 @@ window.CONSTELACIONES = function(K){
     c.setTransform(R, 0, 0, R, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H);
     if(t - desde >= D){ actual = (actual + 1) % lista.length; vuelta++; desde = t; }
     var o = lista[actual], u = t - desde;
+    // el valle se abre cuando lo anterior empieza a irse (o, en una galaxia, cada dos datos)
+    if(partio < 0){ partio = vuelta; abrir(); } else if(u > D - 1.7 && partio === vuelta){ partio = vuelta + 1; if(!esGalaxia() || partio % 2 === 0){ var ac = actual; actual = (actual + 1) % lista.length; abrir(); actual = ac; } }
     if(esGalaxia()){ // la galaxia queda; el nombre y los datos se turnan
       zona = null; var va = suave((t - inicio) / 2); if(vista === "andromeda") andromeda(lugar.x, lugar.y, tamano(), t, va, GIRO()); else if(va > .4) zona = { via: 1 };
       fichar(o); return;
@@ -340,8 +342,8 @@ window.CONSTELACIONES = function(K){
     cv.style.transition = "opacity .5s linear"; cv.style.opacity = 0;
     cambioT = setTimeout(function(){
       if(saliendo) return; var viejo = fondo; fondo = lienzo("constel--fondo", viejo.nextSibling); viejo.classList.add("se-va"); setTimeout(function(){ viejo.remove(); }, ya ? 0 : 1900);
-      actual = vuelta = 0; medir(); armar(); desde = inicio = reloj; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); if(ya) fija(); else dibujar(reloj); cv.style.opacity = "";
+      actual = vuelta = 0; partio = -1; medir(); armar(); desde = inicio = reloj; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); if(ya) fija(); else dibujar(reloj); cv.style.opacity = "";
     }, ya ? 0 : 520);
   }
-  return { ver: ver, fin: function(){ saliendo = true; clearTimeout(cambioT); cv.style.transition = cv.style.opacity = ""; if(ro) ro.disconnect(); K.cuenta(null); esc.classList.remove("con-luna"); valle(null); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); ["pointermove", "pointerdown"].forEach(function(t){ document.removeEventListener(t, apunta); }); K.doc.removeEventListener("pointerleave", apunta); [fondo, cv].forEach(function(x){ x.classList.add("se-va"); }); setTimeout(function(){ fin = true; fondo.remove(); cv.remove(); }, K.quieto.matches ? 0 : 1900); }, _ir: function(i, u){ actual = i % lista.length; vuelta = i; desde = reloj - u; } }; // _ir: para revisar una figura a mano
+  return { ver: ver, fin: function(){ saliendo = true; clearTimeout(cambioT); cv.style.transition = cv.style.opacity = ""; if(ro) ro.disconnect(); K.cuenta(null); esc.classList.remove("con-luna"); [].forEach.call(esc.querySelectorAll(".sierra"), function(n){ n.style.transform = ""; }); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); ["pointermove", "pointerdown"].forEach(function(t){ document.removeEventListener(t, apunta); }); K.doc.removeEventListener("pointerleave", apunta); [fondo, cv].forEach(function(x){ x.classList.add("se-va"); }); setTimeout(function(){ fin = true; fondo.remove(); cv.remove(); }, K.quieto.matches ? 0 : 1900); }, _ir: function(i, u){ actual = i % lista.length; vuelta = i; desde = reloj - u; } }; // _ir: para revisar una figura a mano
 };
