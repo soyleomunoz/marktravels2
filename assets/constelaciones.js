@@ -172,7 +172,7 @@ window.CONSTELACIONES = function(K){
   function cruza(a, b){ return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; }
   function fichar(o){
     if(detenido) return;
-    var si = !!o && encima(), clave = si ? tx(o.n) + tx(o.d) + (o.cr && grandeE ? "+" : "") : ""; hov += ((si ? 1 : 0) - hov) * .3; if(hov < .01) hov = 0; if(K.quieto.matches) hov = si ? 1 : 0; if(clave === dicho) return; dicho = clave; ficha.classList.toggle("si", si); if(!si) return;
+    var si = !!o && encima() && !((o.k || o.cr) && !window.matchMedia("(hover:hover)").matches), /* en celular, los que se agrandan no llevan ficha */ clave = si ? tx(o.n) + tx(o.d) + (o.cr && grandeE ? "+" : "") : ""; hov += ((si ? 1 : 0) - hov) * .3; if(hov < .01) hov = 0; if(K.quieto.matches) hov = si ? 1 : 0; if(clave === dicho) return; dicho = clave; ficha.classList.toggle("si", si); if(!si) return;
     ficha.firstChild.textContent = tx(o.n); var ra = window.matchMedia("(hover:hover)").matches; ficha.children[2].textContent = ""; // planetas, estación y astronauta: solo el nombre y qué se puede hacer
     ficha.children[1].textContent = !o.k && !o.cr ? tx(o.d) : tx(!o.cr || !grandeE ? (ra ? ["Doble clic para acercarte", "Double-click to get closer", "Clique duplo para se aproximar"] : ["Toca dos veces para acercarte", "Double-tap to get closer", "Toque duas vezes para se aproximar"]) : ra ? ["Doble clic o Esc para alejarte", "Double-click or Esc to move away", "Clique duplo ou Esc para se afastar"] : ["Toca dos veces para alejarte", "Double-tap to move away", "Toque duas vezes para se afastar"]);
     // junto a lo que describe, en el primer lado donde no tape el logo, los textos ni el menú

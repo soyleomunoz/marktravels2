@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-/uMmNa4r1dFpRllGuJkTqBhVWR7eOd2B8tBhxSi7g3c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-J8mVpWkRVNb0BxYd+cf264mQO9YQ5BB3UOACCnbJl6I='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -459,6 +459,7 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .relampago{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:rgba(235,240,255,.22)}
 .relampago svg{position:absolute;top:4%;left:var(--rx,62%);width:clamp(26px,3vw,46px);height:var(--rh,42%);transform:scaleX(var(--rs,1)) rotate(var(--ra,0deg));transform-origin:50% 0;fill:#f4f7ff;filter:drop-shadow(0 0 10px rgba(200,215,255,.9));opacity:0}
 .escena:not([data-clima="tormenta"]) .relampago{display:none!important}
+@media (pointer:coarse){.hero{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}} /* que el doble toque en la luna no seleccione texto ni haga zoom */
 .relampago.ve{animation:destello .7s ease-out}
 .relampago.ve svg{animation:rayo .7s ease-out}
 @keyframes destello{0%,100%{opacity:0}8%{opacity:1}16%{opacity:.15}26%{opacity:.8}60%{opacity:.1}}
@@ -2194,7 +2195,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       cuentaRayo();
     }
     // Constelaciones (solo en el menú de prueba): el dibujo está en assets/constelaciones.js y se descarga al elegirlo. Al cambiar ese archivo, subir VC.
-    var cieloEl = null, cieloOn = false, VC = "?v=12", cieloVista = (/[?&]ver=(constelaciones|planetas|via|andromeda|estacion)/.exec(location.search) || [])[1] || "todo"; // qué se ve: todo, constelaciones, planetas, via, andromeda o estacion (fila "Ver" del menú)
+    var cieloEl = null, cieloOn = false, VC = "?v=13", cieloVista = (/[?&]ver=(constelaciones|planetas|via|andromeda|estacion)/.exec(location.search) || [])[1] || "todo"; // qué se ve: todo, constelaciones, planetas, via, andromeda o estacion (fila "Ver" del menú)
     function verCielo(v){ cieloVista = v; if(cieloEl) cieloEl.ver(v); }
     function constelaciones(on){
       if(on === cieloOn) return; cieloOn = on;
@@ -2764,10 +2765,10 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       if(astrosEl || astrosPide) return; astrosPide = true;
       function ya(){ astrosEl = window.PLANETAS({ esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, raiz: RAIZ, aviso: aviso, todo: function(){ return !!(panelEl || window.PRUEBA_FIJADA); }, cielo: function(){ return cieloEl; }, fase: function(){ return faseMano !== null ? faseMano : faseReal(); }, nombre: function(t, sig){ mostrarCuenta("astro", t && panelEl ? "" : null, t, sig); } }); }
       if(window.PLANETAS){ ya(); return; }
-      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=5"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
+      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=6"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
     }
-    (function miraLuna(){ // de noche, cuando la página ya cargó
-      if(astrosEl || astrosPide) return; if(document.readyState !== "complete"){ window.addEventListener("load", function(){ setTimeout(miraLuna, 1200); }, { once: true }); return; }
+    (function miraLuna(){ // de noche, apenas se arma la página (sin esperar a que bajen todas las imágenes)
+      if(astrosEl || astrosPide) return; if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", function(){ setTimeout(miraLuna, 700); }, { once: true }); return; }
       if(doc.getAttribute("data-theme") === "dark"){ astros(); return; }
       var o = new MutationObserver(function(){ if(doc.getAttribute("data-theme") === "dark"){ o.disconnect(); astros(); } }); o.observe(doc, { attributes: true, attributeFilter: ["data-theme"] });
     })();
