@@ -483,6 +483,22 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .sello{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:.96rem;line-height:1;color:var(--verde-tx);margin-bottom:20px}
 .sello .ic{width:22px;height:22px;margin-top:-3px}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+/* Computador con pantalla baja: todo más junto, para que la van y el camino se vean completos */
+@media (min-width:861px) and (min-height:501px) and (max-height:820px){
+  .hero{--vw:clamp(262px,min(40vw,74vh),600px)}
+  .hero__in{padding-top:calc(var(--nav) + 2.6vh)}
+  .hero h1{font-size:min(clamp(2.35rem,4.75vw,4.15rem),8.2vh)}
+  .sello{margin-bottom:1.9vh}.hero .sub{margin-top:1.9vh}.hero__cta{margin-top:2.8vh}.hero__txt .ev-venta{margin-top:1.8vh}.hero__txt .cuenta-nuevo{margin-top:1.8vh}
+}
+@media (min-width:861px) and (min-height:501px) and (max-height:740px){
+  .hero__txt:has(.ev-venta:not(.ev-sale)) .sub{display:none}
+  .hero:has(.saludo-arco:not(.ev-sale)) .emblema{translate:0 3.2vh}
+  .hero__txt:has(.cuenta-nuevo:not(.ev-sale)){display:flex;flex-wrap:wrap;align-items:center;align-content:center;column-gap:12px}
+  .hero__txt:has(.cuenta-nuevo:not(.ev-sale))>:not(.hero__cta,.cuenta-nuevo){flex:0 0 100%}
+  .hero__txt:has(.cuenta-nuevo:not(.ev-sale)) .hero__cta{flex-wrap:nowrap;gap:10px}.hero__txt:has(.cuenta-nuevo:not(.ev-sale)) .hero__cta .btn{padding-inline:20px}
+  .hero__txt .cuenta-nuevo{margin-top:2.8vh;padding:.5em .85em .4em;column-gap:.7em;font-size:.94rem}.hero__txt .cuenta-nuevo b{font-size:1.6rem}
+}
+@media (min-width:861px) and (min-height:501px) and (max-height:900px){.hero__txt:has(.cuenta-nuevo:not(.ev-sale)) .sub{display:none}}
 .hero__txt>*{animation:sube .8s var(--sale) backwards;animation-delay:calc(var(--k)*80ms + 60ms)}
 @keyframes sube{from{opacity:0;transform:translateY(22px)}}
 
@@ -609,6 +625,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (max-width:860px){.cuenta-nuevo{margin-top:12px;padding:.5em .95em .4em}.cuenta-nuevo b{font-size:1.75rem}}
 /* San Valentín: flores y regalos en el techo, globos y corazones que suben por el cielo */
 .van .v-carga--sv{left:5%;bottom:97%;width:47%;aspect-ratio:576/93;background-image:url(img/eventos/carga-valentin.webp)}
+@media (min-width:861px) and (max-height:820px){.van .v-globos{width:27%}} /* pantalla baja: sin quedar detrás de los botones */
 .van .v-globos--sv{right:98.5%;bottom:47%;width:33%;aspect-ratio:513/411;background-image:url(img/eventos/globos-corazon.webp)}
 [data-evento="valentin"] .v-luces path{stroke:#7a2436}
 .corazones{position:absolute;inset:0;z-index:3;overflow:hidden}
