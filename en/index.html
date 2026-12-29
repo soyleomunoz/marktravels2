@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-x2Yxe6ffuF2TpFtLwmbLKmDuOG1Ce3iaZkEVRo/8JWY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-WQ+jlSTaYk64IXvUuSIudrVGosgaWL7n/B1FJJ2pn84='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Group trips and bus hire from Santiago</title>
@@ -2814,7 +2814,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); astros(); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=32"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=33"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }

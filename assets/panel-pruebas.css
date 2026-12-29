@@ -76,7 +76,7 @@ html.pausa .huevos svg{animation-play-state:paused!important}
 @media (max-width:355px){.huevos{left:calc(100% + 1px)}.nav .huevos svg{width:12px}.nav .huevos svg+svg{width:10.5px}}
 @media (prefers-reduced-motion:reduce){.huevos{transform:none!important}html .nav .huevos svg{animation:none!important}}
 /* Pantalla despejada, sin logo grande, textos ni botones en el inicio: se desvanecen sin mover nada, para ver la escena completa */
-.hero__txt,.hero__logo{transition:opacity .28s ease-out,visibility 0s}
-html.sin-textos :is(.hero__txt,.hero__logo){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease-out,visibility 0s .28s}
+.hero__txt,.hero__logo,.hero .cinta{transition:opacity .28s ease-out,visibility 0s}
+html.sin-textos :is(.hero__txt,.hero__logo,.hero .cinta){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease-out,visibility 0s .28s}
 html.sin-textos :is(.hero__txt,.hero__logo) *{pointer-events:none!important}
 html.sin-textos .velo-texto{opacity:0!important}

@@ -82,7 +82,7 @@ window.PANEL_PRUEBAS = function(K){
   p.innerHTML = html; document.body.appendChild(p); K.panelEl = p; window.PRUEBA_FIJADA = false;
   var ok = K.$(".pruebas__ok", p), dn = K.$(".pruebas__dn", p), txt = K.$(".pruebas__txt", p), cieloDeNoche = "";
   // Despejar: solo esconde el logo grande, los textos y los botones (clase sin-textos en <html>), sin mover nada. Vuelven con otro toque, al cerrar el menú o al recargar; con el visto verde quedan como estén
-  function pintarTextos(){ var no = K.doc.classList.contains("sin-textos"), t = no ? "Volver a poner el logo, los textos y los botones" : "Despejar la pantalla: sin logo, textos ni botones"; txt.setAttribute("aria-pressed", no ? "true" : "false"); txt.setAttribute("aria-label", t); txt.dataset.tip = t; }
+  function pintarTextos(){ var no = K.doc.classList.contains("sin-textos"), t = no ? "Volver a poner el logo, las cintas, los textos y los botones" : "Despejar la pantalla: sin logo, cintas, textos ni botones"; txt.setAttribute("aria-pressed", no ? "true" : "false"); txt.setAttribute("aria-label", t); txt.dataset.tip = t; }
   txt.addEventListener("click", function(){ K.doc.classList.toggle("sin-textos"); usado = true; pintarTextos(); });
   // Día o noche: hace lo mismo que Hora > Día o Noche. La aurora y las constelaciones no existen de día: al volver a la noche, vuelven
   dn.addEventListener("click", function(){
