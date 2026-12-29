@@ -1,6 +1,7 @@
 /* Mark Travels · menú de prueba: panel, Aplicar y contadores. Lo carga abrirPanel() en index.html */
 .pruebas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(clamp(14px,2vw,24px) + 74px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;align-items:center;max-width:calc(100vw - 24px);width:max-content;overflow:visible;padding:6px;border-radius:22px;background:var(--vidrio);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--linea2);box-shadow:var(--sombra);font-size:.8rem;line-height:1}
 .pruebas__barra,.pruebas__fila{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pruebas__fila[hidden]{display:none}
 .pruebas__barra{flex-wrap:nowrap;align-items:stretch}
 /* un grupo abierto a la vez, encima de la barra */
 .pruebas__grupo{display:flex;flex-direction:column;gap:6px;width:100%;padding:4px 4px 8px;border-bottom:1px solid var(--linea2);transition:opacity .18s var(--sale),transform .18s var(--sale)}
