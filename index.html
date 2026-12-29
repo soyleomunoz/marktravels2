@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-xUuur+KU2zRP5zum4UgnB8PJaLRsK2Aw6sLn6YfHaDY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-oTzwkaF95EHXqYW08HN4hbXI0k9Ozdy/JEQREHIuRTo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -319,6 +319,14 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .letrero::before,.letrero::after{content:"";position:absolute;bottom:0;width:6px;top:20px;background:var(--poste);z-index:-1}
 .letrero::before{left:22%}.letrero::after{right:22%}
 .letrero .senal{font-size:clamp(1rem,1.5vw,1.35rem);display:grid;grid-template-columns:auto auto;gap:.32em 1.5em;padding:.72em 1em .52em}
+/* Señales de curva y de velocidad máxima: en cada pasada cambian (siguienteCurva). Nunca con una festividad */
+.cartel{position:absolute;left:0;bottom:calc(var(--calz) - 2px);z-index:3;transform:translate3d(calc(100vw + 60px),0,0);will-change:transform;padding-bottom:clamp(40px,7vh,72px);display:grid;justify-items:center;transition:opacity 1.2s linear,visibility 1.2s}
+.cartel::before{content:"";position:absolute;bottom:0;left:calc(50% - 2.5px);width:5px;top:24px;background:var(--poste);z-index:-1}
+.cartel svg{display:block;width:clamp(66px,6.6vw,96px);height:auto;overflow:visible}
+.cartel p{margin:-2px 0 0;padding:.42em .7em .3em;border-radius:5px;background:#f6c514;color:#15181b;box-shadow:inset 0 0 0 1px #f6c514,inset 0 0 0 2.5px #15181b;font-size:clamp(.66rem,.82vw,.8rem);font-weight:800;line-height:1.1;white-space:nowrap}.cartel p:empty{display:none}
+.cartel--vel{padding-bottom:clamp(34px,5.6vh,58px)}.cartel--vel svg{width:clamp(40px,3.7vw,54px)}
+[data-theme="dark"] .cartel>*{filter:brightness(.88)}
+.escena[data-evento] .cartel{opacity:0;visibility:hidden}
 /* Lo que pasa por el camino sale de a uno, con su espacio: el turno lo da enFila() */
 .al-paso{animation:al-paso 9s linear forwards}
 @keyframes al-paso{from{transform:translate3d(calc(100vw + 60px),0,0)}to{transform:translate3d(calc(-100% - 60px),0,0)}}
@@ -525,6 +533,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
   .hero .sub{margin-top:14px;line-height:1.48}
   .hero__cta{margin-top:20px;gap:10px}
   .van{left:9%}
+  .cartel{padding-bottom:26px}.cartel svg{width:54px}.cartel--vel{padding-bottom:24px}.cartel--vel svg{width:36px}
   .letrero{padding-bottom:30px}.letrero .senal{font-size:.86rem} /* pasa por debajo de los botones */
   .bus.al-paso{animation-duration:3.6s}
 }
@@ -553,7 +562,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero *,.hero *::before,.hero__txt>*{animation:none!important}
-  .bus{display:none}.letrero{transform:translate3d(calc(100vw - 100% - 130px),0,0)}
+  .bus,.cartel{display:none}.letrero{transform:translate3d(calc(100vw - 100% - 130px),0,0)}
   @media (max-width:860px){.escena .letrero{display:none}.escena:not([data-evento]) .letrero{transform:translate3d(calc(100vw - 100% - 14px),0,0)}} /* celular quieto: letrero sobre la van, a la derecha, si cabe bajo los botones */
   @media (max-width:860px) and (min-height:700px){.escena:not([data-evento]) .letrero{display:block}}
   @media (max-width:860px) and (max-height:699px){.escena :is(.pino,.fonda,.sv-arco){display:none}}
@@ -1140,6 +1149,8 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     <div class="sierra sierra--cerca"><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg></div>
     <div class="bruma"></div>
     <div class="letrero"><span class="senal"><span>Los Andes</span><b>80</b><span>Mendoza</span><b>355</b></span></div>
+    <div class="cartel cartel--curva"><svg viewBox="0 0 100 100"></svg><p></p></div>
+    <div class="cartel cartel--vel"><svg viewBox="0 0 100 100"></svg></div>
     <div class="baranda"></div>
     <div class="calzada"></div>
     <div class="veh bus"><i class="rin" style="--x:21.21;--y:84.43;--dm:4.943"></i><i class="rin" style="--x:71.523;--y:84.177;--dm:4.943"></i><i class="rin" style="--x:81.999;--y:84.304;--dm:4.943"></i></div>
@@ -1799,7 +1810,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
   /* Textos que usa el JavaScript. En en/ y pt/ los reemplaza tools/generar_idiomas.py ("js" de tools/idiomas/*.json). */
   var T = {
     local: "es-CL",
-    pausa: "Pausar animaciones", sigue: "Reanudar animaciones", px_dron_si: "Sacar el dron con las fotos", px_dron_no: "Guardar el dron y las fotos", px_dron_doble: "Doble clic para guardar el dron", px_cine_si: "Encender el proyector con las fotos", px_cine_no: "Apagar el proyector y las fotos", px_cine_doble: "Doble clic para guardar el proyector", px_va: "Ver el viaje a {d}", px_ref: "Imagen referencial", paso_epoca: {"verano": "En verano suele atender las 24 horas.", "fiestas": "En verano suele atender las 24 horas, pero las noches del 24 y del 31 de diciembre suele reducir el horario.", "otono": "En esta época suele atender las 24 horas, pero ya puede cerrar por nieve.", "invierno": "En invierno suele atender de 8:00 a 20:00, hora de Chile. La nieve y el viento pueden cerrarlo por varios días.", "primavera": "En esta época todavía puede cerrar por nieve, a veces por varios días."}, paso_aviso: {"aviso": "Último aviso oficial de Argentina, {f}:", "sin": "Argentina no publica avisos nuevos sobre este paso desde el {f}.", "ver": "Ver los avisos oficiales de Argentina"},
+    pausa: "Pausar animaciones", sigue: "Reanudar animaciones", llegada: "Bienvenidos a", curvas: "Curvas peligrosas", px_dron_si: "Sacar el dron con las fotos", px_dron_no: "Guardar el dron y las fotos", px_dron_doble: "Doble clic para guardar el dron", px_cine_si: "Encender el proyector con las fotos", px_cine_no: "Apagar el proyector y las fotos", px_cine_doble: "Doble clic para guardar el proyector", px_va: "Ver el viaje a {d}", px_ref: "Imagen referencial", paso_epoca: {"verano": "En verano suele atender las 24 horas.", "fiestas": "En verano suele atender las 24 horas, pero las noches del 24 y del 31 de diciembre suele reducir el horario.", "otono": "En esta época suele atender las 24 horas, pero ya puede cerrar por nieve.", "invierno": "En invierno suele atender de 8:00 a 20:00, hora de Chile. La nieve y el viento pueden cerrarlo por varios días.", "primavera": "En esta época todavía puede cerrar por nieve, a veces por varios días."}, paso_aviso: {"aviso": "Último aviso oficial de Argentina, {f}:", "sin": "Argentina no publica avisos nuevos sobre este paso desde el {f}.", "ver": "Ver los avisos oficiales de Argentina"},
     ahora: "Ahora", mza_rango: "Máx. {a}°  Mín. {b}°", climas: {"despejado": "despejado", "pocas": "algunas nubes", "nubes": "parcialmente nublado", "nublado": "nublado", "llovizna": "llovizna", "lluvia": "lluvia", "nieve": "nieve", "tormenta": "tormenta"},
     ver_video: "Ver video con sonido", wa_guia: "Hola Mark Travels, me gustaría proponer un destino para un viaje: ", wa_general: "Hola Mark Travels, vengo desde la web y quiero hacer una consulta.",
     wa_mara: "Hola Mara, quiero preguntar por un viaje.", wa_paseo: "Hola Mark Travels, quiero cotizar un paseo en grupo.",
@@ -2302,13 +2313,28 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     var EV_T = { es: { juntos: "juntos", faltan: "Faltan para", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "¡Feliz Navidad!", patrias: "¡Felices Fiestas Patrias!", valentin: "¡Feliz San Valentín!", venta: { valentin: ["¿Una escapada este San Valentín?", "Reserva ahora", "Viaje para San Valentín."], navidad: ["¿Traslados en estas fiestas?", "Reserva ahora", "Viaje para las fiestas de fin de año."], nuevo: ["¿Primer viaje del {a}?", "Reserva ahora", "Viaje para comenzar el {a}."], patrias: ["¿Viajas estas Fiestas Patrias?", "Reserva ahora", "Viaje para Fiestas Patrias."] }, desea: { valentin: "Feliz San Valentín te desea", navidad: "Feliz Navidad te desea", patrias: "Felices Fiestas Patrias te desea", nuevo: "Feliz Año Nuevo te desea" } },
                  en: { juntos: "together", faltan: "Countdown to", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas!", patrias: "Happy Fiestas Patrias!", valentin: "Happy Valentine's Day!", venta: { valentin: ["A getaway this Valentine's Day?", "Book now", "Trip for Valentine's Day."], navidad: ["Travelling over the holidays?", "Book now", "Trip for the end-of-year holidays."], nuevo: ["First trip of {a}?", "Book now", "Trip to start {a}."], patrias: ["Travelling for Fiestas Patrias?", "Book now", "Trip for Fiestas Patrias."] }, desea: { valentin: "Happy Valentine's Day from", patrias: "Happy Fiestas Patrias from", navidad: "Merry Christmas from", nuevo: "Happy New Year from" } },
                  pt: { juntos: "juntos", faltan: "Faltam para", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal!", patrias: "Boas Festas Pátrias!", valentin: "Feliz São Valentim!", venta: { valentin: ["Uma escapada neste São Valentim?", "Reserve agora", "Viagem para o São Valentim."], navidad: ["Vai viajar nestas festas?", "Reserve agora", "Viagem para as festas de fim de ano."], nuevo: ["Primeira viagem de {a}?", "Reserve agora", "Viagem para começar {a}."], patrias: ["Vai viajar nas Festas Pátrias?", "Reserve agora", "Viagem para as Festas Pátrias."] }, desea: { valentin: "Feliz São Valentim da", patrias: "Boas Festas Pátrias da", navidad: "Feliz Natal da", nuevo: "Feliz Ano Novo da" } } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
-    var senalEv = $(".letrero .senal", esc), senalBase = "", senalN = -1, senalClave = "";
-    // Letrero: los próximos viajes. Con salidas de fecha futura, esos, partiendo por el más cercano; si ninguno tiene fecha, todos los destinos anunciados. Cada pasada muestra el que sigue.
+    var senalEv = $(".letrero .senal", esc), senalBase = "", senalN = -1, senalClave = "", senalKm = -1, senalV = 0;
+    // Letrero: los próximos viajes. Con salidas de fecha futura, esos, partiendo por el más cercano; si ninguno tiene fecha, todos los destinos anunciados. Con varios, se turnan.
     function siguienteSenal(){
       var hoy = new Date().toLocaleDateString("en-CA", { timeZone: "America/Santiago" });
       var L = Object.keys(LETREROS).filter(function(k){ return DESTINOS[k]; }).map(function(k){ return { k: k, l: LETREROS[k], f: DESTINOS[k].salidas.map(function(x){ return x.fecha; }).filter(function(f){ return f >= hoy; }).sort()[0] || "" }; });
       var F = L.filter(function(x){ return x.f; }).sort(function(a, b){ return a.f < b.f ? -1 : 1; }); if(F.length) L = F; if(!L.length) return;
-      var x = L[senalN = (senalN + 1) % L.length]; senalClave = x.k; x = x.l; document.dispatchEvent(new CustomEvent("mt-destino")); senalBase = "<span>" + x[0] + "</span><b>" + x[1] + "</b><span>" + x[2] + "</span><b>" + x[3] + "</b>";
+      // La van avanza: la primera pasada muestra los kilómetros reales desde Santiago y cada una de las siguientes, menos. Al llegar (o a las 4 pasadas, si hay varios destinos) parte el viaje que sigue.
+      if(senalN < 0 || senalKm === 0 || (L.length > 1 && senalV >= 4)){ senalN = (senalN + 1) % L.length; senalV = 0; senalKm = -1; }
+      var x = L[senalN % L.length]; if(x.k !== senalClave){ senalV = 0; senalKm = -1; } senalClave = x.k; x = x.l;
+      if(senalKm < 0) senalKm = x[3]; else { senalKm -= Math.max(3, Math.round(x[3] * (.032 + Math.random() * .02))); if(senalKm < 3) senalKm = 0; }
+      senalV++; var va = x[3] - senalKm, inter = x[1] - va; // inter: lo que falta para el punto intermedio; una vez que se pasa, ya no sale
+      if(senalV === 1) document.dispatchEvent(new CustomEvent("mt-destino"));
+      senalBase = senalKm ? (inter > 1 ? "<span>" + x[0] + "</span><b>" + inter + "</b>" : "") + "<span>" + x[2] + "</span><b>" + senalKm + "</b>" : '<span style="grid-column:1/-1">' + T.llegada + " " + x[2] + "</span>";
+    }
+    // Señales de advertencia de curva (rombo amarillo) y, enseguida, la velocidad máxima que corresponde a esa curva: [dibujo, reflejada, km/h, placa de texto]
+    var CURVAS = [["curva", 0, 80], ["curva", 1, 80], ["varias", 0, 50, 1], ["cerrada", 1, 50], ["doble", 0, 60], ["cerrada", 0, 50], ["varias", 1, 60], ["doble", 1, 60]], curvaN = -1;
+    var TRAZO = { curva: ["M59 78V60C59 46 51 41 41 37", "41 37", -66], cerrada: ["M60 78V46H42", "42 46", -90], doble: ["M41 79V69C41 55 59 57 59 43V38", "59 38", 0], varias: ["M50 82C50 74 40 73 40 65S60 58 60 50 49 43 49 36", "49 36", 0] };
+    function siguienteCurva(){
+      var c = CURVAS[curvaN = (curvaN + 1) % CURVAS.length], t = TRAZO[c[0]];
+      $(".cartel--curva svg", esc).innerHTML = '<rect x="17" y="17" width="66" height="66" rx="7" transform="rotate(45 50 50)" fill="#f6c514"/><rect x="20.5" y="20.5" width="59" height="59" rx="5" transform="rotate(45 50 50)" fill="none" stroke="#15181b" stroke-width="2.6"/><g' + (c[1] ? ' transform="matrix(-1 0 0 1 100 0)"' : "") + '><path d="' + t[0] + '" fill="none" stroke="#15181b" stroke-width="8"/><path d="M-10.5 1 0-16 10.5 1z" fill="#15181b" transform="translate(' + t[1] + ") rotate(" + t[2] + ')"/></g>';
+      $(".cartel--curva p", esc).textContent = c[3] ? T.curvas : "";
+      $(".cartel--vel svg", esc).innerHTML = '<circle cx="50" cy="50" r="49" fill="#f7f8f8"/><circle cx="50" cy="50" r="41.5" fill="none" stroke="#d3141c" stroke-width="12"/><text x="50" y="65" text-anchor="middle" font-size="40" font-weight="800" letter-spacing="-1" fill="#15181b">' + c[2] + "</text>";
     }
     siguienteSenal(); if(senalEv && senalBase) senalEv.innerHTML = senalEv._h = senalBase; // aún está fuera de la pantalla
     // Pantalla fija: con el inicio a la vista se cuentan los cuadros que el equipo alcanza a dibujar. Si en 3 s seguidos no llega a 20 por segundo
@@ -2464,7 +2490,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       cambiarSenal(); aplicarClima(); if(panelEl && panelEl._marcar) panelEl._marcar();
     }
     new MutationObserver(function(){ revisarEvento(); actualizarFiesta(); }).observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] });
-    // El camino es una sola fila: adornos de la festividad, letrero y bus salen de a uno, y nunca uno encima de otro.
+    // El camino es una sola fila: adornos de la festividad, letrero, señales y bus salen de a uno, y nunca uno encima de otro.
     // Cada uno espera a que haya espacio libre con todos los que van en pantalla. El bus es más rápido: sale solo si no alcanza a nadie.
     var filaUlt = null, filaEspera = 2, senalPaso = false, VEL = 240; // px por segundo de lo que está al borde del camino
     function enFila(){
@@ -2475,15 +2501,16 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         if(!viva){ n.classList.remove("al-paso"); n.style.animationDuration = ""; } return viva;
       });
       if((filaEspera -= .2) > 0) return;
-      var fila = $$(".pino,.fp-pasa,.letrero,.bus", esc).filter(function(n){ return !n.classList.contains("ev-sale") && n.offsetWidth && (!n.classList.contains("ev") || fiesta > +getComputedStyle(n).getPropertyValue("--desde")); });
+      var fila = $$(".pino,.fp-pasa,.letrero,.cartel,.bus", esc).filter(function(n){ return !(evento && n.classList.contains("cartel")) && !n.classList.contains("ev-sale") && n.offsetWidth && (!n.classList.contains("ev") || fiesta > +getComputedStyle(n).getPropertyValue("--desde")); });
       var n = fila[(fila.indexOf(filaUlt) + 1) % fila.length]; if(!n || van.indexOf(n) >= 0) return;
       var vel = n === bus ? velBus : VEL;
       // espacio al salir y también cuando el de adelante deja la pantalla, por si el de atrás es más rápido
       if(!van.every(function(o){ var d = o.getBoundingClientRect().right - x0; return d + hueco <= W && W - vel * d / (o === bus ? velBus : VEL) >= hueco; })) return;
       if(n !== bus) n.style.animationDuration = ((W + n.offsetWidth + 120) / VEL).toFixed(2) + "s";
       if(senalEv && n.contains(senalEv)){ if(senalPaso) siguienteSenal(); senalPaso = true; cambiarSenal(); } // aún está fuera de la pantalla
+      if(n.classList.contains("cartel--curva")) siguienteCurva();
       n.classList.add("al-paso"); filaUlt = n;
-      filaEspera = n === bus ? (evento ? 4 : 9) : fila.length > 2 ? 0 : 9;
+      filaEspera = !evento ? (n === bus ? 5 : 2.5) : n === bus ? 4 : fila.length > 2 ? 0 : 9;
     }
     if(esc.getAnimations) setInterval(enFila, 200);
     // El letrero cambia de texto cuando está fuera de la pantalla

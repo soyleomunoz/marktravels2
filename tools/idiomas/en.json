@@ -256,6 +256,8 @@
     "cta_conductor": "Apply as a driver",
     "pausa": "Pause animations",
     "sigue": "Resume animations",
+    "llegada": "Welcome to",
+    "curvas": "Dangerous curves",
     "px_dron_si": "Launch the drone with the photos",
     "px_dron_no": "Put away the drone and the photos",
     "px_dron_doble": "Double-click to put away the drone",

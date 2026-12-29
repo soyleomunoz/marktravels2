@@ -639,7 +639,7 @@ def og_inicio():
             pg = b.new_page(viewport={"width": 1200, "height": 630})
             pg.goto("http://127.0.0.1:%d/%sindex.html?fija=0" % (srv.server_address[1], carpeta(c)))
             pg.add_style_tag(content="""
-              .nav,.flotantes,.hero__cta,.letrero,.bus{display:none!important}
+              .nav,.flotantes,.hero__cta,.letrero,.cartel,.bus{display:none!important}
               .hero{min-height:630px!important;height:630px;--calz:112px!important;--vw:500px!important;--sw:1080px!important}
               .hero__in{width:auto!important;max-width:none!important;margin:0!important;padding:54px 64px 0!important;grid-template-columns:minmax(0,1fr) 330px!important;gap:40px!important;align-items:start!important}
               .hero h1{font-size:62px!important}.hero .sub{font-size:23px!important;max-width:34ch!important;margin-top:18px!important}
