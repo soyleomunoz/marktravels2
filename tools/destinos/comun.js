@@ -1,5 +1,5 @@
   /* Común a todas las páginas de destino. Las variables IDIOMA, RAIZ, WHATSAPP, T, DESTINO y FOTOS las pone tools/blog_estatico.py. */
-  var doc = document.documentElement, quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var doc = document.documentElement, quieto = window.QUIETO;
   var $ = function(s, c){ return (c || document).querySelector(s); }, $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   function alVer(el, fn, op){ var o = new IntersectionObserver(function(x){ x.forEach(function(e){ fn(e.isIntersecting, e, o); }); }, op || {}); [].concat(el).forEach(function(n){ o.observe(n); }); return o; }
   function urlWa(t){ return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t); }

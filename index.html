@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-IwAgeDTsLqP5aolvVmBQizw9epEgtlJyI8Kw8fZyjdM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-8o/vRbGS9iTUG3EqHz1n7Tso8xm+U5zNXPbKW6Sgn+4=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-H/+6irhcfs1U+ImSyGL1uysPCTJbC0g8iF2TsAMqGeg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -708,6 +708,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (max-height:500px) and (pointer:coarse){.volantin{left:62%;top:40%;width:var(--mw)}.volantin:nth-child(2){left:82%;top:62%}.cueca{display:none!important}}
 @media (prefers-reduced-motion:reduce){.fp-pasa{transform:translate3d(4vw,0,0)}.fonda~.cueca{transform:translate3d(calc(4vw + var(--vw)*.56),0,0)}.mastil{display:none}.volantin,.cueca i{animation:none}}
 @media (prefers-reduced-motion:reduce){.trineo{transform:translate3d(52vw,58vh,0)}.pino{transform:translate3d(12vw,0,0)}.pino--2{display:none}}
+@media (min-width:861px) and (prefers-reduced-motion:reduce){.escena[data-evento="navidad"] .pino{transform:translate3d(5vw,0,0)}.escena[data-evento="navidad"] .letrero{transform:translate3d(17vw,0,0)}.trineo{top:0;transform-origin:0 0;transform:translate3d(calc(100vw - var(--tw)*.8 - 16px),calc(min(100vh,1020px)*.6),0) scale(.8)}} /* quieto: árbol y letrero a la izquierda de la van, trineo a la derecha */
 @media (prefers-reduced-transparency:reduce){.nav.fija .nav__in{background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-contrast:more){:root{--linea:currentColor;--linea2:currentColor}.nav.fija .nav__in{background:var(--bg)}}
 
@@ -967,6 +968,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
 .flota-pausa .ic{width:19px;height:19px}.flota-pausa:active{transform:scale(.94)}
 @media (hover:hover) and (pointer:fine){.flota-pausa:hover{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.flota-pausa{display:none}} /* ya está todo quieto */
+html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las animaciones */
 @media (hover:hover) and (pointer:fine){.flota-gx:hover{transform:translateY(-3px);box-shadow:0 18px 30px -12px rgba(0,0,0,.75)}.flota-sube:hover{background:var(--rojo);color:#fff}}
 @media (prefers-reduced-motion:reduce){.flota-wa,.flota-wa::before{animation:none}}
 .flota-wa{transition:transform .16s var(--sale),opacity .3s var(--sale),visibility .3s}
@@ -1029,6 +1031,20 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
   .flota.ve .luces g{animation:none;opacity:1}
 }
 </style>
+<script id="pantalla-fija">/* Pantalla fija para computadores que no pueden con las animaciones (pedido de Leonardo, 29 dic 2026). QUIETO.matches = todo quieto: la persona lo pidió en su equipo o el equipo no puede. mark-fija: fecha en que se detectó (vale 7 días) o "no" (la persona prefirió las animaciones). ?fija=1 y ?fija=0 para revisar. */
+(function(w,d){
+  var mq=w.matchMedia("(prefers-reduced-motion: reduce)"),fija=false,url=/[?&]fija=([01])/.exec(location.search),v=null;
+  // Las reglas escritas para "movimiento reducido" pasan a valer siempre: así la pantalla fija usa las mismas posiciones
+  function reglas(L){for(var i=0;L&&i<L.length;i++){var m=L[i].media;if(m&&m.mediaText&&m.mediaText.indexOf("prefers-reduced-motion")>=0)m.mediaText=m.mediaText.replace(/\(prefers-reduced-motion:\s*reduce\)/g,"(min-width: 0px)").replace(/\(prefers-reduced-motion:\s*no-preference\)/g,"(max-width: 0px)");if(L[i].cssRules)reglas(L[i].cssRules)}}
+  function hojas(){for(var i=0;i<d.styleSheets.length;i++)try{reglas(d.styleSheets[i].cssRules)}catch(e){}}
+  w.QUIETO={get matches(){return mq.matches||fija},get fija(){return fija},
+    // Se puede detectar solo en computador, y nunca si la persona ya eligió ver las animaciones
+    get puede(){return !fija&&!mq.matches&&!url&&v!=="no"&&w.innerWidth>860&&!w.matchMedia("(pointer: coarse)").matches},
+    poner:function(guardar){if(fija)return;fija=true;d.documentElement.classList.add("fija");hojas();d.addEventListener("DOMContentLoaded",hojas);d.addEventListener("load",function(e){if(e.target.tagName==="LINK")hojas()},true);if(guardar)try{localStorage.setItem("mark-fija",String(Date.now()))}catch(e){}}};
+  try{v=localStorage.getItem("mark-fija")}catch(e){}
+  if(url?url[1]==="1":+v>Date.now()-6048e5&&w.innerWidth>860||QUIETO.puede&&(!Element.prototype.animate||!w.ResizeObserver))QUIETO.poner();
+})(window,document);
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1844,14 +1860,15 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
   var doc = document.documentElement;
   var $ = function(s, c){ return (c || document).querySelector(s); };
   var $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var quieto = window.QUIETO; // .matches: movimiento reducido o pantalla fija (script "pantalla-fija" del <head>)
   // Botón de pausa: clase "pausa" en <html>, recordada en localStorage mark-pausa. El CSS detiene las animaciones; los lienzos y la foto de la flota preguntan con parado().
   function parado(){ return doc.classList.contains("pausa"); }
   (function(){
     var b = $("#pausa"); if(!b) return; try{ if(localStorage.getItem("mark-pausa") === "1") doc.classList.add("pausa"); }catch(e){}
-    function pintar(){ var p = parado(), t = p ? T.sigue : T.pausa; b.setAttribute("aria-label", t); b.dataset.tip = t; $("use", b).setAttribute("href", p ? "#i-sigue" : "#i-pausa"); }
-    pintar();
+    function pintar(){ var p = parado() || quieto.fija, t = p ? T.sigue : T.pausa; b.setAttribute("aria-label", t); b.dataset.tip = t; $("use", b).setAttribute("href", p ? "#i-sigue" : "#i-pausa"); }
+    pintar(); document.addEventListener("mt-fija", pintar);
     b.addEventListener("click", function(){
+      if(quieto.fija){ guardar("mark-fija", "no"); try{ localStorage.removeItem("mark-pausa"); }catch(e){} location.href = location.href.split("#")[0].replace(/([?&])fija=1&?/, "$1").replace(/[?&]$/, ""); return; } // la persona prefiere las animaciones: no se vuelve a detectar
       var p = doc.classList.toggle("pausa"); try{ if(p) localStorage.setItem("mark-pausa", "1"); else localStorage.removeItem("mark-pausa"); }catch(e){}
       pintar(); document.dispatchEvent(new CustomEvent("mt-pausa"));
     });
@@ -2278,11 +2295,35 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       var x = L[senalN = (senalN + 1) % L.length]; senalClave = x.k; x = x.l; document.dispatchEvent(new CustomEvent("mt-destino")); senalBase = "<span>" + x[0] + "</span><b>" + x[1] + "</b><span>" + x[2] + "</span><b>" + x[3] + "</b>";
     }
     siguienteSenal(); if(senalEv && senalBase) senalEv.innerHTML = senalEv._h = senalBase; // aún está fuera de la pantalla
+    // Pantalla fija: con el inicio a la vista se cuentan los cuadros que el equipo alcanza a dibujar. Si en 3 s seguidos no llega a 20 por segundo
+    // (lo normal son 60), la escena se detiene con todo en su lugar y se recuerda por 7 días. Se mide poco después de cargar y hasta unos 20 s.
+    function detener(){
+      if(quieto.matches) return; window.QUIETO.poner(true);
+      $$(".al-paso", esc).forEach(function(n){ n.classList.remove("al-paso"); n.style.animationDuration = ""; });
+      revisarFugaz(); var e = evento; if(e){ ponerEvento(""); ponerEvento(e); } cambiarSenal(true); document.dispatchEvent(new CustomEvent("mt-fija"));
+    }
+    (function(){
+      if(!window.QUIETO.puede) return;
+      var ini = 0, n = 0, malos = 0, buenos = 0, vueltas = 0, h = esc.closest(".hero");
+      function valido(){ return !document.hidden && !parado() && !h.classList.contains("quieta") && document.hasFocus(); }
+      function cuadro(ms){
+        if(quieto.matches) return;
+        if(!valido()){ ini = 0; malos = 0; setTimeout(function(){ requestAnimationFrame(cuadro); }, 500); return; }
+        if(!ini){ ini = ms; n = 0; } else n++;
+        if(ms - ini >= 1500){
+          if(n / (ms - ini) * 1000 < 20){ malos++; buenos = 0; } else { buenos++; malos = 0; } ini = 0;
+          if(malos >= 2){ detener(); return; } if(buenos >= 4 || ++vueltas > 12) return;
+        }
+        requestAnimationFrame(cuadro);
+      }
+      function partir(){ setTimeout(function(){ requestAnimationFrame(cuadro); }, 1500); }
+      if(document.readyState === "complete") partir(); else window.addEventListener("load", partir);
+    })();
     // Fotos del próximo destino delante de la van, solo en computador: el dron de día y el proyector de noche están en assets/proximo.js y .css. Al cambiar alguno, subir VP.
     (function(){
-      var VP = "?v=1", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
+      var VP = "?v=2", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
       function cargar(){
-        if(ya || !ancho.matches || !esc.animate || !window.ResizeObserver) return; ya = true;
+        if(ya || !ancho.matches || !esc.animate && !quieto.matches) return; ya = true;
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/proximo.css" + VP; document.head.appendChild(l);
         l.onload = function(){
           var j = document.createElement("script"); j.src = RAIZ + "assets/proximo.js" + VP; document.head.appendChild(j);
@@ -2411,7 +2452,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     // Cada uno espera a que haya espacio libre con todos los que van en pantalla. El bus es más rápido: sale solo si no alcanza a nadie.
     var filaUlt = null, filaEspera = 2, senalPaso = false, VEL = 240; // px por segundo de lo que está al borde del camino
     function enFila(){
-      if(parado() || document.hidden || esc.closest(".hero").classList.contains("quieta")) return;
+      if(quieto.matches || parado() || document.hidden || esc.closest(".hero").classList.contains("quieta")) return;
       var W = esc.clientWidth, hueco = Math.max(90, Math.min(200, W * .12)), bus = $(".bus", esc), velBus = (W + bus.offsetWidth * 1.1) / (window.innerWidth <= 860 ? 3.6 : 3.15), x0 = esc.getBoundingClientRect().left;
       var van = $$(".al-paso", esc).filter(function(n){
         var viva = n.getAnimations().some(function(a){ return /^(al-paso|cruza)$/.test(a.animationName) && a.playState !== "finished"; });
@@ -2428,7 +2469,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       n.classList.add("al-paso"); filaUlt = n;
       filaEspera = n === bus ? (evento ? 4 : 9) : fila.length > 2 ? 0 : 9;
     }
-    if(!quieto.matches && esc.getAnimations) setInterval(enFila, 200);
+    if(esc.getAnimations) setInterval(enFila, 200);
     // El letrero cambia de texto cuando está fuera de la pantalla
     function cambiarSenal(ya){
       if(!senalEv) return;

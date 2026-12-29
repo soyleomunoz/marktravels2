@@ -58,5 +58,5 @@
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){html.en-inicio .flota-fotos.ve{display:grid}}
 .flota-fotos[aria-pressed="true"]{background:var(--hd);color:var(--bg)}
 .flota-fotos:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);padding:7px 10px 5px;border-radius:9px;background:var(--hd);color:var(--bg);font:600 .76rem/1.2 Overpass,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.escena.con-px .letrero{transform:translate3d(10vw,0,0)}.px *,.px-techo *{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.escena.con-px:not([data-evento]) .letrero{transform:translate3d(10vw,0,0)}.px *,.px-techo *{animation:none!important;transition:none!important}}
 @media not all and (min-width:1024px){.px,.px-techo,.px-va{display:none!important}}

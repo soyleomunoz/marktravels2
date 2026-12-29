@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-aG4iXZQ5puDIZHiv0r0JIl3VXBmvkZJWDoWVIKCyxVc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-8o/vRbGS9iTUG3EqHz1n7Tso8xm+U5zNXPbKW6Sgn+4=' 'sha256-LlIp/gDMx/JzrTq2XpZYjrDnhqNyfloJSilD7DdjtZ4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/blog_estatico.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>De Santiago a Mendoza, cruzando os Andes | Mark Travels</title>
@@ -268,6 +268,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .flota-pausa .ic{width:19px;height:19px}.flota-pausa:active{transform:scale(.94)}
 @media (hover:hover) and (pointer:fine){.flota-pausa:hover{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.flota-pausa{display:none}} /* ya está todo quieto */
+html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las animaciones */
 @media (hover:hover) and (pointer:fine){.flota-gx:hover{transform:translateY(-3px);box-shadow:0 18px 30px -12px rgba(0,0,0,.75)}.flota-sube:hover{background:var(--rojo);color:#fff}}
 @media (prefers-reduced-motion:reduce){.flota-wa,.flota-wa::before{animation:none}}
 .flota-wa{transition:transform .16s var(--sale),opacity .3s var(--sale),visibility .3s}
@@ -383,6 +384,20 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 @media (min-width:1100px){.perfil{margin-top:-74px}.mza__cab{position:relative;z-index:1}.mza:has(.clima:not([hidden])) .perfil{margin-top:-24px}}
 
 </style>
+<script id="pantalla-fija">/* Pantalla fija para computadores que no pueden con las animaciones (pedido de Leonardo, 29 dic 2026). QUIETO.matches = todo quieto: la persona lo pidió en su equipo o el equipo no puede. mark-fija: fecha en que se detectó (vale 7 días) o "no" (la persona prefirió las animaciones). ?fija=1 y ?fija=0 para revisar. */
+(function(w,d){
+  var mq=w.matchMedia("(prefers-reduced-motion: reduce)"),fija=false,url=/[?&]fija=([01])/.exec(location.search),v=null;
+  // Las reglas escritas para "movimiento reducido" pasan a valer siempre: así la pantalla fija usa las mismas posiciones
+  function reglas(L){for(var i=0;L&&i<L.length;i++){var m=L[i].media;if(m&&m.mediaText&&m.mediaText.indexOf("prefers-reduced-motion")>=0)m.mediaText=m.mediaText.replace(/\(prefers-reduced-motion:\s*reduce\)/g,"(min-width: 0px)").replace(/\(prefers-reduced-motion:\s*no-preference\)/g,"(max-width: 0px)");if(L[i].cssRules)reglas(L[i].cssRules)}}
+  function hojas(){for(var i=0;i<d.styleSheets.length;i++)try{reglas(d.styleSheets[i].cssRules)}catch(e){}}
+  w.QUIETO={get matches(){return mq.matches||fija},get fija(){return fija},
+    // Se puede detectar solo en computador, y nunca si la persona ya eligió ver las animaciones
+    get puede(){return !fija&&!mq.matches&&!url&&v!=="no"&&w.innerWidth>860&&!w.matchMedia("(pointer: coarse)").matches},
+    poner:function(guardar){if(fija)return;fija=true;d.documentElement.classList.add("fija");hojas();d.addEventListener("DOMContentLoaded",hojas);d.addEventListener("load",function(e){if(e.target.tagName==="LINK")hojas()},true);if(guardar)try{localStorage.setItem("mark-fija",String(Date.now()))}catch(e){}}};
+  try{v=localStorage.getItem("mark-fija")}catch(e){}
+  if(url?url[1]==="1":+v>Date.now()-6048e5&&w.innerWidth>860||QUIETO.puede&&(!Element.prototype.animate||!w.ResizeObserver))QUIETO.poner();
+})(window,document);
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -564,7 +579,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 <script>
 (function(){
   "use strict";
-  var doc = document.documentElement, quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var doc = document.documentElement, quieto = window.QUIETO;
   var $ = function(s, c){ return (c || document).querySelector(s); }, $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   function guardar(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
   function alVer(el, fn, op){ var o = new IntersectionObserver(function(x){ x.forEach(function(e){ fn(e.isIntersecting, e); }); }, op || {}); [].concat(el).forEach(function(n){ o.observe(n); }); }
@@ -668,7 +683,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
     }
 
   /* Común a todas las páginas de destino. Las variables IDIOMA, RAIZ, WHATSAPP, T, DESTINO y FOTOS las pone tools/blog_estatico.py. */
-  var doc = document.documentElement, quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var doc = document.documentElement, quieto = window.QUIETO;
   var $ = function(s, c){ return (c || document).querySelector(s); }, $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   function alVer(el, fn, op){ var o = new IntersectionObserver(function(x){ x.forEach(function(e){ fn(e.isIntersecting, e, o); }); }, op || {}); [].concat(el).forEach(function(n){ o.observe(n); }); return o; }
   function urlWa(t){ return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t); }

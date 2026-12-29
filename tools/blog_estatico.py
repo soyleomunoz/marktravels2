@@ -142,7 +142,7 @@ CSS_ARTICULO = """/* ============ Página de artículo ============ */
 
 JS_ARTICULO = """(function(){
   "use strict";
-  var doc = document.documentElement, quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var doc = document.documentElement, quieto = window.QUIETO;
   var $ = function(s, c){ return (c || document).querySelector(s); }, $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   function guardar(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
   function alVer(el, fn, op){ var o = new IntersectionObserver(function(x){ x.forEach(function(e){ fn(e.isIntersecting, e); }); }, op || {}); [].concat(el).forEach(function(n){ o.observe(n); }); }
@@ -284,7 +284,8 @@ def envoltorio(d, es, arriba, contenido, *, titulo, desc, url, alternas, og, og_
 {pieza(es, r"<script>/[*] Sin menú contextual.*?</script>")}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {css}
-{css_extra}</head>
+{css_extra}{pieza(es, r'<script id="pantalla-fija">.*?</script>')}
+</head>
 <body>
 {simbolos(es, contenido + js)}
 {contenido}
@@ -636,7 +637,7 @@ def og_inicio():
             b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-sandbox"])
         for c in CODIGOS:
             pg = b.new_page(viewport={"width": 1200, "height": 630})
-            pg.goto("http://127.0.0.1:%d/%sindex.html" % (srv.server_address[1], carpeta(c)))
+            pg.goto("http://127.0.0.1:%d/%sindex.html?fija=0" % (srv.server_address[1], carpeta(c)))
             pg.add_style_tag(content="""
               .nav,.flotantes,.hero__cta,.letrero,.bus{display:none!important}
               .hero{min-height:630px!important;height:630px;--calz:112px!important;--vw:500px!important;--sw:1080px!important}

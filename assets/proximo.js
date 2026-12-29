@@ -153,6 +153,6 @@ window.PROXIMO = function(K){
 
   var t = 0; function luego(){ clearTimeout(t); t = setTimeout(function(){ if(!ocupado) ubicar(); revisar(); }, 180); }
   var o = new MutationObserver(luego); o.observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] }); o.observe(esc, { attributes: true, attributeFilter: ["data-clima", "data-viento", "data-evento"] });
-  document.addEventListener("mt-destino", luego); K.ancho.addEventListener("change", luego); new ResizeObserver(luego).observe(hero);
+  document.addEventListener("mt-destino", luego); K.ancho.addEventListener("change", luego); if(window.ResizeObserver) new ResizeObserver(luego).observe(hero); else window.addEventListener("resize", luego);
   ubicar(); revisar();
 };
