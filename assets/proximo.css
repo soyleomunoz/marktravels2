@@ -1,6 +1,6 @@
 /* Mark Travels · Fotos del próximo destino delante de la van (solo computador). Lo carga index.html junto con assets/proximo.js.
    De día las lleva un dron; de noche las muestra un proyector. Los dos salen del mismo lugar del techo. */
-.px{position:absolute;inset:0;z-index:4;pointer-events:none} /* lo de la orilla (letrero, baranda, hojas, z-index 3) pasa por detrás; solo el bus (también 4, y después en el HTML) pasa por delante */
+.px{position:absolute;inset:0;z-index:4;pointer-events:none} /* todo lo del camino, también el bus (z-index 3), pasa por detrás de las fotos */
 .px *{position:absolute}
 
 /* Techo de la van: una base, y sobre ella el dron o el proyector. El borde de abajo es la línea del techo: lo guardado queda oculto */

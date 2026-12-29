@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-+KV96Phh3RmwaMwiXZ+6on/JFwOVXUvf/HFU3J4TLtU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-doSjK6g7+xsGcAVv6dPu/0ISC7MeB6Pn3QTbY5UnFQA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -156,7 +156,7 @@ var IDIOMA_PAGINA = "es";
   --ci1:#0b0f13;--ci2:#0f151b;--ci3:#1a2733;--ci4:#22313f;--cp2:38%;--cp3:78%;--cielo:linear-gradient(180deg,var(--ci1) 0%,var(--ci2) var(--cp2),var(--ci3) var(--cp3),var(--ci4) 100%);
   --m-c:#141c24;--m-t:#33404c;--m-nieve:#dce5eb;--m-nieve-s:#aebdc8;--m2-c:#17212a;--m2-t:#24303a;
   --bruma:rgba(28,41,53,.92);
-  --nube:#34444f;--nube-o:.78;--gota:rgba(196,214,230,.34);--gris-cielo:rgba(34,44,54,.55);
+  --nube:#425663;--nube-o:.55;--gota:rgba(196,214,230,.34);--gris-cielo:rgba(34,44,54,.55);
   --ruta-a:#151b21;--ruta-b:#0c1014;--ruta-l:rgba(240,243,245,.82);--poste:#5b6976;
   --vidrio:rgba(18,25,32,.72);--campo:#111920;
   --van:url(img/van-noche.webp);--rin:url(img/rin-van-noche.webp);--bus:url(img/bus.webp);--bus-f:none;--luz:1;
@@ -339,7 +339,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .estela{position:absolute;right:96%;top:50%;width:min(96vw,1200px);height:30%;overflow:hidden;-webkit-mask-image:linear-gradient(270deg,#000 0,rgba(0,0,0,.75) 26%,transparent 92%);mask-image:linear-gradient(270deg,#000 0,rgba(0,0,0,.75) 26%,transparent 92%)}
 .estela svg{position:absolute;right:-480px;top:0;height:100%;width:2400px;animation:ola 2.6s linear infinite;will-change:transform}
 @keyframes ola{to{transform:translate3d(-480px,0,0)}}
-.bus{z-index:4;width:calc(var(--vw)*1.52);aspect-ratio:3.4316;left:100%;bottom:calc(var(--calz)*.64);background-image:var(--bus);filter:var(--bus-f);will-change:transform}
+.bus{z-index:3;width:calc(var(--vw)*1.52);aspect-ratio:3.4316;left:100%;bottom:calc(var(--calz)*.64);background-image:var(--bus);filter:var(--bus-f);will-change:transform}
 .bus.al-paso{animation:cruza 3.15s linear forwards}
 .bus .rin{background-image:url(img/rin-bus.webp);animation-direction:reverse;animation-duration:.4s}
 @keyframes cruza{to{transform:translate3d(calc(-100vw - 110%),0,0)}}
@@ -373,10 +373,12 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .luna{position:absolute;z-index:2;top:calc(var(--nav) + 6vh);left:51%;width:clamp(92px,8.4vw,136px);aspect-ratio:1;overflow:visible;pointer-events:none;transition:opacity .6s ease;filter:drop-shadow(0 0 12px rgba(240,238,220,.32))}
 .luna__sombra{fill:rgba(244,245,243,.07)}
 @property --velo{syntax:"<number>";inherits:true;initial-value:1}
-.luna,.estrellas{transition:--velo 1.8s linear}
+.estrellas{transition:--velo 1.8s linear}.luna{transition:--velo 1.8s linear,z-index 0s linear 1.8s}
+/* las nubes pasan siempre por delante de la luna, que se ve a través de ellas; al irse, la luna vuelve adelante cuando ya se desvanecieron */
+.escena[data-clima]:not([data-clima="aurora"],[data-clima="constelaciones"]) .luna,.escena[data-nieve-evento] .luna{z-index:1;transition:--velo 1.8s linear,z-index 0s}
 .luna{opacity:calc(var(--noche,1) * var(--velo,1))}
 [data-theme="light"]:not(.tema-lento) .luna{display:none}
-.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]:not([data-nieve-evento])) .luna{--velo:.25}
+.escena:is([data-clima="nublado"],[data-clima="llovizna"],[data-clima="lluvia"],[data-clima="tormenta"],[data-clima="nieve"]:not([data-nieve-evento])) .luna{--velo:.65}
 @media (max-width:899px){.luna{left:auto;right:14%;top:calc(var(--nav) + 4vh);width:78px}}
 @media (max-height:500px) and (pointer:coarse){.luna{right:38%;top:calc(var(--nav) + 6px)}} /* en horizontal, lejos de la cinta y de las aves */
 /* Tormenta eléctrica real: destellos y rayos de vez en cuando */
@@ -390,7 +392,7 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 @keyframes rayo{0%,100%{opacity:0}8%,30%{opacity:1}55%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.relampago{display:none}}
 /* Noche: estrellas titilando en el cielo (solo en modo oscuro), detrás de nubes, montañas y texto */
-.estrellas{position:absolute;inset:0 0 auto;width:100%;height:64%;z-index:1;fill:#f4f5f3;pointer-events:none;--m1:linear-gradient(180deg,#000 55%,transparent);--m2:linear-gradient(180deg,#000 0 26%,rgba(0,0,0,.22) 36%);-webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-composite:intersect;transition:opacity .45s ease}
+.estrellas{position:absolute;inset:0 0 auto;width:100%;height:64%;z-index:0;fill:#f4f5f3;pointer-events:none;--m1:linear-gradient(180deg,#000 55%,transparent);--m2:linear-gradient(180deg,#000 0 26%,rgba(0,0,0,.22) 36%);-webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-composite:intersect;transition:opacity .45s ease}
 @media (min-width:900px){.estrellas{--m2:linear-gradient(90deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.2) 48%,#000 60%)}} /* menos estrellas detrás del texto */
 [data-theme="light"]:not(.tema-lento) .estrellas{display:none}
 .estrellas g{animation:titila var(--tt) ease-in-out infinite alternate}
@@ -2317,7 +2319,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     })();
     // Fotos del próximo destino delante de la van, solo en computador: el dron (día) y el proyector (noche) están en assets/proximo.js y .css. Al cambiar alguno, subir VP.
     (function(){
-      var VP = "?v=8", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
+      var VP = "?v=9", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
       function cargar(){
         if(ya || !ancho.matches || !esc.animate && !quieto.matches) return; ya = true;
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/proximo.css" + VP; document.head.appendChild(l);
@@ -2636,7 +2638,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       if(astrosEl || astrosPide) return; astrosPide = true;
       function ya(){ astrosEl = window.PLANETAS({ esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, raiz: RAIZ, aviso: aviso, todo: function(){ return !!(panelEl || window.PRUEBA_FIJADA); }, cielo: function(){ return cieloEl; }, fase: function(){ return faseMano !== null ? faseMano : faseReal(); }, nombre: function(t, sig){ mostrarCuenta("astro", t && panelEl ? "" : null, t, sig); } }); }
       if(window.PLANETAS){ ya(); return; }
-      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=8"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
+      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=9"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
     }
     (function miraLuna(){ // de noche, apenas se arma la página (sin esperar a que bajen todas las imágenes)
       if(astrosEl || astrosPide) return; if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", function(){ setTimeout(miraLuna, 700); }, { once: true }); return; }

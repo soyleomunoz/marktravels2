@@ -113,7 +113,7 @@ luna: { n: ["Luna", "Moon", "Lua"], d: ["Cada círculo es un cráter, la huella 
     return { x: x, y: y, r: Math.max(150, r) * (ASTROS[k].tam || 1) };
   }
   function lunaChica(){ // dónde está la luna chica, si se ve
-    var l = $(".luna", esc), s = getComputedStyle(l), q = l.getBoundingClientRect(), o = esc.getBoundingClientRect(); if(s.display === "none" || !q.width || (parseFloat(s.getPropertyValue("--velo")) || 0) * (esc.style.getPropertyValue("--noche") === "" ? 1 : +esc.style.getPropertyValue("--noche")) < .6) return null;
+    var l = $(".luna", esc), s = getComputedStyle(l), q = l.getBoundingClientRect(), o = esc.getBoundingClientRect(); if(s.display === "none" || !q.width || (parseFloat(s.getPropertyValue("--velo")) || 0) * (esc.style.getPropertyValue("--noche") === "" ? 1 : +esc.style.getPropertyValue("--noche")) < .5) return null;
     return { k: "luna", x: q.left + q.width / 2 - o.left, y: q.top + q.height / 2 - o.top, r: q.width * 20 / 48 };
   }
   function origen(k){ if(k === "luna") return lunaChica(); var p = K.cielo() && K.cielo().planeta(); return p && p.k === k ? p : null; }
@@ -133,7 +133,7 @@ luna: { n: ["Luna", "Moon", "Lua"], d: ["Cada círculo es un cráter, la huella 
     function no(t){ ocupado = false; if(cielo && !viejo) cielo.detener(false); if(t) K.aviso(tx(t)); }
     pedir(o.k).then(function(i){
       if(!puede(o.k) || clima !== (esc.dataset.clima || "") || viejo !== act || (viejo && viejo.va < 0)) return no();
-      var cv = document.createElement("canvas"); cv.className = "astro"; esc.insertBefore(cv, $(".cinta", esc)); var m = motor(cv); if(!m){ cv.remove(); return no(["Este navegador no permite acercarse", "This browser does not support zooming in", "Este navegador não permite se aproximar"]); }
+      var cv = document.createElement("canvas"); cv.className = "astro"; esc.insertBefore(cv, $(".nubes", esc)); var m = motor(cv); if(!m){ cv.remove(); return no(["Este navegador no permite acercarse", "This browser does not support zooming in", "Este navegador não permite se aproximar"]); }
       ocupado = false; var a = act = { k: o.k, m: m, de: { x: o.x, y: o.y, r: o.r }, p: viejo ? .74 : 0, e: 0, va: 1, t: 0, det: 0, alfa: 0, clima: clima, evento: evento, cielo: cielo, vista: cielo && cielo.vista(), listo: false }; a.a = destino(a.k, cv); a.meta = a.a = { x: a.a.x, y: a.a.y, r: a.a.r };
       m.textura("mapa", i[0], 0); if(i[1]) m.textura("anillo", i[1], 2); ficha.classList.remove("si"); K.nombre(tx(ASTROS[a.k].n), siguiente); if(K.todo()) pedir(ORDEN[(ORDEN.indexOf(a.k) + 1) % ORDEN.length]).catch(function(){}); // el que sigue, listo
       if(viejo){ quitar(viejo.m); if(cielo) cielo.poner(a.k); } // debajo, Espacio queda en este mismo planeta, para volver a él al alejarse
