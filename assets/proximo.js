@@ -12,11 +12,11 @@ window.PROXIMO = function(K){
   var DRON = "<b" + fondo("dron") + '></b><b class="h"' + fondo("dron-helices") + "></b><s></s><s></s>";
 
   var px = nodo('<div class="px"><div class="px-luz"><svg><defs><linearGradient id="px-g" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3cf" stop-opacity=".78"/><stop offset=".3" stop-color="#fff3cf" stop-opacity=".3"/><stop offset="1" stop-color="#fff3cf" stop-opacity=".13"/></linearGradient></defs><polygon fill="url(#px-g)"/><polygon fill="url(#px-g)" opacity=".45"/></svg><canvas></canvas></div>'
-    + '<div class="px-sube"><div class="px-cuelga"><div class="px-fotos"><svg class="px-hilos"><path/></svg><figure class="px-f"><img alt=""><figcaption></figcaption></figure><figure class="px-f"><img alt=""><figcaption></figcaption></figure></div></div>'
+    + '<div class="px-sube"><div class="px-cuelga"><div class="px-fotos"><svg class="px-hilos"><path/></svg><svg class="px-hilos"><path/></svg><figure class="px-f"><img alt=""><figcaption></figcaption></figure><figure class="px-f"><img alt=""><figcaption></figcaption></figure></div></div>'
     + '<div class="px-x"><div class="px-y"><div class="px-dron" style="visibility:hidden">' + DRON + "</div></div></div></div></div>");
   var techo = nodo('<div class="px-techo"><i class="px-proy"' + fondo("proyector") + '></i><div class="px-dron" style="position:absolute">' + DRON + '</div><i class="px-base"></i></div>');
   esc.insertBefore(px, $(".calzada", esc).nextSibling); caja.insertBefore(techo, caja.firstChild); esc.classList.add("con-px");
-  var luz = $(".px-luz", px), haces = [].slice.call(luz.querySelectorAll("polygon")), hilos = $(".px-hilos path", px), fotos = $(".px-fotos", px), cuelga = $(".px-cuelga", px), F = px.querySelectorAll(".px-f"),
+  var luz = $(".px-luz", px), haces = [].slice.call(luz.querySelectorAll("polygon")), hilos = px.querySelectorAll(".px-hilos"), fotos = $(".px-fotos", px), cuelga = $(".px-cuelga", px), F = px.querySelectorAll(".px-f"),
       ejeX = $(".px-x", px), ejeY = $(".px-y", px), vuelo = $(".px-dron", ejeY), parque = $(".px-dron", techo), proy = $(".px-proy", techo);
   ejeX.style.cssText = ejeY.style.cssText = "left:0;top:0"; fotos.style.opacity = 0;
 
@@ -60,7 +60,7 @@ window.PROXIMO = function(K){
       var alto = Math.round((w - 12) * .75 + 6 + 24), s = .82, D = B - sube, largo = frenteVan({ x: 0, y: vy, w: vw }, D - alto * .07) + w * k; vx = Math.min(v0, Math.max(izq, Math.round((W - largo) / 2))); V = { x: vx, y: vy, w: vw }; var R = vx + largo, L = R - w * k, a = { x: R - w, y: D - alto, s: 1 }, b = { x: R - w * k, y: D - alto * s - alto * .07, s: s };
       if(R > tope || Math.abs(vx - (W - R)) > tol || a.y < techoEn(a.x, a.x + w) || b.y < techoEn(b.x, b.x + w * s)) continue;
       var dw = Math.max(104, Math.min(vw * .25, w * .66)), dh = dw * 156 / 556, dy = a.y - dh * .8 - 14;
-      for(var n = 0, x0 = a.x - dw * .3, dx = x0; n < 60; n++, dx = x0 + (n % 2 ? -1 : 1) * Math.ceil(n / 2) * 5) if(dx >= b.x && dx <= R - dw) if(dy >= techoEn(dx, dx + dw)) return { V: V, corre: vx - v0, sx: Math.max(70, Math.min(W * .1, (vx - senal) / 2 + 20)), w: w, h: alto, a: a, b: b, R: R, B: D, dw: dw, dh: dh, dx: dx, dy: dy, px0: vx + vw * .57 - dw / 2, py0: vy + vw / 2.413 * .011 - 2 - dh, lx: vx + vw * (.57 + .12 * .56), ly: vy - 2 - vw * .12 * 140 / 257 * .64 + vw / 2.413 * .011, cx: cx };
+      for(var n = 0, x0 = a.x - dw * .3, dx = x0; n < 60; n++, dx = x0 + (n % 2 ? -1 : 1) * Math.ceil(n / 2) * 5) if(dx >= b.x && dx <= R - dw) if(dy >= techoEn(dx, dx + dw)) return { V: V, corre: vx - v0, sx: Math.max(70, Math.min(W * .1, (vx - senal) / 2 + 20)), w: w, h: alto, a: a, b: b, R: R, tope: tope, B: D, dw: dw, dh: dh, dx: dx, dy: dy, px0: vx + vw * .57 - dw / 2, py0: vy + vw / 2.413 * .011 - 2 - dh, lx: vx + vw * (.57 + .12 * .56), ly: vy - 2 - vw * .12 * 140 / 257 * .64 + vw / 2.413 * .011, cx: cx };
     }
     return null;
   }
@@ -69,7 +69,7 @@ window.PROXIMO = function(K){
     px.style.setProperty("--w", M.w + "px"); px.style.setProperty("--h", M.h + "px"); esc.style.setProperty("--dw", M.dw.toFixed(1) + "px");
     var gx = M.dx + M.dw * .479, gy = M.dy + M.dh * .8, m = M.w * M.b.s;
     px.style.setProperty("--gx", gx.toFixed(1) + "px"); px.style.setProperty("--gy", gy.toFixed(1) + "px");
-    cuerdas = [[M.a.x + M.w * .16, M.a.y + 3], [M.a.x + M.w * .84, M.a.y + 3], [M.b.x + m * .16, M.b.y + 3]]; gancho = [gx, gy]; colgar(0, 0); ejeY.style.transformOrigin = (M.dw / 2).toFixed(1) + "px " + (M.dh / 2).toFixed(1) + "px";
+    gancho = [gx, gy]; ejeY.style.transformOrigin = (M.dw / 2).toFixed(1) + "px " + (M.dh / 2).toFixed(1) + "px";
     px.style.transformOrigin = (M.V.x + M.V.w / 2).toFixed(1) + "px " + (M.V.y + M.V.w / 4.826).toFixed(1) + "px"; // el centro de la van: con el proyector, luz y fotos suben y bajan con ella
     // haz: del lente a las esquinas de la foto de adelante (arriba) y de la primera que toca (abajo); el segundo, a la foto de atrás
     var ab = M.h - 24, la = Math.max(3, M.V.w * .0095), Lx = M.lx, sup = [M.a.x, M.a.y], inf = [M.b.x, M.b.y + ab * M.b.s], P = [[[Lx, M.ly - la], sup, [M.a.x, inf[1]], inf, [Lx, M.ly + la]], [[Lx, M.ly - la], [M.b.x, M.b.y], inf, [Lx, M.ly + la]]];
@@ -80,7 +80,7 @@ window.PROXIMO = function(K){
     if(est.on) correr(M.corre, 0);
     aparato(); puestos(); if(est.on && est.eq === "dron" && !ocupado){ ejeX.style.transform = en(M.dx, M.dy); }
   }
-  function puestos(){ [0, 1].forEach(function(i){ var p = i === frente ? M.a : M.b; F[i].style.transform = en(p.x, p.y, p.s, est.cine ? 0 : i === frente ? .6 : -2.2); F[i].classList.toggle("atras", i !== frente); F[i].style.zIndex = i === frente ? 2 : 1; }); }
+  function puestos(){ [0, 1].forEach(function(i){ var p = i === frente ? M.a : M.b; F[i].style.transform = en(p.x, p.y, p.s, est.cine ? 0 : i === frente ? .6 : -2.2); F[i].classList.toggle("atras", i !== frente); F[i].style.zIndex = hilos[i].style.zIndex = i === frente ? 2 : 1; }); colgar(); }
 
   function aparato(){ // la zona que recibe el doble clic
     if(!M) return; var c = est.eq === "cine", w = c ? M.V.w * .12 : M.dw, h = c ? w * 140 / 257 : M.dh, x = c ? M.lx - w * .99 : M.dx, y = c ? M.ly - h * .37 : M.dy;
@@ -157,8 +157,15 @@ window.PROXIMO = function(K){
   }
 
   // En vuelo quieto, el dron se mece solo cada cierto rato, nunca igual; el viento no lo afecta. Las fotos cuelgan: lo siguen menos y un poco después
-  var onda = 0, ult = 0, rel = 0, prox = 0, plan = [], ultima = -1, D = { x: 0, y: 0, vx: 0, vy: 0, g: 0 }, C = { x: 0, y: 0, vx: 0, vy: 0 }, meta = [0, 0], cuerdas, gancho;
-  function colgar(x, y){ hilos.setAttribute("d", cuerdas.map(function(p){ return "M" + (gancho[0] + x).toFixed(1) + " " + (gancho[1] + y).toFixed(1) + "L" + p.join(" "); }).join("")); }
+  var onda = 0, ult = 0, rel = 0, prox = 0, plan = [], ultima = -1, D = { x: 0, y: 0, vx: 0, vy: 0, g: 0 }, C = { x: 0, y: 0, vx: 0, vy: 0 }, meta = [0, 0], gancho;
+  // Cuatro hilos: uno a cada esquina de arriba de cada foto, y los cuatro se juntan en el gancho del dron. Siguen a las fotos también mientras se cruzan
+  function colgar(){
+    if(!M || est.cine) return; var a = D.g * Math.PI / 180, ox = -.021 * M.dw, oy = .3 * M.dh, x = (gancho[0] + D.x - C.x + ox * Math.cos(a) - oy * Math.sin(a) - ox).toFixed(1), y = (gancho[1] + D.y - C.y + ox * Math.sin(a) + oy * Math.cos(a) - oy).toFixed(1);
+    [0, 1].forEach(function(i){
+      var m = new DOMMatrix(getComputedStyle(F[i]).transform);
+      hilos[i].firstChild.setAttribute("d", [2, M.w - 2].map(function(l){ return "M" + x + " " + y + "L" + (m.a * l + m.c * 2 + m.e).toFixed(1) + " " + (m.b * l + m.d * 2 + m.f).toFixed(1); }).join(""));
+    });
+  }
   function idea(){ // [x, y, segundos hasta el paso que sigue]
     var k; do k = Math.floor(Math.random() * 6); while(k === ultima); ultima = k;
     var s = Math.random() < .5 ? -1 : 1, a = (6 + Math.random() * 4) * s, b = 3 + Math.random() * 2.5, t = .75 + Math.random() * .4, fin = [0, 0, 2.2 + Math.random() * 3.6];
@@ -170,12 +177,12 @@ window.PROXIMO = function(K){
     if(rel >= prox){ if(!plan.length) plan = idea(); var p = plan.shift(); meta = [p[0], p[1]]; prox = rel + p[2]; }
     var ax = resorte(D, meta[0] + Math.sin(rel * 1.1) * .8, meta[1] + Math.sin(rel * 1.7 + 1) * .9, 3.4, .78, dt); D.g += (Math.max(-5, Math.min(5, ax * .055)) - D.g) * Math.min(1, dt * 7);
     resorte(C, D.x * .45, D.y * .45, 2.7, .42, dt);
-    ejeY.style.transform = en(D.x, D.y, 1, D.g); cuelga.style.transform = en(C.x, C.y, 1, (D.x - C.x) * .07); colgar(D.x - C.x, D.y - C.y);
+    ejeY.style.transform = en(D.x, D.y, 1, D.g); cuelga.style.transform = en(C.x, C.y, 1, (D.x - C.x) * .07); colgar();
   }
   function posar(){ // vuelve al centro para doblar las fotos y aterrizar
-    cancelAnimationFrame(onda); onda = 0; plan = []; meta = [0, 0]; colgar(0, 0);
+    cancelAnimationFrame(onda); onda = 0; plan = []; meta = [0, 0];
     mover(ejeY, [{ transform: en(D.x, D.y, 1, D.g) }, { transform: en(0, 0) }], 300); mover(cuelga, [{ transform: en(C.x, C.y, 1, (D.x - C.x) * .07) }, { transform: en(0, 0) }], 300);
-    D = { x: 0, y: 0, vx: 0, vy: 0, g: 0 }; C = { x: 0, y: 0, vx: 0, vy: 0 };
+    D = { x: 0, y: 0, vx: 0, vy: 0, g: 0 }; C = { x: 0, y: 0, vx: 0, vy: 0 }; colgar();
   }
 
   // El dron o el proyector sube desde adentro del techo, o se guarda ahí
@@ -224,17 +231,24 @@ window.PROXIMO = function(K){
     p.then(function(){ ocupado = false; if(M) ubicar(); revisar(); }, function(){ (est.eq && !est.on ? meter(est.eq).then(function(){ est.eq = ""; }) : Promise.resolve()).then(function(){ ocupado = false; setTimeout(revisar, 15000); }); }); // si una foto no carga, se intenta de nuevo más tarde
   }
 
+  // El cruce se mueve cuadro a cuadro aquí, y no con mover(), para que fotos e hilos vayan en el mismo paso
+  function poner(el, p, q, r, u){ var t = u < .43 ? u / .43 : (u - .43) / .57, d = u < .43 ? p : q, h = u < .43 ? q : r; function v(i){ return d[i] + (h[i] - d[i]) * t; } el.style.transform = en(v(0), v(1), v(2), v(3)); }
+  function cruzar(ms, f){ return new Promise(function(listo){
+    var va = 0, ant = performance.now(); (function paso(){ var ya = performance.now(); if(!K.parado()) va += Math.min(50, ya - ant); ant = ya; var t = Math.min(1, va / ms), u = t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; f(u, u >= .43); if(t < 1) requestAnimationFrame(paso); else listo(); })();
+  }); }
+
   // Cada 7 s cambian de lugar: colgadas del dron se cruzan; en el proyector, como una diapositiva, se va una y entra la otra
   function alternar(){
     if(ocupado || !est.on) return; ocupado = true; var a = frente, b = 1 - frente, A = M.a, Z = M.b, p;
     if(est.eq === "cine") p = mover(fotos, [{ opacity: 1 }, { opacity: 0 }], 260, "linear").then(function(){ frente = b; puestos(); return mover(fotos, [{ opacity: 0 }, { opacity: .6, offset: .3 }, { opacity: .35, offset: .42 }, { opacity: 1 }], 620, "linear"); });
     else {
-      var lado = M.w * .24, alza = lado; // sube a la vez que se abre, siguiendo la diagonal del capó
+      var abre = Math.max(10, Math.min(M.w * .44, M.tope - M.R)), lado = M.w * .24, alza = Math.max(0, Math.min(lado, Z.y - gancho[1] - 12 - M.w * Z.s * .073)); // la de adelante se abre a la derecha; la otra, un poco a la izquierda y sin pasar sobre el gancho, para que siempre se vean sus hilos
       while(lado > 0 && Z.x - lado < frenteVan(M.V, Z.y - alza + M.h * Z.s * 1.04)) lado -= 2;
       lado = Math.max(0, lado);
-      setTimeout(function(){ F[b].style.zIndex = 2; F[a].style.zIndex = 1; F[a].classList.add("atras"); F[b].classList.remove("atras"); }, 430);
-      mover(F[a], [{ transform: en(A.x, A.y, 1, .6) }, { transform: en(A.x + 10, A.y - 2, .94, 1.4), offset: .43 }, { transform: en(Z.x, Z.y, Z.s, -2.2) }], 1000, SUAVE);
-      p = mover(F[b], [{ transform: en(Z.x, Z.y, Z.s, -2.2) }, { transform: en(Z.x - lado, Z.y - alza, Z.s * 1.04, -4), offset: .43 }, { transform: en(A.x, A.y, 1, .6) }], 1000, SUAVE).then(function(){ frente = b; });
+p = cruzar(1250, function(u, paso2){
+        if(paso2 && F[b].style.zIndex !== "2"){ F[b].style.zIndex = hilos[b].style.zIndex = 2; F[a].style.zIndex = hilos[a].style.zIndex = 1; F[a].classList.add("atras"); F[b].classList.remove("atras"); }
+        poner(F[a], [A.x, A.y, 1, .6], [A.x + abre, A.y + 3, .94, 2.2], [Z.x, Z.y, Z.s, -2.2], u); poner(F[b], [Z.x, Z.y, Z.s, -2.2], [Z.x - lado, Z.y - alza, Z.s * 1.04, -4], [A.x, A.y, 1, .6], u); colgar();
+      }).then(function(){ frente = b; });
     }
     p.then(function(){ ocupado = false; puestos(); revisar(); });
   }
