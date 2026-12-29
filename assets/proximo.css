@@ -20,11 +20,8 @@
 @keyframes px-helice{to{transform:scaleX(.94)}}
 
 .px-sube{left:0;top:0;width:0;height:0}
-.px[data-eq="dron"].vuela .px-sube{animation:px-sube 3.4s ease-in-out infinite alternate}
-@keyframes px-sube{to{transform:translate3d(0,-5px,0)}}
 .px-cuelga{left:0;top:0;width:0;height:0;transform-origin:var(--gx) var(--gy)}
-.px[data-eq="dron"].vuela .px-cuelga{animation:px-mece 2.9s ease-in-out infinite alternate}
-@keyframes px-mece{from{transform:rotate(-.9deg)}to{transform:rotate(1.1deg)}}
+.px[data-eq="cine"]{animation:rebote .74s ease-in-out infinite alternate} /* el mismo rebote de la van (index.html): la luz y las fotos se mueven con el proyector */
 .px-hilos{left:0;top:0;overflow:visible;width:1px;height:1px;fill:none;stroke:#3b454d;stroke-width:1.2}
 .px[data-eq="cine"] .px-hilos{display:none}
 
@@ -60,5 +57,5 @@
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){html.en-inicio .flota-fotos.ve{display:grid}}
 .flota-fotos[aria-pressed="true"]{background:var(--hd);color:var(--bg)}
 .flota-fotos:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);padding:7px 10px 5px;border-radius:9px;background:var(--hd);color:var(--bg);font:600 .76rem/1.2 Overpass,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.escena.con-px:not([data-evento]) .letrero{transform:translate3d(var(--sx,10vw),0,0)}.px *,.px-techo *{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.escena.con-px:not([data-evento]) .letrero{transform:translate3d(var(--sx,10vw),0,0)}.px,.px *,.px-techo *{animation:none!important;transition:none!important}}
 @media not all and (min-width:1024px){.px,.px-techo,.px-va,.px-ap{display:none!important}}
