@@ -1,8 +1,7 @@
 /* Mark Travels · Fotos del próximo destino delante de la van (solo computador). Lo carga index.html junto con assets/proximo.js.
    De día las lleva un dron; de noche las muestra un proyector. Los dos salen del mismo lugar del techo. */
-.px{position:absolute;inset:0;z-index:3;pointer-events:none}
+.px{position:absolute;inset:0;z-index:4;pointer-events:none} /* lo de la orilla (letrero, baranda, hojas, z-index 3) pasa por detrás; solo el bus (también 4, y después en el HTML) pasa por delante */
 .px *{position:absolute}
-.escena.con-px .letrero{z-index:4} /* el letrero y el bus pasan por delante de las fotos */
 
 /* Techo de la van: una base, y sobre ella el dron o el proyector. El borde de abajo es la línea del techo: lo guardado queda oculto */
 .px-techo{position:absolute;left:42%;width:30%;bottom:98.9%;height:24%;overflow:hidden;pointer-events:none}
@@ -57,7 +56,7 @@
 @media (hover:hover){.px-ap:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);padding:7px 10px 5px;border-radius:9px;background:var(--hd);color:var(--bg);font:600 .76rem/1.2 Overpass,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;pointer-events:none}}
 
 /* Botón que saca o guarda el equipo que toca, dron o proyector: relleno = está afuera, con sus fotos */
-.flota-fotos{display:none;bottom:calc(clamp(14px,2vw,24px) + 98px + env(safe-area-inset-bottom))}
+.flota-fotos{display:none;left:calc(clamp(12px,2vw,24px) + 52px)} /* al costado derecho del botón de pausa */
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){html.en-inicio .flota-fotos.ve{display:grid}}
 .flota-fotos[aria-pressed="true"]{background:var(--hd);color:var(--bg)}
 .flota-fotos:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);padding:7px 10px 5px;border-radius:9px;background:var(--hd);color:var(--bg);font:600 .76rem/1.2 Overpass,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;pointer-events:none}

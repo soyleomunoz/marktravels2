@@ -23,7 +23,7 @@ window.PROXIMO = function(K){
   // Enlace a la página del destino (la escena es solo dibujo: el enlace va aparte, para mouse y teclado) y botón para mostrar u ocultar
   var va = nodo('<a class="px-va" href="#"></a>'); hero.appendChild(va);
   var ap = nodo('<div class="px-ap" aria-hidden="true"></div>'); hero.appendChild(ap); // el equipo: con doble clic se guarda, junto con sus fotos
-  var bot = nodo('<button type="button" class="flota-pausa flota-fotos" id="ver-fotos"><svg class="ic" aria-hidden="true"><use href="#i-dron"/></svg></button>'); $("#pausa").before(bot);
+  var bot = nodo('<button type="button" class="flota-pausa flota-fotos" id="ver-fotos"><svg class="ic" aria-hidden="true"><use href="#i-dron"/></svg></button>'); $("#pausa").after(bot); if(getComputedStyle($("#pausa")).display === "none") bot.style.left = "clamp(12px,2vw,24px)"; // sin botón de pausa a la vista, toma su lugar
   var tipo = "dron"; // el equipo que toca a esta hora: el botón muestra su dibujo
   function rotular(){ var c = tipo === "cine", t = quiere ? c ? T.px_cine_no : T.px_dron_no : c ? T.px_cine_si : T.px_dron_si; $("use", bot).setAttribute("href", c ? "#i-camara" : "#i-dron"); ap.dataset.tip = c ? T.px_cine_doble : T.px_dron_doble; bot.setAttribute("aria-label", t); bot.dataset.tip = t; bot.setAttribute("aria-pressed", quiere); }
   function cambiar(){ quiere = !quiere; K.guardar("mark-fotos", quiere ? "si" : "no"); rotular(); revisar(); }
