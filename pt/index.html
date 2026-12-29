@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-1spbAVj5h1//AhNd2xNNskY+x5ufLZ+a0m8BzcVscxY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-9cMuapnHgd5DCaMJAhNNVOybeezj7zEOjDRnEwGEtPA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -1095,7 +1095,8 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
 .vmando__b{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}.vmando__b .ic{width:21px;height:21px}
 .vmando input{flex:1;min-width:0;height:44px;margin:0;accent-color:#f6f8f9;cursor:pointer}.vmando__t{flex:none;min-width:2.4em;font-size:.84rem;font-variant-numeric:tabular-nums;text-align:right}
 .vmando :focus-visible{outline:2px solid #f6f8f9;outline-offset:-3px}@media (prefers-reduced-motion:reduce){.vmando{transform:none!important}}
-.hoja.hoja--video .redondo{position:absolute;top:12px;right:12px;z-index:1;width:48px;height:48px;background:#f6f8f9;color:#121b23;border-color:transparent}
+.hoja.hoja--video .redondo{position:absolute;top:12px;right:12px;z-index:1;width:48px;height:48px;background:none;color:#fff;border:0}
+.hoja--video .redondo .ic{width:28px;height:28px;filter:drop-shadow(0 0 1.5px rgba(5,8,11,.95)) drop-shadow(0 1px 5px rgba(5,8,11,.7))}.hoja--video:focus{outline:0}.hoja--video .redondo:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:50%} /* solo la X, sin círculo; el borde aparece únicamente al llegar con el teclado */
 .hoja__bar{position:relative;display:flex;align-items:center;gap:10px;justify-content:flex-end;padding:12px 14px 12px 28px;border-bottom:1px solid var(--linea);touch-action:none}
 .hoja__bar strong{margin-right:auto;color:var(--hd);padding-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hoja__scroll{overflow-y:auto;overscroll-behavior:contain;padding:clamp(22px,4vw,44px) clamp(20px,5vw,60px) 48px}
@@ -1604,7 +1605,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
 </dialog>
 
 <!-- ============ Video de Mara ============ -->
-<dialog class="hoja hoja--video" id="video-mara" aria-label="Vídeo: Mara, guia da Mark Travels, se apresenta (em espanhol)" data-ia="aria-label:guia_video">
+<dialog class="hoja hoja--video" id="video-mara" tabindex="-1" aria-label="Vídeo: Mara, guia da Mark Travels, se apresenta (em espanhol)" data-ia="aria-label:guia_video">
   <video src="../img/viajes/mara.mp4" poster="../img/viajes/mara.webp" width="720" height="1280" disablepictureinpicture playsinline preload="none"></video>
   <div class="vmando"><button type="button" class="vmando__b" data-v="play" aria-label="Reproduzir ou pausar" data-ia="aria-label:v_play"><svg class="ic" aria-hidden="true"><use href="#i-pausa"/></svg></button><input type="range" min="0" max="1000" value="0" step="1" aria-label="Progresso do vídeo" data-ia="aria-label:v_avance"><span class="vmando__t" aria-hidden="true">0:00</span><button type="button" class="vmando__b" data-v="sonido" aria-label="Ativar ou silenciar o som" data-ia="aria-label:v_sonido"><svg class="ic" aria-hidden="true"><use href="#i-sonido"/></svg></button></div>
   <button type="button" class="redondo" data-cerrar aria-label="Fechar" data-ia="aria-label:cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -2858,7 +2859,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     });
   });
   // Video de Mara: se ve en una ventana y termina en su último cuadro; al cerrar se detiene, al volver a abrir parte de nuevo
-  $("#ver-mara").addEventListener("click", function(e){ if(e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); var d = $("#video-mara"), v = $("video", d); d.classList.remove("mando"); abrir(d, this); v.currentTime = 0; v.muted = false; var p = v.play(); if(p) p.catch(function(){ if(d.open) mandoMara(true); }); });
+  $("#ver-mara").addEventListener("click", function(e){ if(e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); var d = $("#video-mara"), v = $("video", d); d.classList.remove("mando"); abrir(d, this); d.focus({ preventScroll: true }); /* que la X no parta marcada */ v.currentTime = 0; v.muted = false; var p = v.play(); if(p) p.catch(function(){ if(d.open) mandoMara(true); }); });
   // al acercar el mouse o apoyar el dedo se adelanta la descarga, para que parta altiro
   ["pointerenter", "touchstart"].forEach(function(t){ $("#ver-mara").addEventListener(t, function(){ $("#video-mara video").preload = "auto"; }, { once: true, passive: true }); });
   var mandoMara = (function(d){
