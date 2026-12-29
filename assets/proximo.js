@@ -144,12 +144,12 @@ window.PROXIMO = function(K){
   function compas(){ var a = rebote(caja), b = rebote(px); if(a && b && a.currentTime !== null && Math.abs((a.currentTime - (b.currentTime || 0))) > 3) b.currentTime = a.currentTime; }
 
   // Un vuelo de un solo trazo: se eleva, se inclina hacia donde va, frena inclinándose al revés y queda quieto
-  function volar(d, h, ms){
+  function volar(d, h, ms, vel){ // vel: velocidad que trae al despegar (px por ms), que se pierde en el primer tramo
     function suave(t){ t = Math.max(0, Math.min(1, t)); return t * t * t * (t * (t * 6 - 15) + 10); }
     var N = 48, P = [], G = [], i, t, sube = h[0] > d[0] ? 1 : 0, alza = 30;
     for(i = 0; i <= N; i++){ t = i / N;
       var u = sube ? (t - .12) / .88 : t / .88, w = sube ? t / .8 : (t - .2) / .8, e = sube ? t : 1 - t;
-      P.push([d[0] + (h[0] - d[0]) * suave(u), d[1] + (h[1] - d[1]) * suave(w) - alza * Math.pow(Math.sin(Math.PI * Math.min(1, e / .75)), 2)]);
+      P.push([d[0] + (h[0] - d[0]) * suave(u) + (vel || 0) * ms * t * (1 - suave(t / .45)), d[1] + (h[1] - d[1]) * suave(w) - alza * Math.pow(Math.sin(Math.PI * Math.min(1, e / .75)), 2)]);
     }
     for(i = 0; i <= N; i++){ var q = P[Math.max(0, i - 2)], r = P[i], z = P[Math.min(N, i + 2)], ac = i < 2 || i > N - 2 ? 0 : (q[0] - 2 * r[0] + z[0]) * .85; G.push(Math.max(-13, Math.min(13, ac))); }
     mover(vuelo, G.map(function(g){ return { transform: "rotate(" + g.toFixed(2) + "deg)" }; }), ms, "linear");
@@ -184,7 +184,7 @@ window.PROXIMO = function(K){
 
   function prender(eq, clave){
     est.cine = eq === "cine";
-    return Promise.all([cargar(clave), paso]).then(function(){
+    return Promise.all([cargar(clave), eq === "cine" ? paso : 0]).then(function(){
       puestos();
       if(eq === "cine"){
         pintarPolvo(); if(!corre) corre = requestAnimationFrame(polvo);
@@ -192,9 +192,10 @@ window.PROXIMO = function(K){
         return espera(520).then(function(){ return mover(fotos, [{ opacity: 0, transform: "none" }, { opacity: .55, offset: .2 }, { opacity: .2, offset: .34 }, { opacity: 1, transform: "none" }], 800, "linear"); });
       }
       parque.classList.add("gira"); vuelo.classList.add("gira");
-      return espera(160).then(function(){ // despega desde donde va la van en ese momento, aunque todavía esté retrocediendo
+      var x0 = parque.getBoundingClientRect().left, t0 = performance.now();
+      return espera(160).then(function(){ // despega mientras la van retrocede, desde donde va en ese momento y con su misma velocidad
         var h = hero.getBoundingClientRect(), r = parque.getBoundingClientRect();
-        vuelo.style.visibility = "visible"; parque.style.visibility = "hidden"; volar([r.left - h.left, r.top - h.top], [M.dx, M.dy], 1500);
+        vuelo.style.visibility = "visible"; parque.style.visibility = "hidden"; volar([r.left - h.left, r.top - h.top], [M.dx, M.dy], 1500, (r.left - x0) / Math.max(1, performance.now() - t0));
         return Promise.all([espera(1310), paso]);
       }).then(function(){ // las fotos se descuelgan al llegar
         fotos.style.transformOrigin = "var(--gx) var(--gy)";
@@ -216,7 +217,7 @@ window.PROXIMO = function(K){
     var p = null; if(!est.on && !(q.on && !est.eq)) correr(q.on && M ? M.corre : 0);
     if(est.on && (!q.on || q.eq !== est.eq || q.clave !== est.clave)) p = apagar(est.eq).then(function(){ est.on = false; });
     else if(est.eq && q.eq !== est.eq) p = meter(est.eq).then(function(){ est.eq = ""; });
-    else if(!est.eq && q.eq) p = cargar(q.clave).then(function(){ correr(M ? M.corre : 0); return sacar(q.eq); }).then(function(){ est.eq = q.eq; aparato(); }); // primero las fotos: el equipo nunca sale sin ellas
+    else if(!est.eq && q.eq) p = cargar(q.clave).then(function(){ correr(M ? M.corre : 0, q.eq === "dron" ? 1800 : undefined); return sacar(q.eq); }).then(function(){ est.eq = q.eq; aparato(); }); // primero las fotos: el equipo nunca sale sin ellas
     else if(!est.on && q.on) p = prender(q.eq, q.clave).then(function(){ est.on = true; est.clave = q.clave; });
     if(!p) return;
     ocupado = true;
