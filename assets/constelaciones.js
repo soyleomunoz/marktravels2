@@ -32,8 +32,8 @@ window.CONSTELACIONES = function(K){
   ];
   var SAT = [["Satélite", "Satellite", "Satélite"], ["Tren de satélites", "Satellite train", "Trem de satélites"]];
   function lienzo(cl, antes){ var c = document.createElement("canvas"); c.className = "constel " + cl; esc.insertBefore(c, antes); return c; }
-  var fondo = lienzo("constel--fondo", $(".estrellas", esc).nextSibling), cv = lienzo("constel--frente", $(".letrero", esc)), c = cv.getContext("2d");
-  var W = 0, H = 0, R = 1, movil = false, ZONAS = [], ranura = null, texto = null, emblema = null, techo = 0, fin = false, saliendo = false;
+  var fondo = lienzo("constel--fondo", $(".estrellas", esc).nextSibling), cv = lienzo("constel--frente", $(".cinta", esc)), c = cv.getContext("2d");
+  var W = 0, H = 0, R = 1, movil = false, ZONAS = [], ranura = null, van = null, texto = null, emblema = null, techo = 0, fin = false, saliendo = false;
   function azar(s){ return function(){ s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
   // ---- dónde cabe cada cosa, sin tapar el título ni el logo
   function medir(){
@@ -47,15 +47,17 @@ window.CONSTELACIONES = function(K){
     var abajo = [].filter.call($(".hero__txt").children, function(n){ return n !== h && caja(n).y > T.b - 4; }), der = 0;
     abajo.forEach(function(n){ var g = document.createRange(); g.selectNodeContents(n); der = Math.max(der, caja(g).r); });
     [].forEach.call($(".hero__cta").children, function(n){ der = Math.max(der, caja(n).r); });
-    texto = { x: T.x, y: arriba, r: T.r, b: caja($(".hero__cta")).b }; emblema = E; techo = N.b; var luna = K.lunaFija();
+    texto = { x: T.x, y: arriba, r: T.r, b: caja($(".hero__cta")).b }; emblema = E; techo = N.b; van = V; var luna = K.lunaFija();
     esc.classList.toggle("con-luna", luna); ZONAS = []; ranura = null;
     if(movil){
       ZONAS.push({ x: E.r + 16, y: N.b + (luna ? 96 : 26), r: W - 10, b: arriba - 6 });
     } else {
-      ZONAS.push({ x: der + 34, y: T.b + 14, r: E.x + 6, b: V.y - 26 }); // entre el texto y el logo
-      if(T.x > 230) ZONAS.push({ x: 26, y: N.b + 22, r: T.x - 34, b: Math.min(V.y - 40, N.b + 480) }); // a la izquierda del título
-      if(W - E.r > 230) ZONAS.push({ x: E.r + 24, y: Math.max(N.b + 30, E.y + (E.b - E.y) * .62), r: W - 30, b: V.y + 20 }); // a la derecha del logo, bajo las cintas
-      if(!luna && E.x - T.r > 130) ranura = { x: (T.r + E.x) / 2 - 10, y: N.b + 58, r: Math.min(29, (E.x - T.r) / 6.2) };
+      // Las montañas tapan el cielo de abajo: el lugar más visible es entre el título y el logo, desde el menú hacia abajo
+      var L = luna && caja($(".luna", esc)), hueco = { x: T.r + 8, y: N.b + 16, r: E.x + 12, b: Math.min(T.b + 112, V.y - 40) }, ancho = T.x > 230;
+      if(L) hueco.y = L.b + 6;
+      if(ancho) ZONAS.push({ x: 26, y: N.b + 16, r: T.x - 30, b: Math.min(V.y - 40, N.b + 400) }); // pantallas anchas: también a la izquierda del título
+      if(ancho && !luna) ranura = { x: (T.r + E.x) / 2 - 6, y: N.b + 58, r: Math.min(29, (E.x - T.r) / 6.2) }; // y ahí los planetas quedan en el hueco, con su propio turno
+      else ZONAS.push(hueco);
     }
     pintarFondo();
   }
@@ -63,21 +65,28 @@ window.CONSTELACIONES = function(K){
   function pintarFondo(){
     var g = fondo.getContext("2d"), z = azar(20261228), i; g.setTransform(R, 0, 0, R, 0, 0); g.clearRect(0, 0, W, H);
     function gau(){ return (z() + z() + z() + z() - 2) * .87; }
-    var A = movil ? [W * -.1, H * .5] : [W * -.05, H * .74], B = movil ? [W * 1.1, H * -.06] : [W * 1.05, H * -.08], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, an = movil ? 74 : H * .15;
+    // la franja cruza todo el cielo, de una esquina a la otra, y llega hasta el camino: las montañas la tapan
+    var suelo = van.b, A = [W * -.08, suelo * (movil ? .98 : .9)], B = [W * 1.08, suelo * -.06], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, an = movil ? Math.max(84, W * .24) : suelo * .17;
     function en(t, d){ return [A[0] + dx * t + nx * d, A[1] + dy * t + ny * d]; }
     function mancha(q, rad, col, a){ var m = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], rad); m.addColorStop(0, "rgba(" + col + "," + a + ")"); m.addColorStop(1, "rgba(" + col + ",0)"); g.fillStyle = m; g.fillRect(q[0] - rad, q[1] - rad, rad * 2, rad * 2); }
+    g.fillStyle = "rgba(70,84,128,.1)"; g.fillRect(0, 0, W, H); // el mismo tono en todo el cielo, sin cortes
     g.globalCompositeOperation = "lighter";
     for(i = 0; i < 70; i++) mancha(en(z(), gau() * an * .7), an * (.7 + z() * .9), ["118,132,176", "150,132,160", "176,158,142"][i % 3], .035 + z() * .035);
     g.globalCompositeOperation = "destination-out"; // la franja oscura de polvo
     for(i = 0; i < 46; i++){ var t = i / 46; mancha(en(t, an * .16 * Math.sin(t * 9) + gau() * an * .14), an * (.16 + z() * .26), "0,0,0", .2 + z() * .2); }
     g.globalCompositeOperation = "source-over"; var n = Math.round(W * H / (movil ? 420 : 520));
     for(i = 0; i < n; i++){
-      var q = i % 5 < 3 ? en(z(), gau() * an * 1.1) : [z() * W, z() * H * .85], b = Math.pow(z(), 5);
+      var q = i % 5 < 3 ? en(z(), gau() * an * 1.1) : [z() * W, z() * suelo], b = Math.pow(z(), 5);
       g.globalAlpha = .16 + z() * .34 + b * .4; g.fillStyle = ["#fff", "#dfe8ff", "#fff0dc"][i % 3]; var s = .5 + b * 1.1; g.beginPath(); g.arc(q[0], q[1], s, 0, 7); g.fill();
     }
-    g.globalAlpha = 1; g.globalCompositeOperation = "destination-out"; // más suave detrás del texto y hacia el horizonte
-    g.save(); g.filter = "blur(26px)"; g.fillStyle = "rgba(0,0,0,.72)"; g.fillRect(texto.x - 16, texto.y - 12, texto.r - texto.x + 32, texto.b - texto.y + 24); g.restore();
-    var f = g.createLinearGradient(0, H * .5, 0, H * .82); f.addColorStop(0, "rgba(0,0,0,0)"); f.addColorStop(1, "rgba(0,0,0,1)"); g.fillStyle = f; g.fillRect(0, H * .5, W, H * .5); g.globalCompositeOperation = "source-over";
+    // otras constelaciones, tenues y sin nombre, repartidas por el resto del cielo
+    (movil ? [[1, .2, .62, .3], [2, .78, .56, .42], [6, .42, .44, .36]] : [[2, .86, .56, .13], [5, .1, .52, .14], [6, .36, .62, .16], [3, .62, .56, .11], [7, .94, .3, .1]]).forEach(function(q){
+      var f = FIG[q[0]], lado = q[3] * W, o = proyectar(f), k = lado / Math.max(o.w, o.h), P = o.p.map(function(v){ return [q[1] * W + v[0] * k, q[2] * suelo + v[1] * k]; });
+      g.strokeStyle = "#a9c4e4"; g.lineWidth = 1; g.globalAlpha = .24; f.l.forEach(function(ca){ g.beginPath(); ca.forEach(function(v, i){ g[i ? "lineTo" : "moveTo"](P[v][0], P[v][1]); }); g.stroke(); });
+      g.fillStyle = "#eaf1ff"; g.globalAlpha = .62; f.e.forEach(function(v, i){ g.beginPath(); g.arc(P[i][0], P[i][1], Math.max(.8, 2.2 - v[2] * .35), 0, 7); g.fill(); });
+    });
+    g.globalAlpha = 1; g.globalCompositeOperation = "destination-out"; // apenas más suave detrás del texto, sin que se note un borde
+    g.save(); g.filter = "blur(34px)"; g.fillStyle = "rgba(0,0,0,.42)"; g.fillRect(texto.x, texto.y, texto.r - texto.x, texto.b - texto.y); g.restore(); g.globalCompositeOperation = "source-over";
   }
   // ---- piezas
   var COL = { r: "255,176,136", a: "190,214,255", w: "255,250,238" }, BRI = {};
@@ -92,27 +101,34 @@ window.CONSTELACIONES = function(K){
     c.font = peso + " " + px + "px " + FUENTE; while(max && px > 10 && c.measureText(t).width > max){ px -= .5; c.font = peso + " " + px + "px " + FUENTE; }
     c.textAlign = al; c.textBaseline = "alphabetic"; c.globalAlpha = a; c.shadowColor = "rgba(8,14,20,.9)"; c.shadowBlur = 7; c.fillStyle = col; c.fillText(t, x, y); c.shadowBlur = 0; return c.measureText(t).width;
   }
-  function pie(o, x, y, max, a, chico){
-    letra(tx(o.n), x, y, chico ? 14 : movil ? 15 : 19, 800, "#f6f4ec", "center", a, max);
-    letra(tx(o.d), x, y + (chico ? 16 : movil ? 16 : 21), chico ? 12 : movil ? 11.5 : 14, 500, "#c6d0d8", "center", a, max);
+  function pie(o, x, y, max, a, chico){ // nombre y dato; si el dato no cabe en una línea, va en dos
+    var px = chico ? 12 : movil ? 11.5 : 14, y2 = y + (chico || movil ? 16 : 21), d = tx(o.d), lin = [d]; letra(tx(o.n), x, y, chico ? 14 : movil ? 15 : 19, 800, "#f6f4ec", "center", a, max);
+    c.font = "500 " + px + "px " + FUENTE;
+    if(!movil && c.measureText(d).width > max){ var pa = d.split(" "), m = 1, mejor = 1e9; for(var i = 1; i < pa.length; i++){ var l = Math.max(c.measureText(pa.slice(0, i).join(" ")).width, c.measureText(pa.slice(i).join(" ")).width); if(l < mejor){ mejor = l; m = i; } } lin = [pa.slice(0, m).join(" "), pa.slice(m).join(" ")]; }
+    lin.forEach(function(t, n){ letra(t, x, y2 + n * (px + 3), px, 500, "#c6d0d8", "center", a, max); });
   }
   // ---- constelación: se encienden sus estrellas, se unen de a una y aparece el nombre
   function colocar(f, z){
     if(f._z === z) return f._g; f._z = z; return f._g = calcular(f, z);
   }
-  function calcular(f, z){
-    var ra = 0, de = 0, m = f.e.length, w = z.r - z.x, h = z.b - z.y - (movil ? 40 : 58); f.e.forEach(function(q){ ra += q[0]; de += q[1]; }); ra /= m; de /= m;
+  function proyectar(f){ // centrada en 0,0 y en grados
+    var ra = 0, de = 0, m = f.e.length; f.e.forEach(function(q){ ra += q[0]; de += q[1]; }); ra /= m; de /= m;
     var s = f.sur ? -1 : 1, cs = Math.cos(de * Math.PI / 180), P = f.e.map(function(q){ return [s * (q[0] - ra) * 15 * cs, s * (q[1] - de)]; });
     var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; P.forEach(function(q){ x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
-    var margen = movil ? 14 : 26, k = Math.min((w - margen * 2) / (x1 - x0), (h - 24) / (y1 - y0), (movil ? 150 : 330) / Math.max(x1 - x0, y1 - y0));
-    var cx = (z.x + z.r) / 2, alto = (y1 - y0) * k, cy = z.y + 12 + alto / 2 + Math.max(0, (h - 24 - alto) / 2);
-    var p = P.map(function(q){ return [cx + (q[0] - (x0 + x1) / 2) * k, cy + (q[1] - (y0 + y1) / 2) * k]; }), muestra = p.slice();
+    return { p: P.map(function(q){ return [q[0] - (x0 + x1) / 2, q[1] - (y0 + y1) / 2]; }), w: x1 - x0, h: y1 - y0 };
+  }
+  function calcular(f, z){
+    var o = proyectar(f), w = z.r - z.x, h = z.b - z.y - (movil ? 40 : 64), angosta = !movil && w < 300;
+    // en el hueco angosto, Orión deja lugar a la derecha para el nombre de Las Tres Marías
+    var margen = movil ? 14 : angosta ? 8 : 26, aire = angosta && f.marias ? 62 : 0, k = Math.min((w - margen * 2 - aire) / o.w, (h - 24) / o.h, (movil ? 150 : 330) / Math.max(o.w, o.h));
+    var cx = (z.x + z.r) / 2, alto = o.h * k, cy = z.y + 12 + alto / 2 + (angosta ? 0 : Math.max(0, (h - 24 - alto) / 2));
+    var p = o.p.map(function(q){ return [cx - aire / 2 + q[0] * k, cy + q[1] * k]; }), muestra = p.slice();
     f.l.forEach(function(ca){ for(var i = 1; i < ca.length; i++) for(var j = 1; j < 10; j++) muestra.push([p[ca[i - 1]][0] + (p[ca[i]][0] - p[ca[i - 1]][0]) * j / 10, p[ca[i - 1]][1] + (p[ca[i]][1] - p[ca[i - 1]][1]) * j / 10]); });
     c.font = "600 12px " + FUENTE;
     var nom = f.e.map(function(q, i){ // el nombre de cada estrella va donde menos tapa las líneas y las otras estrellas
       if(!q[4]) return null; var n = typeof q[4] === "string" ? q[4] : tx(q[4]), an = c.measureText(n).width, mejor = null;
       [[12, 4], [-12 - an, 4], [10, -10], [-10 - an, -10], [10, 19], [-10 - an, 19], [-an / 2, -15], [-an / 2, 25]].forEach(function(o){
-        var X = p[i][0] + o[0], Y = p[i][1] + o[1], d = 40; if(X < z.x - 26 || X + an > z.r + 40) return;
+        var X = p[i][0] + o[0], Y = p[i][1] + o[1], d = 40; if(X < z.x - (angosta ? 0 : 20) || X + an > z.r - (angosta ? 22 : -20)) return;
         muestra.forEach(function(m, k){ if(k === i) return; d = Math.min(d, Math.hypot(Math.max(X - m[0], 0, m[0] - X - an), Math.max(Y - 10 - m[1], 0, m[1] - Y - 2))); });
         if(!mejor || d > mejor[3] + .5) mejor = [n, X, Y, d];
       }); return mejor;
@@ -136,12 +152,15 @@ window.CONSTELACIONES = function(K){
     if(f.marias){
       var a3 = suave((u - 4.4) / .8) * sale;
       if(a3){ // a la derecha del cinturón o, si choca con el logo o el borde, a la izquierda
-        var xs = f.marias.map(function(i){ return g.p[i][0]; }), by = g.p[f.marias[1]][1], ra = movil ? 10 : 22, px = movil ? 11 : 14; c.font = "700 " + px + "px " + FUENTE;
-        var an3 = c.measureText(tx(f.tm)).width + ra + 18, dr = Math.max.apply(0, xs) + 12, iz = Math.min.apply(0, xs) - 12, si = dr + an3 < (movil ? W - 4 : z.r - 16) ? 1 : -1, bx = si > 0 ? dr : iz;
-        c.globalAlpha = a3 * .8; c.strokeStyle = "#ffd98a"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + ra * si, by); c.stroke(); letra(tx(f.tm), bx + (ra + 6) * si, by + 4.5, px, 700, "#ffd98a", si > 0 ? "left" : "right", a3);
+        var xs = f.marias.map(function(i){ return g.p[i][0]; }), by = g.p[f.marias[1]][1], ra = movil ? 10 : 22, px = movil ? 11 : 14, w3 = !movil && z.r - z.x < 300; c.font = "700 " + px + "px " + FUENTE;
+        var t = tx(f.tm), dr = Math.max.apply(0, xs) + 12, iz = Math.min.apply(0, xs) - 12, tope = movil ? W - 4 : z.r - (w3 ? 0 : 16), an3 = c.measureText(t).width + ra + 6;
+        if(movil && dr + an3 >= tope && iz - an3 < emblema.r + 8) w3 = true;
+        var si = dr + an3 < tope || w3 ? 1 : -1, bx = si > 0 ? dr : iz, lin = [t]; if(w3){ var pt = t.split(" "); lin = [pt.slice(0, -1).join(" "), pt[pt.length - 1]]; px = 12; ra = 8; }
+        c.globalAlpha = a3 * .8; c.strokeStyle = "#ffd98a"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + ra * si, by); c.stroke();
+        lin.forEach(function(v, n){ letra(v, bx + (ra + 5) * si, by + 4.5 + (n - (lin.length - 1) / 2) * 14, px, 700, "#ffd98a", si > 0 ? "left" : "right", a3); });
       }
     }
-    pie(f, g.cx, g.pie, movil ? g.w : g.w + 30, suave((u - 2.6) / .9) * sale);
+    pie(f, g.cx, g.pie, g.w, suave((u - 2.6) / .9) * sale);
   }
   // ---- planetas, como en un telescopio
   function bola(x, y, r, tonos, a){
@@ -187,7 +206,7 @@ window.CONSTELACIONES = function(K){
     c.setTransform(R, 0, 0, R, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H);
     if(t - desde >= D){ actual = (actual + 1) % lista.length; vuelta++; desde = t; }
     var o = lista[actual], z = ZONAS[vuelta % ZONAS.length], u = t - desde; satelite(t);
-    if(o.k){ var r = Math.min(movil ? 25 : 46, (z.r - z.x) / 6); planeta(o, (z.x + z.r) / 2, z.y + (z.b - z.y) * (movil ? .4 : .45), r, u, D, z.r - z.x); } else figura(o, z, u, D);
+    if(o.k){ var r = Math.min(movil ? 25 : 42, (z.r - z.x) / 5.6); planeta(o, (z.x + z.r) / 2, z.y + (z.b - z.y) * (movil ? .4 : z.r - z.x < 300 ? .24 : .4), r, u, D, z.r - z.x); } else figura(o, z, u, D);
     if(ranura){ var ip = Math.floor(t / DP); planeta(PLA[ip % PLA.length], ranura.x, ranura.y, ranura.r, t - ip * DP, DP, ranura.r * 6, true); }
     var s = Math.max(0, Math.ceil(D - u)); if(s !== cuentaS && !saliendo){ cuentaS = s; K.cuenta(s, tx(o.n), siguiente); }
   }

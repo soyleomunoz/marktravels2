@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-g2w2f1tnaDN8K4JRwqt7nXsbIofCrWlXjx2NrA6L0Gg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-d/ZGsKiCatJqruoZMSBXT5xSoToIVP+n11uwvyIGUdA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -399,12 +399,10 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1;--noche:1}
 .aurora.se-va{opacity:0}
 @media (min-width:900px){.aurora{--mt:linear-gradient(180deg,rgba(0,0,0,.5),#000 16%,#000 70%,transparent);--mx:linear-gradient(90deg,rgba(0,0,0,.4) 0,rgba(0,0,0,.4) 38%,#000 55%);-webkit-mask-image:var(--mt),var(--mx);mask-image:var(--mt),var(--mx);-webkit-mask-composite:source-in;mask-composite:intersect}} /* más suave detrás del texto */
 html:not([data-modo="real"]) .aurora,[data-theme="light"]:not(.tema-lento) .aurora{display:none}
-/* Constelaciones: solo en el menú de prueba. Dos lienzos que crea assets/constelaciones.js: la Vía Láctea detrás de las montañas y las figuras delante. Las montañas bajan para dejar cielo libre */
-.constel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:var(--noche,1);transition:opacity 1.8s linear}.constel--fondo{z-index:1}.constel--frente{z-index:3}
+/* Constelaciones: solo en el menú de prueba. Dos lienzos que crea assets/constelaciones.js: la Vía Láctea y las figuras. Los dos cubren todo el cielo y van siempre detrás de las montañas, que no cambian */
+.constel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:var(--noche,1);transition:opacity 1.8s linear}.constel{z-index:1}
 @starting-style{.constel{opacity:0}}.constel.se-va{opacity:0}
 html:not([data-modo="real"]) .constel,[data-theme="light"]:not(.tema-lento) .constel{display:none}
-.sierra{translate:0 0;transition:translate 2.6s cubic-bezier(.45,0,.2,1),--nieve-acu 2.4s ease-out}
-[data-theme="dark"][data-modo="real"] .escena[data-clima="constelaciones"] .sierra{translate:0 48%}
 .escena[data-clima="constelaciones"]:not(.con-luna) .luna{--velo:0}
 /* Estrella fugaz: solo tema real, de noche y despejado. La crea lanzarFugaz(): <i> es la estela y <b> la cabeza, que destella al final. --fc: tono de la estela */
 .fugaz{position:absolute;z-index:1;width:var(--fl);height:var(--fg);transform-origin:0 50%;opacity:0;pointer-events:none}
@@ -454,7 +452,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .escena[data-clima="nieve"] .nieve{display:block;opacity:1}
 @starting-style{.escena[data-clima="nieve"] .nieve{opacity:0}}
 @property --nieve-acu{syntax:"<number>";inherits:true;initial-value:0}
-.sierra{--nieve-acu:0}
+.sierra{--nieve-acu:0;transition:--nieve-acu 2.4s ease-out}
 .escena[data-clima="nieve"] .sierra{--nieve-acu:1}.escena[data-clima="nieve"] .sierra--lejos{--nieve-acu:.82} /* nieve acumulada en las cimas (tools/nieve_cimas.py) */
 .nieve i{position:absolute;left:-25%;right:-25%;top:-30%;bottom:-30%;rotate:calc(var(--viento,1) * 7deg - 5deg)}
 /* caída y vaivén en una sola animación: dos anidadas las calculaba el procesador; así las mueve la tarjeta gráfica */
@@ -2015,7 +2013,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       cuentaRayo();
     }
     // Constelaciones (solo en el menú de prueba): el dibujo está en assets/constelaciones.js y se descarga al elegirlo. Al cambiar ese archivo, subir VC.
-    var cieloEl = null, cieloOn = false, VC = "?v=1";
+    var cieloEl = null, cieloOn = false, VC = "?v=2";
     function constelaciones(on){
       if(on === cieloOn) return; cieloOn = on;
       if(!on){ if(cieloEl){ cieloEl.fin(); cieloEl = null; } return; }
