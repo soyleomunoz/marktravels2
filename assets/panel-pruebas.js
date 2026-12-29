@@ -77,8 +77,20 @@ window.PANEL_PRUEBAS = function(K){
     }); });
   }
   function ponerIcono(b, k, t){ if(b._k !== k){ b._k = k; K.$("svg", b).innerHTML = IC[k]; } b.setAttribute("aria-label", t); b.dataset.tip = t; }
+  // El submenú se cierra solo si pasan 5 s sin elegir nada. La cuenta parte de nuevo al elegir, al mover el mouse o tocar dentro del menú, y con el teclado
+  var grupoT = 0;
+  function esperaGrupo(){
+    clearTimeout(grupoT); if(!K.$("[aria-expanded=\"true\"]", p)) return;
+    grupoT = setTimeout(function(){
+      var b = K.$("[aria-expanded=\"true\"]", p), f = document.activeElement, g = b && K.$("#pr-" + b.getAttribute("data-grupo"), p); if(!b) return;
+      if(g.contains(f) && f.matches(":focus-visible")) b.focus({ preventScroll: true }); // con teclado, no perder el lugar
+      abrirGrupo("");
+    }, 5000);
+  }
+  ["pointermove", "pointerdown", "keydown", "focusin"].forEach(function(t){ p.addEventListener(t, esperaGrupo, { passive: true }); });
   function abrirGrupo(id){
     K.$$("[data-grupo]", p).forEach(function(b){ var si = b.getAttribute("data-grupo") === id; b.setAttribute("aria-expanded", si ? "true" : "false"); K.$("#pr-" + b.getAttribute("data-grupo"), p).hidden = !si; });
+    esperaGrupo();
   }
   p.innerHTML = html; document.body.appendChild(p); K.panelEl = p; window.PRUEBA_FIJADA = false;
   var ok = K.$(".pruebas__ok", p), dn = K.$(".pruebas__dn", p), txt = K.$(".pruebas__txt", p), cieloDeNoche = "";
