@@ -1,74 +1,58 @@
-/* Mark Travels · menú de prueba: panel, Aplicar y contadores. Lo carga abrirPanel() en index.html */
-.pruebas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(clamp(14px,2vw,24px) + 74px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;align-items:center;max-width:calc(100vw - 24px);width:max-content;overflow:visible;padding:6px;border-radius:22px;background:var(--vidrio);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--linea2);box-shadow:var(--sombra);font-size:.8rem;line-height:1}
-.pruebas__barra,.pruebas__fila{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
-.pruebas__fila[hidden]{display:none}
-.pruebas__barra{flex-wrap:nowrap;align-items:stretch}
-/* un grupo abierto a la vez, encima de la barra */
-.pruebas__grupo{display:flex;flex-direction:column;gap:6px;width:100%;padding:4px 4px 8px;border-bottom:1px solid var(--linea2);transition:opacity .18s var(--sale),transform .18s var(--sale)}
-.pruebas__grupo[hidden]{display:none}
+/* Mark Travels · Easter Egg: menú y contadores. Lo carga abrirPanel() en index.html.
+   Minimalista (pedido de Leonardo, 28 dic 2026): una sola fila de íconos y, encima, una cuadrícula de íconos por grupo */
+.pruebas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(clamp(14px,2vw,24px) + 74px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;width:max-content;max-width:calc(100vw - 12px);padding:5px;border-radius:20px;background:var(--vidrio);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--linea2);box-shadow:var(--sombra);font-size:.78rem;line-height:1}
+.pruebas button{display:grid;place-items:center;margin:0;padding:0;border:0;background:transparent;color:var(--hd);font:inherit;font-weight:700;cursor:pointer;border-radius:13px}
+.pruebas button:active{transform:scale(.94)}
+.pruebas button:disabled{cursor:not-allowed;transform:none;opacity:.35}
+.pruebas svg{width:19px;height:19px;fill:currentColor}
+.pruebas [hidden]{display:none!important}
+/* la barra */
+.pruebas__barra{display:flex;align-items:center;justify-content:center;gap:3px}
+.pruebas__barra button{flex:0 1 auto;width:38px;min-width:0;height:38px}
+.pruebas__barra button[data-p="real"]{flex:none;width:78px;background:var(--hd);color:var(--bg)}
+.pruebas__sep{flex:none;width:1px;height:20px;margin:0 3px;background:var(--linea2)}
+.pruebas__barra button[data-activo],.pruebas__txt[aria-pressed="true"]{background:var(--hd);color:var(--bg)}
+.pruebas button[aria-expanded="true"]{box-shadow:inset 0 0 0 1.5px var(--hd)}.pruebas button[data-activo][aria-expanded="true"]{box-shadow:0 0 0 2px var(--vidrio),0 0 0 3.5px var(--hd)}
+.pruebas .pruebas__ok{background:#0a7239;color:#fff}
+.pruebas__fijar{cursor:grab!important;touch-action:none;-webkit-user-select:none;user-select:none}.pruebas.moviendo,.pruebas.moviendo .pruebas__fijar{cursor:grabbing!important}
+.pruebas__fijar svg:last-child,.pruebas__fijar[aria-pressed="true"] svg:first-child,.pruebas__dn[aria-checked="false"] svg:last-child,.pruebas__dn[aria-checked="true"] svg:first-child{display:none}
+.pruebas__fijar[aria-pressed="true"] svg:last-child{display:block}
+/* un grupo abierto a la vez, encima de la barra: ícono, nombre y, si tiene variantes, un punto por cada una */
+.pruebas__grupo{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;width:0;min-width:100%;padding:1px 0 5px;margin-bottom:5px;border-bottom:1px solid var(--linea2);transition:opacity .18s var(--sale),transform .18s var(--sale)}
 @starting-style{.pruebas__grupo{opacity:0;transform:translate3d(0,6px,0)}}
-.pruebas__t{padding:0 4px;font-weight:700;color:var(--mu);flex:none}
-.pruebas button[data-grupo]{display:grid;grid-template-columns:auto auto;align-items:center;gap:3px 7px;border-radius:14px;text-align:left;padding:7px 10px 5px 12px}
-.pruebas__barra button[data-grupo]{flex:0 1 auto;min-width:0;grid-template-columns:minmax(0,1fr) auto} /* en pantallas angostas, los nombres largos se acortan */
-.pruebas button[data-grupo] :is(small,b){overflow:hidden;text-overflow:ellipsis}
-.pruebas button[data-grupo] small{font-size:.86em;font-weight:600;color:var(--mu)}
-.pruebas button[data-grupo] b{grid-column:1;font-weight:700;white-space:nowrap}
-.pruebas button[data-grupo] svg{grid-column:2;grid-row:1/3;width:12px;height:12px;transition:transform .18s var(--sale)}
-.pruebas button[aria-expanded="true"]{border-color:var(--hd)}.pruebas button[aria-expanded="true"] svg{transform:rotate(180deg)}
-.pruebas button[data-activo]{background:var(--hd);color:var(--bg);border-color:var(--hd)}.pruebas button[data-activo] small{color:inherit;opacity:.75}
-.pruebas__barra button[data-p="real"]{border-radius:14px;padding-inline:14px}
-.pruebas__cerrar{display:grid;place-items:center;border-radius:14px!important;width:38px;padding:0!important}.pruebas__cerrar svg{width:15px;height:15px}
-/* interruptores: se suman al clima elegido */
-.pruebas .es-suma{display:inline-flex;align-items:center;gap:7px}
-.pruebas .es-suma::before{content:"";width:22px;height:12px;margin-top:-2px;border-radius:99px;background:radial-gradient(circle at 6px 50%,var(--hd) 0 4px,transparent 4.6px),var(--linea2)}
-.pruebas .es-suma[aria-pressed="true"]::before{background:radial-gradient(circle at 16px 50%,var(--hd) 0 4px,transparent 4.6px),var(--bg)}
-.pruebas button{flex:none;border:1px solid var(--linea2);background:transparent;color:var(--hd);border-radius:999px;padding:8px 11px 6px;font:inherit;font-weight:600;cursor:pointer}
-.pruebas button[aria-pressed="true"]{background:var(--hd);color:var(--bg);border-color:var(--hd)}
-
-.pruebas button:active{transform:scale(.96)}
-.pruebas button:disabled{cursor:not-allowed;transform:none}.pruebas button:disabled{opacity:.62}
-/* cuenta regresiva de la hora acelerada, justo arriba del panel */
-.cuentas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:calc(100vw - 16px);pointer-events:none}
-.cuenta-hora{min-width:96px;padding:8px 14px 7px;border-radius:16px;background:rgba(14,19,24,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#fff;text-align:center;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.35)}
-.cuenta-hora small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.02em;opacity:.85;margin-bottom:4px}
-.cuenta-hora b{font-size:1.2rem;font-weight:800;font-variant-numeric:tabular-nums}
-.cuenta-hora{pointer-events:auto}.cuenta-hora span{display:flex;align-items:center;justify-content:center;gap:10px}
-.cuenta-hora:has(button) b{min-width:2.1em}
-.cuenta-hora button{border:0;border-radius:999px;padding:8px 12px 6px;background:#f4f5f3;color:#10161b;font:inherit;font-size:.76rem;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;transition:transform .16s ease-out}
-.cuenta-hora button.cancela{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);margin-left:-4px}
-.cuenta-hora button:active{transform:scale(.96)}
-/* Menú de prueba semitransparente cuando el mouse (o el dedo) está fuera; el pincho lo deja fijo */
-.pruebas,.cuentas{transition:opacity .22s ease-out}
-.pruebas.tenue{opacity:.46}.cuentas.tenue{opacity:.66}
-@media (hover:hover){.pruebas.tenue:hover,.cuentas.tenue:has(:hover){opacity:1}}
-.pruebas.plegado .pruebas__grupo{display:none} /* transparente: submenú escondido hasta volver al menú */
-.pruebas .pruebas__ok{display:grid;place-items:center;width:38px;padding:0;border-radius:14px;border-color:rgba(255,255,255,.22);background:#0a7239;color:#fff}.pruebas__ok svg{width:18px;height:18px}
-.pruebas__fijar{display:grid;place-items:center;border-radius:14px!important;width:38px;padding:0!important}.pruebas__fijar svg{width:17px;height:17px;fill:currentColor}
-.pruebas__fijar svg:last-child,.pruebas__fijar[aria-pressed="true"] svg:first-child{display:none}.pruebas__fijar[aria-pressed="true"] svg:last-child{display:block}
-@media (max-width:620px){.cuenta-hora{min-width:84px;padding:6px 12px 6px}.cuenta-hora b{font-size:1.05rem}}
-/* celular en horizontal: el panel completo en varias filas, sin carrusel */
-@media (max-height:500px) and (pointer:coarse){.pruebas{max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));border-radius:18px;gap:4px;padding:5px;font-size:.72rem;bottom:calc(8px + env(safe-area-inset-bottom))}.pruebas__fila,.pruebas__barra{gap:4px}.pruebas__fila button{padding:6px 9px 4px}}
-@media (max-width:620px){.pruebas{max-width:calc(100vw - 12px);border-radius:20px;gap:5px;padding:5px;font-size:.74rem;bottom:calc(10px + env(safe-area-inset-bottom))}.pruebas__barra{gap:4px}.pruebas__fila{gap:5px}.pruebas__fila button{padding:9px 10px 7px}.pruebas button[data-grupo]{padding:7px 7px 5px 9px;gap:3px 4px}.pruebas button[data-grupo] svg{width:10px;height:10px}.pruebas__barra button[data-p="real"]{padding-inline:10px}}
-/* computador: abajo al centro, a la altura de los botones flotantes. Más angosto taparía "Desarrollado por GestixPro" */
-@media (min-width:1300px) and (min-height:501px){.pruebas{max-width:min(calc(100vw - 540px),900px);bottom:calc(clamp(14px,2vw,24px) + env(safe-area-inset-bottom))}}
-.pruebas.plegado button[aria-expanded="true"] svg{transform:none}
-/* Tres secciones separadas por una línea: pincho y mover | opciones | cerrar y aplicar */
-.pruebas__lado,.pruebas__medio{display:flex;gap:6px;align-items:stretch;min-width:0}
-.pruebas__sep{flex:none;width:1px;margin:5px 3px;background:var(--linea2)}
-.pruebas__mover,.pruebas__volver{display:grid;place-items:center;width:38px;padding:0!important;border-radius:14px!important}.pruebas__volver[hidden]{display:none}
-.pruebas__mover svg,.pruebas__volver svg{width:17px;height:17px;fill:currentColor}
-.pruebas__mover{cursor:grab!important;touch-action:none;-webkit-user-select:none;user-select:none}.pruebas.moviendo,.pruebas.moviendo .pruebas__mover{cursor:grabbing!important}
-.pruebas.moviendo .pruebas__grupo{display:none}
-/* menú en la mitad de arriba: el submenú se abre hacia abajo */
-.pruebas.abajo{flex-direction:column-reverse}.pruebas.abajo .pruebas__grupo{padding:8px 4px 4px;border-bottom:0;border-top:1px solid var(--linea2)}
-.pruebas.abajo button[data-grupo] svg{transform:rotate(180deg)}.pruebas.abajo:not(.plegado) button[aria-expanded="true"] svg{transform:none}
-/* celular: las opciones arriba; pincho y mover a la izquierda y cerrar y aplicar a la derecha, en la segunda fila */
-@media (max-width:560px){.pruebas__barra{display:grid;grid-template-columns:1fr auto;gap:5px;width:min(372px,calc(100vw - 24px))}.pruebas__medio{grid-column:1/-1;grid-row:1;gap:5px;padding-bottom:5px;border-bottom:1px solid var(--linea2)}.pruebas__medio>*{flex:1 1 auto!important}.pruebas__sep{display:none}.pruebas__lado{gap:5px}.pruebas__lado button{width:46px!important;height:34px}}
-@media (max-width:350px){.pruebas{font-size:.7rem}.pruebas button[data-grupo] svg{display:none}}
-/* Solo en la sección principal: al bajar por la página se esconde todo y al volver aparece como estaba */
+.pruebas .celda{position:relative;flex:0 0 calc(20% - 2px);grid-auto-rows:max-content;align-content:center;gap:6px;height:54px;padding-bottom:3px;color:var(--mu);font-size:.66rem;font-weight:600}
+.pruebas .celda svg{width:21px;height:21px;color:var(--hd)}
+.pruebas .celda span{white-space:nowrap;letter-spacing:-.01em}
+.pruebas .celda[aria-pressed="true"]{background:var(--hd);color:var(--bg)}.pruebas .celda[aria-pressed="true"] svg{color:inherit}
+.pruebas .celda[data-apagada]{opacity:.45}
+.celda i{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:3px}
+.celda u{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.4}.celda u.si{opacity:1;box-shadow:0 0 0 1px currentColor}
+#pr-hora .celda,#pr-fiestas .celda{flex:1 1 0}
+/* transparente con el mouse o el dedo fuera, y grupo escondido hasta volver al menú; el pincho lo deja fijo */
 .pruebas,.cuentas{transition:opacity .22s ease-out,visibility 0s}
+.pruebas.tenue{opacity:.46}.cuentas.tenue{opacity:.66}
+@media (hover:hover){.pruebas.tenue:hover,.cuentas.tenue:has(:hover){opacity:1}.pruebas button:not(:disabled,[aria-pressed="true"],[data-activo],.pruebas__ok,[data-p]):hover{background:var(--linea2)}}
+.pruebas.plegado .pruebas__grupo,.pruebas.moviendo .pruebas__grupo{display:none}
+.pruebas.abajo{flex-direction:column-reverse}.pruebas.abajo .pruebas__grupo{padding:5px 0 1px;margin:5px 0 0;border-bottom:0;border-top:1px solid var(--linea2)}
+/* contadores: una línea cada uno */
+.cuentas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:max-content;max-width:calc(100vw - 12px);pointer-events:none}
+.cuenta-hora{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:99px;background:rgba(14,19,24,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:.74rem;line-height:1;white-space:nowrap;pointer-events:auto}
+.cuenta-hora:has(button){padding-right:3px}
+.cuenta-hora small{font-size:inherit;font-weight:600;opacity:.85}
+.cuenta-hora span{display:flex;align-items:center;gap:2px}
+.cuenta-hora b{min-width:2.2em;margin-right:3px;font-weight:800;font-variant-numeric:tabular-nums}
+.cuenta-hora button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;transition:transform .16s ease-out}
+.cuenta-hora button svg{width:13px;height:13px;fill:currentColor}.cuenta-hora button:active{transform:scale(.92)}
+.cuenta-hora button:first-of-type{background:#f4f5f3;color:#10161b}
+/* celular */
+@media (max-width:620px){.pruebas{bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media (max-width:440px){.pruebas{width:calc(100vw - 12px)}.pruebas__barra{gap:2px}.pruebas__barra button{flex:1 1 38px;height:40px}.pruebas__barra button[data-p="real"]{flex:none;width:72px}.pruebas__sep{display:none}}
+@media (max-width:350px){.pruebas__barra button[data-p="real"]{width:62px;font-size:.7rem}.pruebas .celda{font-size:.6rem}}
+@media (max-height:500px) and (pointer:coarse){.pruebas{bottom:calc(8px + env(safe-area-inset-bottom))}.pruebas .celda{height:48px}}
+/* computador: abajo al centro, a la altura de los botones flotantes. Más angosto taparía "Desarrollado por GestixPro" */
+@media (min-width:1060px) and (min-height:501px){.pruebas{bottom:calc(clamp(14px,2vw,24px) + env(safe-area-inset-bottom))}}
+/* Solo en la sección principal: al bajar por la página se esconde todo y al volver aparece como estaba */
 html:not(.en-inicio) :is(.pruebas,.cuentas,.cuentas .cuenta-hora){opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .22s ease-out,visibility 0s .22s}
-.pruebas button[aria-disabled="true"]{opacity:.5}
 /* Huevos de Pascua al lado del logo mientras el Easter Egg está activo. Flotan sobre el espacio libre: no mueven el menú */
 .nav .nav__logo{position:relative}
 .huevos{position:absolute;left:calc(100% + 7px);bottom:4px;display:flex;align-items:flex-end;pointer-events:none;opacity:0;transform:translate3d(-6px,0,0) scale(.7);transform-origin:0 100%;transition:opacity .22s ease-out,transform .3s var(--sale)}
@@ -88,23 +72,8 @@ html.pausa .huevos svg{animation-play-state:paused!important}
 @media (max-width:355px),(min-width:381px) and (max-width:421px){.huevos{--salto:-2px;left:calc(100% + 2px);bottom:3px;flex-direction:column-reverse;align-items:center}.nav .huevos svg{width:14px}.nav .huevos svg+svg{width:12px;margin:0 0 1px}}
 @media (max-width:355px){.huevos{left:calc(100% + 1px)}.nav .huevos svg{width:12px}.nav .huevos svg+svg{width:10.5px}}
 @media (prefers-reduced-motion:reduce){.huevos{transform:none!important}html .nav .huevos svg{animation:none!important}}
-/* Real / Simulado: mismo ancho con los dos textos, para que la barra no se mueva */
-@media (min-width:561px){.pruebas__barra button[data-p="real"]{min-width:88px;padding-inline:10px}}
-
-/* Accesos rápidos: selector de día o noche y botón para despejar la pantalla */
-.pruebas .pruebas__dn{position:relative;display:grid;grid-template-columns:1fr 1fr;place-items:center;width:70px;padding:0;border-radius:14px}
-.pruebas__dn::before{content:"";position:absolute;inset:3px 50% 3px 3px;border-radius:10px;background:var(--hd);transition:transform .2s var(--sale)}
-.pruebas__dn[aria-checked="true"]::before{transform:translateX(100%)}
-.pruebas__dn svg{position:relative;width:16px;height:16px;fill:var(--mu)}
-.pruebas__dn[aria-checked="false"] svg:first-child,.pruebas__dn[aria-checked="true"] svg:last-child{fill:var(--bg)}
-.pruebas .pruebas__txt{display:grid;place-items:center;width:38px;padding:0;border-radius:14px}.pruebas__txt svg{width:17px;height:17px;fill:currentColor}
-@media (min-width:1300px) and (min-height:501px){.pruebas{max-width:min(calc(100vw - 480px),960px)}}
-@media (max-width:560px){.pruebas__barra{grid-template-columns:1fr auto 1fr}.pruebas__lado:last-child{justify-content:flex-end}.pruebas .pruebas__lado .pruebas__dn{width:70px!important}.pruebas__lado button{width:40px!important}}
-@media (max-width:389px){.pruebas__lado{gap:4px}.pruebas__lado button{width:33px!important}.pruebas .pruebas__lado .pruebas__dn{width:58px!important}}
-@media (prefers-reduced-motion:reduce){.pruebas__dn::before{transition:none}}
 /* Pantalla despejada, sin logo grande, textos ni botones en el inicio: se desvanecen sin mover nada, para ver la escena completa */
 .hero__txt,.hero__logo{transition:opacity .28s ease-out,visibility 0s}
 html.sin-textos :is(.hero__txt,.hero__logo){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease-out,visibility 0s .28s}
 html.sin-textos :is(.hero__txt,.hero__logo) *{pointer-events:none!important}
 html.sin-textos .velo-texto{opacity:0!important}
-@media (max-width:345px){.pruebas__barra .pruebas__lado{gap:3px}.pruebas__lado button{width:29px!important}.pruebas .pruebas__lado .pruebas__dn{width:52px!important}}
