@@ -34,6 +34,9 @@
 @media (hover:hover){.pruebas.tenue:hover,.cuentas.tenue:has(:hover){opacity:1}.pruebas button:not(:disabled,[aria-pressed="true"],[data-activo],.pruebas__ok,[data-p]):hover{background:var(--linea2)}}
 .pruebas.plegado .pruebas__grupo,.pruebas.moviendo .pruebas__grupo{display:none}
 .pruebas.abajo{flex-direction:column-reverse}.pruebas.abajo .pruebas__grupo{padding:5px 0 1px;margin:5px 0 0;border-bottom:0;border-top:1px solid var(--linea2)}
+/* descripción de cada ícono, al instante */
+.pruebas-tip{position:fixed;z-index:60;left:0;top:0;translate:-50% 0;max-width:calc(100vw - 12px);padding:7px 10px 5px;border-radius:9px;background:var(--hd);color:var(--bg);font-size:.76rem;font-weight:600;line-height:1.2;white-space:nowrap;pointer-events:none;visibility:hidden}
+.pruebas-tip.si{visibility:visible}html:not(.en-inicio) .pruebas-tip{visibility:hidden}
 /* contadores: una línea cada uno */
 .cuentas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:max-content;max-width:calc(100vw - 12px);pointer-events:none}
 .cuenta-hora{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:99px;background:rgba(14,19,24,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:.74rem;line-height:1;white-space:nowrap;pointer-events:auto}

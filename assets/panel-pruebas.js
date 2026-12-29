@@ -45,11 +45,11 @@ window.PANEL_PRUEBAS = function(K){
       + Object.keys(VISTAS).map(function(k){ return '<button type="button" data-ver="' + k + '">' + VISTAS[k] + '</button>'; }).join("") + lista({ suave: "Viento suave", fuerte: "Viento fuerte", fugaz: "Estrella fugaz", estrellas: "Lluvia de estrellas" }) + lista(FIESTAS) + '</div>'
     // Una sola fila. El pincho fija el menú con un toque y lo mueve al arrastrarlo
     + '<div class="pruebas__barra"><button type="button" class="pruebas__fijar pruebas__mover"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M238.15,78.54,177.46,17.86a20,20,0,0,0-28.3,0L97.2,70c-12.43-3.33-36.68-5.72-61.74,14.5a20,20,0,0,0-1.6,29.73l45.46,45.47-39.8,39.8a12,12,0,0,0,17,17l39.8-39.81,45.47,45.46A20,20,0,0,0,155.91,228c.46,0,.93,0,1.4-.05A20,20,0,0,0,171.87,220c4.69-6.23,11-16.13,14.44-28s3.45-22.88.16-33.4l51.7-51.87A20,20,0,0,0,238.15,78.54Zm-74.26,68.79a12,12,0,0,0-2.23,13.84c3.43,6.86,6.9,21-6.28,40.65L54.08,100.53c21.09-14.59,39.53-6.64,41-6a11.67,11.67,0,0,0,13.81-2.29l54.43-54.61,55,55Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M235.33,104l-53.47,53.65c4.56,12.67,6.45,33.89-13.19,60A15.93,15.93,0,0,1,157,224c-.38,0-.75,0-1.13,0a16,16,0,0,1-11.32-4.69L96.29,171,53.66,213.66a8,8,0,0,1-11.32-11.32L85,159.71l-48.3-48.3A16,16,0,0,1,38,87.63c25.42-20.51,49.75-16.48,60.4-13.14L152,20.7a16,16,0,0,1,22.63,0l60.69,60.68A16,16,0,0,1,235.33,104Z"/></svg></button>'
-    + '<button type="button" class="pruebas__volver" aria-label="Volver el menú a su lugar" title="Volver a su lugar" hidden><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg></button>'
+    + '<button type="button" class="pruebas__volver" aria-label="Volver el menú a su lugar" data-tip="Volver a su lugar" hidden><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></svg></button>'
     + '<button type="button" class="pruebas__dn" role="switch" aria-label="Noche" aria-checked="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg></button><button type="button" class="pruebas__txt" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M237.24,213.21C216.12,203,204,180.64,204,152V134.73a19.94,19.94,0,0,0-12.62-18.59l-24.86-9.81a4,4,0,0,1-2.26-5.14l21.33-53A32,32,0,0,0,167.17,6,32.13,32.13,0,0,0,126.25,24.2l-.07.18-21,53.09a3.94,3.94,0,0,1-2.14,2.2,3.89,3.89,0,0,1-3,.06L74.6,69.43A19.89,19.89,0,0,0,52.87,74C31.06,96.43,20,122.68,20,152a115.46,115.46,0,0,0,32.29,80.3A12,12,0,0,0,61,236H232a12,12,0,0,0,5.24-22.79ZM68.19,92.73,91.06,102A28,28,0,0,0,127.5,86.31l20.95-53a8.32,8.32,0,0,1,10.33-4.81,8,8,0,0,1,4.61,10.57,1.17,1.17,0,0,0,0,.11L142,92.29a28.05,28.05,0,0,0,15.68,36.33L180,137.45V152c0,1,0,2.07.05,3.1l-122.44-49A101.91,101.91,0,0,1,68.19,92.73ZM116.74,212a83.73,83.73,0,0,1-22.09-39,12,12,0,0,0-23.25,6,110.27,110.27,0,0,0,14.49,33H66.25A91.53,91.53,0,0,1,44,152a84,84,0,0,1,3.41-24.11l136.67,54.66A86.58,86.58,0,0,0,198.66,212Z"/></svg></button>'
     + '<i class="pruebas__sep"></i>' + boton("real", "Real") + abre("hora", "hora") + abre("clima", "pocas") + abre("fiestas", "fiestas")
-    + '<i class="pruebas__sep"></i><button type="button" class="pruebas__cerrar" aria-label="Cerrar el Easter Egg" title="Cerrar (Esc)"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>'
-    + '<button type="button" class="pruebas__ok" aria-label="Aplicar: dejar puesto lo elegido y ocultar el menú" title="Aplicar (Enter)"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></button></div>';
+    + '<i class="pruebas__sep"></i><button type="button" class="pruebas__cerrar" aria-label="Cerrar el Easter Egg" data-tip="Cerrar (Esc)"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button>'
+    + '<button type="button" class="pruebas__ok" aria-label="Aplicar: dejar puesto lo elegido y ocultar el menú" data-tip="Aplicar (Enter)"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg></button></div>';
   // Las celdas con variantes dejan el grupo abierto, para poder tocar otra vez; las demás lo cierran
   function tocarCelda(b){
     var g = b.parentNode.id.slice(3), q = CELDAS[g][+b.getAttribute("data-celda")], v = q[2].map(function(x){ return K.$(".pruebas__motor " + x[0], p); }), n = actual(q), m;
@@ -61,22 +61,28 @@ window.PANEL_PRUEBAS = function(K){
     if(q[1] === "constelaciones" && (K.esc.getAttribute("data-clima") !== "constelaciones" || temaFijo())) return -1;
     for(var i = 0; i < q[2].length; i++) if(K.$(".pruebas__motor " + q[2][i][0], p).getAttribute("aria-pressed") === "true") return i; return -1;
   }
+  // Descripción de cada ícono al pasar el mouse (pedido de Leonardo, 28 dic 2026)
+  var DICE = { amanecer: "Reproduce el amanecer en 20 segundos", atardecer: "Reproduce el anochecer en 20 segundos", luna: "Fases de la luna", despejado: "Cielo despejado", nubes: "Pocas nubes, nubes o nublado", lluvia: "Lluvia o llovizna",
+    tormenta: "Tormenta con rayos", nieve: "Nieve", aurora: "Aurora boreal", constelaciones: "Constelaciones, planetas y galaxias", viento: "Viento suave o fuerte", estrellas: "Estrella fugaz o lluvia de estrellas",
+    valentin: "San Valentín: 13 al 15 de febrero", patrias: "Fiestas Patrias: 11 al 26 de septiembre", navidad: "Navidad: noches del 24 al 26 de diciembre", nuevo: "Año nuevo: noches del 31 de diciembre al 2 de enero" };
   function pintarCeldas(){
     Object.keys(CELDAS).forEach(function(g){ K.$$("#pr-" + g + " .celda", p).forEach(function(b, i){
       var q = CELDAS[g][i], n = actual(q), on = n >= 0 && !(q[1] === "luna" && K.faseMano === null), t = on ? q[2][n][1] : q[0], s = K.$("span", b);
       b.setAttribute("aria-pressed", on ? "true" : "false"); if(s.textContent !== t) s.textContent = t;
       b.toggleAttribute("data-apagada", q[1] === "estrellas" && !on && K.$('.pruebas__motor [data-p="fugaz"]', p).getAttribute("aria-disabled") === "true");
+      var sig = !on ? "" : q[1] === "constelaciones" || !q[3] ? q[2][(n + 1) % q[2].length][1] : n < q[2].length - 1 ? q[2][n + 1][1] : "apagar";
+      b.dataset.tip = b.hasAttribute("data-apagada") ? "Estrellas: solo de noche y despejado" : on && q[2].length > 1 ? t + ". Otro toque: " + sig : DICE[q[1]];
       K.$$("u", b).forEach(function(u, k){ u.className = on && k === n ? "si" : ""; });
     }); });
   }
-  function ponerIcono(b, k, t){ if(b._k !== k){ b._k = k; K.$("svg", b).innerHTML = IC[k]; } b.setAttribute("aria-label", t); b.title = t; }
+  function ponerIcono(b, k, t){ if(b._k !== k){ b._k = k; K.$("svg", b).innerHTML = IC[k]; } b.setAttribute("aria-label", t); b.dataset.tip = t; }
   function abrirGrupo(id){
     K.$$("[data-grupo]", p).forEach(function(b){ var si = b.getAttribute("data-grupo") === id; b.setAttribute("aria-expanded", si ? "true" : "false"); K.$("#pr-" + b.getAttribute("data-grupo"), p).hidden = !si; });
   }
   p.innerHTML = html; document.body.appendChild(p); K.panelEl = p; window.PRUEBA_FIJADA = false;
   var ok = K.$(".pruebas__ok", p), dn = K.$(".pruebas__dn", p), txt = K.$(".pruebas__txt", p), cieloDeNoche = "";
   // Despejar: solo esconde el logo grande, los textos y los botones (clase sin-textos en <html>), sin mover nada. Vuelven con otro toque, al cerrar el menú o al recargar; con el visto verde quedan como estén
-  function pintarTextos(){ var no = K.doc.classList.contains("sin-textos"), t = no ? "Volver a poner el logo, los textos y los botones" : "Despejar la pantalla: sin logo, textos ni botones"; txt.setAttribute("aria-pressed", no ? "true" : "false"); txt.setAttribute("aria-label", t); txt.title = t; }
+  function pintarTextos(){ var no = K.doc.classList.contains("sin-textos"), t = no ? "Volver a poner el logo, los textos y los botones" : "Despejar la pantalla: sin logo, textos ni botones"; txt.setAttribute("aria-pressed", no ? "true" : "false"); txt.setAttribute("aria-label", t); txt.dataset.tip = t; }
   txt.addEventListener("click", function(){ K.doc.classList.toggle("sin-textos"); usado = true; pintarTextos(); });
   // Día o noche: hace lo mismo que Hora > Día o Noche. La aurora y las constelaciones no existen de día: al volver a la noche, vuelven
   dn.addEventListener("click", function(){
@@ -189,7 +195,7 @@ window.PANEL_PRUEBAS = function(K){
     if(e.type === "pointerdown" && e.pointerType !== "mouse" && dentro(e)) tenue(true, 5000); // en celular, 5 s después del último toque
   }
   ["pointerover", "pointerdown", "focusin"].forEach(function(t){ document.addEventListener(t, atento); }); K.doc.addEventListener("mouseleave", atento);
-  function pintarPincho(){ var t = fijo ? "Menú fijo. Toca para soltarlo o arrástralo para moverlo" : "Fijar el menú. Arrástralo para moverlo"; pincho.setAttribute("aria-pressed", fijo ? "true" : "false"); pincho.setAttribute("aria-label", t); pincho.title = t; }
+  function pintarPincho(){ var t = fijo ? "Menú fijo. Toca para soltarlo o arrástralo para moverlo" : "Fijar el menú. Arrástralo para moverlo"; pincho.setAttribute("aria-pressed", fijo ? "true" : "false"); pincho.setAttribute("aria-label", t); pincho.dataset.tip = t; }
   pincho.addEventListener("click", function(){
     if(arrastro){ arrastro = false; return; } // se arrastró: solo se movió
     fijo = !fijo; usado = true; try{ if(fijo) localStorage.setItem("mark-panel-fijo", "1"); else localStorage.removeItem("mark-panel-fijo"); }catch(x){}
@@ -224,11 +230,11 @@ window.PANEL_PRUEBAS = function(K){
       b.setAttribute("aria-pressed", (on || esReal) ? "true" : "false");
     });
     K.$$("[data-ver]", p).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-ver") === K.cieloVista ? "true" : "false"); });
-    var osc = K.doc.getAttribute("data-theme") === "dark"; dn.setAttribute("aria-checked", osc ? "true" : "false"); dn.title = osc ? "Pasar a día" : "Pasar a noche"; dn.disabled = traba;
+    var osc = K.doc.getAttribute("data-theme") === "dark"; dn.setAttribute("aria-checked", osc ? "true" : "false"); dn.dataset.tip = osc ? "Pasar a día" : "Pasar a noche"; dn.disabled = traba;
     // El primer botón de la barra dice qué se está viendo: Real, Simulado, Claro u Oscuro. Tocarlo alterna entre Real y lo último que había puesto
     if(fijoT) memoria = { fijo: K.doc.getAttribute("data-theme") };
     var bR = K.$('[data-p="real"]', p), tR = sim ? "Simulado" : !fijoT ? "Real" : K.doc.getAttribute("data-theme") === "light" ? "Claro" : "Oscuro"; if(bR.textContent !== tR) bR.textContent = tR;
-    bR.title = sim || fijoT ? "Volver a lo real" : !memoria ? "" : !memoria.fijo ? "Volver a lo simulado" : memoria.fijo === "light" ? "Volver al tema claro" : "Volver al tema oscuro";
+    bR.dataset.tip = sim || fijoT ? "Volver a lo real" : !memoria ? "Real: la hora y el clima de ahora" : !memoria.fijo ? "Volver a lo simulado" : memoria.fijo === "light" ? "Volver al tema claro" : "Volver al tema oscuro";
     // La barra muestra lo que está puesto, sin abrir el grupo
     var luz = K.luzMano || (real && K.esc.dataset.luz) || (K.doc.getAttribute("data-theme") === "light" ? "dia" : "noche"), fie = K.evento && K.fiesta > 0 ? K.evento : "";
     var valor = { hora: HORAS[luz], clima: fijoT ? "Sin clima" : real && !K.climaListo && !fie ? "Actual" : c === "constelaciones" && K.cieloVista !== "todo" ? VISTAS[K.cieloVista] : NOMBRES[c], fiestas: FIESTAS[fie] || "Ninguna" };
@@ -368,5 +374,22 @@ window.PANEL_PRUEBAS = function(K){
       if(!u.searchParams.has("pruebas")){ u.searchParams.set("pruebas", "1"); a.href = u.toString(); }
     }catch(x){}
   }, true);
+  // Descripción al instante: el recuadro del navegador (title) tarda cerca de un segundo, por eso va uno propio con data-tip. Solo con mouse o al llegar con Tab
+  var tip = document.createElement("div"), tipDe = null; tip.className = "pruebas-tip"; tip.setAttribute("aria-hidden", "true"); document.body.appendChild(tip);
+  function verTip(b){
+    tipDe = b; var t = b && b.isConnected && !arrastre ? b.dataset.tip : ""; tip.classList.toggle("si", !!t); if(!t) return;
+    if(tip.textContent !== t) tip.textContent = t;
+    var q = b.getBoundingClientRect(), m = p.contains(b) ? p.getBoundingClientRect() : q, w = tip.offsetWidth / 2 + 6, h = tip.offsetHeight + 6, arriba = m.top - h > 4 && !p.classList.contains("abajo"); // por fuera del menú, para no tapar otros íconos
+    tip.style.left = Math.round(entre(w, q.left + q.width / 2, K.doc.clientWidth - w)) + "px"; tip.style.top = Math.round(arriba ? m.top - h : m.bottom + 6) + "px";
+  }
+  function alPasar(e){
+    if(!p.isConnected){ tip.remove(); ["pointerover", "pointerdown", "focusin", "focusout"].forEach(function(t){ document.removeEventListener(t, alPasar); }); return; }
+    if(e.type === "focusout"){ verTip(null); return; }
+    if(e.type === "focusin" ? !e.target.matches(":focus-visible") || e.target === tipDe : e.pointerType !== "mouse"){ if(e.type === "pointerdown") verTip(null); return; }
+    var b = e.target.closest && e.target.closest(".pruebas [data-tip],.cuentas [data-tip]"); if(e.type === "pointerdown" || b !== tipDe) verTip(b);
+  }
+  ["pointerover", "pointerdown", "focusin", "focusout"].forEach(function(t){ document.addEventListener(t, alPasar); });
+  // al elegir algo cambia la descripción o se esconde el botón: se actualiza sin mover el mouse
+  p.addEventListener("click", function(e){ var b = tipDe; if(b && e.isTrusted) setTimeout(function(){ if(tipDe === b) verTip(b.offsetWidth ? b : null); if(!p.isConnected) tip.remove(); }, 0); });
   pintarTextos(); setTimeout(marcar, 50);
 };
