@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-ahiLRrNklBQKP9HU22/5FOZnTthfvjyRpeITua/r3ng='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-ccJwemiCQBy2snwwF0dZdK936WvWdvNhdaQSUcxlW6U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -2349,6 +2349,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       if(luzMano !== null) return;
       var ahora = Date.now(), ev = (TEMA_SOL(ahora).ev || []), tipo = "", m = null;
       ev.forEach(function(x){ var d = (ahora - x[0]) / 60000; if(Math.abs(d) <= 30){ tipo = x[1] === "light" ? "amanecer" : "atardecer"; m = d; } });
+      if(window.TEMA_PRUEBA){ pintarHora(tipo, null); return; } // con Día o Noche elegidos a mano, cielo pleno: sin la luz rojiza de la hora real
       if(tipo) precargarTema();
       pintarHora(tipo, m);
     }
@@ -2403,7 +2404,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     function temaPrueba(t){
       window.TEMA_PRUEBA = t; cortarLento();
       if(!quieto.matches){ doc.classList.add("cambia-tema"); setTimeout(function(){ doc.classList.remove("cambia-tema"); }, 520); }
-      doc.setAttribute("data-theme", t); pintarBarra();
+      doc.setAttribute("data-theme", t); pintarBarra(); luzHorizonte();
     }
     // Tema simulado (data-simulado en <html>): lo que se ve no es lo real, porque la persona eligió algo en el Easter Egg. Se calcula cada vez: al deshacer
     // lo elegido termina solo y vuelve el tema de antes. Por dentro sigue usando data-modo="real", que es el que muestra clima, luna y festividades.
@@ -2718,7 +2719,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     revisarEvento(); setInterval(revisarEvento, 30000); document.addEventListener("visibilitychange", function(){ if(!document.hidden){ revisarEvento(); contar(); } });
 
     var climaListo;
-    if(aMano){ poner(aMano); revisarSimulado(); return; }
+    if(aMano){ poner(aMano); if(aMano === "aurora" || aMano === "constelaciones") temaPrueba("dark"); /* solo existen de noche */ revisarSimulado(); return; }
     function pedir(){
       if(document.hidden || aMano) return;
       pronostico("mark-clima", "-33.45", "-70.66", function(c){
@@ -2781,7 +2782,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=21"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=22"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }

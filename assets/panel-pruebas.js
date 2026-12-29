@@ -218,7 +218,7 @@ window.PANEL_PRUEBAS = function(K){
     var tema = conHora && (vista !== sol || fase !== null) ? vista : null;
     var habia = !!K.evento || !!ev; // al quitar una festividad, el paso a la hora real también es gradual
     p.dataset.real = tema ? "" : "1"; K.aMano = ""; K.climaListo = false; K.eventoMano = ev; K.demoFin = 0; K.revisarEvento(); K.contar();
-    K.pararHora(); window.TEMA_PRUEBA = tema; if(!tema) K.temaSegunSol(habia);
+    window.TEMA_PRUEBA = tema; K.pararHora(); if(!tema) K.temaSegunSol(habia);
     K.vientoMano = false; K.viento(null); estrellasPorDefecto();
     K.faseMano = fase; K.dibujarLuna(fase === null ? K.faseReal() : fase);
     K.poner("despejado");
@@ -289,7 +289,9 @@ window.PANEL_PRUEBAS = function(K){
     }
     if(nocturno(v)) sinFiesta();
     p.dataset.real = ""; K.aMano = v; K.poner(v);
-    if(nocturno(v) && !K.luzMano && K.doc.getAttribute("data-theme") !== "dark"){ window.TEMA_PRUEBA = "dark"; K.temaLento("dark"); } // solo se ve de noche
+    if(nocturno(v) && !K.luzMano){ // solo se ven de noche. Al anochecer o al amanecer, la luz del cielo las tapa: pasa a noche cerrada
+      if(K.esc.dataset.luz) K.temaPrueba("dark"); else if(K.doc.getAttribute("data-theme") !== "dark"){ window.TEMA_PRUEBA = "dark"; K.temaLento("dark"); }
+    }
     marcar();
   });
   // Cada opción elegida queda en la memoria; deshacer lo elegido a mano la borra
