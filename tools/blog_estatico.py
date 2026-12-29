@@ -647,10 +647,38 @@ def og_inicio():
     srv.shutdown()
 
 
+def letreros():
+    """Letrero de la carretera: por cada destino de DESTINOS, su punto intermedio y sus kilómetros, desde tools/destinos/distancias.csv.
+    Deja el resultado en index.html (var LETREROS y el texto inicial del letrero)."""
+    import csv
+    ruta = RAIZ / "index.html"
+    es = ruta.read_text(encoding="utf-8")
+    clave = lambda x: "".join(l for l in unicodedata.normalize("NFD", x.lower()) if not unicodedata.combining(l)).strip()
+    with open(RAIZ / "tools" / "destinos" / "distancias.csv", encoding="utf-8") as f:
+        filas = {clave(x["nombre"]): x for x in csv.DictReader(f)}
+    sale = {}
+    for k, d in gi.leer_js(es, "var DESTINOS = ").items():
+        nombre = d.get("letrero") or d["es"]["nombre"]       # "letrero" en la ficha: solo si el viaje se llama distinto que en la lista
+        x = filas.get(clave(nombre))
+        v = filas.get(clave(x["intermedio"])) if x and x["intermedio"] else None
+        if not x or not v:
+            sys.exit("Letrero de la carretera: a «%s» le falta %s en tools/destinos/distancias.csv" % (nombre, "su punto intermedio" if x else "su fila"))
+        sale[k] = [v["nombre"], int(v["kilometros_desde_santiago"]), x["nombre"], int(x["kilometros_desde_santiago"])]
+    js = "var LETREROS = " + json.dumps(sale, ensure_ascii=False) + ";"
+    nuevo, n = re.subn(r"var LETREROS = \{.*?\};", lambda m: js, es, count=1)
+    a = next(iter(sale.values()))
+    nuevo, m = re.subn(r'(<div class="letrero"><span class="senal">).*?(</span></div>)', lambda g: g[1] + "<span>%s</span><b>%d</b><span>%s</span><b>%d</b>" % tuple(a) + g[2], nuevo, count=1)
+    if n != 1 or m != 1:
+        sys.exit("Letrero de la carretera: no encontré LETREROS o el letrero en index.html")
+    if nuevo != es:
+        ruta.write_text(nuevo, encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--og-home", action="store_true", help="rehace og-image.jpg")
     args = ap.parse_args()
+    letreros()      # antes que los idiomas: cambia index.html
     gi.main()
     es = (RAIZ / "index.html").read_text(encoding="utf-8")
     base = gi.leer_js(es, "const ARTICLES = ")

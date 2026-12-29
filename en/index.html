@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-7Na++CllrLDKu6Ca/LwkylOW+Y3IvV69AsLkylLuuYI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-9Guao771KXPWwPdHKqtGrqjhf3RTKXsNG8Ak4lYlhHo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Group trips and bus hire from Santiago</title>
@@ -617,7 +617,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero *,.hero *::before,.hero__txt>*{animation:none!important}
-  .bus{display:none}.letrero{transform:translate3d(calc(100vw - 330px),0,0)}
+  .bus{display:none}.letrero{transform:translate3d(calc(100vw - 100% - 130px),0,0)}
   @media (max-width:860px){.letrero{display:none}}
   .rv{transform:none;transition:opacity .3s ease}
 }
@@ -1183,7 +1183,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     <div class="sierra sierra--lejos"><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg></div>
     <div class="sierra sierra--cerca"><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg></div>
     <div class="bruma"></div>
-    <div class="letrero"><span class="senal"><span>Los Andes</span><b>80</b><span>Mendoza</span><b>360</b></span></div>
+    <div class="letrero"><span class="senal"><span>Los Andes</span><b>80</b><span>Mendoza</span><b>355</b></span></div>
     <div class="baranda"></div>
     <div class="calzada"></div>
     <div class="veh bus"><i class="rin" style="--x:21.21;--y:84.43;--dm:4.943"></i><i class="rin" style="--x:71.523;--y:84.177;--dm:4.943"></i><i class="rin" style="--x:81.999;--y:84.304;--dm:4.943"></i></div>
@@ -1955,7 +1955,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
      Una ficha por destino. De aquí salen su tarjeta en la portada y su página (destinos/<clave>.html, en los tres idiomas), que arma tools/blog_estatico.py.
      fuera: true si es fuera de Chile. foto: archivo de la tarjeta, sin extensión (.webp de 1600 px y -800.webp).
      salidas: solo fechas confirmadas, { fecha: "2027-01-17", precio: 100000 } (precio por persona en pesos, o null). Las que ya pasaron se ocultan solas.
-     hechos: fechas de viajes realizados. guia: clave del artículo del blog que ayuda a preparar el viaje.
+     letrero: nombre en tools/destinos/distancias.csv, solo si es distinto del nombre del viaje. hechos: fechas de viajes realizados. guia: clave del artículo del blog que ayuda a preparar el viaje.
      fotos: f = archivo en img/viajes, c = lugar en la cuadrícula: g-ancha (2x2), g-alta (vertical), g-der (a la derecha). Un video lleva su versión completa en video.
      Lo propio de un destino (en Mendoza, el clima, el paso y la ruta) va en tools/destinos/<clave>.html, .css y .js. */
   var DESTINOS = {
@@ -1993,6 +1993,9 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       ]
     }
   };
+
+  // Letrero de la carretera: [punto intermedio, km, destino, km], desde Santiago. No editar: lo arma tools/blog_estatico.py con DESTINOS y tools/destinos/distancias.csv
+  var LETREROS = {"mendoza": ["Los Andes", 80, "Mendoza", 355]};
 
   /* ================= UTILIDADES ================= */
   var IDIOMA = window.IDIOMA_PAGINA || "es", RAIZ = IDIOMA === "es" ? "" : "../", CARPETA = IDIOMA === "en" ? "destinations/" : "destinos/"; // carpeta de las páginas de destinos
@@ -2424,7 +2427,15 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     var EV_T = { es: { juntos: "juntos", faltan: "Faltan para", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "¡Feliz Navidad!", patrias: "¡Felices Fiestas Patrias!", valentin: "¡Feliz San Valentín!", venta: { valentin: ["¿Una escapada este San Valentín?", "Reserva ahora", "Viaje para San Valentín."], navidad: ["¿Traslados en estas fiestas?", "Reserva ahora", "Viaje para las fiestas de fin de año."], nuevo: ["¿Primer viaje del {a}?", "Reserva ahora", "Viaje para comenzar el {a}."], patrias: ["¿Viajas estas Fiestas Patrias?", "Reserva ahora", "Viaje para Fiestas Patrias."] }, desea: { valentin: "Feliz San Valentín te desea", navidad: "Feliz Navidad te desea", patrias: "Felices Fiestas Patrias te desea", nuevo: "Feliz Año Nuevo te desea" } },
                  en: { juntos: "together", faltan: "Countdown to", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas!", patrias: "Happy Fiestas Patrias!", valentin: "Happy Valentine's Day!", venta: { valentin: ["A getaway this Valentine's Day?", "Book now", "Trip for Valentine's Day."], navidad: ["Travelling over the holidays?", "Book now", "Trip for the end-of-year holidays."], nuevo: ["First trip of {a}?", "Book now", "Trip to start {a}."], patrias: ["Travelling for Fiestas Patrias?", "Book now", "Trip for Fiestas Patrias."] }, desea: { valentin: "Happy Valentine's Day from", patrias: "Happy Fiestas Patrias from", navidad: "Merry Christmas from", nuevo: "Happy New Year from" } },
                  pt: { juntos: "juntos", faltan: "Faltam para", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal!", patrias: "Boas Festas Pátrias!", valentin: "Feliz São Valentim!", venta: { valentin: ["Uma escapada neste São Valentim?", "Reserve agora", "Viagem para o São Valentim."], navidad: ["Vai viajar nestas festas?", "Reserve agora", "Viagem para as festas de fim de ano."], nuevo: ["Primeira viagem de {a}?", "Reserve agora", "Viagem para começar {a}."], patrias: ["Vai viajar nas Festas Pátrias?", "Reserve agora", "Viagem para as Festas Pátrias."] }, desea: { valentin: "Feliz São Valentim da", patrias: "Boas Festas Pátrias da", navidad: "Feliz Natal da", nuevo: "Feliz Ano Novo da" } } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
-    var senalEv = $(".letrero .senal", esc), senalBase = senalEv ? senalEv.innerHTML : "";
+    var senalEv = $(".letrero .senal", esc), senalBase = "", senalN = -1;
+    // Letrero: los próximos viajes. Con salidas de fecha futura, esos, partiendo por el más cercano; si ninguno tiene fecha, todos los destinos anunciados. Cada pasada muestra el que sigue.
+    function siguienteSenal(){
+      var hoy = new Date().toLocaleDateString("en-CA", { timeZone: "America/Santiago" });
+      var L = Object.keys(LETREROS).filter(function(k){ return DESTINOS[k]; }).map(function(k){ return { l: LETREROS[k], f: DESTINOS[k].salidas.map(function(x){ return x.fecha; }).filter(function(f){ return f >= hoy; }).sort()[0] || "" }; });
+      var F = L.filter(function(x){ return x.f; }).sort(function(a, b){ return a.f < b.f ? -1 : 1; }); if(F.length) L = F; if(!L.length) return;
+      var x = L[senalN = (senalN + 1) % L.length].l; senalBase = "<span>" + x[0] + "</span><b>" + x[1] + "</b><span>" + x[2] + "</span><b>" + x[3] + "</b>";
+    }
+    siguienteSenal(); if(senalEv && senalBase) senalEv.innerHTML = senalEv._h = senalBase; // aún está fuera de la pantalla
     function fechaChile(t){
       var x; try{ x = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t || Date.now())); }
       catch(e){ x = new Date((t || Date.now()) - 108e5).toISOString().slice(0, 10); }
@@ -2541,7 +2552,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
     new MutationObserver(function(){ revisarEvento(); actualizarFiesta(); }).observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] });
     // El camino es una sola fila: adornos de la festividad, letrero y bus salen de a uno, y nunca uno encima de otro.
     // Cada uno espera a que haya espacio libre con todos los que van en pantalla. El bus es más rápido: sale solo si no alcanza a nadie.
-    var filaUlt = null, filaEspera = 2, VEL = 240; // px por segundo de lo que está al borde del camino
+    var filaUlt = null, filaEspera = 2, senalPaso = false, VEL = 240; // px por segundo de lo que está al borde del camino
     function enFila(){
       if(parado() || document.hidden || esc.closest(".hero").classList.contains("quieta")) return;
       var W = esc.clientWidth, hueco = Math.max(90, Math.min(200, W * .12)), bus = $(".bus", esc), velBus = (W + bus.offsetWidth * 1.1) / (window.innerWidth <= 860 ? 3.6 : 3.15), x0 = esc.getBoundingClientRect().left;
@@ -2556,6 +2567,7 @@ legend,.campo label{display:block;font-weight:700;color:var(--hd);font-size:1rem
       // espacio al salir y también cuando el de adelante deja la pantalla, por si el de atrás es más rápido
       if(!van.every(function(o){ var d = o.getBoundingClientRect().right - x0; return d + hueco <= W && W - vel * d / (o === bus ? velBus : VEL) >= hueco; })) return;
       if(n !== bus) n.style.animationDuration = ((W + n.offsetWidth + 120) / VEL).toFixed(2) + "s";
+      if(senalEv && n.contains(senalEv)){ if(senalPaso) siguienteSenal(); senalPaso = true; cambiarSenal(); } // aún está fuera de la pantalla
       n.classList.add("al-paso"); filaUlt = n;
       filaEspera = n === bus ? (evento ? 4 : 9) : fila.length > 2 ? 0 : 9;
     }

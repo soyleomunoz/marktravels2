@@ -1,0 +1,85 @@
+tipo,nombre,kilometros_desde_santiago,intermedio
+INTERMEDIO,Curacaví,51,
+INTERMEDIO,Casablanca,78,
+INTERMEDIO,La Ligua,150,
+INTERMEDIO,Melipilla,65,
+INTERMEDIO,Litueche,170,
+INTERMEDIO,Puente Alto,25,
+INTERMEDIO,Lo Barnechea,25,
+INTERMEDIO,Pirque,30,
+INTERMEDIO,Paine,45,
+INTERMEDIO,Buin,35,
+INTERMEDIO,Rancagua,85,
+INTERMEDIO,San Fernando,140,
+INTERMEDIO,Molina,205,
+INTERMEDIO,Curicó,190,
+INTERMEDIO,Talca,255,
+INTERMEDIO,Los Andes,80,
+INTERMEDIO,San Felipe,95,
+INTERMEDIO,Tiltil,55,
+INTERMEDIO,Quillota,110,
+DESTINO,Valparaíso,120,Casablanca
+DESTINO,Viña del Mar,122,Casablanca
+DESTINO,Reñaca,128,Casablanca
+DESTINO,Concón,135,Casablanca
+DESTINO,Quintero,145,Casablanca
+DESTINO,Puchuncaví,150,Casablanca
+DESTINO,Maitencillo,150,Casablanca
+DESTINO,El Quisco,113,Casablanca
+DESTINO,Isla Negra,111,Casablanca
+DESTINO,Algarrobo,112,Casablanca
+DESTINO,Quintay,121,Casablanca
+DESTINO,Tunquén,115,Casablanca
+DESTINO,Zapallar,167,La Ligua
+DESTINO,Cachagua,183,La Ligua
+DESTINO,Papudo,175,La Ligua
+DESTINO,Pomaire,70,Melipilla
+DESTINO,San Antonio,110,Melipilla
+DESTINO,Cartagena,115,Melipilla
+DESTINO,El Tabo,120,Melipilla
+DESTINO,Santo Domingo,125,Melipilla
+DESTINO,Matanzas,160,Melipilla
+DESTINO,Navidad,160,Melipilla
+DESTINO,Pichilemu,210,Litueche
+DESTINO,Punta de Lobos,215,Litueche
+DESTINO,Cáhuil,225,Litueche
+DESTINO,San José de Maipo,55,Puente Alto
+DESTINO,Cajón del Maipo,55,Puente Alto
+DESTINO,Cascada de las Ánimas,65,Puente Alto
+DESTINO,San Gabriel,75,Puente Alto
+DESTINO,Baños Morales,90,Puente Alto
+DESTINO,Termas de Colina,105,Puente Alto
+DESTINO,Embalse El Yeso,100,Puente Alto
+DESTINO,Lagunillas,70,Puente Alto
+DESTINO,Yerba Loca,35,Lo Barnechea
+DESTINO,Farellones,51,Lo Barnechea
+DESTINO,La Parva,56,Lo Barnechea
+DESTINO,El Colorado,56,Lo Barnechea
+DESTINO,Valle Nevado,65,Lo Barnechea
+DESTINO,Río Clarillo,45,Pirque
+DESTINO,Concha y Toro,35,Pirque
+DESTINO,Isla de Maipo,55,Buin
+DESTINO,Viña Santa Rita,45,Buin
+DESTINO,Peñaflor,35,
+DESTINO,Talagante,40,
+DESTINO,Sewell,150,Rancagua
+DESTINO,Termas de Cauquenes,110,Rancagua
+DESTINO,Río Los Cipreses,120,Rancagua
+DESTINO,Santa Cruz,180,San Fernando
+DESTINO,Valle de Colchagua,180,San Fernando
+DESTINO,Lolol,205,San Fernando
+DESTINO,Radal Siete Tazas,250,Molina
+DESTINO,Lago Vichuquén,280,Curicó
+DESTINO,Iloca,290,Curicó
+DESTINO,Duao,285,Curicó
+DESTINO,Lago Colbún,300,Talca
+DESTINO,Altos de Lircay,320,Talca
+DESTINO,Constitución,350,Talca
+DESTINO,Portillo,165,Los Andes
+DESTINO,Laguna del Inca,165,Los Andes
+DESTINO,Mendoza,355,Los Andes
+DESTINO,Putaendo,115,San Felipe
+DESTINO,Olmué,90,Tiltil
+DESTINO,La Campana,100,Tiltil
+DESTINO,Hijuelas,110,Tiltil
+DESTINO,Limache,90,Tiltil
