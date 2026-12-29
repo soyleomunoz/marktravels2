@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-8YP3r2HTraWjh8qWqnrUyCGOvPwU1BFRu0vWGLQoNU8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-91rifEEdhEFY1wGwjzf+ZDyJe5XHQ/gdMTcZNnshyGw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -322,9 +322,9 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 /* Señales de curva y de velocidad máxima: en cada pasada cambian (siguienteCurva). Nunca con una festividad */
 .cartel{position:absolute;left:0;bottom:calc(var(--calz) - 2px);z-index:3;transform:translate3d(calc(100vw + 60px),0,0);will-change:transform;padding-bottom:clamp(40px,7vh,72px);display:grid;justify-items:center;transition:opacity 1.2s linear,visibility 1.2s}
 .cartel::before{content:"";position:absolute;bottom:0;left:calc(50% - 2.5px);width:5px;top:24px;background:var(--poste);z-index:-1}
-.cartel svg{display:block;width:clamp(66px,6.6vw,96px);height:auto;overflow:visible}
-.cartel p{margin:-2px 0 0;padding:.42em .7em .3em;border-radius:5px;background:#f6c514;color:#15181b;box-shadow:inset 0 0 0 1px #f6c514,inset 0 0 0 2.5px #15181b;font-size:clamp(.66rem,.82vw,.8rem);font-weight:800;line-height:1.1;white-space:nowrap}.cartel p:empty{display:none}
-.cartel--vel{padding-bottom:clamp(34px,5.6vh,58px)}.cartel--vel svg{width:clamp(40px,3.7vw,54px)}
+.cartel :is(img,svg){display:block;width:clamp(74px,7.4vw,108px);height:auto;aspect-ratio:1}.cartel text{font-size:348px;font-weight:700;letter-spacing:-14px;fill:#000}
+.cartel p{margin:3px 0 0;padding:.6em .8em .42em;border-radius:5px;background:#ffe100;color:#000;box-shadow:inset 0 0 0 1px #ffe100,inset 0 0 0 2.6px #000;font-size:clamp(.6rem,.74vw,.72rem);font-weight:800;line-height:1.12;letter-spacing:.02em;text-transform:uppercase;text-align:center;width:min-content}.cartel p:empty{display:none}
+.cartel--vel{padding-bottom:clamp(34px,5.6vh,58px)}.cartel--vel svg{width:clamp(42px,3.9vw,58px)}
 [data-theme="dark"] .cartel>*{filter:brightness(.88)}
 .escena[data-evento] .cartel{opacity:0;visibility:hidden}
 /* Lo que pasa por el camino sale de a uno, con su espacio: el turno lo da enFila() */
@@ -533,7 +533,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
   .hero .sub{margin-top:14px;line-height:1.48}
   .hero__cta{margin-top:20px;gap:10px}
   .van{left:9%}
-  .cartel{padding-bottom:26px}.cartel svg{width:54px}.cartel--vel{padding-bottom:24px}.cartel--vel svg{width:36px}
+  .cartel{padding-bottom:26px}.cartel img{width:62px}.cartel--vel{padding-bottom:24px}.cartel--vel svg{width:36px}
   .letrero{padding-bottom:30px}.letrero .senal{font-size:.86rem} /* pasa por debajo de los botones */
   .bus.al-paso{animation-duration:3.6s}
 }
@@ -1149,8 +1149,8 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     <div class="sierra sierra--cerca"><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg><svg viewBox="0 0 1200 481"><use href="#monte"/></svg></div>
     <div class="bruma"></div>
     <div class="letrero"><span class="senal"><span>Los Andes</span><b>80</b><span>Mendoza</span><b>355</b></span></div>
-    <div class="cartel cartel--curva"><svg viewBox="0 0 100 100"></svg><p></p></div>
-    <div class="cartel cartel--vel"><svg viewBox="0 0 100 100"></svg></div>
+    <div class="cartel cartel--curva"><img alt="" width="96" height="96"><p></p></div>
+    <div class="cartel cartel--vel"><svg viewBox="0 0 602 602"><circle cx="301" cy="301" r="300" fill="#e63228"/><circle cx="301" cy="301" r="228" fill="#fff"/><text x="294" y="425" text-anchor="middle">80</text></svg></div>
     <div class="baranda"></div>
     <div class="calzada"></div>
     <div class="veh bus"><i class="rin" style="--x:21.21;--y:84.43;--dm:4.943"></i><i class="rin" style="--x:71.523;--y:84.177;--dm:4.943"></i><i class="rin" style="--x:81.999;--y:84.304;--dm:4.943"></i></div>
@@ -2327,14 +2327,13 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       if(senalV === 1) document.dispatchEvent(new CustomEvent("mt-destino"));
       senalBase = senalKm ? (inter > 1 ? "<span>" + x[0] + "</span><b>" + inter + "</b>" : "") + "<span>" + x[2] + "</span><b>" + senalKm + "</b>" : '<span style="grid-column:1/-1">' + T.llegada + " " + x[2] + "</span>";
     }
-    // Señales de advertencia de curva (rombo amarillo) y, enseguida, la velocidad máxima que corresponde a esa curva: [dibujo, reflejada, km/h, placa de texto]
-    var CURVAS = [["curva", 0, 80], ["curva", 1, 80], ["varias", 0, 50, 1], ["cerrada", 1, 50], ["doble", 0, 60], ["cerrada", 0, 50], ["varias", 1, 60], ["doble", 1, 60]], curvaN = -1;
-    var TRAZO = { curva: ["M59 78V60C59 46 51 41 41 37", "41 37", -66], cerrada: ["M60 78V46H42", "42 46", -90], doble: ["M41 79V69C41 55 59 57 59 43V38", "59 38", 0], varias: ["M50 82C50 74 40 73 40 65S60 58 60 50 49 43 49 36", "49 36", 0] };
+    // Señales oficiales de curva de Chile (img/senales: PG-1 a PG-6 del Manual de Señalización de Tránsito) y, enseguida, la velocidad máxima que corresponde a esa curva: [código, km/h, placa de texto]
+    var CURVAS = [["1b", 80], ["1a", 80], ["4b", 60], ["3a", 50, 1], ["2a", 40], ["6b", 30], ["4a", 60], ["5b", 40], ["2b", 40], ["3b", 50, 1], ["5a", 40], ["6a", 30]], curvaN = -1;
     function siguienteCurva(){
-      var c = CURVAS[curvaN = (curvaN + 1) % CURVAS.length], t = TRAZO[c[0]];
-      $(".cartel--curva svg", esc).innerHTML = '<rect x="17" y="17" width="66" height="66" rx="7" transform="rotate(45 50 50)" fill="#f6c514"/><rect x="20.5" y="20.5" width="59" height="59" rx="5" transform="rotate(45 50 50)" fill="none" stroke="#15181b" stroke-width="2.6"/><g' + (c[1] ? ' transform="matrix(-1 0 0 1 100 0)"' : "") + '><path d="' + t[0] + '" fill="none" stroke="#15181b" stroke-width="8"/><path d="M-10.5 1 0-16 10.5 1z" fill="#15181b" transform="translate(' + t[1] + ") rotate(" + t[2] + ')"/></g>';
-      $(".cartel--curva p", esc).textContent = c[3] ? T.curvas : "";
-      $(".cartel--vel svg", esc).innerHTML = '<circle cx="50" cy="50" r="49" fill="#f7f8f8"/><circle cx="50" cy="50" r="41.5" fill="none" stroke="#d3141c" stroke-width="12"/><text x="50" y="65" text-anchor="middle" font-size="40" font-weight="800" letter-spacing="-1" fill="#15181b">' + c[2] + "</text>";
+      var c = CURVAS[curvaN = (curvaN + 1) % CURVAS.length];
+      $(".cartel--curva img", esc).src = RAIZ + "img/senales/pg-" + c[0] + ".svg"; new Image().src = RAIZ + "img/senales/pg-" + CURVAS[(curvaN + 1) % CURVAS.length][0] + ".svg"; // la que sigue, lista
+      $(".cartel--curva p", esc).textContent = c[2] ? T.curvas : "";
+      $(".cartel--vel text", esc).textContent = c[1];
     }
     siguienteSenal(); if(senalEv && senalBase) senalEv.innerHTML = senalEv._h = senalBase; // aún está fuera de la pantalla
     // Pantalla fija: con el inicio a la vista se cuentan los cuadros que el equipo alcanza a dibujar. Si en 3 s seguidos no llega a 20 por segundo
