@@ -245,6 +245,7 @@ window.PANEL_PRUEBAS = function(K){
       if(b.disabled && b.getAttribute("aria-expanded") === "true") abrirGrupo("");
     });
     pintarCeldas();
+    if(tipDe && tipDe.isConnected && tipDe.offsetWidth && tip.classList.contains("si") && tip.textContent !== tipDe.dataset.tip) verTip(tipDe); // la descripción a la vista sigue al cambio
   }
   p._marcar = marcar; var marcaT = setInterval(function(){ if(!p.isConnected) clearInterval(marcaT); else { marcar(); recordar(); } }, 2000);
   // Lo último que no era real: lo simulado, o el tema claro u oscuro fijo ({ fijo: "light" | "dark" }, lo anota marcar()). El primer botón lo vuelve a poner. Dura mientras el menú esté abierto.
@@ -384,7 +385,7 @@ window.PANEL_PRUEBAS = function(K){
   }
   function alPasar(e){
     if(!p.isConnected){ tip.remove(); ["pointerover", "pointerdown", "focusin", "focusout"].forEach(function(t){ document.removeEventListener(t, alPasar); }); return; }
-    if(e.type === "focusout"){ verTip(null); return; }
+    if(e.type === "focusout"){ if(!conMouse.matches || !tipDe || !tipDe.matches(":hover")) verTip(null); return; } // con el mouse encima, el clic no la esconde
     if(e.type === "focusin" ? !e.target.matches(":focus-visible") || e.target === tipDe : e.pointerType !== "mouse"){ if(e.type === "pointerdown") verTip(null); return; }
     var b = e.target.closest && e.target.closest(".pruebas [data-tip],.cuentas [data-tip]"); if(e.type === "pointerdown" || b !== tipDe) verTip(b);
   }
