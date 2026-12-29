@@ -246,8 +246,15 @@ window.CONSTELACIONES = function(K){
     var g = c.createLinearGradient(0, y - r, 0, y + r); tonos.forEach(function(q){ g.addColorStop(q[0], q[1]); }); c.globalAlpha = a; c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip(); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
   }
   function sombra(x, y, r){ var g = c.createRadialGradient(x - r * .42, y - r * .38, r * .15, x - r * .1, y - r * .05, r * 1.12); g.addColorStop(0, "rgba(255,255,255,.2)"); g.addColorStop(.45, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(3,7,12,.86)"); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.restore(); }
+  var llego = {};
   function planeta(o, x, y, r, u, D){
-    var a = suave(u / 1.3) * (1 - suave((u - D + 1.5) / 1.4)); if(!a) return; if(a > .4) zona = o.k === "saturno" ? { x: x, y: y, giro: -.3, rx: r * 2.36, ry: r, bx: r * 2.3, by: r * 1.1 } : { x: x, y: y, giro: 0, rx: r, ry: r, bx: r, by: r }; r *= .9 + .1 * suave(u / 1.6); var i;
+    var real = K.astro ? K.astro(o.k, r) : false; if(real === null){ if(K.quieto.matches) setTimeout(function(){ if(!fin) fija(); }, 400); else llego[o.k] = u; return; } // la imagen viene en camino: aparece apenas llega
+    var a = suave((u - (real && llego[o.k] < u ? llego[o.k] : 0)) / 1.3) * (1 - suave((u - D + 1.5) / 1.4)); if(!a) return; if(a > .4) zona = o.k === "saturno" ? { x: x, y: y, giro: -.3, rx: r * 2.36, ry: r, bx: r * 2.3, by: r * 1.1 } : { x: x, y: y, giro: 0, rx: r, ry: r, bx: r, by: r }; r *= .9 + .1 * suave(u / 1.6); if(zona) zona.rr = r; var i;
+    if(real){
+      if(o.k === "jupiter") for(i = 0; i < 4; i++){ var w1 = u * [.5, .36, .25, .16][i] + i * 2.1, q1 = Math.cos(w1) * r * (1.35 + i * .34); if(Math.sin(w1) < 0 && Math.abs(q1) < r) continue; c.globalAlpha = a; c.fillStyle = "#f3ead8"; c.beginPath(); c.arc(x + q1, y + q1 * -.1, [1.9, 1.7, 2.3, 2.1][i] * Math.max(1, r / 45), 0, 7); c.fill(); }
+      if(o.k === "venus"){ c.globalAlpha = a * .4; c.drawImage(BRI.w, x - r * 2.6, y - r * 2.6, r * 5.2, r * 5.2); }
+      c.globalAlpha = a; c.drawImage(real.c, x - r * real.m, y - r * real.m, r * real.m * 2, r * real.m * 2); return;
+    }
     if(o.k === "saturno"){
       function anillos(ini, fi){ [[2.28, .16, "#b9a27c"], [2.02, .3, "#dcc79c"], [1.62, .22, "#a89273"], [1.38, .12, "#7f715d"]].forEach(function(q){ c.globalAlpha = a * .92; c.strokeStyle = q[2]; c.lineWidth = r * q[1]; c.beginPath(); c.ellipse(0, 0, r * q[0], r * q[0] * .34, 0, ini, fi); c.stroke(); }); }
       c.save(); c.translate(x, y); c.rotate(-.3); c.lineCap = "butt"; anillos(Math.PI, Math.PI * 2); bola(0, 0, r, [[0, "#b99f70"], [.28, "#e6d1a0"], [.42, "#cfb585"], [.56, "#ecdcb2"], [.74, "#c4a878"], [1, "#97805a"]], a); sombra(0, 0, r); anillos(0, Math.PI); c.restore();
@@ -328,7 +335,7 @@ window.CONSTELACIONES = function(K){
     if(o.g) andromeda(gal.x, gal.y, tamano(), t, suave(u / 1.4) * (1 - suave((u - D + 1.5) / 1.4)), GIRO());
     else if(o.k) planeta(o, alto.x, alto.y, alto.r * (o.k === "saturno" ? .6 : .97), u, D); /* todos en el mismo lugar; Saturno, más chico para que quepan sus anillos */ else figura(o, ZONAS, u, D);
     fichar(o);
-    var s = Math.max(0, Math.ceil(D - u)); if(s !== cuentaS && !saliendo){ cuentaS = s; K.cuenta(s, tx(o.n), siguiente); }
+    var s = Math.max(0, Math.ceil(D - u)); if(s !== cuentaS && !saliendo && !detenido && D < 1e5){ cuentaS = s; K.cuenta(s, tx(o.n), siguiente); }
   }
   medir(); armar(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(!fin){ medir(); armar(); fija(); } });
   function fija(){ if(!K.quieto.matches) return; vuelta = 0; desde = inicio = 0; D = 1e6; dibujar(7); }
@@ -352,7 +359,9 @@ window.CONSTELACIONES = function(K){
     }, ya ? 0 : 520);
   }
   // el planeta que se ve ahora (para acercarse a él, assets/planetas.js); detener(true): queda quieto mientras se mira de cerca
-  function planetaVisto(){ var o = lista[actual]; return !saliendo && o && o.k && zona && zona.rx ? { k: o.k, x: zona.x, y: zona.y, r: zona.ry * .97 } : null; }
+  function planetaVisto(){ var o = lista[actual]; return !saliendo && o && o.k && zona && zona.rx ? { k: o.k, x: zona.x, y: zona.y, r: zona.rr || zona.ry } : null; }
   function detener(si){ detenido = si; if(si){ ficha.classList.remove("si"); dicho = ""; mouse = null; hov = 0; } if(si && !K.quieto.matches){ K.cuenta(null); cuentaS = -1; } }
-  return { ver: ver, planeta: planetaVisto, detener: detener, fin: function(){ saliendo = true; clearTimeout(cambioT); cv.style.transition = cv.style.opacity = ""; if(ro) ro.disconnect(); K.cuenta(null); esc.classList.remove("con-luna"); [].forEach.call(esc.querySelectorAll(".sierra"), function(n){ n.style.transform = ""; }); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); ["pointermove", "pointerdown"].forEach(function(t){ document.removeEventListener(t, apunta); }); K.doc.removeEventListener("pointerleave", apunta); [fondo, cv].forEach(function(x){ x.classList.add("se-va"); }); setTimeout(function(){ fin = true; fondo.remove(); cv.remove(); }, K.quieto.matches ? 0 : 1900); }, _ir: function(i, u){ actual = i % lista.length; vuelta = i; desde = reloj - u; } }; // _ir: para revisar una figura a mano
+  function poner(k){ for(var i = 0; i < lista.length; i++){ var j = (actual + i) % lista.length; if(lista[j].k === k){ actual = j; vuelta++; partio = vuelta; desde = reloj - 3; dibujar(reloj); return; } } } // pasa a ese planeta, si está en esta vista
+  if(K.astro) PLA.forEach(function(p){ K.astro(p.k, 60); }); // se adelanta la descarga de sus imágenes
+  return { ver: ver, vista: function(){ return vista; }, poner: poner, planeta: planetaVisto, detener: detener, fin: function(){ saliendo = true; clearTimeout(cambioT); cv.style.transition = cv.style.opacity = ""; if(ro) ro.disconnect(); K.cuenta(null); esc.classList.remove("con-luna"); [].forEach.call(esc.querySelectorAll(".sierra"), function(n){ n.style.transform = ""; }); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); ["pointermove", "pointerdown"].forEach(function(t){ document.removeEventListener(t, apunta); }); K.doc.removeEventListener("pointerleave", apunta); [fondo, cv].forEach(function(x){ x.classList.add("se-va"); }); setTimeout(function(){ fin = true; fondo.remove(); cv.remove(); }, K.quieto.matches ? 0 : 1900); }, _ir: function(i, u){ actual = i % lista.length; vuelta = i; desde = reloj - u; } }; // _ir: para revisar una figura a mano
 };

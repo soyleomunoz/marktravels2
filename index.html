@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-aAmzoYCQbrTJ0IwzgnyOxKTJ7y6PEnigRtLCDAUvTmI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-cJnrQR4u9gjJIY3MXQZjN3VrWZg20pNzUn4szohzpzk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -403,7 +403,7 @@ html:not([data-modo="real"]) .aurora,[data-theme="light"]:not(.tema-lento) .auro
 .constel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:var(--noche,1);transition:opacity 1.8s linear}.constel{z-index:1}
 @starting-style{.constel{opacity:0}}.constel.se-va{opacity:0}
 .cielo-ficha{position:fixed;z-index:58;left:0;top:0;max-width:min(270px,calc(100vw - 16px));padding:9px 13px 8px;border-radius:12px;background:rgba(14,20,27,.92);border:1px solid rgba(255,255,255,.2);color:#f6f4ec;font-size:.88rem;line-height:1.3;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .15s ease-out,visibility 0s .15s}.cielo-ficha.si{opacity:1;visibility:visible;transition:opacity .15s ease-out}.cielo-ficha b{display:block;font-size:1.02rem}.cielo-ficha span{color:#c9d3db}.cielo-ficha em{display:block;margin-top:4px;font-style:normal;font-size:.78rem;color:#9fb0bd}.cielo-ficha em:empty{display:none}
-.astro{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .6s linear}.astro.se-va{opacity:0}.escena.de-cerca .luna,.escena.de-cerca .constel--frente{opacity:0!important;transition:opacity .4s linear}html:not(.en-inicio) .cielo-ficha{opacity:0;visibility:hidden}
+.astro{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .6s linear}.astro.se-va{opacity:0}.escena.de-cerca .luna{opacity:0!important;transition:none}.escena.de-cerca .constel--frente{opacity:0!important;transition:opacity .3s linear}html:not(.en-inicio) .cielo-ficha{opacity:0;visibility:hidden}
 html:not([data-modo="real"]) .constel,[data-theme="light"]:not(.tema-lento) .constel{display:none}
 .escena[data-clima="constelaciones"]:not(.con-luna) .luna{--velo:0}
 /* Estrella fugaz: solo tema real, de noche y despejado. La crea lanzarFugaz(): <i> es la estela y <b> la cabeza, que destella al final. --fc: tono de la estela */
@@ -2015,7 +2015,7 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       cuentaRayo();
     }
     // Constelaciones (solo en el menú de prueba): el dibujo está en assets/constelaciones.js y se descarga al elegirlo. Al cambiar ese archivo, subir VC.
-    var cieloEl = null, cieloOn = false, VC = "?v=9", cieloVista = (/[?&]ver=(constelaciones|planetas|via|andromeda)/.exec(location.search) || [])[1] || "todo"; // qué se ve: todo, constelaciones, planetas, via o andromeda (fila "Ver" del menú)
+    var cieloEl = null, cieloOn = false, VC = "?v=10", cieloVista = (/[?&]ver=(constelaciones|planetas|via|andromeda)/.exec(location.search) || [])[1] || "todo"; // qué se ve: todo, constelaciones, planetas, via o andromeda (fila "Ver" del menú)
     function verCielo(v){ cieloVista = v; if(cieloEl) cieloEl.ver(v); }
     function constelaciones(on){
       if(on === cieloOn) return; cieloOn = on;
@@ -2023,7 +2023,8 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       function ya(){
         if(!cieloOn || cieloEl) return;
         cieloEl = window.CONSTELACIONES({ vista: cieloVista, esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, lunaFija: function(){ return faseMano !== null; },
-          cuenta: function(seg, txt, sig){ mostrarCuenta("cielo", panelEl ? seg : null, txt, sig); } });
+          cuenta: function(seg, txt, sig){ mostrarCuenta("cielo", panelEl ? seg : null, txt, sig); },
+          astro: function(k, r){ return astrosEl ? astrosEl.chico(k, r) : panelEl || cargandoPanel || window.PRUEBA_FIJADA ? (astrosNo ? false : null) : false; } });
       }
       if(window.CONSTELACIONES){ ya(); return; }
       var j = document.createElement("script"); j.src = RAIZ + "assets/constelaciones.js" + VC; j.onload = ya; j.onerror = function(){ j.remove(); }; document.head.appendChild(j);
@@ -2141,7 +2142,21 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     document.addEventListener("mt-pausa", function(){ revisarFugaz(); aplicarClima(); });
     // Luna con su fase real (0 nueva, .5 llena). En Santiago (hemisferio sur) la parte iluminada al crecer queda a la izquierda.
     var luna = $(".luna__luz", esc);
+    // La luna es una imagen real (img/planetas/luna-chica.webp, girada como se ve desde Chile) y aquí se le pone la luz de la fase, con la misma fórmula de assets/planetas.js. Mientras llega, el dibujo.
+    var lunaImg = new Image(), lunaF = null; lunaImg.onload = function(){ if(lunaF !== null) dibujarLuna(lunaF); }; lunaImg.src = RAIZ + "img/planetas/luna-chica.webp";
+    function lunaReal(f){
+      if(!lunaImg.complete || !lunaImg.naturalWidth) return; var n = lunaImg.naturalWidth, c = document.createElement("canvas"); c.width = c.height = n; var g = c.getContext("2d"); g.drawImage(lunaImg, 0, 0);
+      try{ var d = g.getImageData(0, 0, n, n); }catch(e){ return; } var p = d.data, a = 2 * Math.PI * f, lx = -Math.sin(a), lz = -Math.cos(a), i = 0;
+      for(var y = 0; y < n; y++) for(var x = 0; x < n; x++, i += 4){
+        var u = (x + .5) / n * 2 - 1, v = (y + .5) / n * 2 - 1, r = Math.sqrt(u * u + v * v); if(r > 1 + 1 / n){ p[i + 3] = 0; continue; }
+        var l = Math.min(1, Math.max(0, u * lx + Math.sqrt(Math.max(0, 1 - r * r)) * lz)), s = Math.min(1, (l + .05) / .23), k = s * s * (3 - 2 * s) * Math.pow(l, .22) * 1.75 * 1.22 + .012;
+        p[i] = Math.max(16, Math.min(255, p[i] * k)); p[i + 1] = Math.max(22, Math.min(255, p[i + 1] * k)); p[i + 2] = Math.max(28, Math.min(255, p[i + 2] * k)); /* el lado oscuro, del color del cielo */ p[i + 3] = 255 * Math.min(1, Math.max(0, (1 - r) * n / 2 + .5));
+      }
+      g.putImageData(d, 0, 0); var im = $(".luna__foto", esc); if(!im){ im = document.createElementNS("http://www.w3.org/2000/svg", "image"); im.setAttribute("class", "luna__foto"); ["x", "y"].forEach(function(q){ im.setAttribute(q, -20); }); ["width", "height"].forEach(function(q){ im.setAttribute(q, 40); }); luna.parentNode.appendChild(im); luna.style.display = $(".luna__mares", esc).style.display = "none"; }
+      im.setAttribute("href", c.toDataURL());
+    }
     function dibujarLuna(f){
+      lunaF = f; if(luna) lunaReal(f);
       if(!luna) return; var r = 20, k = Math.cos(2 * Math.PI * f) * r, creciente = f < .5;
       var lado = creciente ? 0 : 1, rx = Math.abs(k), barrido = (f < .25 || f > .75) ? 1 - lado : lado;
       luna.setAttribute("d", "M0 -20A20 20 0 0 " + lado + " 0 20A" + rx.toFixed(2) + " 20 0 0 " + barrido + " 0 -20Z");
@@ -2193,8 +2208,8 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
       if(seg === null || seg === undefined){ if(chips[clave]){ chips[clave].remove(); delete chips[clave]; } if(cuentas && !cuentas.children.length){ cuentas.remove(); cuentas = null; } return; }
       if(!cuentas){ cuentas = document.createElement("div"); cuentas.className = "cuentas"; if(panelEl) cuentas.classList.toggle("tenue", panelEl.classList.contains("tenue")); document.body.appendChild(cuentas); }
       var c = chips[clave];
-      if(!c){ c = chips[clave] = document.createElement("div"); c.className = "cuenta-hora"; c.innerHTML = '<small aria-hidden="true"></small><span><b aria-hidden="true"></b></span>'; if(lanzar){ var bl = document.createElement("button"); bl.type = "button"; bl.dataset.tip = clave === "cielo" ? "Siguiente" : "Lanzar"; bl.setAttribute("aria-label", bl.dataset.tip); bl.innerHTML = clave === "cielo" ? '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,40V216a8,8,0,0,1-16,0V146.77L72.43,221.55A15.95,15.95,0,0,1,48,208.12V47.88A15.95,15.95,0,0,1,72.43,34.45L192,109.23V40a8,8,0,0,1,16,0Z"/></svg>' : '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>'; bl.addEventListener("click", lanzar); c.lastChild.appendChild(bl); } if(cancelar){ var bc = document.createElement("button"); bc.type = "button"; bc.className = "cancela"; bc.dataset.tip = "Cancelar"; bc.setAttribute("aria-label", "Cancelar"); bc.innerHTML = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg>'; bc.addEventListener("click", cancelar); c.lastChild.appendChild(bc); } if(clave === "hora") cuentas.insertBefore(c, cuentas.firstChild); else cuentas.appendChild(c); }
-      c.firstChild.textContent = txt; $("b", c).textContent = seg + " s";
+      if(!c){ c = chips[clave] = document.createElement("div"); c.className = "cuenta-hora"; c.innerHTML = '<small aria-hidden="true"></small><span><b aria-hidden="true"></b></span>'; if(lanzar){ var bl = document.createElement("button"); bl.type = "button"; bl.dataset.tip = clave === "cielo" || clave === "astro" ? "Siguiente" : "Lanzar"; bl.setAttribute("aria-label", bl.dataset.tip); bl.innerHTML = clave === "cielo" || clave === "astro" ? '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,40V216a8,8,0,0,1-16,0V146.77L72.43,221.55A15.95,15.95,0,0,1,48,208.12V47.88A15.95,15.95,0,0,1,72.43,34.45L192,109.23V40a8,8,0,0,1,16,0Z"/></svg>' : '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>'; bl.addEventListener("click", lanzar); c.lastChild.appendChild(bl); } if(cancelar){ var bc = document.createElement("button"); bc.type = "button"; bc.className = "cancela"; bc.dataset.tip = "Cancelar"; bc.setAttribute("aria-label", "Cancelar"); bc.innerHTML = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg>'; bc.addEventListener("click", cancelar); c.lastChild.appendChild(bc); } if(clave === "hora") cuentas.insertBefore(c, cuentas.firstChild); else cuentas.appendChild(c); }
+      c.firstChild.textContent = txt; $("b", c).textContent = seg === "" ? "" : seg + " s";
       if(panelEl && panelEl._ubicar) panelEl._ubicar(); else cuentas.style.bottom = "140px";
     }
     function reproducirHora(tipo, alTerminar){
@@ -2562,12 +2577,12 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
 
     // Panel de pruebas: solo con ?pruebas=1 en la dirección. Los visitantes nunca lo ven.
     // Luna y planetas de cerca, con doble clic (solo con el Easter Egg): assets/planetas.js. Al cambiarlo, subir el ?v= de abajo.
-    var astrosEl = null;
+    var astrosEl = null, astrosNo = false;
     function astros(on){
       if(!on){ if(astrosEl){ astrosEl.fin(); astrosEl = null; } return; }
-      function ya(){ if(!astrosEl && (panelEl || window.PRUEBA_FIJADA)) astrosEl = window.PLANETAS({ esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, raiz: RAIZ, aviso: aviso, activo: function(){ return !!(panelEl || window.PRUEBA_FIJADA); }, cielo: function(){ return cieloEl; } }); }
+      function ya(){ if(!astrosEl && (panelEl || window.PRUEBA_FIJADA)) astrosEl = window.PLANETAS({ esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, raiz: RAIZ, aviso: aviso, activo: function(){ return !!(panelEl || window.PRUEBA_FIJADA); }, cielo: function(){ return cieloEl; }, fase: function(){ return faseMano !== null ? faseMano : faseReal(); }, nombre: function(t, sig){ mostrarCuenta("astro", t && panelEl ? "" : null, t, sig); } }); }
       if(window.PLANETAS){ ya(); return; }
-      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=2"; j.onload = ya; j.onerror = function(){ j.remove(); }; document.head.appendChild(j);
+      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=3"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
     }
     function abrirPanel(){
       if(panelEl || cargandoPanel) return; cargandoPanel = true;

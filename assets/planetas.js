@@ -1,7 +1,9 @@
-/* Mark Travels · doble clic (o doble toque) sobre la luna o un planeta para verlo de cerca. Solo con el Easter Egg: lo descarga abrirPanel() en index.html.
+/* Mark Travels · luna y planetas con su imagen real. chico(k, r) entrega el planeta en tamaño chico a constelaciones.js (la luna chica se arma en index.html, porque también la ven los visitantes):
+   sale de los mismos mapas y la misma fórmula de luz, así al acercarse no hay cambio de dibujo a foto. Doble clic (o doble toque) sobre la luna o un planeta para verlo de cerca. Solo con el Easter Egg: lo descarga abrirPanel() en index.html.
    El astro crece desde donde está hasta que se ve cerca de un cuarto de él, detrás de las cintas, las montañas, el logo y el camino, y sin tocar los textos.
    Se dibuja como una esfera real (WebGL2) con los mapas de img/planetas (Solar System Scope, CC BY 4.0; ver LICENCIA.txt).
-   K: esc, $, doc, quieto, parado(), idioma, raiz, activo(), cielo() (el clima Espacio, si está puesto), aviso(). */
+   De cerca se pasa al siguiente (contador "Siguiente" o flechas del teclado) sin volver a achicarse, en el orden de ORDEN, con la luna incluida.
+   K: esc, $, doc, quieto, parado(), idioma, raiz, activo(), cielo() (el clima Espacio, si está puesto), fase() (de la luna), nombre(texto, siguiente) (contador), aviso(). */
 window.PLANETAS = function(K){
   var esc = K.esc, $ = K.$, I = { es: 0, en: 1, pt: 2 }[K.idioma] || 0, RAD = Math.PI / 180;
   var CERCA = ["Doble clic para acercarte", "Double-click to get closer", "Clique duplo para se aproximar"], LEJOS = ["Doble clic para alejarte", "Double-click to move away", "Clique duplo para se afastar"],
@@ -10,11 +12,11 @@ window.PLANETAS = function(K){
   // mira: latitud y longitud que quedan al centro de lo que se ve, y giro; o polo: inclinación hacia nosotros y giro del eje (de lejos y de cerca), con la longitud lon (poloM y lonM, en celular, donde el logo y los textos están en otro lado)
   // det: recorte en alta resolución [lon, lon, lat, lat]; rel: relieve; aire: [grosor, color]; vel: grados por segundo
   var ASTROS = {
-    luna: { n: ["Luna", "Moon", "Lua"], d: ["Cráteres y mares de lava seca. El de los rayos claros es Tycho", "Craters and plains of old lava. The one with bright rays is Tycho", "Crateras e planícies de lava antiga. A dos raios claros é Tycho"], mira: [-27, -20, 24], det: [-75, 40, -75, 25], rel: 2.6, luz: [-.66, .1, .5] },
-    marte: { n: ["Marte", "Mars", "Marte"], d: ["El valle Marineris, casi tan largo como Chile, y sus grandes volcanes", "Valles Marineris, almost as long as Chile, and its great volcanoes", "O vale Marineris, quase tão longo quanto o Chile, e seus grandes vulcões"], mira: [0, -88, 8], det: [-155, -35, -50, 50], rel: 1.5, aire: [.014, .86, .62, .48], luz: [-.6, -.1, .66] },
-    jupiter: { n: ["Júpiter", "Jupiter", "Júpiter"], d: ["La Gran Mancha Roja es una tormenta más grande que la Tierra", "The Great Red Spot is a storm bigger than Earth", "A Grande Mancha Vermelha é uma tempestade maior que a Terra"], polo: [3, 6, -2], poloM: [3, 6, 14], lon: 12, lonM: -8, rel: 0, vel: -.14, luz: [-.5, -.12, .8] },
-    saturno: { n: ["Saturno", "Saturn", "Saturno"], d: ["Sus anillos son millones de trozos de hielo y roca", "Its rings are millions of chunks of ice and rock", "Seus anéis são milhões de pedaços de gelo e rocha"], polo: [20, 17, 58], poloM: [11, 17, 13], lon: 0, rel: 0, vel: -.2, anillos: 1, tam: .86, luz: [-.72, .28, .62], luzM: [-.55, -.13, .82] },
-    venus: { n: ["Venus", "Venus", "Vênus"], d: ["Siempre cubierto por nubes espesas y amarillas", "Always covered in thick, yellow clouds", "Sempre coberto por nuvens espessas e amarelas"], polo: [4, 0, 20], lon: -40, rel: 0, vel: -.35, aire: [.02, 1, .9, .66], luz: [-.55, -.1, .74] }
+luna: { n: ["Luna", "Moon", "Lua"], d: ["Cada círculo es un cráter, la huella de un choque", "Every circle is a crater, the mark of an impact", "Cada círculo é uma cratera, a marca de um impacto"], polo: [0, -100, -100], lon: 0, det: [-25, 92, -88, 22], rel: 2.6, vaiven: 1, brillo: 1.75, luz: [-.66, .1, .5] },
+    marte: { n: ["Marte", "Mars", "Marte"], d: ["El valle Marineris, casi tan largo como Chile, y sus grandes volcanes", "Valles Marineris, almost as long as Chile, and its great volcanoes", "O vale Marineris, quase tão longo quanto o Chile, e seus grandes vulcões"], mira: [0, -88, 8], det: [-155, -35, -50, 50], rel: 1.5, vaiven: 1, aire: [.014, .86, .62, .48], luz: [-.6, -.1, .66] },
+    jupiter: { gas: 1, n: ["Júpiter", "Jupiter", "Júpiter"], d: ["La Gran Mancha Roja es una tormenta más grande que la Tierra", "The Great Red Spot is a storm bigger than Earth", "A Grande Mancha Vermelha é uma tempestade maior que a Terra"], polo: [3, 6, -2], poloM: [3, 6, 14], lon: 12, lonM: -8, rel: 0, vel: -.14, luz: [-.5, -.12, .8] },
+    saturno: { gas: 1, n: ["Saturno", "Saturn", "Saturno"], d: ["Sus anillos son millones de trozos de hielo y roca", "Its rings are millions of chunks of ice and rock", "Seus anéis são milhões de pedaços de gelo e rocha"], polo: [20, 17, 58], poloM: [11, 17, 13], lon: 0, rel: 0, vel: -.2, anillos: 1, tam: .86, luz: [-.72, .28, .62], luzM: [-.55, -.13, .82] },
+    venus: { gas: 1, n: ["Venus", "Venus", "Vênus"], d: ["Siempre cubierto por nubes espesas y amarillas", "Always covered in thick, yellow clouds", "Sempre coberto por nuvens espessas e amarelas"], polo: [4, 0, 20], lon: -40, rel: 0, vel: -.35, aire: [.02, 1, .9, .66], luz: [-.55, -.1, .74] }
   };
   function tx(a){ return a[I]; }
   function suave(x){ x = Math.max(0, Math.min(1, x)); return x * x * x * (x * (x * 6 - 15) + 10); }
@@ -36,7 +38,7 @@ window.PLANETAS = function(K){
   }
   var VERT = "#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}",
   FRAG = "#version 300 es\nprecision highp float;out vec4 sal;" +
-    "uniform vec2 C;uniform float R,alfa,rel,det,arriba,alt;uniform vec3 X,N,Z,L;uniform vec4 caja,aire;uniform vec2 paso;uniform bool conAnillos;uniform sampler2D mapa,cerca,anillo;" +
+    "uniform vec2 C;uniform float R,alfa,rel,det,arriba,alt,sube,gas,plano,brillo;uniform vec3 X,N,Z,L;uniform vec4 caja,aire;uniform vec2 paso;uniform bool conAnillos;uniform sampler2D mapa,cerca,anillo;" +
     "const float PI=3.14159265;" +
     "vec2 lugar(vec3 n){vec3 q=vec3(dot(n,X),dot(n,N),dot(n,Z));return vec2(atan(q.x,q.z)/(2.*PI)+.5,.5-asin(clamp(q.y,-1.,1.))/PI);}" +
     "vec3 color(vec2 u,vec2 dx,vec2 dy){vec3 c=textureGrad(mapa,u,dx,dy).rgb;if(det>0.){vec2 w=(u-caja.xy)/caja.zw;vec2 b=smoothstep(vec2(0.),vec2(.07),w)*smoothstep(vec2(0.),vec2(.07),1.-w);float m=b.x*b.y*det;if(m>0.)c=mix(c,textureGrad(cerca,w,dx/caja.zw,dy/caja.zw).rgb,m);}return c;}" +
@@ -46,86 +48,113 @@ window.PLANETAS = function(K){
     "if(r<1.+px){vec2 e=r>.9995?d*(.9995/r):d;vec3 n=vec3(e,sqrt(max(0.,1.-dot(e,e))));vec2 u=lugar(n);" +
       "vec2 dx=dFdx(u),dy=dFdy(u);dx.x-=floor(dx.x+.5);dy.x-=floor(dy.x+.5);vec3 c=color(u,dx,dy);vec3 m=n;" +
       "if(rel>0.){vec3 E=normalize(cross(N,n)),T=cross(n,E);float g=gris(c),a=gris(color(u+vec2(paso.x,0.),dx,dy))-g,b=gris(color(u-vec2(0.,paso.y),dx,dy))-g;m=normalize(n-rel*(a*E+b*T)*smoothstep(0.,.35,n.z));}" +
-      "float l0=dot(n,L),l=dot(m,L);float lu=smoothstep(-.05,.18,l0)*max(0.,mix(l,pow(max(l,0.),.55),.55));" +
+      "float l0=dot(n,L),l=dot(m,L);float lu=smoothstep(-.05,.18,l0)*max(0.,mix(mix(l,pow(max(l,0.),.55),.55),pow(max(l,0.),.22),plano))*brillo;" +
       "if(conAnillos){float t=-dot(n,N)/dot(L,N);if(t>0.){lu*=1.-.8*aro(length(n+L*t)).a;}}" +
-      "vec3 k=c*(lu*1.22+.012);if(rel==0.)k*=mix(.42,1.,pow(max(n.z,0.),.42));if(aire.x>0.)k+=aire.yzw*pow(1.-n.z,3.5)*.38*max(0.,l0+.1);s=vec4(k,1.)*(1.-smoothstep(1.-px,1.+px,r));}" +
+      "vec3 k=max(c*(lu*1.22+.012),vec3(.063,.086,.11)*plano);if(gas>0.)k*=mix(.42,1.,pow(max(n.z,0.),.42));if(aire.x>0.)k+=aire.yzw*pow(1.-n.z,3.5)*.38*max(0.,l0+.1);s=vec4(k,1.)*(1.-smoothstep(1.-px,1.+px,r));}" +
     "if(aire.x>0.&&r>1.-px){float h=exp(-(r-1.)/aire.x)*.55*smoothstep(-.15,.5,dot(d/r,L.xy));s+=(1.-s.a)*vec4(aire.yzw*h,h*.6);}" +
+    "if(plano>0.&&r>1.-px){float q=(r-1.)/.24;s+=(1.-s.a)*vec4(.94,.93,.86,1.)*.17*exp(-q*q-.8*q)*plano;}" + // el resplandor de la luna chica (drop-shadow de .luna)
     "if(conAnillos){float z=-dot(d,N.xy)/N.z;vec3 q=vec3(d,z);float ro=length(q);vec4 a=aro(ro);if(a.a>0.){bool ante=r>=1.||z>0.;float som=1.;float pl=dot(q,L);if(pl<0.)som=mix(.06,1.,smoothstep(.985,1.02,length(q-L*pl)));vec4 t=vec4(a.rgb*som*a.a,a.a);if(ante)s=t+s*(1.-t.a);else s=s+t*(1.-s.a);}}" +
-    "s.rgb*=mix(.3,1.,smoothstep(.2,1.,(alt-gl_FragCoord.y)/arriba));sal=s*alfa;}"; // arriba, más oscuro: el menú se tiene que leer
-  var IMGS = {}, cv = null, gl = null, pr = null, U = {}, TEX = {}, act = null, ocupado = false, muerto = false, ficha = document.createElement("div"), ultimo = null, tFicha = 0;
+    "s.rgb*=mix(1.,mix(.3,1.,smoothstep(.2,1.,(alt-gl_FragCoord.y)/arriba)),sube);sal=s*alfa;}"; // arriba, más oscuro: el menú se tiene que leer
+  var ORDEN = ["luna", "saturno", "marte", "jupiter", "venus"], IMGS = {}, act = null, ocupado = false, muerto = false, ficha = document.createElement("div"), ultimo = null, tFicha = 0;
   ficha.className = "cielo-ficha"; ficha.innerHTML = "<b></b><span></span><em></em>"; document.body.appendChild(ficha);
   function imagen(n){ return IMGS[n] || (IMGS[n] = new Promise(function(si, no){ var i = new Image(); i.onload = function(){ (i.decode ? i.decode() : Promise.resolve()).then(function(){ si(i); }, function(){ si(i); }); }; i.onerror = function(){ delete IMGS[n]; no(); }; i.src = K.raiz + "img/planetas/" + n + ".webp"; })); }
-  function pedir(k){ var A = ASTROS[k], p = [imagen(k)]; if(A.anillos) p.push(imagen("anillos")); if(A.det) imagen(k + "-cerca").catch(function(){}); return Promise.all(p); }
-  function textura(n, img, uni){
-    var t = TEX[n]; gl.activeTexture(gl.TEXTURE0 + uni); if(t){ gl.bindTexture(gl.TEXTURE_2D, t); return; }
-    t = TEX[n] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, n === "mapa" ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
-    var an = gl.getExtension("EXT_texture_filter_anisotropic"); if(an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-  }
-  function preparar(){
-    cv = document.createElement("canvas"); cv.className = "astro"; esc.insertBefore(cv, $(".cinta", esc)); gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false }); if(!gl) return false;
-    pr = gl.createProgram(); [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(function(q){ var s = gl.createShader(q[0]); gl.shaderSource(s, q[1]); gl.compileShader(s); if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); gl.attachShader(pr, s); });
-    gl.linkProgram(pr); if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false; gl.useProgram(pr);
+  function mapas(k){ return Promise.all([imagen(k)].concat(ASTROS[k].anillos ? [imagen("anillos")] : [])); }
+  function pedir(k){ if(ASTROS[k].det) imagen(k + "-cerca").catch(function(){}); return mapas(k); }
+  // un lienzo con su esfera: textura(nombre, imagen, unidad), pintar(q) y soltar()
+  function motor(cv){
+    var gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false }), U = {}, TEX = {}; if(!gl) return null;
+    var pr = gl.createProgram(); [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(function(q){ var s = gl.createShader(q[0]); gl.shaderSource(s, q[1]); gl.compileShader(s); if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); gl.attachShader(pr, s); });
+    gl.linkProgram(pr); if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); var p = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
-    "C R alfa rel det arriba alt X N Z L caja aire paso conAnillos mapa cerca anillo".split(" ").forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); }); TEX = {}; return true;
+    "C R alfa rel det arriba alt sube gas plano brillo X N Z L caja aire paso conAnillos mapa cerca anillo".split(" ").forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
+    return {
+      cv: cv,
+      textura: function(n, img, uni){
+        gl.activeTexture(gl.TEXTURE0 + uni); if(TEX[n]) return; TEX[n] = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, TEX[n]); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, n === "mapa" ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
+        var an = gl.getExtension("EXT_texture_filter_anisotropic"); if(an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      },
+      // q: k (astro), W, H, D (densidad), x, y, r, e (0 chico, 1 de cerca), t (segundos de giro), det, alfa
+      pintar: function(q){
+        var A = ASTROS[q.k], e = q.e, D = q.D, w = Math.round(q.W * D), h = Math.round(q.H * D); if(cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        var giro = (A.vel ? A.vel * q.t : A.vaiven ? 2.2 * Math.sin(q.t * .07) : 0) * e, M = ejes(A, e, giro), lz = esc.clientWidth < 900 && A.luzM || A.luz, l0 = [-.4, .38, .83];
+        if(q.k === "luna"){ var f = K.fase() * 2 * Math.PI; l0 = [-Math.sin(f), 0, -Math.cos(f)]; } // chica, con la fase que tiene; de cerca, con la luz que muestra los cráteres
+        var L = norma([mez(l0[0], lz[0], e), mez(l0[1], lz[1], e), mez(l0[2], lz[2], e)]), b = A.det || [0, 1, 0, 1], a = A.aire || [0, 0, 0, 0];
+        gl.uniform2f(U.C, q.x * D, (q.H - q.y) * D); gl.uniform1f(U.R, q.r * D); gl.uniform1f(U.alfa, q.alfa); gl.uniform1f(U.rel, A.rel * e); gl.uniform1f(U.det, q.det); gl.uniform1f(U.alt, h); gl.uniform1f(U.arriba, ($(".nav").getBoundingClientRect().height || 70) * 1.7 * D); gl.uniform1f(U.sube, e);
+        gl.uniform1f(U.gas, A.gas || 0); gl.uniform1f(U.plano, q.k === "luna" ? 1 - e : 0); gl.uniform1f(U.brillo, mez(A.brillo || 1, 1, e));
+        ["X", "N", "Z"].forEach(function(n, i){ gl.uniform3fv(U[n], M[i]); }); gl.uniform3fv(U.L, L); gl.uniform4f(U.caja, (b[0] + 180) / 360, (90 - b[3]) / 180, (b[1] - b[0]) / 360, (b[3] - b[2]) / 180);
+        gl.uniform4f(U.aire, a[0], a[1], a[2], a[3]); gl.uniform2f(U.paso, 1 / 6000, 1 / 3000); gl.uniform1i(U.conAnillos, A.anillos ? 1 : 0); gl.uniform1i(U.mapa, 0); gl.uniform1i(U.cerca, 1); gl.uniform1i(U.anillo, 2);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      },
+      soltar: function(){ var x = gl.getExtension("WEBGL_lose_context"); if(x) x.loseContext(); }
+    };
   }
-  function soltar(){ if(gl){ var x = gl.getExtension("WEBGL_lose_context"); if(x) x.loseContext(); } if(cv) cv.remove(); cv = gl = pr = null; TEX = {}; }
+  // ---- el planeta en tamaño chico, para Espacio: { c: lienzo, m: medio lado en radios }; null mientras se descarga y false si no se puede (ahí va el dibujo)
+  var CHICOS = {}, sinGL = false;
+  function chico(k, r){
+    if(sinGL || !ASTROS[k]) return false; var c = CHICOS[k]; if(c && c.no) return false; if(c && c.c && Math.abs(c.r - r) < 1) return c; if(c && c.pide) return c.c ? c : null;
+    c = CHICOS[k] = c || {}; c.pide = true;
+    mapas(k).then(function(i){
+      var m = motor(document.createElement("canvas")); c.pide = false; if(!m){ sinGL = true; return; } var A = ASTROS[k], me = A.anillos ? 2.4 : A.aire ? 1.1 : 1.04, D = Math.min(3, (window.devicePixelRatio || 1) * 1.5), l = r * me * 2;
+      m.textura("mapa", i[0], 0); if(i[1]) m.textura("anillo", i[1], 2); m.pintar({ k: k, W: l, H: l, D: D, x: l / 2, y: l / 2, r: r, e: 0, t: 0, det: 0, alfa: 1 });
+      var s = document.createElement("canvas"); s.width = m.cv.width; s.height = m.cv.height; s.getContext("2d").drawImage(m.cv, 0, 0); m.soltar(); c.c = s; c.r = r; c.m = me;
+    }, function(){ c.no = true; });
+    return c.c ? c : null;
+  }
   // adónde llega: centrado en la esquina de arriba a la derecha y tan grande como se pueda sin tocar los textos (sin textos, más grande)
-  function destino(){
+  function destino(k, cv){
     var o = esc.getBoundingClientRect(), W = cv.clientWidth, H = cv.clientHeight, x = W + (W < 900 ? 6 : 0), y = 0, r = K.doc.classList.contains("sin-textos") ? Math.max(W * .62, Math.min(W * .95, H * .72)) : Math.max(W * .72, H * .9);
     if(!K.doc.classList.contains("sin-textos")) [].forEach.call($(".hero__txt").children, function(n){ var g = document.createRange(); g.selectNodeContents(n); [].forEach.call(n.classList.contains("hero__cta") ? [].map.call(n.children, function(q){ return q.getBoundingClientRect(); }) : g.getClientRects(), function(q){ if(q.width < 2) return; r = Math.min(r, Math.hypot(Math.max(0, x - (q.right - o.left)), Math.max(0, q.top + q.height * .1 - o.top - y)) - 16); }); });
-    return { x: x, y: y, r: Math.max(150, r) * (ASTROS[act.k].tam || 1) };
+    return { x: x, y: y, r: Math.max(150, r) * (ASTROS[k].tam || 1) };
   }
-  function vale(){ return !muerto && K.activo() && K.doc.getAttribute("data-theme") === "dark" && (esc.dataset.clima || "") === act.clima && (esc.dataset.evento || "") === act.evento && (act.k === "luna" || (K.cielo() && K.cielo() === act.cielo)); }
-  function pintar(){
-    var A = ASTROS[act.k], W = cv.clientWidth, H = cv.clientHeight, D = Math.min(window.devicePixelRatio || 1, W < 900 ? 2 : 1.75), k = act.e, x = mez(act.de.x, act.a.x, k), y = mez(act.de.y, act.a.y, k), r = Math.exp(mez(Math.log(act.de.r), Math.log(act.a.r), k));
-    // el centro acompaña al tamaño, para que se sienta como acercarse y no como deslizarse
-    var kr = (r - act.de.r) / (act.a.r - act.de.r || 1); x = mez(act.de.x, act.a.x, kr); y = mez(act.de.y, act.a.y, kr); act.v = { x: x, y: y, r: r };
-    if(cv.width !== Math.round(W * D) || cv.height !== Math.round(H * D)){ cv.width = Math.round(W * D); cv.height = Math.round(H * D); } gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    var giro = A.vel ? A.vel * act.t : 2.2 * Math.sin(act.t * .07), M = ejes(A, k, giro), lz = W < 900 && A.luzM || A.luz, L = norma([mez(-.4, lz[0], k), mez(.38, lz[1], k), mez(.83, lz[2], k)]);
-    gl.uniform2f(U.C, x * D, (H - y) * D); gl.uniform1f(U.R, r * D); gl.uniform1f(U.alfa, act.alfa); gl.uniform1f(U.rel, A.rel * k); gl.uniform1f(U.det, act.det); gl.uniform1f(U.alt, H * D); gl.uniform1f(U.arriba, ($(".nav").getBoundingClientRect().height || 70) * 1.7 * D);
-    ["X", "N", "Z"].forEach(function(n, i){ gl.uniform3fv(U[n], M[i]); }); gl.uniform3fv(U.L, L); var q = A.det || [0, 1, 0, 1]; gl.uniform4f(U.caja, (q[0] + 180) / 360, (90 - q[3]) / 180, (q[1] - q[0]) / 360, (q[3] - q[2]) / 180);
-    var a = A.aire || [0, 0, 0, 0]; gl.uniform4f(U.aire, a[0], a[1], a[2], a[3]); gl.uniform2f(U.paso, 1 / 6000, 1 / 3000); gl.uniform1i(U.conAnillos, A.anillos ? 1 : 0); gl.uniform1i(U.mapa, 0); gl.uniform1i(U.cerca, 1); gl.uniform1i(U.anillo, 2);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  function lunaChica(){ // dónde está la luna chica, si se ve
+    var l = $(".luna", esc), s = getComputedStyle(l), q = l.getBoundingClientRect(), o = esc.getBoundingClientRect(); if(s.display === "none" || !q.width || (parseFloat(s.getPropertyValue("--velo")) || 0) * (esc.style.getPropertyValue("--noche") === "" ? 1 : +esc.style.getPropertyValue("--noche")) < .6) return null;
+    return { k: "luna", x: q.left + q.width / 2 - o.left, y: q.top + q.height / 2 - o.top, r: q.width * 20 / 48 };
   }
+  function origen(k){ if(k === "luna") return lunaChica(); var p = K.cielo() && K.cielo().planeta(); return p && p.k === k ? p : null; }
+  function vale(a){ var c = K.cielo(); return !muerto && K.activo() && K.doc.getAttribute("data-theme") === "dark" && (esc.dataset.clima || "") === a.clima && (esc.dataset.evento || "") === a.evento && c === a.cielo && (!c || c.vista() === a.vista); }
+  function pintar(a){
+    var k = a.e, r = Math.exp(mez(Math.log(a.de.r), Math.log(a.a.r), k)), kr = (r - a.de.r) / (a.a.r - a.de.r || 1); // el centro acompaña al tamaño, para que se sienta como acercarse y no como deslizarse
+    a.v = { x: mez(a.de.x, a.a.x, kr), y: mez(a.de.y, a.a.y, kr), r: r }; var W = a.m.cv.clientWidth;
+    a.m.pintar({ k: a.k, W: W, H: a.m.cv.clientHeight, D: Math.min(window.devicePixelRatio || 1, W < 900 ? 2 : 1.75), x: a.v.x, y: a.v.y, r: r, e: k, t: a.t, det: a.det, alfa: a.alfa });
+  }
+  function esconder(si){ esc.classList.toggle("de-cerca", si); }
+  function quitar(m){ m.cv.classList.add("se-va"); setTimeout(function(){ m.soltar(); m.cv.remove(); }, 700); }
+  // o: { k, x, y, r } desde donde crece; con otro ya de cerca (act), aparece grande y el anterior se desvanece
   function acercar(o){
-    if(act || ocupado) return; ocupado = true; var cielo = K.cielo(), clima = esc.dataset.clima || "", evento = esc.dataset.evento || "";
+    if(ocupado) return; ocupado = true; var viejo = act, cielo = K.cielo(), clima = esc.dataset.clima || "", evento = esc.dataset.evento || "";
     if(cielo) cielo.detener(true); // el planeta no se va mientras se descarga su imagen
-    function no(t){ ocupado = false; if(cielo) cielo.detener(false); if(t) K.aviso(t); }
+    function no(t){ ocupado = false; if(cielo && !viejo) cielo.detener(false); if(t) K.aviso(t); }
     pedir(o.k).then(function(i){
-      if(muerto || !K.activo() || clima !== (esc.dataset.clima || "")) return no();
-      if(!preparar()){ soltar(); return no("Este navegador no permite acercarse"); }
-      ocupado = false; act = { k: o.k, de: { x: o.x, y: o.y, r: o.r }, e: 0, va: 1, t: 0, det: 0, alfa: 0, clima: clima, evento: evento, cielo: cielo, listo: false }; act.a = destino();
-      textura("mapa", i[0], 0); if(i[1]) textura("anillo", i[1], 2); esc.classList.add("de-cerca"); K.doc.classList.add("astro-cerca"); ficha.classList.remove("si");
-      var mio = act; if(ASTROS[o.k].det) imagen(o.k + "-cerca").then(function(d){ if(act === mio && gl){ textura("cerca", d, 1); mio.listo = true; if(K.quieto.matches){ mio.det = 1; pintar(); } } }, function(){});
-      if(K.quieto.matches){ act.e = act.alfa = 1; pintar(); vigila(); return; }
+      if(muerto || !K.activo() || clima !== (esc.dataset.clima || "") || viejo !== act || (viejo && viejo.va < 0)) return no();
+      var cv = document.createElement("canvas"); cv.className = "astro"; esc.insertBefore(cv, $(".cinta", esc)); var m = motor(cv); if(!m){ cv.remove(); return no("Este navegador no permite acercarse"); }
+      ocupado = false; var a = act = { k: o.k, m: m, de: { x: o.x, y: o.y, r: o.r }, p: viejo ? .74 : 0, e: 0, va: 1, t: 0, det: 0, alfa: 0, clima: clima, evento: evento, cielo: cielo, vista: cielo && cielo.vista(), listo: false }; a.a = destino(a.k, cv); a.meta = a.a = { x: a.a.x, y: a.a.y, r: a.a.r };
+      m.textura("mapa", i[0], 0); if(i[1]) m.textura("anillo", i[1], 2); ficha.classList.remove("si"); K.nombre(tx(ASTROS[a.k].n), siguiente); pedir(ORDEN[(ORDEN.indexOf(a.k) + 1) % ORDEN.length]).catch(function(){}); // el que sigue, listo
+      if(viejo){ quitar(viejo.m); if(cielo) cielo.poner(a.k); } // debajo, Espacio queda en este mismo planeta, para volver a él al alejarse
+      if(ASTROS[a.k].det) imagen(a.k + "-cerca").then(function(d){ if(act === a){ m.textura("cerca", d, 1); a.listo = true; if(K.quieto.matches){ a.det = 1; pintar(a); } } }, function(){});
+      if(K.quieto.matches){ a.p = a.e = a.alfa = 1; esconder(true); pintar(a); var v = setInterval(function(){ if(act !== a) clearInterval(v); else if(!vale(a)) terminar(); }, 300); return; }
       var antes = performance.now(), rev = 0;
       (function paso(ahora){
-        if(act !== mio || !cv) return; requestAnimationFrame(paso); if(document.hidden) { antes = ahora; return; } var dt = Math.min(.05, (ahora - antes) / 1000), quieta = mio.p >= 1 && mio.va > 0;
-        if(quieta && ahora - antes < 30) return; antes = ahora;
-        if(!vale()){ fundir(); return; }
-        if(ahora - rev > 400){ rev = ahora; mio.meta = destino(); } ["x", "y", "r"].forEach(function(n){ mio.a[n] += (mio.meta[n] - mio.a[n]) * Math.min(1, dt * 5); });
-        mio.p = Math.max(0, Math.min(1, (mio.p || 0) + mio.va * dt / (mio.va > 0 ? 2.6 : 1.7))); mio.e = suave(mio.p); if(mio.listo) mio.det = Math.min(1, mio.det + dt / .7);
-        mio.alfa = mio.va > 0 ? Math.min(1, mio.alfa + dt / .35) : mio.p < .14 ? Math.min(mio.alfa, mio.p / .14) : mio.alfa; if(mio.va < 0 && mio.p < .16) volver(mio);
-        if(!K.parado() && !$("#inicio").classList.contains("quieta")) mio.t += dt; else if(quieta && mio.det >= 1 && Math.abs(mio.meta.r - mio.a.r) < .5) return;
-        pintar(); if(mio.va < 0 && mio.p <= 0) terminar();
+        if(act !== a) return; requestAnimationFrame(paso); if(document.hidden){ antes = ahora; return; } var quieta = a.p >= 1 && a.va > 0; if(quieta && ahora - antes < 30) return;
+        var dt = Math.max(0, Math.min(.05, (ahora - antes) / 1000)); antes = ahora; if(!vale(a)){ terminar(); return; }
+        if(ahora - rev > 400){ rev = ahora; a.meta = destino(a.k, m.cv); K.nombre(tx(ASTROS[a.k].n), siguiente); } ["x", "y", "r"].forEach(function(n){ a.a[n] += (a.meta[n] - a.a[n]) * Math.min(1, dt * 5); });
+        if(a.va < 0 || a.alfa >= 1 || viejo) a.p = Math.max(0, Math.min(1, a.p + a.va * dt / (a.va > 0 ? 2.6 : 1.9))); a.e = suave(a.p); if(a.listo) a.det = Math.min(1, a.det + dt / .7);
+        if(a.va > 0){ a.alfa = Math.min(1, a.alfa + dt / (viejo ? .5 : .14)); if(a.alfa >= 1) esconder(true); } else if(a.nada) a.alfa = Math.min(1, a.p / .3); // no tiene versión chica en este cielo: se pierde a lo lejos
+        if(!K.parado() && !$("#inicio").classList.contains("quieta")) a.t += dt; else if(quieta && a.det >= 1 && Math.abs(a.meta.r - a.a.r) < .5) return;
+        pintar(a); if(a.va < 0 && a.p <= 0) terminar();
       })(antes);
     }, function(){ no("No se pudo cargar la imagen"); });
   }
-  function vigila(){ var mio = act, v = setInterval(function(){ if(act !== mio){ clearInterval(v); return; } if(!vale()) terminar(); }, 300); }
-  function volver(a){ esc.classList.remove("de-cerca"); K.doc.classList.remove("astro-cerca"); if(a.cielo && a.cielo === K.cielo()) a.cielo.detener(false); }
-  function terminar(){ var a = act; act = null; if(a) volver(a); soltar(); ficha.classList.remove("si"); }
-  function fundir(){ // lo que se veía ya no corresponde (otro clima, otra hora, se cerró el menú): se desvanece ahí mismo
-    var a = act, v = cv, g = gl; act = null; cv = gl = pr = null; TEX = {}; if(a) volver(a); ficha.classList.remove("si"); if(!v) return; v.classList.add("se-va"); setTimeout(function(){ var x = g && g.getExtension("WEBGL_lose_context"); if(x) x.loseContext(); v.remove(); }, 700); }
-  function alejar(){ if(!act) return; if(K.quieto.matches){ terminar(); return; } act.va = -1; ficha.classList.remove("si"); }
+  function siguiente(){ if(act && act.va > 0 && !ocupado) pasar(1); }
+  function pasar(d){ var k = ORDEN[(ORDEN.indexOf(act.k) + d + ORDEN.length) % ORDEN.length], l = act.de; acercar({ k: k, x: l.x, y: l.y, r: l.r }); }
+  function terminar(){ var a = act; act = null; ficha.classList.remove("si"); K.nombre(null); if(!a) return; esconder(false); if(a.cielo && a.cielo === K.cielo()) a.cielo.detener(false); quitar(a.m); }
+  function alejar(){ if(!act || act.va < 0) return; var o = origen(act.k); if(o) act.de = { x: o.x, y: o.y, r: o.r }; else act.nada = true; K.nombre(null); if(K.quieto.matches){ terminar(); return; } act.va = -1; ficha.classList.remove("si"); }
   // ---- qué hay bajo el mouse o el dedo
   function sobre(e){
     if(muerto || !K.activo() || !K.doc.classList.contains("en-inicio") || !e.target.closest || !e.target.closest("#inicio") || e.target.closest("a,button")) return null;
     var o = esc.getBoundingClientRect(), x = e.clientX - o.left, y = e.clientY - o.top, m = e.pointerType === "mouse" ? 4 : 18;
     if(act) return act.v && Math.hypot(x - act.v.x, y - act.v.y) < act.v.r ? { k: act.k, dentro: 1 } : null;
-    var p = K.cielo() && K.cielo().planeta(); if(p && Math.hypot(x - p.x, y - p.y) < p.r + m) return p;
-    var l = $(".luna", esc), s = getComputedStyle(l); if(s.display === "none" || +s.opacity < .6) return null;
-    var q = l.getBoundingClientRect(), r = q.width * 20 / 48, cx = q.left + q.width / 2 - o.left, cy = q.top + q.height / 2 - o.top; return Math.hypot(x - cx, y - cy) < r + m ? { k: "luna", x: cx, y: cy, r: r } : null;
+var p = K.cielo() && K.cielo().planeta(); if(p && Math.hypot(x - p.x, y - p.y) < p.r + m) return p; var l = lunaChica(); return l && Math.hypot(x - l.x, y - l.y) < l.r + m ? l : null;
   }
   function doble(e){
     if(e.type === "pointerdown"){ if(e.pointerType === "mouse"){ return; } var u = ultimo; ultimo = { t: e.timeStamp, x: e.clientX, y: e.clientY }; if(!u || ultimo.t - u.t > 380 || Math.hypot(ultimo.x - u.x, ultimo.y - u.y) > 34) return; ultimo = null; }
@@ -140,7 +169,9 @@ window.PLANETAS = function(K){
     var w = ficha.offsetWidth, h = ficha.offsetHeight; ficha.style.left = Math.round(Math.max(8, Math.min(window.innerWidth - w - 8, e.clientX - (act ? w + 18 : -18)))) + "px"; ficha.style.top = Math.round(Math.max(8, Math.min(window.innerHeight - h - 8, e.clientY + 18))) + "px";
     if(!raton) tFicha = setTimeout(function(){ ficha.classList.remove("si"); }, 5000);
   }
-  function tecla(e){ if(e.key === "Escape" && act && act.va > 0 && !document.querySelector("dialog[open]")){ e.preventDefault(); e.stopImmediatePropagation(); alejar(); } } // Esc primero aleja; otro Esc cierra el Easter Egg
+  function tecla(e){
+    if((e.key === "ArrowRight" || e.key === "ArrowLeft") && act && act.va > 0 && !ocupado && !e.altKey && !e.ctrlKey && !e.metaKey && K.doc.classList.contains("en-inicio") && !(e.target.closest && e.target.closest("input,textarea,select,dialog,.pruebas,details"))){ e.preventDefault(); pasar(e.key === "ArrowRight" ? 1 : -1); return; }
+    if(e.key === "Escape" && act && act.va > 0 && !document.querySelector("dialog[open]")){ e.preventDefault(); e.stopImmediatePropagation(); alejar(); } } // Esc primero aleja; otro Esc cierra el Easter Egg
   document.addEventListener("dblclick", doble); document.addEventListener("pointerdown", doble); document.addEventListener("pointermove", mueve, { passive: true }); document.addEventListener("pointerdown", mueve, { passive: true }); window.addEventListener("keydown", tecla, true);
-  return { fin: function(){ if(muerto) return; muerto = true; if(act) fundir(); K.doc.style.cursor = ""; document.removeEventListener("dblclick", doble); document.removeEventListener("pointerdown", doble); document.removeEventListener("pointermove", mueve); document.removeEventListener("pointerdown", mueve); window.removeEventListener("keydown", tecla, true); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); }, _ver: function(){ return act; } };
+  return { chico: chico, fin: function(){ if(muerto) return; muerto = true; if(act) terminar(); K.doc.style.cursor = ""; document.removeEventListener("dblclick", doble); document.removeEventListener("pointerdown", doble); document.removeEventListener("pointermove", mueve); document.removeEventListener("pointerdown", mueve); window.removeEventListener("keydown", tecla, true); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); }, _ver: function(){ return act; }, _siguiente: siguiente };
 };
