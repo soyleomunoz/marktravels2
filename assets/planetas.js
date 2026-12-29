@@ -3,7 +3,8 @@
    El astro crece desde donde está hasta que se ve cerca de un cuarto de él, detrás de las cintas, las montañas, el logo y el camino, y sin tocar los textos.
    Se dibuja como una esfera real (WebGL2) con los mapas de img/planetas (Solar System Scope, CC BY 4.0; ver LICENCIA.txt).
    De cerca se pasa al siguiente (contador "Siguiente" o flechas del teclado) sin volver a achicarse, en el orden de ORDEN, con la luna incluida.
-   K: esc, $, doc, quieto, parado(), idioma, raiz, activo(), cielo() (el clima Espacio, si está puesto), fase() (de la luna), nombre(texto, siguiente) (contador), aviso(). */
+   Los visitantes solo pueden acercar y alejar la luna; los planetas y pasar al siguiente son del Easter Egg (K.todo()).
+   K: esc, $, doc, quieto, parado(), idioma, raiz, todo(), cielo() (el clima Espacio, si está puesto), fase() (de la luna), nombre(texto, siguiente) (contador), aviso(). */
 window.PLANETAS = function(K){
   var esc = K.esc, $ = K.$, I = { es: 0, en: 1, pt: 2 }[K.idioma] || 0, RAD = Math.PI / 180;
   var CERCA = ["Doble clic para acercarte", "Double-click to get closer", "Clique duplo para se aproximar"], LEJOS = ["Doble clic para alejarte", "Double-click to move away", "Clique duplo para se afastar"],
@@ -112,7 +113,8 @@ luna: { n: ["Luna", "Moon", "Lua"], d: ["Cada círculo es un cráter, la huella 
     return { k: "luna", x: q.left + q.width / 2 - o.left, y: q.top + q.height / 2 - o.top, r: q.width * 20 / 48 };
   }
   function origen(k){ if(k === "luna") return lunaChica(); var p = K.cielo() && K.cielo().planeta(); return p && p.k === k ? p : null; }
-  function vale(a){ var c = K.cielo(); return !muerto && K.activo() && K.doc.getAttribute("data-theme") === "dark" && (esc.dataset.clima || "") === a.clima && (esc.dataset.evento || "") === a.evento && c === a.cielo && (!c || c.vista() === a.vista); }
+  function puede(k){ return !muerto && (k === "luna" || K.todo()); }
+  function vale(a){ var c = K.cielo(); return puede(a.k) && K.doc.getAttribute("data-theme") === "dark" && (esc.dataset.clima || "") === a.clima && (esc.dataset.evento || "") === a.evento && c === a.cielo && (!c || c.vista() === a.vista); }
   function pintar(a){
     var k = a.e, r = Math.exp(mez(Math.log(a.de.r), Math.log(a.a.r), k)), kr = (r - a.de.r) / (a.a.r - a.de.r || 1); // el centro acompaña al tamaño, para que se sienta como acercarse y no como deslizarse
     a.v = { x: mez(a.de.x, a.a.x, kr), y: mez(a.de.y, a.a.y, kr), r: r }; var W = a.m.cv.clientWidth;
@@ -124,12 +126,12 @@ luna: { n: ["Luna", "Moon", "Lua"], d: ["Cada círculo es un cráter, la huella 
   function acercar(o){
     if(ocupado) return; ocupado = true; var viejo = act, cielo = K.cielo(), clima = esc.dataset.clima || "", evento = esc.dataset.evento || "";
     if(cielo) cielo.detener(true); // el planeta no se va mientras se descarga su imagen
-    function no(t){ ocupado = false; if(cielo && !viejo) cielo.detener(false); if(t) K.aviso(t); }
+    function no(t){ ocupado = false; if(cielo && !viejo) cielo.detener(false); if(t) K.aviso(tx(t)); }
     pedir(o.k).then(function(i){
-      if(muerto || !K.activo() || clima !== (esc.dataset.clima || "") || viejo !== act || (viejo && viejo.va < 0)) return no();
-      var cv = document.createElement("canvas"); cv.className = "astro"; esc.insertBefore(cv, $(".cinta", esc)); var m = motor(cv); if(!m){ cv.remove(); return no("Este navegador no permite acercarse"); }
+      if(!puede(o.k) || clima !== (esc.dataset.clima || "") || viejo !== act || (viejo && viejo.va < 0)) return no();
+      var cv = document.createElement("canvas"); cv.className = "astro"; esc.insertBefore(cv, $(".cinta", esc)); var m = motor(cv); if(!m){ cv.remove(); return no(["Este navegador no permite acercarse", "This browser does not support zooming in", "Este navegador não permite se aproximar"]); }
       ocupado = false; var a = act = { k: o.k, m: m, de: { x: o.x, y: o.y, r: o.r }, p: viejo ? .74 : 0, e: 0, va: 1, t: 0, det: 0, alfa: 0, clima: clima, evento: evento, cielo: cielo, vista: cielo && cielo.vista(), listo: false }; a.a = destino(a.k, cv); a.meta = a.a = { x: a.a.x, y: a.a.y, r: a.a.r };
-      m.textura("mapa", i[0], 0); if(i[1]) m.textura("anillo", i[1], 2); ficha.classList.remove("si"); K.nombre(tx(ASTROS[a.k].n), siguiente); pedir(ORDEN[(ORDEN.indexOf(a.k) + 1) % ORDEN.length]).catch(function(){}); // el que sigue, listo
+      m.textura("mapa", i[0], 0); if(i[1]) m.textura("anillo", i[1], 2); ficha.classList.remove("si"); K.nombre(tx(ASTROS[a.k].n), siguiente); if(K.todo()) pedir(ORDEN[(ORDEN.indexOf(a.k) + 1) % ORDEN.length]).catch(function(){}); // el que sigue, listo
       if(viejo){ quitar(viejo.m); if(cielo) cielo.poner(a.k); } // debajo, Espacio queda en este mismo planeta, para volver a él al alejarse
       if(ASTROS[a.k].det) imagen(a.k + "-cerca").then(function(d){ if(act === a){ m.textura("cerca", d, 1); a.listo = true; if(K.quieto.matches){ a.det = 1; pintar(a); } } }, function(){});
       if(K.quieto.matches){ a.p = a.e = a.alfa = 1; esconder(true); pintar(a); var v = setInterval(function(){ if(act !== a) clearInterval(v); else if(!vale(a)) terminar(); }, 300); return; }
@@ -143,18 +145,18 @@ luna: { n: ["Luna", "Moon", "Lua"], d: ["Cada círculo es un cráter, la huella 
         if(!K.parado() && !$("#inicio").classList.contains("quieta")) a.t += dt; else if(quieta && a.det >= 1 && Math.abs(a.meta.r - a.a.r) < .5) return;
         pintar(a); if(a.va < 0 && a.p <= 0) terminar();
       })(antes);
-    }, function(){ no("No se pudo cargar la imagen"); });
+    }, function(){ no(["No se pudo cargar la imagen", "The image could not be loaded", "Não foi possível carregar a imagem"]); });
   }
-  function siguiente(){ if(act && act.va > 0 && !ocupado) pasar(1); }
+  function siguiente(){ if(K.todo() && act && act.va > 0 && !ocupado) pasar(1); }
   function pasar(d){ var k = ORDEN[(ORDEN.indexOf(act.k) + d + ORDEN.length) % ORDEN.length], l = act.de; acercar({ k: k, x: l.x, y: l.y, r: l.r }); }
   function terminar(){ var a = act; act = null; ficha.classList.remove("si"); K.nombre(null); if(!a) return; esconder(false); if(a.cielo && a.cielo === K.cielo()) a.cielo.detener(false); quitar(a.m); }
   function alejar(){ if(!act || act.va < 0) return; var o = origen(act.k); if(o) act.de = { x: o.x, y: o.y, r: o.r }; else act.nada = true; K.nombre(null); if(K.quieto.matches){ terminar(); return; } act.va = -1; ficha.classList.remove("si"); }
   // ---- qué hay bajo el mouse o el dedo
   function sobre(e){
-    if(muerto || !K.activo() || !K.doc.classList.contains("en-inicio") || !e.target.closest || !e.target.closest("#inicio") || e.target.closest("a,button")) return null;
+    if(muerto || !K.doc.classList.contains("en-inicio") || !e.target.closest || !e.target.closest("#inicio") || e.target.closest("a,button")) return null;
     var o = esc.getBoundingClientRect(), x = e.clientX - o.left, y = e.clientY - o.top, m = e.pointerType === "mouse" ? 4 : 18;
     if(act) return act.v && Math.hypot(x - act.v.x, y - act.v.y) < act.v.r ? { k: act.k, dentro: 1 } : null;
-var p = K.cielo() && K.cielo().planeta(); if(p && Math.hypot(x - p.x, y - p.y) < p.r + m) return p; var l = lunaChica(); return l && Math.hypot(x - l.x, y - l.y) < l.r + m ? l : null;
+var p = K.todo() && K.cielo() && K.cielo().planeta(); if(p && Math.hypot(x - p.x, y - p.y) < p.r + m) return p; var l = lunaChica(); return l && Math.hypot(x - l.x, y - l.y) < l.r + m ? l : null;
   }
   function doble(e){
     if(e.type === "pointerdown"){ if(e.pointerType === "mouse"){ return; } var u = ultimo; ultimo = { t: e.timeStamp, x: e.clientX, y: e.clientY }; if(!u || ultimo.t - u.t > 380 || Math.hypot(ultimo.x - u.x, ultimo.y - u.y) > 34) return; ultimo = null; }
@@ -163,14 +165,14 @@ var p = K.cielo() && K.cielo().planeta(); if(p && Math.hypot(x - p.x, y - p.y) <
   }
   function mueve(e){
     var raton = e.pointerType === "mouse"; if(raton ? e.type === "pointerdown" : e.type !== "pointerdown") return; var o = sobre(e); clearTimeout(tFicha);
-    K.doc.style.cursor = raton && o ? (act ? "zoom-out" : "zoom-in") : ""; if(o && !act) pedir(o.k).catch(function(){}); // se adelanta la descarga
+    K.doc.style.cursor = raton && o ? (act ? "zoom-out" : "zoom-in") : ""; if(o && !act) mapas(o.k).catch(function(){}); // se adelanta la descarga
     var si = !!o && !ocupado && (act ? act.va > 0 && act.p >= .98 : o.k === "luna"); ficha.classList.toggle("si", si); if(!si) return;
     var A = ASTROS[o.k]; ficha.children[0].textContent = tx(A.n); ficha.children[1].textContent = act ? tx(A.d) : ""; ficha.children[2].textContent = tx(raton ? (act ? LEJOS : CERCA) : (act ? TLEJOS : TCERCA)) + (act ? ". " + tx(IMG) + ": Solar System Scope (CC BY 4.0)" : "");
     var w = ficha.offsetWidth, h = ficha.offsetHeight; ficha.style.left = Math.round(Math.max(8, Math.min(window.innerWidth - w - 8, e.clientX - (act ? w + 18 : -18)))) + "px"; ficha.style.top = Math.round(Math.max(8, Math.min(window.innerHeight - h - 8, e.clientY + 18))) + "px";
     if(!raton) tFicha = setTimeout(function(){ ficha.classList.remove("si"); }, 5000);
   }
   function tecla(e){
-    if((e.key === "ArrowRight" || e.key === "ArrowLeft") && act && act.va > 0 && !ocupado && !e.altKey && !e.ctrlKey && !e.metaKey && K.doc.classList.contains("en-inicio") && !(e.target.closest && e.target.closest("input,textarea,select,dialog,.pruebas,details"))){ e.preventDefault(); pasar(e.key === "ArrowRight" ? 1 : -1); return; }
+    if((e.key === "ArrowRight" || e.key === "ArrowLeft") && K.todo() && act && act.va > 0 && !ocupado && !e.altKey && !e.ctrlKey && !e.metaKey && K.doc.classList.contains("en-inicio") && !(e.target.closest && e.target.closest("input,textarea,select,dialog,.pruebas,details"))){ e.preventDefault(); pasar(e.key === "ArrowRight" ? 1 : -1); return; }
     if(e.key === "Escape" && act && act.va > 0 && !document.querySelector("dialog[open]")){ e.preventDefault(); e.stopImmediatePropagation(); alejar(); } } // Esc primero aleja; otro Esc cierra el Easter Egg
   document.addEventListener("dblclick", doble); document.addEventListener("pointerdown", doble); document.addEventListener("pointermove", mueve, { passive: true }); document.addEventListener("pointerdown", mueve, { passive: true }); window.addEventListener("keydown", tecla, true);
   return { chico: chico, fin: function(){ if(muerto) return; muerto = true; if(act) terminar(); K.doc.style.cursor = ""; document.removeEventListener("dblclick", doble); document.removeEventListener("pointerdown", doble); document.removeEventListener("pointermove", mueve); document.removeEventListener("pointerdown", mueve); window.removeEventListener("keydown", tecla, true); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); }, _ver: function(){ return act; }, _siguiente: siguiente };

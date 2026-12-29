@@ -59,12 +59,12 @@ html:not(.en-inicio) :is(.pruebas,.cuentas,.cuentas .cuenta-hora){opacity:0!impo
 /* Huevos de Pascua al lado del logo mientras el Easter Egg está activo. Flotan sobre el espacio libre: no mueven el menú */
 .nav .nav__logo{position:relative}
 .huevos{position:absolute;left:calc(100% + 7px);bottom:4px;display:flex;align-items:flex-end;pointer-events:none;opacity:0;transform:translate3d(-6px,0,0) scale(.7);transform-origin:0 100%;transition:opacity .22s ease-out,transform .3s var(--sale)}
-html.en-inicio:is(:has(.pruebas),[data-simulado]) .huevos{opacity:1;transform:none}
-@starting-style{html.en-inicio:is(:has(.pruebas),[data-simulado]) .huevos{opacity:0;transform:translate3d(-6px,0,0) scale(.7)}}
+html.en-inicio:has(.pruebas) .huevos{opacity:1;transform:none}
+@starting-style{html.en-inicio:has(.pruebas) .huevos{opacity:0;transform:translate3d(-6px,0,0) scale(.7)}}
 .nav .huevos svg{display:block;width:17px;height:auto;aspect-ratio:20/25;transform-origin:50% 90%;rotate:-9deg}
 .nav .huevos svg+svg{width:15px;margin-left:-1px;rotate:11deg}
-html.en-inicio:is(:has(.pruebas),[data-simulado]) .huevos svg{animation:huevo-a .9s ease-in-out .12s backwards,huevo-salto-a 7s ease-in-out 5s infinite}
-html.en-inicio:is(:has(.pruebas),[data-simulado]) .huevos svg+svg{animation-name:huevo-b,huevo-salto-b;animation-delay:.24s,5.25s}
+html.en-inicio:has(.pruebas) .huevos svg{animation:huevo-a .9s ease-in-out .12s backwards,huevo-salto-a 7s ease-in-out 5s infinite}
+html.en-inicio:has(.pruebas) .huevos svg+svg{animation-name:huevo-b,huevo-salto-b;animation-delay:.24s,5.25s}
 html.pausa .huevos svg{animation-play-state:paused!important}
 @keyframes huevo-a{0%{rotate:-9deg}25%{rotate:12deg}50%{rotate:-19deg}75%{rotate:-3deg}100%{rotate:-9deg}}
 /* Cada 7 s se balancean y dan un saltito: primero el rojo y enseguida el verde */

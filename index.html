@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js" data-pago-flow="si" data-pago-paypal="logo">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-cJnrQR4u9gjJIY3MXQZjN3VrWZg20pNzUn4szohzpzk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-qqO+2H9DOpIaqrSR1fmUiKycuLGj8QWAXZFd4xsFXDI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -2260,12 +2260,13 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     }
     function cerrarPanel(sigue){ // sigue = true: solo borra lo elegido y deja el menú abierto (al cambiar de tema con los botones de arriba)
       if(!sigue){ doc.classList.remove("sin-textos"); try{ localStorage.removeItem("mark-pruebas"); }catch(x){} }
+      if(panelEl && !sigue) try{ localStorage.removeItem("mark-tema"); }catch(x){} // cancelar (X, Esc o 5 toques en el logo) deja siempre Tema real; confirmar (visto o Enter) deja lo simulado
       window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false; temaSegunSol();
       if(PORPARAM || /[?&](clima|evento)=/.test(location.search)){
         try{ var u = new URL(location.href); if(!sigue) u.searchParams.delete("pruebas"); u.searchParams.delete("clima"); u.searchParams.delete("ver"); u.searchParams.delete("evento"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }catch(x){}
         if(!sigue) PORPARAM = false;
       }
-      if(panelEl && sigue) panelEl.dataset.real = "1"; else if(panelEl){ panelEl.remove(); panelEl = null; } cuentaRayo(); window.PRUEBA_FIJADA = false; if(!panelEl) astros(false);
+      if(panelEl && sigue) panelEl.dataset.real = "1"; else if(panelEl){ panelEl.remove(); panelEl = null; } cuentaRayo(); window.PRUEBA_FIJADA = false;
       // vuelve todo a lo real
       aMano = ""; vientoMano = false; lluviaMano = fugazNo = null; faseMano = null; eventoMano = null; demoFin = 0; revisarEvento(); contar();
       viento(null); pararHora(); dibujarLuna(faseReal()); poner("despejado"); cieloVista = "todo";
@@ -2576,14 +2577,20 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
     document.addEventListener("visibilitychange", pedir);
 
     // Panel de pruebas: solo con ?pruebas=1 en la dirección. Los visitantes nunca lo ven.
-    // Luna y planetas de cerca, con doble clic (solo con el Easter Egg): assets/planetas.js. Al cambiarlo, subir el ?v= de abajo.
+    // Luna de cerca con doble clic (todos los visitantes) y planetas (solo con el Easter Egg): assets/planetas.js, que se descarga al verse la luna o al abrir el menú. Al cambiarlo, subir el ?v= de abajo.
     var astrosEl = null, astrosNo = false;
-    function astros(on){
-      if(!on){ if(astrosEl){ astrosEl.fin(); astrosEl = null; } return; }
-      function ya(){ if(!astrosEl && (panelEl || window.PRUEBA_FIJADA)) astrosEl = window.PLANETAS({ esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, raiz: RAIZ, aviso: aviso, activo: function(){ return !!(panelEl || window.PRUEBA_FIJADA); }, cielo: function(){ return cieloEl; }, fase: function(){ return faseMano !== null ? faseMano : faseReal(); }, nombre: function(t, sig){ mostrarCuenta("astro", t && panelEl ? "" : null, t, sig); } }); }
+    var astrosPide = false;
+    function astros(){
+      if(astrosEl || astrosPide) return; astrosPide = true;
+      function ya(){ astrosEl = window.PLANETAS({ esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, raiz: RAIZ, aviso: aviso, todo: function(){ return !!(panelEl || window.PRUEBA_FIJADA); }, cielo: function(){ return cieloEl; }, fase: function(){ return faseMano !== null ? faseMano : faseReal(); }, nombre: function(t, sig){ mostrarCuenta("astro", t && panelEl ? "" : null, t, sig); } }); }
       if(window.PLANETAS){ ya(); return; }
-      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=3"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
+      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=4"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
     }
+    (function miraLuna(){ // de noche, cuando la página ya cargó
+      if(astrosEl || astrosPide) return; if(document.readyState !== "complete"){ window.addEventListener("load", function(){ setTimeout(miraLuna, 1200); }, { once: true }); return; }
+      if(doc.getAttribute("data-theme") === "dark"){ astros(); return; }
+      var o = new MutationObserver(function(){ if(doc.getAttribute("data-theme") === "dark"){ o.disconnect(); astros(); } }); o.observe(doc, { attributes: true, attributeFilter: ["data-theme"] });
+    })();
     function abrirPanel(){
       if(panelEl || cargandoPanel) return; cargandoPanel = true;
       var K = { get $(){ return $; },
@@ -2634,9 +2641,9 @@ html[data-pago-paypal="no"] .pie__medio--paypal,html[data-pago-paypal="no"]:not(
         get viento(){ return viento; },
         get vientoReal(){ return vientoReal; },
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
-      function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); astros(true); }
+      function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); astros(); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=31"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=32"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }
