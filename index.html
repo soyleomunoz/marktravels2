@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-8o/vRbGS9iTUG3EqHz1n7Tso8xm+U5zNXPbKW6Sgn+4=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-H/+6irhcfs1U+ImSyGL1uysPCTJbC0g8iF2TsAMqGeg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-i/gZ9O3NkHsSxxi0Un49rGxmoah4zj9BA1hozRXY7xQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -542,7 +542,9 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
   html{scroll-behavior:auto}
   .hero *,.hero *::before,.hero__txt>*{animation:none!important}
   .bus{display:none}.letrero{transform:translate3d(calc(100vw - 100% - 130px),0,0)}
-  @media (max-width:860px){.letrero{display:none}}
+  @media (max-width:860px){.escena .letrero{display:none}.escena:not([data-evento]) .letrero{transform:translate3d(calc(100vw - 100% - 14px),0,0)}} /* celular quieto: letrero sobre la van, a la derecha, si cabe bajo los botones */
+  @media (max-width:860px) and (min-height:700px){.escena:not([data-evento]) .letrero{display:block}}
+  @media (max-width:860px) and (max-height:699px){.escena :is(.pino,.fonda,.sv-arco){display:none}}
   .rv{transform:none;transition:opacity .3s ease}
 }
 /* ==== Eventos: San Valentín, Fiestas Patrias, Navidad y Año nuevo (elementos creados por EVENTOS en el script) ==== */
@@ -1031,18 +1033,18 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
   .flota.ve .luces g{animation:none;opacity:1}
 }
 </style>
-<script id="pantalla-fija">/* Pantalla fija para computadores que no pueden con las animaciones (pedido de Leonardo, 29 dic 2026). QUIETO.matches = todo quieto: la persona lo pidió en su equipo o el equipo no puede. mark-fija: fecha en que se detectó (vale 7 días) o "no" (la persona prefirió las animaciones). ?fija=1 y ?fija=0 para revisar. */
+<script id="pantalla-fija">/* Pantalla fija para computadores y celulares que no pueden con las animaciones (pedido de Leonardo, 29 dic 2026). QUIETO.matches = todo quieto: la persona lo pidió en su equipo o el equipo no puede. mark-fija: fecha en que se detectó (vale 7 días) o "no" (la persona prefirió las animaciones). ?fija=1 y ?fija=0 para revisar. */
 (function(w,d){
   var mq=w.matchMedia("(prefers-reduced-motion: reduce)"),fija=false,url=/[?&]fija=([01])/.exec(location.search),v=null;
   // Las reglas escritas para "movimiento reducido" pasan a valer siempre: así la pantalla fija usa las mismas posiciones
   function reglas(L){for(var i=0;L&&i<L.length;i++){var m=L[i].media;if(m&&m.mediaText&&m.mediaText.indexOf("prefers-reduced-motion")>=0)m.mediaText=m.mediaText.replace(/\(prefers-reduced-motion:\s*reduce\)/g,"(min-width: 0px)").replace(/\(prefers-reduced-motion:\s*no-preference\)/g,"(max-width: 0px)");if(L[i].cssRules)reglas(L[i].cssRules)}}
   function hojas(){for(var i=0;i<d.styleSheets.length;i++)try{reglas(d.styleSheets[i].cssRules)}catch(e){}}
   w.QUIETO={get matches(){return mq.matches||fija},get fija(){return fija},
-    // Se puede detectar solo en computador, y nunca si la persona ya eligió ver las animaciones
-    get puede(){return !fija&&!mq.matches&&!url&&v!=="no"&&w.innerWidth>860&&!w.matchMedia("(pointer: coarse)").matches},
+    // Nunca se detecta si la persona ya eligió ver las animaciones
+    get puede(){return !fija&&!mq.matches&&!url&&v!=="no"},
     poner:function(guardar){if(fija)return;fija=true;d.documentElement.classList.add("fija");hojas();d.addEventListener("DOMContentLoaded",hojas);d.addEventListener("load",function(e){if(e.target.tagName==="LINK")hojas()},true);if(guardar)try{localStorage.setItem("mark-fija",String(Date.now()))}catch(e){}}};
   try{v=localStorage.getItem("mark-fija")}catch(e){}
-  if(url?url[1]==="1":+v>Date.now()-6048e5&&w.innerWidth>860||QUIETO.puede&&(!Element.prototype.animate||!w.ResizeObserver))QUIETO.poner();
+  if(url?url[1]==="1":+v>Date.now()-6048e5||QUIETO.puede&&(!Element.prototype.animate||!w.ResizeObserver))QUIETO.poner();
 })(window,document);
 </script>
 </head>
@@ -2305,7 +2307,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     (function(){
       if(!window.QUIETO.puede) return;
       var ini = 0, n = 0, malos = 0, buenos = 0, vueltas = 0, h = esc.closest(".hero");
-      function valido(){ return !document.hidden && !parado() && !h.classList.contains("quieta") && document.hasFocus(); }
+      function valido(){ return !document.hidden && !parado() && !h.classList.contains("quieta") && (document.hasFocus() || window.matchMedia("(pointer: coarse)").matches); } // en celular el navegador de Instagram o Facebook puede no tener el foco
       function cuadro(ms){
         if(quieto.matches) return;
         if(!valido()){ ini = 0; malos = 0; setTimeout(function(){ requestAnimationFrame(cuadro); }, 500); return; }
@@ -3056,7 +3058,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       id = 0; if(!visible) return;
       var dt = ultimo ? Math.min(t - ultimo, 64) : 0; ultimo = t;
       var max = sobra();
-      if(max > 4 && t > pausa && !parado()){
+      if(max > 4 && t > pausa && !parado() && !quieto.matches){
         pos += dir * VEL * dt / 1000;
         if(pos >= max){ pos = max; dir = -1; pausa = t + 1800; } else if(pos <= 0){ pos = 0; dir = 1; pausa = t + 1800; }
         caja.scrollLeft = pos;

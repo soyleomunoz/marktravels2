@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-8o/vRbGS9iTUG3EqHz1n7Tso8xm+U5zNXPbKW6Sgn+4=' 'sha256-LlIp/gDMx/JzrTq2XpZYjrDnhqNyfloJSilD7DdjtZ4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-LlIp/gDMx/JzrTq2XpZYjrDnhqNyfloJSilD7DdjtZ4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/blog_estatico.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>De Santiago a Mendoza, cruzando os Andes | Mark Travels</title>
@@ -384,18 +384,18 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
 @media (min-width:1100px){.perfil{margin-top:-74px}.mza__cab{position:relative;z-index:1}.mza:has(.clima:not([hidden])) .perfil{margin-top:-24px}}
 
 </style>
-<script id="pantalla-fija">/* Pantalla fija para computadores que no pueden con las animaciones (pedido de Leonardo, 29 dic 2026). QUIETO.matches = todo quieto: la persona lo pidió en su equipo o el equipo no puede. mark-fija: fecha en que se detectó (vale 7 días) o "no" (la persona prefirió las animaciones). ?fija=1 y ?fija=0 para revisar. */
+<script id="pantalla-fija">/* Pantalla fija para computadores y celulares que no pueden con las animaciones (pedido de Leonardo, 29 dic 2026). QUIETO.matches = todo quieto: la persona lo pidió en su equipo o el equipo no puede. mark-fija: fecha en que se detectó (vale 7 días) o "no" (la persona prefirió las animaciones). ?fija=1 y ?fija=0 para revisar. */
 (function(w,d){
   var mq=w.matchMedia("(prefers-reduced-motion: reduce)"),fija=false,url=/[?&]fija=([01])/.exec(location.search),v=null;
   // Las reglas escritas para "movimiento reducido" pasan a valer siempre: así la pantalla fija usa las mismas posiciones
   function reglas(L){for(var i=0;L&&i<L.length;i++){var m=L[i].media;if(m&&m.mediaText&&m.mediaText.indexOf("prefers-reduced-motion")>=0)m.mediaText=m.mediaText.replace(/\(prefers-reduced-motion:\s*reduce\)/g,"(min-width: 0px)").replace(/\(prefers-reduced-motion:\s*no-preference\)/g,"(max-width: 0px)");if(L[i].cssRules)reglas(L[i].cssRules)}}
   function hojas(){for(var i=0;i<d.styleSheets.length;i++)try{reglas(d.styleSheets[i].cssRules)}catch(e){}}
   w.QUIETO={get matches(){return mq.matches||fija},get fija(){return fija},
-    // Se puede detectar solo en computador, y nunca si la persona ya eligió ver las animaciones
-    get puede(){return !fija&&!mq.matches&&!url&&v!=="no"&&w.innerWidth>860&&!w.matchMedia("(pointer: coarse)").matches},
+    // Nunca se detecta si la persona ya eligió ver las animaciones
+    get puede(){return !fija&&!mq.matches&&!url&&v!=="no"},
     poner:function(guardar){if(fija)return;fija=true;d.documentElement.classList.add("fija");hojas();d.addEventListener("DOMContentLoaded",hojas);d.addEventListener("load",function(e){if(e.target.tagName==="LINK")hojas()},true);if(guardar)try{localStorage.setItem("mark-fija",String(Date.now()))}catch(e){}}};
   try{v=localStorage.getItem("mark-fija")}catch(e){}
-  if(url?url[1]==="1":+v>Date.now()-6048e5&&w.innerWidth>860||QUIETO.puede&&(!Element.prototype.animate||!w.ResizeObserver))QUIETO.poner();
+  if(url?url[1]==="1":+v>Date.now()-6048e5||QUIETO.puede&&(!Element.prototype.animate||!w.ResizeObserver))QUIETO.poner();
 })(window,document);
 </script>
 </head>
