@@ -91,21 +91,20 @@ html.pausa .huevos svg{animation-play-state:paused!important}
 /* Real / Simulado: mismo ancho con los dos textos, para que la barra no se mueva */
 @media (min-width:561px){.pruebas__barra button[data-p="real"]{min-width:88px;padding-inline:10px}}
 
-/* Accesos rápidos: selector de día o noche y botón de los textos del inicio */
+/* Accesos rápidos: selector de día o noche y botón para despejar la pantalla */
 .pruebas .pruebas__dn{position:relative;display:grid;grid-template-columns:1fr 1fr;place-items:center;width:70px;padding:0;border-radius:14px}
 .pruebas__dn::before{content:"";position:absolute;inset:3px 50% 3px 3px;border-radius:10px;background:var(--hd);transition:transform .2s var(--sale)}
 .pruebas__dn[aria-checked="true"]::before{transform:translateX(100%)}
 .pruebas__dn svg{position:relative;width:16px;height:16px;fill:var(--mu)}
 .pruebas__dn[aria-checked="false"] svg:first-child,.pruebas__dn[aria-checked="true"] svg:last-child{fill:var(--bg)}
 .pruebas .pruebas__txt{display:grid;place-items:center;width:38px;padding:0;border-radius:14px}.pruebas__txt svg{width:17px;height:17px;fill:currentColor}
-.pruebas__txt svg:last-child,.pruebas__txt[aria-pressed="true"] svg:first-child{display:none}.pruebas__txt[aria-pressed="true"] svg:last-child{display:block}
 @media (min-width:1300px) and (min-height:501px){.pruebas{max-width:min(calc(100vw - 480px),960px)}}
 @media (max-width:560px){.pruebas__barra{grid-template-columns:1fr auto 1fr}.pruebas__lado:last-child{justify-content:flex-end}.pruebas .pruebas__lado .pruebas__dn{width:70px!important}.pruebas__lado button{width:40px!important}}
 @media (max-width:389px){.pruebas__lado{gap:4px}.pruebas__lado button{width:33px!important}.pruebas .pruebas__lado .pruebas__dn{width:58px!important}}
 @media (prefers-reduced-motion:reduce){.pruebas__dn::before{transition:none}}
-/* Sin textos ni botones en el inicio: se desvanecen sin mover nada, para ver la escena completa */
-.hero__txt{transition:opacity .28s ease-out,visibility 0s}
-html.sin-textos .hero__txt{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease-out,visibility 0s .28s}
-html.sin-textos .hero__txt *{pointer-events:none!important}
+/* Pantalla despejada, sin logo grande, textos ni botones en el inicio: se desvanecen sin mover nada, para ver la escena completa */
+.hero__txt,.hero__logo{transition:opacity .28s ease-out,visibility 0s}
+html.sin-textos :is(.hero__txt,.hero__logo){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease-out,visibility 0s .28s}
+html.sin-textos :is(.hero__txt,.hero__logo) *{pointer-events:none!important}
 html.sin-textos .velo-texto{opacity:0!important}
 @media (max-width:345px){.pruebas__barra .pruebas__lado{gap:3px}.pruebas__lado button{width:29px!important}.pruebas .pruebas__lado .pruebas__dn{width:52px!important}}
