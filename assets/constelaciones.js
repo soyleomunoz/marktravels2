@@ -86,7 +86,10 @@ window.CONSTELACIONES = function(K){
       g.fillStyle = "#eaf1ff"; g.globalAlpha = .62; f.e.forEach(function(v, i){ g.beginPath(); g.arc(P[i][0], P[i][1], Math.max(.8, 2.2 - v[2] * .35), 0, 7); g.fill(); });
     });
     g.globalAlpha = 1; g.globalCompositeOperation = "destination-out"; // apenas más suave detrás del texto, sin que se note un borde
-    g.save(); g.filter = "blur(34px)"; g.fillStyle = "rgba(0,0,0,.42)"; g.fillRect(texto.x, texto.y, texto.r - texto.x, texto.b - texto.y); g.restore(); g.globalCompositeOperation = "source-over";
+    g.save(); // con degradado y no con filter: Safari y los navegadores de iPhone no lo aplican en el lienzo y se ve un cuadro
+    g.translate((texto.x + texto.r) / 2, (texto.y + texto.b) / 2); g.scale((texto.r - texto.x) * .8, (texto.b - texto.y) * .95);
+    var suave = g.createRadialGradient(0, 0, 0, 0, 0, 1); [[0, .42], [.35, .37], [.55, .25], [.75, .1], [.9, .02], [1, 0]].forEach(function(q){ suave.addColorStop(q[0], "rgba(0,0,0," + q[1] + ")"); });
+    g.fillStyle = suave; g.fillRect(-1, -1, 2, 2); g.restore(); g.globalCompositeOperation = "source-over";
   }
   // ---- piezas
   var COL = { r: "255,176,136", a: "190,214,255", w: "255,250,238" }, BRI = {};
