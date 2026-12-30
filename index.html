@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-nEZbwr7UdQTEew678enoVIwXhWRWnzL1+hbVmJZcAws='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-hlE5XsF0mT9byhvpEftPyR85wL/7mIhK0B9387zHLcs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -326,7 +326,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .cartel p{margin:3px 0 0;padding:.6em .8em .42em;border-radius:5px;background:#ffe100;color:#000;box-shadow:inset 0 0 0 1px #ffe100,inset 0 0 0 2.6px #000;font-size:clamp(.6rem,.74vw,.72rem);font-weight:800;line-height:1.12;letter-spacing:.02em;text-transform:uppercase;text-align:center;width:min-content}.cartel p:empty{display:none}
 .cartel--vel{padding-bottom:clamp(34px,5.6vh,58px)}.cartel--vel svg{width:clamp(42px,3.9vw,58px)}
 [data-theme="dark"] .cartel>*{filter:brightness(.88)}
-.escena[data-evento] .cartel{opacity:0;visibility:hidden}
+.escena[data-evento]:not([data-evento="nuevo"]) .cartel{opacity:0;visibility:hidden}
 /* Valla publicitaria de GestixPro: su logo y sus colores oficiales. Se puede tocar: abre gestixpro.cl */
 .valla{position:absolute;left:0;bottom:calc(var(--calz) - 2px);z-index:3;width:max-content;padding-bottom:clamp(20px,calc((100vh - 657px)*.45 + 42px),108px);transform:translate3d(calc(100vw + 60px),0,0);will-change:transform;transition:opacity 1.2s linear,visibility 1.2s;font-size:clamp(.74rem,min(1.2vw,1.9vh),1.16rem)} /* bajo los botones del inicio y casi entera sobre el techo de la van */
 .valla::before,.valla::after{content:"";position:absolute;bottom:0;width:9px;top:30px;background:var(--poste);z-index:-1}
@@ -342,7 +342,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 [data-theme="dark"] .valla i{background:#ffeec2;box-shadow:0 0 10px 2px rgba(255,236,186,.55)}
 [data-theme="dark"] .valla a::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(34% 74% at 20% 0,rgba(255,240,205,.26),transparent),radial-gradient(34% 74% at 50% 0,rgba(255,240,205,.26),transparent),radial-gradient(34% 74% at 80% 0,rgba(255,240,205,.26),transparent)}
 @media (hover:hover){.valla a:hover .valla__url{background:#1e6fff}}
-.escena[data-evento] .valla{opacity:0;visibility:hidden}
+.escena[data-evento]:not([data-evento="nuevo"]) .valla{opacity:0;visibility:hidden}
 .hero__in{pointer-events:none}.hero__in :is(a,button,.hero__txt>*,.hero__logo>*){pointer-events:auto} /* para que se pueda tocar lo que pasa por el camino */
 /* Lo que pasa por el camino sale de a uno, con su espacio: el turno lo da enFila() */
 .al-paso{animation:al-paso 9s linear forwards}
@@ -2501,7 +2501,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     new MutationObserver(function(){ revisarEvento(); actualizarFiesta(); }).observe(doc, { attributes: true, attributeFilter: ["data-theme", "data-modo"] });
     // El camino es una sola fila: adornos de la festividad, letrero, señales y bus salen de a uno, y nunca uno encima de otro.
     // Cada uno espera a que haya espacio libre con todos los que van en pantalla. El bus es más rápido: sale solo si no alcanza a nadie.
-    var filaUlt = null, filaEspera = 2, senalPaso = false, VEL = 240; // px por segundo de lo que está al borde del camino
+    var filaUlt = null, filaEspera = 2, senalPaso = false, senalFiesta = false, VEL = 240; // px por segundo de lo que está al borde del camino
     // La valla de GestixPro nunca pasa por detrás de los botones del inicio: si en esta pantalla no cabe entre ellos y el camino, no sale
     // Tampoco sale seguido, para no molestar: la primera vez a los 45 s de entrar y después una vez cada 3 minutos (pedido de Leonardo, 29 dic 2026)
     var vallaProx = performance.now() + 45000, VALLA_CADA = 180000;
@@ -2514,22 +2514,31 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         if(!viva){ n.classList.remove("al-paso"); n.style.animationDuration = ""; } return viva;
       });
       if((filaEspera -= .2) > 0) return;
-      var fila = $$(".pino,.fp-pasa,.letrero,.cartel,.valla,.bus", esc).filter(function(n){ return !(evento && n.matches(".cartel,.valla")) && !n.classList.contains("ev-sale") && n.offsetWidth && (!n.classList.contains("valla") || performance.now() >= vallaProx && cabeValla(n)) && (!n.classList.contains("ev") || fiesta > +getComputedStyle(n).getPropertyValue("--desde")); });
+      var fila = $$(".pino,.fp-pasa,.letrero,.cartel,.valla,.bus", esc).filter(function(n){ return !(evento && evento !== "nuevo" && n.matches(".cartel,.valla")) && !n.classList.contains("ev-sale") && n.offsetWidth && (!n.classList.contains("valla") || performance.now() >= vallaProx && cabeValla(n)) && (!n.classList.contains("ev") || fiesta > +getComputedStyle(n).getPropertyValue("--desde")); });
       var n = fila[(fila.indexOf(filaUlt) + 1) % fila.length]; if(!n || van.indexOf(n) >= 0) return;
       var vel = n === bus ? velBus : VEL;
       // espacio al salir y también cuando el de adelante deja la pantalla, por si el de atrás es más rápido
       if(!van.every(function(o){ var d = o.getBoundingClientRect().right - x0; return d + hueco <= W && W - vel * d / (o === bus ? velBus : VEL) >= hueco; })) return;
       if(n !== bus) n.style.animationDuration = ((W + n.offsetWidth + 120) / VEL).toFixed(2) + "s";
-      if(senalEv && n.contains(senalEv)){ if(senalPaso) siguienteSenal(); senalPaso = true; cambiarSenal(); } // aún está fuera de la pantalla
+      if(senalEv && n.contains(senalEv)){ if(evento === "nuevo" && (fiesta > .3 || cuentaFeliz)) senalFiesta = !senalFiesta; else senalFiesta = false; if(!senalFiesta){ if(senalPaso) siguienteSenal(); senalPaso = true; } cambiarSenal(); } // aún está fuera de la pantalla
       if(n.classList.contains("cartel--curva")) siguienteCurva();
       n.classList.add("al-paso"); if(n.classList.contains("valla")) vallaProx = performance.now() + VALLA_CADA; else filaUlt = n; // la valla va intercalada: después sigue lo que tocaba
-      filaEspera = !evento ? (n === bus ? 5 : 2.5) : n === bus ? 4 : fila.length > 2 ? 0 : 9;
+      filaEspera = !evento || evento === "nuevo" ? (n === bus ? 5 : 2.5) : n === bus ? 4 : fila.length > 2 ? 0 : 9;
     }
     if(esc.getAnimations) setInterval(enFila, 200);
     // El letrero cambia de texto cuando está fuera de la pantalla
+    // Año nuevo: pasan todos los letreros, como en claro u oscuro. El de los kilómetros se turna con "Próximo destino 2027", que al llegar el contador a cero dice "¡Feliz 2027!" (pedido de Leonardo, 30 dic 2026)
+    var cuentaFeliz = false;
+    function felizEnCamino(){
+      var q = senalEv && senalEv.getBoundingClientRect();
+      if(q && !quieto.matches && senalFiesta && q.width && q.left < window.innerWidth && q.right > 0){ // va pasando: cambia ahí mismo, con un fundido
+        senalEv.animate([{ opacity: 1 }, { opacity: 0 }], 250).onfinish = function(){ cambiarSenal(true); senalEv.animate([{ opacity: 0 }, { opacity: 1 }], 350); }; return;
+      }
+      senalFiesta = false; filaUlt = null; filaEspera = 0; cambiarSenal(); // es lo próximo que pasa
+    }
     function cambiarSenal(ya){
       if(!senalEv) return;
-      var v = fiesta > .3 ? evento : "", h = v === "valentin" ? '<span style="grid-column:1/-1">' + EV_T.destino + ": " + EV_T.juntos + "</span>" : v === "navidad" || diaYNoche(v) ? '<span style="grid-column:1/-1">' + EV_T[v] + "</span>" : v === "nuevo" ? '<span style="grid-column:1/-1">' + EV_T.destino + " " + anioNuevo() + "</span>" : senalBase;
+      var v = fiesta > .3 || evento === "nuevo" && cuentaFeliz ? evento : "", h = v === "valentin" ? '<span style="grid-column:1/-1">' + EV_T.destino + ": " + EV_T.juntos + "</span>" : v === "navidad" || diaYNoche(v) ? '<span style="grid-column:1/-1">' + EV_T[v] + "</span>" : v === "nuevo" && (senalFiesta || quieto.matches) ? '<span style="grid-column:1/-1">' + (cuentaFeliz ? EV_T.feliz.replace("{a}", anioNuevo()) : EV_T.destino + " " + anioNuevo()) + "</span>" : senalBase;
       if(senalEv._h === h) return;
       var q = senalEv.getBoundingClientRect();
       if(ya || quieto.matches || q.left > window.innerWidth || q.right < 0){ senalEv.innerHTML = h; senalEv._h = h; clearTimeout(senalEv._t); }
@@ -2542,7 +2551,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       viejos.forEach(function(n){ n.classList.add("ev-sale"); });
       setTimeout(function(){ viejos.forEach(function(n){ n.remove(); }); if(fv) fv.fin(); }, quieto.matches ? 0 : 1900);
       evento = v; if(v) esc.dataset.evento = v; else delete esc.dataset.evento;
-      fiesta = -1; arcoN++; filaUlt = null; filaEspera = 0; // lo de la festividad parte altiro
+      fiesta = -1; arcoN++; filaUlt = null; filaEspera = 0; cuentaFeliz = senalFiesta = false; // lo de la festividad parte altiro
       var caja = $(".van__caja", esc);
       if(v === "navidad"){
         var renos = "", x = [33, 53, 73], i;
@@ -2595,7 +2604,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       if(!caja){ var emb = $(".hero__logo .emblema"); emb.insertAdjacentHTML("beforeend", '<g class="cuenta-logo"></g>'); caja = emb.lastElementChild; }
       var modo = feliz ? "feliz" : "cuenta";
       if(caja.dataset.modo !== modo){
-        if(feliz && caja.dataset.modo === "cuenta" && fuegos) fuegos.fiesta();
+        cuentaFeliz = feliz; if(feliz && caja.dataset.modo === "cuenta"){ if(fuegos) fuegos.fiesta(); felizEnCamino(); } else cambiarSenal();
         caja.dataset.modo = modo;
         // cada número en su lugar fijo, para que no se muevan al cambiar
         caja.innerHTML = feliz ? '<text class="f" x="300" y="478">' + EV_T.feliz.replace("{a}", a) + "</text>" : '<text class="n" x="160" y="488"></text><text class="n" x="230" y="480">:</text><text class="n" x="300" y="488"></text><text class="n" x="370" y="480">:</text><text class="n" x="440" y="488"></text>';
