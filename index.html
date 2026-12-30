@@ -669,15 +669,15 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 [data-theme="dark"] .sv-pareja{filter:brightness(.74)}
 .sv-focos .luz g{animation:foquitos-g 1.7s ease-in-out infinite alternate}.sv-focos .luz g+g{animation-delay:-.9s}
 @keyframes foquitos-g{from{opacity:.7}to{opacity:1}}
-/* Avioneta: cruza la pantalla con el cartel detrás y suelta pétalos; vuelve por lo alto, más lejos, con el cartel sin texto. Solo de día y en computador. Ciclo de 27 s, igual que el Viejo Pascuero */
+/* Avioneta: cruza la pantalla con el cartel detrás y suelta pétalos; vuelve por lo alto, más lejos, con el cartel sin texto. De día y de noche, solo en computador; pasa por delante de la luna (z-index 1 o 2). Ciclo de 27 s, igual que el Viejo Pascuero */
 .sv-vuelo{position:absolute;left:0;top:0;z-index:3;--tw:clamp(210px,17vw,300px);pointer-events:none;animation:sv-y 27s 2s infinite both}
 .escena .sv-vuelo{--desde:.2}
 .sv-vuelo__x{position:relative;width:var(--tw);animation:sv-x 27s linear 2s infinite both;transform-origin:0 0;will-change:transform}
-.sv-vuelo__o{transition:opacity 1.8s linear;animation:sv-planea 2.8s ease-in-out infinite alternate}
+.sv-vuelo__o{transition:opacity 1.8s linear,filter 1.8s linear;animation:sv-planea 2.8s ease-in-out infinite alternate}
 .sv-avion{display:block;width:100%;aspect-ratio:540/201;background:url(img/eventos/avioneta.webp) 0 0/100% 100% no-repeat}
 /* mismo recorrido, alturas y tiempos que el trineo (trineo-x, trineo-y): cruza cerca, sube por detrás del logo y vuelve chica y lejos, con el cartel sin texto */
 @keyframes sv-x{0%{transform:translate3d(calc(-1*var(--tw)),0,0) rotate(1deg)}53%{transform:translate3d(calc(100vw + 1.75*var(--tw)),0,0) rotate(-9deg)}53.01%,60%{transform:translate3d(calc(100vw + .4*var(--tw)),0,0) scale(-.5,.5) rotate(-3deg)}97%,100%{transform:translate3d(calc(-1.4*var(--tw)),0,0) scale(-.5,.5) rotate(3deg)}}
-@keyframes sv-y{0%{transform:translate3d(0,60vh,0);animation-timing-function:cubic-bezier(.72,0,.95,.62)}53%{transform:translate3d(0,17vh,0)}53.01%,60%{transform:translate3d(0,calc(9vh + var(--ret,0vh)),0)}97%,100%{transform:translate3d(0,calc(11vh + var(--ret,0vh)),0)}}
+@keyframes sv-y{0%{transform:translate3d(0,60vh,0);animation-timing-function:cubic-bezier(.72,0,.95,.62)}53%{transform:translate3d(0,17vh,0)}53.01%,60%{transform:translate3d(0,calc(9vh + var(--ret,0vh)),0);animation-timing-function:ease-in-out}74%{transform:translate3d(0,calc(9.8vh + var(--ret,0vh) + var(--luna-y,0px)),0);animation-timing-function:ease-in-out}80.5%{transform:translate3d(0,calc(10.1vh + var(--ret,0vh)),0);animation-timing-function:linear}97%,100%{transform:translate3d(0,calc(11vh + var(--ret,0vh)),0)}} /* --luna-y: de noche baja un poco al 74 % para cruzar por delante de la luna */
 @keyframes sv-texto{0%,53%{color:#fff}53.01%,100%{color:transparent}}
 @keyframes sv-planea{from{transform:translate3d(0,-3px,0) rotate(-.5deg)}to{transform:translate3d(0,4px,0) rotate(.7deg)}}
 .sv-tela{position:absolute;right:97%;top:55%;height:0;font:800 calc(var(--tw)*.115)/1 var(--f,Overpass,sans-serif)}
@@ -689,14 +689,15 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 /* Pétalos: cada uno cae cuando la avioneta pasa por encima (--t). Los del camino se van con él; los de la van se quedan un momento */
 .sv-petalos{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
 .escena .sv-petalos{--desde:.2;--baja:0vh}
-.sv-petalos>div{transition:opacity 1.8s linear}
+.sv-petalos>div{transition:opacity 1.8s linear,filter 1.8s linear}
 .sv-petalos i{position:absolute;left:var(--x);bottom:var(--b);width:var(--w);aspect-ratio:1/.8;opacity:0;animation:sv-cae 27s calc(2s + var(--t)) infinite both}
 .sv-petalos i.en-van{animation-name:sv-posa}
 .sv-petalos b{display:block;width:100%;height:100%;border-radius:85% 12% 80% 45%;background:linear-gradient(135deg,var(--c1),var(--c2));animation:sv-gira 27s linear calc(2s + var(--t)) infinite both}
 @keyframes sv-cae{0%{transform:translate3d(0,calc(var(--b) - var(--h) + var(--baja)),0);opacity:0;animation-timing-function:ease-in}1%{opacity:1}5%{transform:translate3d(var(--v),calc((var(--b) - var(--h) + var(--baja))*.72),0);animation-timing-function:ease-in-out}10%{transform:translate3d(calc(var(--v)*-.8),calc((var(--b) - var(--h) + var(--baja))*.36),0);animation-timing-function:ease-in-out}15%{transform:none;opacity:1;animation-timing-function:linear}21%{opacity:1}25%,100%{transform:translate3d(-576px,0,0);opacity:0}}
 @keyframes sv-posa{0%{transform:translate3d(0,calc(var(--b) - var(--h) + var(--baja)),0);opacity:0;animation-timing-function:ease-in}1%{opacity:1}5%{transform:translate3d(var(--v),calc((var(--b) - var(--h) + var(--baja))*.5),0);animation-timing-function:ease-in-out}9%{transform:none;opacity:1}30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translate3d(-46px,-10px,0)}}
 @keyframes sv-gira{0%{transform:rotate(var(--g)) rotateX(0) rotateY(0)}15%,100%{transform:rotate(calc(var(--g) + 300deg)) rotateX(410deg) rotateY(200deg)}}
-[data-theme="dark"] :is(.sv-vuelo__o,.sv-petalos>div),.escena[data-clima="tormenta"] :is(.sv-vuelo__o,.sv-petalos>div){opacity:0}
+[data-theme="dark"] :is(.sv-vuelo__o,.sv-petalos>div){filter:brightness(.84)}[data-theme="dark"] .sv-vuelo{--luna-y:46px}[data-theme="dark"] .sv-tela svg{stroke:#aab4bc} /* de noche, con menos luz */
+.escena[data-clima="tormenta"] :is(.sv-vuelo__o,.sv-petalos>div){opacity:0}
 @media (max-height:760px){.sv-vuelo{top:7vh;--ret:-7vh}.escena .sv-petalos{--baja:7vh}}
 @media (max-width:860px){.sv-puesto,.sv-vuelo,.sv-petalos{display:none!important}}
 @media (max-height:500px) and (pointer:coarse){.sv-vuelo,.sv-petalos{display:none!important}}
