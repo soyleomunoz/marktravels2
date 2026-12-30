@@ -9,12 +9,14 @@ window.PROXIMO = function(K){
   var est = { eq: "", on: false, clave: "" }, ocupado = false, M = null, frente = 0, reloj = 0, quiere = true; // al entrar o recargar, siempre parte afuera, con sus fotos (pedido de Leonardo, 29 dic 2026)
   function nodo(html){ var d = document.createElement("div"); d.innerHTML = html; return d.firstElementChild; }
   function fondo(n){ return ' style="background-image:url(' + K.raiz + "img/proximo/" + n + '.webp)"'; }
-  var DRON = "<b" + fondo("dron") + '></b><b class="h"' + fondo("dron-helices") + "></b><s></s><s></s>";
+  function pieza(c, n){ return '<b class="' + c + '"' + fondo(n) + "></b>"; }
+  // De atrás hacia adelante: brazo derecho, cuerpo con patas y gancho, y brazo izquierdo. Cada brazo lleva su motor y sus hélices, y se pliega (.plegado) para caber por la abertura
+  var DRON = pieza("bd", "dron-brazos") + '<u class="ud">' + pieza("hd", "dron-aspas") + pieza("md", "dron-brazos") + "<s></s></u>" + pieza("", "dron-cuerpo") + pieza("bi", "dron-brazos") + '<u class="ui">' + pieza("hi", "dron-aspas") + pieza("mi", "dron-brazos") + "<s></s></u>";
 
   var px = nodo('<div class="px"><div class="px-luz"><svg><defs><linearGradient id="px-g" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3cf" stop-opacity=".78"/><stop offset=".3" stop-color="#fff3cf" stop-opacity=".3"/><stop offset="1" stop-color="#fff3cf" stop-opacity=".13"/></linearGradient></defs><polygon fill="url(#px-g)"/><polygon fill="url(#px-g)" opacity=".45"/></svg><canvas></canvas></div>'
     + '<div class="px-sube"><div class="px-cuelga"><div class="px-fotos"><svg class="px-hilos"><path/></svg><svg class="px-hilos"><path/></svg><figure class="px-f"><img alt=""><figcaption></figcaption></figure><figure class="px-f"><img alt=""><figcaption></figcaption></figure></div></div>'
     + '<div class="px-x"><div class="px-y"><div class="px-dron" style="visibility:hidden">' + DRON + "</div></div></div></div></div>");
-  var techo = nodo('<div class="px-techo"><i class="px-proy"' + fondo("proyector") + '></i><div class="px-dron" style="position:absolute">' + DRON + '</div><i class="px-base"></i></div>');
+  var techo = nodo('<div class="px-techo"><i class="px-proy"' + fondo("proyector") + '></i><div class="px-dron plegado" style="position:absolute">' + DRON + '</div><i class="px-base"></i></div>');
   esc.insertBefore(px, $(".calzada", esc).nextSibling); caja.insertBefore(techo, caja.firstChild); esc.classList.add("con-px");
   var luz = $(".px-luz", px), haces = [].slice.call(luz.querySelectorAll("polygon")), hilos = px.querySelectorAll(".px-hilos"), fotos = $(".px-fotos", px), cuelga = $(".px-cuelga", px), F = px.querySelectorAll(".px-f"),
       ejeX = $(".px-x", px), ejeY = $(".px-y", px), vuelo = $(".px-dron", ejeY), parque = $(".px-dron", techo), proy = $(".px-proy", techo);
@@ -59,8 +61,8 @@ window.PROXIMO = function(K){
     for(var tol = 60; tol < 2e4; tol *= 200) for(var w = Math.min(360, W * .2); w >= (tol > 60 ? 150 : 185); w -= 3) for(var k = 1.62; k > 1.36; k -= .08) for(var sube = 0; sube <= 72; sube += 12){ // lo más grande que quepa: si falta espacio, más solapadas o un poco más arriba, donde el capó se aleja
       var alto = Math.round((w - 12) * .75 + 6 + 24), s = .82, D = B - sube, largo = frenteVan({ x: 0, y: vy, w: vw }, D - alto * .07) + w * k; vx = Math.min(v0, Math.max(izq, Math.round((W - largo) / 2))); V = { x: vx, y: vy, w: vw }; var R = vx + largo, L = R - w * k, a = { x: R - w, y: D - alto, s: 1 }, b = { x: R - w * k, y: D - alto * s - alto * .07, s: s };
       if(R > tope || Math.abs(vx - (W - R)) > tol || a.y < techoEn(a.x, a.x + w) || b.y < techoEn(b.x, b.x + w * s)) continue;
-      var dw = Math.max(104, Math.min(vw * .25, w * .66)), dh = dw * 156 / 556, dy = a.y - dh * .8 - 14;
-      for(var n = 0, x0 = a.x - dw * .3, dx = x0; n < 60; n++, dx = x0 + (n % 2 ? -1 : 1) * Math.ceil(n / 2) * 5) if(dx >= b.x && dx <= R - dw) if(dy >= techoEn(dx, dx + dw)) return { V: V, corre: vx - v0, sx: Math.max(70, Math.min(W * .1, (vx - senal) / 2 + 20)), w: w, h: alto, a: a, b: b, R: R, tope: tope, B: D, dw: dw, dh: dh, dx: dx, dy: dy, px0: vx + vw * .57 - dw / 2, py0: vy + vw / 2.413 * .011 - 2 - dh, lx: vx + vw * (.57 + .12 * .56), ly: vy - 2 - vw * .12 * 140 / 257 * .64 + vw / 2.413 * .011, cx: cx };
+      var dw = Math.min(vw * .195, w * .66), dh = dw * 156 / 556, dy = a.y - dh * .8 - 14;
+      for(var n = 0, x0 = a.x - dw * .3, dx = x0; n < 60; n++, dx = x0 + (n % 2 ? -1 : 1) * Math.ceil(n / 2) * 5) if(dx >= b.x && dx <= R - dw) if(dy >= techoEn(dx, dx + dw)) return { V: V, corre: vx - v0, sx: Math.max(70, Math.min(W * .1, (vx - senal) / 2 + 20)), w: w, h: alto, a: a, b: b, R: R, tope: tope, B: D, dw: dw, dh: dh, dx: dx, dy: dy, px0: vx + vw * .57 - dw * .491, py0: vy + vw / 2.413 * .011 - 2 - dh, lx: vx + vw * (.57 + .12 * .56), ly: vy - 2 - vw * .12 * 140 / 257 * .64 + vw / 2.413 * .011, cx: cx };
     }
     return null;
   }
@@ -186,8 +188,16 @@ window.PROXIMO = function(K){
   }
 
   // El dron o el proyector sube desde adentro del techo, o se guarda ahí
-  function sacar(eq){ var e = eq === "cine" ? proy : parque; techo.dataset.eq = eq; px.dataset.eq = eq; compas(); e.style.visibility = "visible"; return mover(e, [{ transform: "translateY(115%)" }, { transform: "translateY(0)" }], eq === "cine" ? 700 : 420, SALE); }
-  function meter(eq){ var e = eq === "cine" ? proy : parque; return mover(e, [{ transform: "translateY(0)" }, { transform: "translateY(115%)" }], 450).then(function(){ e.style.visibility = "hidden"; delete techo.dataset.eq; delete px.dataset.eq; }); }
+  // El dron pasa por la abertura con los brazos plegados: los abre apenas asoman, y para guardarse los recoge antes de bajar (pedido de Leonardo, 29 dic 2026)
+  function sacar(eq){
+    var c = eq === "cine", e = c ? proy : parque; techo.dataset.eq = eq; px.dataset.eq = eq; compas(); e.style.visibility = "visible";
+    if(!c){ parque.classList.add("plegado"); espera(230).then(function(){ parque.classList.remove("plegado"); }); }
+    return Promise.all([mover(e, [{ transform: "translateY(115%)" }, { transform: "translateY(0)" }], c ? 700 : 520, SALE), espera(c ? 0 : 700)]);
+  }
+  function meter(eq){
+    var c = eq === "cine", e = c ? proy : parque; if(!c) parque.classList.add("plegado");
+    return espera(c ? 0 : 520).then(function(){ return mover(e, [{ transform: "translateY(0)" }, { transform: "translateY(115%)" }], 450); }).then(function(){ e.style.visibility = "hidden"; delete techo.dataset.eq; delete px.dataset.eq; });
+  }
 
   function prender(eq, clave){
     est.cine = eq === "cine";

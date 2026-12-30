@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-91rifEEdhEFY1wGwjzf+ZDyJe5XHQ/gdMTcZNnshyGw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-so26vaXAyurcpOx0A5i+BWg2QqCSZhiPZOTKgFCvz18='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -495,7 +495,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (min-width:861px) and (min-height:501px) and (max-height:820px){
   .hero{--vw:clamp(262px,min(40vw,74vh),600px)}
   .hero__in{padding-top:calc(var(--nav) + 2.6vh)}
-  .hero h1{font-size:min(clamp(2.35rem,4.75vw,4.15rem),8.2vh)}
+  .hero h1{font-size:min(clamp(2.35rem,4.75vw,4.15rem),8.2vh);max-width:9.55em}
   .sello{margin-bottom:1.9vh}.hero .sub{margin-top:1.9vh}.hero__cta{margin-top:2.8vh}.hero__txt .ev-venta{margin-top:1.8vh}.hero__txt .cuenta-nuevo{margin-top:1.8vh}
 }
 @media (min-width:861px) and (min-height:501px) and (max-height:740px){
@@ -2362,7 +2362,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     })();
     // Fotos del próximo destino delante de la van, solo en computador: el dron (día) y el proyector (noche) están en assets/proximo.js y .css. Al cambiar alguno, subir VP.
     (function(){
-      var VP = "?v=10", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
+      var VP = "?v=11", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
       function cargar(){
         if(ya || !ancho.matches || !esc.animate && !quieto.matches) return; ya = true;
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/proximo.css" + VP; document.head.appendChild(l);

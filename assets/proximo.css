@@ -7,16 +7,26 @@
 .px-techo{position:absolute;left:42%;width:30%;bottom:98.9%;height:24%;overflow:hidden;pointer-events:none}
 .px-techo i{position:absolute;bottom:0;background:0 100%/100% auto no-repeat}
 .px-base{left:35%;width:30%;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(#59636c,#1d242a)!important;opacity:0;transition:opacity .5s linear}
-.px-techo[data-eq] .px-base{opacity:1}
-.px-techo .px-dron{left:50%;width:var(--dw);translate:-50% 0;bottom:2px;visibility:hidden}
+.px-techo[data-eq] .px-base{opacity:1;transition-duration:.12s}
+.px-techo .px-dron{left:50%;width:var(--dw);translate:-49.1% 0;bottom:2px;visibility:hidden}
 .px-techo .px-proy{left:calc(50% - var(--vw)*.12*.426);width:calc(var(--vw)*.12);aspect-ratio:257/140;bottom:2px;visibility:hidden}
 
 .px-dron{width:var(--dw);aspect-ratio:556/156}
 .px-dron b{position:absolute;inset:0;background:0 0/100% 100% no-repeat}
+/* Brazos plegables: el dron cabe por la abertura del techo (.px-base) solo con los brazos y las hélices recogidos (.plegado). El izquierdo se dobla por delante del cuerpo; el derecho, por detrás */
+.px-dron u{position:absolute;inset:0}
+.px-dron .bi{clip-path:inset(0 63.9% 0 24.9%);transform-origin:35.8% 0}.px-dron .bd{clip-path:inset(0 24.7% 0 69.5%);transform-origin:70.9% 0}
+.px-dron .mi{clip-path:inset(0 75% 0 0)}.px-dron .md{clip-path:inset(0 0 0 75.1%)}
+.px-dron .hi{clip-path:inset(0 60% 0 0);transform-origin:19.8% 0}.px-dron .hd{clip-path:inset(0 0 0 60%);transform-origin:81.3% 0}
+.px-dron u,.px-dron .bi,.px-dron .bd{transition:transform .46s cubic-bezier(.45,0,.25,1)}
+.px-dron .hi,.px-dron .hd{transition:transform .3s cubic-bezier(.45,0,.25,1) .16s,opacity .35s linear}
+.px-dron.plegado .hi,.px-dron.plegado .hd{transform:scaleX(.16);transition-delay:0s}
+.px-dron.plegado .ui{transform:translateX(21.6%)}.px-dron.plegado .bi{transform:scaleX(-1)}
+.px-dron.plegado .ud{transform:translateX(-14.1%)}.px-dron.plegado .bd{transform:scaleX(-2.25)}
 .px-dron s{position:absolute;top:1.5%;width:37%;height:12%;border-radius:50%;opacity:0;background:radial-gradient(closest-side,rgba(40,48,55,.16),rgba(40,48,55,.34) 82%,transparent);transition:opacity .35s linear}
-.px-dron s:nth-of-type(1){left:.4%}.px-dron s:nth-of-type(2){left:62.5%}
+.px-dron .ui s{left:.4%}.px-dron .ud s{left:62.5%}
 .px-dron.gira s{opacity:1;animation:px-helice .09s linear infinite alternate}
-.px-dron .h{transition:opacity .35s linear}.px-dron.gira .h{opacity:0}
+.px-dron.gira :is(.hi,.hd){opacity:0}
 @keyframes px-helice{to{transform:scaleX(.94)}}
 
 .px-sube{left:0;top:0;width:0;height:0}
