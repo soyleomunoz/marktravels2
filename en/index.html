@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-he0/dKoMCMZcdfV6EgU8t70vV0Y9SGbwcsqWNJRtlzc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-3+Pc+6K5+AG9z3HZ3qD2Qe4Caxi8OaMFK2kYbCUis28='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Group trips and bus hire from Santiago</title>
@@ -855,15 +855,16 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .guia{container-type:inline-size;overflow:hidden;border-radius:var(--r);background:var(--bg);border:1px solid var(--linea)}
 .guia__in{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);height:100%}
 .guia__ver{position:relative;display:block;width:100%;aspect-ratio:9/16;min-height:100%;background:#10161c;overflow:hidden}
-.guia__ver img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%;transition:transform .5s var(--sale)}
+.guia__ver :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%;transition:transform .5s var(--sale)}
+.guia__ver video{opacity:0;pointer-events:none;transition:transform .5s var(--sale),opacity .3s ease}.guia__ver.muestra video{opacity:1} /* con el mouse encima: 3 segundos sin sonido */
 /* Botón abajo a la izquierda: no tapa la cara, los subtítulos ni la marca de agua */
 .guia__ver i{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:999px;background:rgba(246,248,249,.95);color:#121b23;font-style:normal;font-weight:700;font-size:.86rem;line-height:1.1;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(0,0,0,.65);transition:transform .16s var(--sale)}
 .guia__ver i>span:first-child{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rojo);color:#fff}
 .guia__ver small{display:block;font-size:.72rem;font-weight:600;color:#4b5762;font-variant-numeric:tabular-nums}
 .guia__ver .ic{width:14px;height:14px;margin-left:2px}.guia__ver:active i{transform:scale(.96)}
 .guia__ver:focus-visible{outline:3px solid var(--rojo-tx);outline-offset:-5px}
-@media (hover:hover) and (pointer:fine){.guia__ver:hover img{transform:scale(1.03)}.guia__ver:hover i{transform:scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.guia__ver img,.guia__ver i{transition:none}}
+@media (hover:hover) and (pointer:fine){.guia__ver:hover :is(img,video){transform:scale(1.03)}.guia__ver:hover i{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.guia__ver :is(img,video),.guia__ver i{transition:none}}
 .guia__txt{align-self:center;padding:clamp(20px,2.4vw,34px)}
 .guia p{margin-top:12px;color:var(--mu);line-height:1.5;max-width:46ch}.guia .btn{margin-top:20px}
 @container (max-width:479px){
@@ -1331,7 +1332,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       <!-- Mara y proponer destino van juntos, al lado del viaje o en la fila siguiente según cuántos viajes haya -->
       <div class="viajes__lado">
         <div class="guia" id="guia"><div class="guia__in">
-          <a class="guia__ver" id="ver-mara" href="../img/viajes/mara.mp4" aria-label="Watch Mara’s video (in Spanish)" data-ia="aria-label:guia_ver"><img src="../img/viajes/mara.webp" width="720" height="1280" loading="lazy" decoding="async" alt=""><i aria-hidden="true"><span><svg class="ic"><use href="#i-play"/></svg></span><span><span data-i="mara_boton">Watch video</span><small>0:49</small></span></i></a>
+          <a class="guia__ver" id="ver-mara" href="../img/viajes/mara.mp4" aria-label="Watch Mara’s video (in Spanish)" data-ia="aria-label:guia_ver"><img src="../img/viajes/mara.webp" width="720" height="1280" loading="lazy" decoding="async" alt=""><video src="../img/viajes/mara-muestra.mp4" width="480" height="854" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i aria-hidden="true"><span><svg class="ic"><use href="#i-play"/></svg></span><span><span data-i="mara_boton">Watch video</span><small>0:49</small></span></i></a>
           <div class="guia__txt">
             <h3 data-i="guia_h">Mara goes with you on every trip</h3>
             <p data-i="guia_p">She is the Mark Travels guide and coordinator. She organises the departure, answers your messages and goes with the group.</p>
@@ -2972,6 +2973,19 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
   $("#ver-mara").addEventListener("click", function(e){ if(e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); var d = $("#video-mara"), v = $("video", d); d.classList.remove("mando"); abrir(d, this); d.focus({ preventScroll: true }); /* que la X no parta marcada */ v.currentTime = 0; v.muted = false; var p = v.play(); if(p) p.catch(function(){ if(d.open) mandoMara(true); }); });
   // al acercar el mouse o apoyar el dedo se adelanta la descarga, para que parta altiro
   ["pointerenter", "touchstart"].forEach(function(t){ $("#ver-mara").addEventListener(t, function(){ $("#video-mara video").preload = "auto"; }, { once: true, passive: true }); });
+  // Con el mouse encima, la tarjeta muestra los primeros 3 segundos, sin sonido y una vez; al terminar o al salir vuelve la foto (pedido de Leonardo, 30 dic 2026)
+  (function(a){
+    var v = $("video", a), quieto = window.QUIETO, dentro = false; if(!v || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    v.muted = true;
+    if("IntersectionObserver" in window){ var o = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ o.disconnect(); v.preload = "auto"; } }, { rootMargin: "200px" }); o.observe(a); }
+    function fin(){ dentro = false; a.classList.remove("muestra"); setTimeout(function(){ if(!dentro) v.pause(); }, 300); }
+    a.addEventListener("pointerenter", function(e){
+      if(e.pointerType !== "mouse" || quieto && quieto.matches) return;
+      dentro = true; try{ v.currentTime = 0; }catch(x){} var p = v.play(); if(p) p.catch(function(){});
+    });
+    v.addEventListener("playing", function(){ if(dentro) a.classList.add("muestra"); });
+    v.addEventListener("ended", fin); a.addEventListener("pointerleave", fin); a.addEventListener("click", fin);
+  })($("#ver-mara"));
   var mandoMara = (function(d){
     var v = $("video", d), b = $("[data-v=play]", d), so = $("[data-v=sonido]", d), r = $("input", d), t = $(".vmando__t", d), T0 = 0, arrastra = false;
     function ver(si){ clearTimeout(T0); d.classList.toggle("mando", si); if(si && !v.paused) T0 = setTimeout(function(){ if(!v.paused && !arrastra && !$(".vmando :focus-visible", d)) ver(false); else if(!v.paused) ver(true); }, 3500); }
