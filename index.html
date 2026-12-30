@@ -340,16 +340,14 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .valla__logo{justify-self:start;display:inline-flex;flex-direction:column;align-items:flex-end;font:800 1.72em/1.05 'Syne',system-ui,sans-serif;letter-spacing:-.02em;color:#fff;white-space:nowrap}
 .valla__logo b{font-weight:800;color:#00c2e0}
 .valla__logo small{margin:3px -.22em 0 0;font:500 .42em/1.3 'DM Sans',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a8d8ff}
-.valla__txt{font:500 1.12em/1.24 'DM Sans',system-ui,sans-serif;white-space:nowrap}
-.valla__url{margin:.12em -1.1em 0;padding:.32em 1.1em .36em;font:500 1em/1.2 'DM Sans',system-ui,sans-serif;background:linear-gradient(90deg,#0a4bda,#0b5ee0);color:#fff}
-.valla__url{display:flex;align-items:center;justify-content:space-between;gap:.9em;white-space:nowrap}
-.valla__url b{display:inline-flex;align-items:center;gap:.3em;margin-right:-.45em;padding:.2em .6em;border-radius:2em;background:#fff;color:#0a4bda;font-size:.86em;font-weight:500}.valla__url .ic{width:1.15em;height:1.15em;fill:currentColor}
-.valla__url .con-dedo{display:none}@media (hover:none){.valla__url .con-mouse{display:none}.valla__url .con-dedo{display:inline-flex}}
+.valla__txt{font:500 1.22em/1.2 'DM Sans',system-ui,sans-serif;white-space:nowrap}
+.valla__btn{justify-self:start;display:inline-flex;align-items:center;gap:.4em;margin-bottom:.72em;padding:.36em .9em;border-radius:2em;background:#00c2e0;color:#050d1f;font:500 1.06em/1.2 'DM Sans',system-ui,sans-serif;white-space:nowrap;transition:background-color .15s}.valla__btn .ic{width:1.15em;height:1.15em;fill:currentColor}
+.valla__btn .con-dedo{display:none}@media (hover:none){.valla__btn .con-mouse{display:none}.valla__btn .con-dedo{display:block}}
 .valla i{position:absolute;z-index:1;top:-13px;width:20px;height:7px;margin-left:-10px;border-radius:4px 4px 2px 2px;background:#56636f}.valla i::before{content:"";position:absolute;left:9px;top:6px;width:2px;height:9px;background:#56636f}
 .valla i:nth-of-type(1){left:20%}.valla i:nth-of-type(2){left:50%}.valla i:nth-of-type(3){left:80%}
 [data-theme="dark"] .valla i{background:#ffeec2;box-shadow:0 0 10px 2px rgba(255,236,186,.55)}
 [data-theme="dark"] .valla a::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(34% 74% at 20% 0,rgba(255,240,205,.26),transparent),radial-gradient(34% 74% at 50% 0,rgba(255,240,205,.26),transparent),radial-gradient(34% 74% at 80% 0,rgba(255,240,205,.26),transparent)}
-@media (hover:hover){.valla a:hover .valla__url{background:#1e6fff}}
+@media (hover:hover){.valla a:hover .valla__btn{background:#fff}}
 .hero__in{pointer-events:none}.hero__in :is(a,button,.hero__txt>*,.hero__logo>*){pointer-events:auto} /* para que se pueda tocar lo que pasa por el camino */
 /* Lo que pasa por el camino sale de a uno, con su espacio: el turno lo da enFila() */
 .al-paso{animation:al-paso 9s linear forwards}
@@ -554,7 +552,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
   .hero__cta{margin-top:20px;gap:10px}
   .van{left:9%}
   .cartel{padding-bottom:26px}.cartel img{width:62px}.cartel--vel{padding-bottom:24px}.cartel--vel svg{width:36px}
-  .valla{padding-bottom:calc(var(--vw)*.12);font-size:.7rem}.valla a{gap:.34em;padding-top:.55em}.valla__url{padding-block:.2em}.valla::before,.valla::after{width:6px}.valla i{transform:scale(.7);transform-origin:50% 100%}
+  .valla{padding-bottom:calc(var(--vw)*.12);font-size:.7rem}.valla a{gap:.34em;padding-top:.55em}.valla__btn{margin-bottom:.55em;padding-block:.28em}.valla::before,.valla::after{width:6px}.valla i{transform:scale(.7);transform-origin:50% 100%}
   .letrero{padding-bottom:30px}.letrero .senal{font-size:.86rem} /* pasa por debajo de los botones */
   .bus.al-paso{animation-duration:3.6s}
 }
@@ -1166,7 +1164,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     <div class="letrero"><span class="senal"><span>Los Andes</span><b>80</b><span>Mendoza</span><b>355</b></span></div>
     <div class="cartel cartel--curva"><img alt="" width="96" height="96"><p></p></div>
     <div class="cartel cartel--vel"><svg viewBox="0 0 602 602"><circle cx="301" cy="301" r="300" fill="#e63228"/><circle cx="301" cy="301" r="228" fill="#fff"/><text x="294" y="425" text-anchor="middle">80</text></svg></div>
-    <div class="valla"><i></i><i></i><i></i><a href="https://gestixpro.cl/" target="_blank" rel="noopener sponsored" tabindex="-1" draggable="false"><span class="valla__logo"><span>Gestix<b>Pro</b></span><small data-i="valla_sub">Agencia Digital</small></span><span class="valla__txt" data-i="valla_txt">Sitios web, software y apps</span><span class="valla__url">gestixpro.cl<b class="con-mouse"><svg class="ic" aria-hidden="true"><use href="#i-clic"/></svg><span data-i="valla_clic">Haz clic aquí</span></b><b class="con-dedo"><svg class="ic" aria-hidden="true"><use href="#i-toca"/></svg><span data-i="valla_toca">Toca aquí</span></b></span></a></div>
+    <div class="valla"><i></i><i></i><i></i><a href="https://gestixpro.cl/#portafolio" target="_blank" rel="noopener sponsored" tabindex="-1" draggable="false"><span class="valla__logo"><span>Gestix<b>Pro</b></span><small data-i="valla_sub">Agencia Digital</small></span><span class="valla__txt" data-i="valla_txt">¿Tu negocio sin web?</span><span class="valla__btn"><span data-i="valla_btn">La quiero</span><svg class="ic con-mouse" aria-hidden="true"><use href="#i-clic"/></svg><svg class="ic con-dedo" aria-hidden="true"><use href="#i-toca"/></svg></span></a></div>
     <div class="baranda"></div>
     <div class="calzada"></div>
     <div class="veh bus"><i class="rin" style="--x:21.21;--y:84.43;--dm:4.943"></i><i class="rin" style="--x:71.523;--y:84.177;--dm:4.943"></i><i class="rin" style="--x:81.999;--y:84.304;--dm:4.943"></i></div>
