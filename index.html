@@ -780,15 +780,19 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .guia__in{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);height:100%}
 .guia__ver{position:relative;display:block;width:100%;aspect-ratio:9/16;min-height:100%;background:#10161c;overflow:hidden}
 .guia__ver img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%;transition:transform .5s var(--sale)}
-.guia__ver i{position:absolute;inset:0;margin:auto;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:rgba(246,248,249,.94);color:#121b23;box-shadow:0 12px 28px -10px rgba(0,0,0,.6);transition:transform .16s var(--sale)}
-.guia__ver .ic{width:26px;height:26px;margin-left:3px}.guia__ver:active i{transform:scale(.94)}
+/* Botón abajo a la izquierda: no tapa la cara, los subtítulos ni la marca de agua */
+.guia__ver i{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:999px;background:rgba(246,248,249,.95);color:#121b23;font-style:normal;font-weight:700;font-size:.86rem;line-height:1.1;white-space:nowrap;box-shadow:0 8px 20px -8px rgba(0,0,0,.65);transition:transform .16s var(--sale)}
+.guia__ver i>span:first-child{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--rojo);color:#fff}
+.guia__ver small{display:block;font-size:.72rem;font-weight:600;color:#4b5762;font-variant-numeric:tabular-nums}
+.guia__ver .ic{width:14px;height:14px;margin-left:2px}.guia__ver:active i{transform:scale(.96)}
 .guia__ver:focus-visible{outline:3px solid var(--rojo-tx);outline-offset:-5px}
-@media (hover:hover) and (pointer:fine){.guia__ver:hover img{transform:scale(1.03)}.guia__ver:hover i{transform:scale(1.06)}}
+@media (hover:hover) and (pointer:fine){.guia__ver:hover img{transform:scale(1.03)}.guia__ver:hover i{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.guia__ver img,.guia__ver i{transition:none}}
 .guia__txt{align-self:center;padding:clamp(20px,2.4vw,34px)}
 .guia p{margin-top:12px;color:var(--mu);line-height:1.5;max-width:46ch}.guia .btn{margin-top:20px}
 @container (max-width:479px){
   .guia__in{grid-template-columns:minmax(0,42%) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr auto}.guia__txt{display:contents}
+  .guia__ver i{left:7px;bottom:7px;gap:6px;padding:3px 10px 3px 3px;font-size:.76rem}.guia__ver i>span:first-child{width:24px;height:24px}.guia__ver .ic{width:11px;height:11px}.guia__ver small{display:none}
   .guia__ver{grid-row:1/5}.guia h3{grid-area:2/2;padding:18px 18px 0;font-size:1.4rem}.guia p{grid-area:3/2;padding:0 18px;font-size:1rem}.guia .btn{grid-area:5/1/6/3;margin:18px}
 }
 /* ============ Arriendo del bus completo ============ */
@@ -1251,7 +1255,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       <!-- Mara y proponer destino van juntos, al lado del viaje o en la fila siguiente según cuántos viajes haya -->
       <div class="viajes__lado">
         <div class="guia" id="guia"><div class="guia__in">
-          <a class="guia__ver" id="ver-mara" href="img/viajes/mara.mp4" aria-label="Ver el video de Mara" data-ia="aria-label:guia_ver"><img src="img/viajes/mara.webp" width="720" height="1280" loading="lazy" decoding="async" alt=""><i><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></i></a>
+          <a class="guia__ver" id="ver-mara" href="img/viajes/mara.mp4" aria-label="Ver el video de Mara" data-ia="aria-label:guia_ver"><img src="img/viajes/mara.webp" width="720" height="1280" loading="lazy" decoding="async" alt=""><i aria-hidden="true"><span><svg class="ic"><use href="#i-play"/></svg></span><span><span data-i="mara_boton">Ver video</span><small>0:49</small></span></i></a>
           <div class="guia__txt">
             <h3 data-i="guia_h">Mara te acompaña en cada viaje</h3>
             <p data-i="guia_p">Es la guía coordinadora de Mark Travels. Organiza la salida, responde tus mensajes y va con el grupo.</p>
