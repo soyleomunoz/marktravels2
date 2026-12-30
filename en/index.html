@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-TspWwF/XcrFg8gCF460iNfrfrYl2ED40i5YL28LAyYg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-4Wp+axfM2Ykf/bCGxXGkqsV5eY3SrP0ze4LOjj1N+sk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Group trips and bus hire from Santiago</title>
@@ -589,17 +589,13 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
   .hero{--vw:clamp(262px,min(40vw,74vh),600px)}
   .hero__in{padding-top:calc(var(--nav) + 2.6vh)}
   .hero h1{font-size:min(clamp(2.35rem,4.75vw,4.15rem),8.2vh);max-width:9.55em}
-  .sello{margin-bottom:1.9vh}.hero .sub{margin-top:1.9vh}.hero__cta{margin-top:2.8vh}.hero__txt .ev-venta{margin-top:1.8vh}.hero__txt .cuenta-nuevo{margin-top:1.8vh}
+  .sello{margin-bottom:1.9vh}.hero .sub{margin-top:1.9vh}.hero__cta{margin-top:2.8vh}.hero__txt .ev-venta{margin-top:1.8vh}
 }
 @media (min-width:861px) and (min-height:501px) and (max-height:740px){
   .hero__txt:has(.ev-venta:not(.ev-sale)) .sub{display:none}
   .hero:has(.saludo-arco:not(.ev-sale)) .emblema{translate:0 3.2vh}
-  .hero__txt:has(.cuenta-nuevo:not(.ev-sale)){display:flex;flex-wrap:wrap;align-items:center;align-content:center;column-gap:12px}
-  .hero__txt:has(.cuenta-nuevo:not(.ev-sale))>:not(.hero__cta,.cuenta-nuevo){flex:0 0 100%}
-  .hero__txt:has(.cuenta-nuevo:not(.ev-sale)) .hero__cta{flex-wrap:nowrap;gap:10px}.hero__txt:has(.cuenta-nuevo:not(.ev-sale)) .hero__cta .btn{padding-inline:20px}
-  .hero__txt .cuenta-nuevo{margin-top:2.8vh;padding:.5em .85em .4em;column-gap:.7em;font-size:.94rem}.hero__txt .cuenta-nuevo b{font-size:1.6rem}
 }
-@media (min-width:861px) and (min-height:501px) and (max-height:900px){.hero__txt:has(.cuenta-nuevo:not(.ev-sale)) .sub{display:none}}
+@media (min-width:861px) and (min-height:501px) and (max-height:900px){.hero:has(.escena[data-evento="nuevo"]) .sub{display:none}} /* los globos quedan lejos de los botones */
 .hero__txt>*{animation:sube .8s var(--sale) backwards;animation-delay:calc(var(--k)*80ms + 60ms)}
 @keyframes sube{from{opacity:0;transform:translateY(22px)}}
 
@@ -651,8 +647,8 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 /* sin reglas anidadas en ninguna parte: Chrome 109 (el último para Windows 7) no las entiende */
 .hero:is([data-ajuste="1"],[data-ajuste="2"],[data-ajuste="3"],[data-ajuste="4"]) .hero__in{padding-top:var(--nav);gap:10px}.hero:is([data-ajuste="1"],[data-ajuste="2"],[data-ajuste="3"],[data-ajuste="4"]) .emblema{max-width:clamp(104px,calc(var(--alto)*.155),160px)}.hero:is([data-ajuste="1"],[data-ajuste="2"],[data-ajuste="3"],[data-ajuste="4"]) .sello{margin-bottom:8px}.hero:is([data-ajuste="1"],[data-ajuste="2"],[data-ajuste="3"],[data-ajuste="4"]) .sub{margin-top:9px;line-height:1.38}.hero:is([data-ajuste="1"],[data-ajuste="2"],[data-ajuste="3"],[data-ajuste="4"]) .hero__cta{margin-top:14px}.hero:is([data-ajuste="1"],[data-ajuste="2"],[data-ajuste="3"],[data-ajuste="4"]) .hero__cta .btn{min-height:46px}
 .hero:is([data-ajuste="2"],[data-ajuste="3"],[data-ajuste="4"]) .emblema{max-width:clamp(96px,calc(var(--alto)*.138),140px)}
-.hero:is([data-ajuste="3"],[data-ajuste="4"]) .emblema{max-width:clamp(88px,calc(var(--alto)*.13),124px)}.hero:is([data-ajuste="3"],[data-ajuste="4"]) h1{font-size:clamp(1.8rem,8.3vw,2.6rem)}.hero:is([data-ajuste="3"],[data-ajuste="4"]) .sub{font-size:.98rem;line-height:1.34}.hero:is([data-ajuste="3"],[data-ajuste="4"]) .cuenta-nuevo{margin-top:8px;padding:.3em .8em .22em}
-.hero[data-ajuste="4"] .hero__in{gap:6px}.hero[data-ajuste="4"] .emblema{max-width:84px}.hero[data-ajuste="4"] .sello{margin-bottom:5px;font-size:.88rem}.hero[data-ajuste="4"] .sub{margin-top:6px;font-size:.92rem}.hero[data-ajuste="4"] .hero__cta{margin-top:10px}.hero[data-ajuste="4"] .hero__cta .btn{min-height:44px}.hero[data-ajuste="4"] .cuenta-nuevo b{font-size:1.4rem}
+.hero:is([data-ajuste="3"],[data-ajuste="4"]) .emblema{max-width:clamp(88px,calc(var(--alto)*.13),124px)}.hero:is([data-ajuste="3"],[data-ajuste="4"]) h1{font-size:clamp(1.8rem,8.3vw,2.6rem)}.hero:is([data-ajuste="3"],[data-ajuste="4"]) .sub{font-size:.98rem;line-height:1.34}
+.hero[data-ajuste="4"] .hero__in{gap:6px}.hero[data-ajuste="4"] .emblema{max-width:84px}.hero[data-ajuste="4"] .sello{margin-bottom:5px;font-size:.88rem}.hero[data-ajuste="4"] .sub{margin-top:6px;font-size:.92rem}.hero[data-ajuste="4"] .hero__cta{margin-top:10px}.hero[data-ajuste="4"] .hero__cta .btn{min-height:44px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero *,.hero *::before,.hero__txt>*{animation:none!important}
@@ -674,12 +670,10 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .escena[data-nieve-evento="nubes"] .nubes{opacity:clamp(0,calc((var(--fiesta,0) - .3) * 2.2),1)}
 /* Al quitar un evento o cambiar a otro, lo anterior se desvanece antes de borrarse */
 .ev-sale,.escena .ev.ev-sale{opacity:0!important;transition:opacity 1.6s linear}
-.cuenta-nuevo{max-height:6em}
 .ev-venta{pointer-events:auto;margin-top:18px;font-size:1.06rem;font-weight:700;color:var(--hd);transition:opacity .8s linear}
 .ev-venta a{display:inline-flex;align-items:center;gap:.4em;margin-left:.3em;color:var(--hd);text-decoration:underline;text-decoration-color:var(--rojo);text-decoration-thickness:2px;text-underline-offset:.28em}.ev-venta .ic{width:.95em;height:.95em}
 .ev-venta.ev-sale{position:absolute;visibility:hidden}
 @media (max-width:860px) and (orientation:portrait){.ev-venta{margin-top:10px;font-size:1rem;line-height:1.35}.hero__txt:has(.ev-venta:not(.ev-sale)) .sub{display:none}.ev-venta a{margin-left:0;padding-block:.25em}}
-.cuenta-nuevo.ev-sale{max-height:0;margin-block:0;padding-block:0;overflow:hidden;transition:opacity .8s linear,max-height .9s ease .8s,margin .9s ease .8s,padding .9s ease .8s}
 .trineo{position:absolute;left:0;top:0;z-index:3;--tw:clamp(400px,34vw,580px);animation:trineo-y 27s infinite}
 .trineo__x{animation:trineo-x 27s linear infinite;transform-origin:0 0;will-change:transform}
 .trineo__t{position:relative;width:var(--tw);aspect-ratio:1/.27;transition:filter .5s}
@@ -718,14 +712,15 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @keyframes foquitos{from{opacity:.42}to{opacity:1}}
 .fuegos{position:absolute;inset:0;width:100%;height:100%;z-index:1;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.6) 32%,#000 52%);mask:linear-gradient(90deg,rgba(0,0,0,.6) 32%,#000 52%)}
 @media (max-width:860px){.fuegos{-webkit-mask:none;mask:none}}
-.cuenta-nuevo{display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:0 1.1em;margin-top:24px;padding:.62em 1.05em .5em;border-radius:10px;background:var(--senal);color:var(--blanco);box-shadow:inset 0 0 0 2px var(--senal),inset 0 0 0 4px rgba(246,248,249,.9);font-weight:700;line-height:1.1}
-.hero__txt>.cuenta-nuevo{animation:cuenta-abre 1.2s ease backwards}
-@keyframes cuenta-abre{0%{opacity:0;max-height:0;margin-top:0;padding-block:0}55%{opacity:0}}
-.cuenta-nuevo small{font-size:1rem;font-weight:700;max-width:6.2em}
-.cuenta-nuevo b{display:flex;align-items:center;gap:.12em;font-size:clamp(1.9rem,3vw,2.5rem);font-weight:800}
-.cuenta-nuevo b span{display:inline-block;width:1.24em;text-align:center;font-variant-numeric:tabular-nums}
-.cuenta-nuevo--feliz{grid-template-columns:auto;font-size:clamp(1.45rem,2.6vw,2.1rem);font-weight:800;padding:.5em .8em .38em}
-@media (max-width:860px){.cuenta-nuevo{margin-top:12px;padding:.5em .95em .4em}.cuenta-nuevo b{font-size:1.75rem}}
+.escena:has(.fuegos) :is(.luna,.astro){z-index:1}.escena:has(.fuegos) .astro{z-index:0} /* los fuegos artificiales pasan por delante de la luna */
+/* Contador del 31 de diciembre y "¡Feliz 2027!", dentro del logo: el dibujo de la marca sube un poco y le deja el lugar */
+.emblema .e-marca{transition:translate 1.2s var(--mueve)}
+.emblema:has(.cuenta-logo:not(.ev-sale)) .e-marca{translate:0 -40px}
+.cuenta-logo text{font-weight:800;text-anchor:middle;fill:var(--emb-frase,#f4f5f3);font-variant-numeric:tabular-nums;animation:cuenta-ve 1s linear backwards}
+.cuenta-logo .n{font-size:94px}.cuenta-logo .f{font-size:67px}
+[data-theme="dark"] .cuenta-logo .f{fill:#ffd36b}
+@keyframes cuenta-ve{from{opacity:0}}
+@media (max-width:860px) and (orientation:portrait){.hero:has(.cuenta-logo:not(.ev-sale)) .emblema{max-width:clamp(116px,calc(var(--alto,100vh)*.21),190px)}} /* más grande, para que se lea bien */
 /* San Valentín: flores y regalos en el techo, globos y corazones que suben por el cielo */
 .van .v-carga--sv{left:5%;bottom:97%;width:47%;aspect-ratio:576/93;background-image:url(../img/eventos/carga-valentin.webp)}
 @media (min-width:861px) and (max-height:820px){.van .v-globos{width:27%}} /* pantalla baja: sin quedar detrás de los botones */
@@ -1274,7 +1269,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         <path class="aro" pathLength="1" stroke="#dc1620" style="--t:.8s;--dl:.1s" d="M17.6 372.6A291.500 291.500 0 0 1 300 8.500"/>
         <path class="aro" pathLength="1" stroke="#f4f5f3" style="--t:.45s;--dl:.75s" d="M300 8.500A291.500 291.500 0 0 1 589.300 335.500"/>
         <path class="aro" pathLength="1" stroke="#0b8043" style="--t:.8s;--dl:1.05s" d="M589.300 335.500A291.500 291.500 0 0 1 17.600 372.600"/>
-        <g transform="translate(47 172) scale(.506)" style="color:var(--emb-ar,#f4f5f3)">
+        <g class="e-marca" transform="translate(47 172) scale(.506)" style="color:var(--emb-ar,#f4f5f3)">
           <use class="e-sol" href="#l-sol"/><use class="e-letra" style="--k:0" href="#l-montes"/><use class="e-ave" href="#l-aves"/>
           <use class="e-letra" style="--k:1" href="#l-m"/><use class="e-letra" style="--k:2" href="#l-ar"/><use class="e-letra" style="--k:3" href="#l-k"/>
           <g transform="translate(60 456) scale(.88)" style="color:var(--emb-frase,#f4f5f3)"><use class="e-frase" href="#l-frase"/></g>
@@ -1304,9 +1299,6 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     h.style.setProperty("--alto", alto + "px");
     // con festividad la van lleva carga en el techo
     var ev = !!h.querySelector(".van .ev:not(.ev-sale)"), k = 1 / 2.413 + (ev ? .125 : 0), max = Math.min(w * .74, 400), vw = 0, n;
-    // el contador se abre de a poco: se mide como quedará al final, sin cortar su animación
-    var extra = [].slice.call(en.querySelectorAll(".cuenta-nuevo")), anims = [];
-    extra.forEach(function(e){ if(!e.classList.contains("ev-sale") && e.getAnimations) e.getAnimations().forEach(function(x){ if(x.animationName && x.playState === "running"){ anims.push([x, x.currentTime]); x.currentTime = x.effect.getComputedTiming().endTime; } }); });
     for(n = 0; n < 5; n++){
       h.setAttribute("data-ajuste", n);
       var u = en.querySelector(".hero__txt").lastElementChild, calz = Math.max(74, Math.min(120, alto * .13));
@@ -1315,7 +1307,6 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       var m = new DOMMatrix(getComputedStyle(u).transform), libre = alto - (fin.bottom - y0 - m.m42) - calz * .2 - 12;
       vw = Math.min(max, libre / k); if(vw >= max * .84) break;
     }
-    anims.forEach(function(x){ x[0].currentTime = x[1]; });
     h.style.setProperty("--vw", Math.round(Math.max(vw, w * .46)) + "px"); arco(w);
   }
   window.AJUSTAR_INICIO = ajustar; ajustar();
@@ -2507,9 +2498,9 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     /* ==== EVENTOS: Navidad (noches del 24, 25 y 26 de diciembre), Año nuevo (noches del 31, 1 y 2 de enero) Fiestas Patrias (11 al 26 de septiembre, de día y de noche) y San Valentín (13 al 15 de febrero, de día y de noche), todos los años, con la fecha de Chile ====
        Fechas en eventoPorFecha(). Con ?evento=valentin, navidad, nuevo o patrias, o con los botones del panel, se ven en cualquier fecha. */
     var evento = "", eventoMano = (/[?&]evento=(valentin|navidad|nuevo|patrias)/.exec(location.search) || [])[1] || null, evNodos = [], cuentaT = 0, demoFin = 0, fuegos = null, fiesta = 0, fiestaT = 0, arcoN = 0;
-    var EV_T = { es: { juntos: "juntos", faltan: "Faltan para", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "¡Feliz Navidad!", patrias: "¡Felices Fiestas Patrias!", valentin: "¡Feliz San Valentín!", venta: { valentin: ["¿Una escapada este San Valentín?", "Reserva ahora", "Viaje para San Valentín."], navidad: ["¿Traslados en estas fiestas?", "Reserva ahora", "Viaje para las fiestas de fin de año."], nuevo: ["¿Primer viaje del {a}?", "Reserva ahora", "Viaje para comenzar el {a}."], patrias: ["¿Viajas estas Fiestas Patrias?", "Reserva ahora", "Viaje para Fiestas Patrias."] }, desea: { valentin: "Feliz San Valentín te desea", navidad: "Feliz Navidad te desea", patrias: "Felices Fiestas Patrias te desea", nuevo: "Feliz Año Nuevo te desea" } },
-                 en: { juntos: "together", faltan: "Countdown to", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas!", patrias: "Happy Fiestas Patrias!", valentin: "Happy Valentine's Day!", venta: { valentin: ["A getaway this Valentine's Day?", "Book now", "Trip for Valentine's Day."], navidad: ["Travelling over the holidays?", "Book now", "Trip for the end-of-year holidays."], nuevo: ["First trip of {a}?", "Book now", "Trip to start {a}."], patrias: ["Travelling for Fiestas Patrias?", "Book now", "Trip for Fiestas Patrias."] }, desea: { valentin: "Happy Valentine's Day from", patrias: "Happy Fiestas Patrias from", navidad: "Merry Christmas from", nuevo: "Happy New Year from" } },
-                 pt: { juntos: "juntos", faltan: "Faltam para", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal!", patrias: "Boas Festas Pátrias!", valentin: "Feliz São Valentim!", venta: { valentin: ["Uma escapada neste São Valentim?", "Reserve agora", "Viagem para o São Valentim."], navidad: ["Vai viajar nestas festas?", "Reserve agora", "Viagem para as festas de fim de ano."], nuevo: ["Primeira viagem de {a}?", "Reserve agora", "Viagem para começar {a}."], patrias: ["Vai viajar nas Festas Pátrias?", "Reserve agora", "Viagem para as Festas Pátrias."] }, desea: { valentin: "Feliz São Valentim da", patrias: "Boas Festas Pátrias da", navidad: "Feliz Natal da", nuevo: "Feliz Ano Novo da" } } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
+    var EV_T = { es: { juntos: "juntos", feliz: "¡Feliz {a}!", destino: "Próximo destino", navidad: "¡Feliz Navidad!", patrias: "¡Felices Fiestas Patrias!", valentin: "¡Feliz San Valentín!", venta: { valentin: ["¿Una escapada este San Valentín?", "Reserva ahora", "Viaje para San Valentín."], navidad: ["¿Traslados en estas fiestas?", "Reserva ahora", "Viaje para las fiestas de fin de año."], nuevo: ["¿Primer viaje del {a}?", "Reserva ahora", "Viaje para comenzar el {a}."], patrias: ["¿Viajas estas Fiestas Patrias?", "Reserva ahora", "Viaje para Fiestas Patrias."] }, desea: { valentin: "Feliz San Valentín te desea", navidad: "Feliz Navidad te desea", patrias: "Felices Fiestas Patrias te desea", nuevo: "Feliz Año Nuevo te desea" } },
+                 en: { juntos: "together", feliz: "Happy {a}!", destino: "Next destination", navidad: "Merry Christmas!", patrias: "Happy Fiestas Patrias!", valentin: "Happy Valentine's Day!", venta: { valentin: ["A getaway this Valentine's Day?", "Book now", "Trip for Valentine's Day."], navidad: ["Travelling over the holidays?", "Book now", "Trip for the end-of-year holidays."], nuevo: ["First trip of {a}?", "Book now", "Trip to start {a}."], patrias: ["Travelling for Fiestas Patrias?", "Book now", "Trip for Fiestas Patrias."] }, desea: { valentin: "Happy Valentine's Day from", patrias: "Happy Fiestas Patrias from", navidad: "Merry Christmas from", nuevo: "Happy New Year from" } },
+                 pt: { juntos: "juntos", feliz: "Feliz {a}!", destino: "Próximo destino", navidad: "Feliz Natal!", patrias: "Boas Festas Pátrias!", valentin: "Feliz São Valentim!", venta: { valentin: ["Uma escapada neste São Valentim?", "Reserve agora", "Viagem para o São Valentim."], navidad: ["Vai viajar nestas festas?", "Reserve agora", "Viagem para as festas de fim de ano."], nuevo: ["Primeira viagem de {a}?", "Reserve agora", "Viagem para começar {a}."], patrias: ["Vai viajar nas Festas Pátrias?", "Reserve agora", "Viagem para as Festas Pátrias."] }, desea: { valentin: "Feliz São Valentim da", patrias: "Boas Festas Pátrias da", navidad: "Feliz Natal da", nuevo: "Feliz Ano Novo da" } } }[(doc.getAttribute("lang") || "es").slice(0, 2)];
     var senalEv = $(".letrero .senal", esc), senalBase = "", senalN = -1, senalClave = "", senalKm = -1, senalV = 0;
     // Letrero: los próximos viajes. Con salidas de fecha futura, esos, partiendo por el más cercano; si ninguno tiene fecha, todos los destinos anunciados. Con varios, se turnan.
     function siguienteSenal(){
@@ -2770,27 +2761,27 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     }
     // La festividad es parte del tema Real: con Claro u Oscuro fijos (botón del menú) no se muestra nada de ella, tampoco el saludo.
     function revisarEvento(){ ponerEvento(doc.getAttribute("data-modo") !== "real" ? "" : eventoMano === null ? eventoPorFecha() : eventoMano); if(evento === "nuevo" && !cuentaT) contar(); }
-    // Contador: el 31 de diciembre hasta la medianoche de Chile; el 1 y 2 de enero, el saludo. Desde el panel, una muestra de 20 s.
+    // Contador: el 31 de diciembre hasta la medianoche de Chile; al llegar a cero y el 1 y 2 de enero, "¡Feliz 2027!". Va dentro del logo (pedido de Leonardo, 30 dic 2026). Desde el panel, una muestra de 20 s.
     function quitarCuenta(c){ if(!c) return; c.classList.add("ev-sale"); window.AJUSTAR_INICIO(); setTimeout(function(){ c.remove(); }, quieto.matches ? 0 : 1900); }
     function contar(){
       clearTimeout(cuentaT); cuentaT = 0;
-      var caja = $(".cuenta-nuevo:not(.ev-sale)"), f = fechaChile(), fin = 0, a = anioNuevo(), feliz = f.md <= 103;
+      var caja = $(".cuenta-logo:not(.ev-sale)"), f = fechaChile(), fin = 0, a = anioNuevo(), feliz = f.md <= 103;
       if(evento !== "nuevo"){ quitarCuenta(caja); return; }
       if(demoFin) fin = demoFin; else if(f.md === 1231) fin = Date.UTC(f.a + 1, 0, 1, 3);
       var falta = fin - Date.now(); if(fin && falta <= 0) feliz = true; else if(fin) feliz = false;
       if(!fin && !feliz){ quitarCuenta(caja); return; }
-      if(!caja){ caja = document.createElement("div"); caja.className = "cuenta-nuevo"; caja.style.setProperty("--k", 4); $(".hero__cta").insertAdjacentElement("afterend", caja); }
+      if(!caja){ var emb = $(".hero__logo .emblema"); emb.insertAdjacentHTML("beforeend", '<g class="cuenta-logo"></g>'); caja = emb.lastElementChild; }
       var modo = feliz ? "feliz" : "cuenta";
       if(caja.dataset.modo !== modo){
         if(feliz && caja.dataset.modo === "cuenta" && fuegos) fuegos.fiesta();
-        caja.dataset.modo = modo; caja.classList.toggle("cuenta-nuevo--feliz", feliz);
-        if(feliz){ caja.removeAttribute("role"); caja.removeAttribute("aria-label"); caja.textContent = EV_T.feliz.replace("{a}", a); }
-        else { caja.setAttribute("role", "timer"); caja.setAttribute("aria-label", EV_T.faltan + " " + a); caja.innerHTML = "<small>" + EV_T.faltan + " " + a + "</small><b><span></span>:<span></span>:<span></span></b>"; }
+        caja.dataset.modo = modo;
+        // cada número en su lugar fijo, para que no se muevan al cambiar
+        caja.innerHTML = feliz ? '<text class="f" x="300" y="478">' + EV_T.feliz.replace("{a}", a) + "</text>" : '<text class="n" x="160" y="488"></text><text class="n" x="230" y="480">:</text><text class="n" x="300" y="488"></text><text class="n" x="370" y="480">:</text><text class="n" x="440" y="488"></text>';
         window.AJUSTAR_INICIO();
       }
       if(feliz) return;
       var s = Math.ceil(falta / 1000), p = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60];
-      $$("b span", caja).forEach(function(e, i){ e.textContent = (p[i] < 10 ? "0" : "") + p[i]; });
+      $$(".n", caja).forEach(function(e, i){ if(i % 2 === 0) e.textContent = (p[i / 2] < 10 ? "0" : "") + p[i / 2]; });
       cuentaT = setTimeout(contar, falta - (s - 1) * 1000 + 15);
     }
     // Fuegos artificiales en un lienzo detrás de las montañas. Cada chispa se calcula por fórmula, así la estela no deja restos.
