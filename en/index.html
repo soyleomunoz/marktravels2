@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-qxCPZDglpp5eKyobDADiYm5+3GawmsfG2rrH08sIJps='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-EW0qCyPbVnqWVeIkSeqLlYtpdiD/JXtuAx5VygxMmDo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Group trips and bus hire from Santiago</title>
@@ -325,6 +325,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 
 /* Señal de ruta (letrero verde de carretera) */
 .senal{display:inline-flex;align-items:baseline;gap:.6em;background:var(--senal);color:#fff;border-radius:var(--r-s);padding:.5em .85em .36em;font-weight:700;line-height:1.1;letter-spacing:-.005em;box-shadow:inset 0 0 0 2px var(--senal),inset 0 0 0 4px rgba(255,255,255,.92);white-space:nowrap}
+.senal__fin{grid-column:1/-1;max-width:11.5em;white-space:normal;text-align:center;text-wrap:balance}
 .senal b{font-weight:800;font-variant-numeric:tabular-nums}
 
 /* Entradas al hacer scroll */
@@ -1969,7 +1970,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
   "cta_conductor": "Apply as a driver",
   "pausa": "Pause animations",
   "sigue": "Resume animations",
-  "llegada": "Welcome to",
+  "llegada": "Thank you for travelling with Mark Travels!",
   "curvas": "Dangerous curves",
   "px_dron_si": "Launch the drone with the photos",
   "px_dron_no": "Put away the drone and the photos",
@@ -2073,7 +2074,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
   };
 
   // Letrero de la carretera: [punto intermedio, km, destino, km], desde Santiago. No editar: lo arma tools/blog_estatico.py con DESTINOS y tools/destinos/distancias.csv
-  var LETREROS = {"mendoza": ["Los Andes", 80, "Mendoza", 355]};
+  var LETREROS = {"mendoza": ["Los Andes", 80, "Uspallata", 240, "Potrerillos", 300, "Mendoza", 355]};
 
   /* ================= UTILIDADES ================= */
   var IDIOMA = window.IDIOMA_PAGINA || "es", RAIZ = IDIOMA === "es" ? "" : "../", CARPETA = IDIOMA === "en" ? "destinations/" : "destinos/"; // carpeta de las páginas de destinos
@@ -2515,11 +2516,11 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       var F = L.filter(function(x){ return x.f; }).sort(function(a, b){ return a.f < b.f ? -1 : 1; }); if(F.length) L = F; if(!L.length) return;
       // La van avanza: la primera pasada muestra los kilómetros reales desde Santiago y cada una de las siguientes, menos. Al llegar (o a las 4 pasadas, si hay varios destinos) parte el viaje que sigue.
       if(senalN < 0 || senalKm === 0 || (L.length > 1 && senalV >= 4)){ senalN = (senalN + 1) % L.length; senalV = 0; senalKm = -1; }
-      var x = L[senalN % L.length]; if(x.k !== senalClave){ senalV = 0; senalKm = -1; } senalClave = x.k; x = x.l;
-      if(senalKm < 0) senalKm = x[3]; else { senalKm -= Math.max(3, Math.round(x[3] * (.032 + Math.random() * .02))); if(senalKm < 3) senalKm = 0; }
-      senalV++; var va = x[3] - senalKm, inter = x[1] - va; // inter: lo que falta para el punto intermedio; una vez que se pasa, ya no sale
+      var x = L[senalN % L.length]; if(x.k !== senalClave){ senalV = 0; senalKm = -1; } senalClave = x.k; x = x.l; var total = x[x.length - 1], i = 0; // x: los puntos intermedios en orden y, al final, el destino: nombre, km, nombre, km...
+      if(senalKm < 0) senalKm = total; else { senalKm -= Math.max(3, Math.round(total * (.032 + Math.random() * .02))); if(senalKm < 3) senalKm = 0; }
+      senalV++; var va = total - senalKm; while(i < x.length - 2 && x[i + 1] - va < 2) i += 2; // el punto intermedio al que ya se llegó sale y entra el que sigue; pasados todos, queda solo el destino
       if(senalV === 1) document.dispatchEvent(new CustomEvent("mt-destino"));
-      senalBase = senalKm ? (inter > 1 ? "<span>" + x[0] + "</span><b>" + inter + "</b>" : "") + "<span>" + x[2] + "</span><b>" + senalKm + "</b>" : '<span style="grid-column:1/-1">' + T.llegada + " " + x[2] + "</span>";
+      senalBase = senalKm ? (i < x.length - 2 ? "<span>" + x[i] + "</span><b>" + (x[i + 1] - va) + "</b>" : "") + "<span>" + x[x.length - 2] + "</span><b>" + senalKm + "</b>" : '<span class="senal__fin">' + T.llegada + "</span>";
     }
     // Señales oficiales de curva de Chile (img/senales: PG-1 a PG-6 del Manual de Señalización de Tránsito) y, enseguida, la velocidad máxima que corresponde a esa curva: [código, km/h, placa de texto]
     var CURVAS = [["1b", 80], ["1a", 80], ["4b", 60], ["3a", 50, 1], ["2a", 40], ["6b", 30], ["4a", 60], ["5b", 40], ["2b", 40], ["3b", 50, 1], ["5a", 40], ["6a", 30]], curvaN = -1;

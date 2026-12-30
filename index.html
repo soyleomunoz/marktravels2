@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-wrrHRtAjR3A8uf23EzKcueJ+QQwJn+OaYI1xNa+6frI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-1kwfDkziQHtkLkvQA/xZWFfqu3pihJSvhyAJGXG7AAk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -249,6 +249,7 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 
 /* Señal de ruta (letrero verde de carretera) */
 .senal{display:inline-flex;align-items:baseline;gap:.6em;background:var(--senal);color:#fff;border-radius:var(--r-s);padding:.5em .85em .36em;font-weight:700;line-height:1.1;letter-spacing:-.005em;box-shadow:inset 0 0 0 2px var(--senal),inset 0 0 0 4px rgba(255,255,255,.92);white-space:nowrap}
+.senal__fin{grid-column:1/-1;max-width:11.5em;white-space:normal;text-align:center;text-wrap:balance}
 .senal b{font-weight:800;font-variant-numeric:tabular-nums}
 
 /* Entradas al hacer scroll */
@@ -1825,7 +1826,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
   /* Textos que usa el JavaScript. En en/ y pt/ los reemplaza tools/generar_idiomas.py ("js" de tools/idiomas/*.json). */
   var T = {
     local: "es-CL",
-    pausa: "Pausar animaciones", sigue: "Reanudar animaciones", llegada: "Bienvenidos a", curvas: "Curvas peligrosas", px_dron_si: "Sacar el dron con las fotos", px_dron_no: "Guardar el dron y las fotos", px_dron_doble: "Doble clic para guardar el dron", px_cine_si: "Encender el proyector con las fotos", px_cine_no: "Apagar el proyector y las fotos", px_cine_doble: "Doble clic para guardar el proyector", px_va: "Ver el viaje a {d}", px_ley: "Conoce {d}", px_ley_ver: "Haz clic para ver los viajes que hemos realizado a este lugar.", px_ley_sin: "Haz clic para ver los detalles de este viaje.", px_ref: "Imagen referencial", paso_epoca: {"verano": "En verano suele atender las 24 horas.", "fiestas": "En verano suele atender las 24 horas, pero las noches del 24 y del 31 de diciembre suele reducir el horario.", "otono": "En esta época suele atender las 24 horas, pero ya puede cerrar por nieve.", "invierno": "En invierno suele atender de 8:00 a 20:00, hora de Chile. La nieve y el viento pueden cerrarlo por varios días.", "primavera": "En esta época todavía puede cerrar por nieve, a veces por varios días."}, paso_aviso: {"aviso": "Último aviso oficial de Argentina, {f}:", "sin": "Argentina no publica avisos nuevos sobre este paso desde el {f}.", "ver": "Ver los avisos oficiales de Argentina"},
+    pausa: "Pausar animaciones", sigue: "Reanudar animaciones", llegada: "¡Gracias por viajar con Mark Travels!", curvas: "Curvas peligrosas", px_dron_si: "Sacar el dron con las fotos", px_dron_no: "Guardar el dron y las fotos", px_dron_doble: "Doble clic para guardar el dron", px_cine_si: "Encender el proyector con las fotos", px_cine_no: "Apagar el proyector y las fotos", px_cine_doble: "Doble clic para guardar el proyector", px_va: "Ver el viaje a {d}", px_ley: "Conoce {d}", px_ley_ver: "Haz clic para ver los viajes que hemos realizado a este lugar.", px_ley_sin: "Haz clic para ver los detalles de este viaje.", px_ref: "Imagen referencial", paso_epoca: {"verano": "En verano suele atender las 24 horas.", "fiestas": "En verano suele atender las 24 horas, pero las noches del 24 y del 31 de diciembre suele reducir el horario.", "otono": "En esta época suele atender las 24 horas, pero ya puede cerrar por nieve.", "invierno": "En invierno suele atender de 8:00 a 20:00, hora de Chile. La nieve y el viento pueden cerrarlo por varios días.", "primavera": "En esta época todavía puede cerrar por nieve, a veces por varios días."}, paso_aviso: {"aviso": "Último aviso oficial de Argentina, {f}:", "sin": "Argentina no publica avisos nuevos sobre este paso desde el {f}.", "ver": "Ver los avisos oficiales de Argentina"},
     ahora: "Ahora", mza_rango: "Máx. {a}°  Mín. {b}°", climas: {"despejado": "despejado", "pocas": "algunas nubes", "nubes": "parcialmente nublado", "nublado": "nublado", "llovizna": "llovizna", "lluvia": "lluvia", "nieve": "nieve", "tormenta": "tormenta"},
     ver_video: "Ver video con sonido", wa_guia: "Hola Mark Travels, me gustaría proponer un destino para un viaje: ", wa_general: "Hola Mark Travels, vengo desde la web y quiero hacer una consulta.",
     wa_mara: "Hola Mara, quiero preguntar por un viaje.", wa_paseo: "Hola Mark Travels, quiero cotizar un paseo en grupo.",
@@ -1894,7 +1895,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
   };
 
   // Letrero de la carretera: [punto intermedio, km, destino, km], desde Santiago. No editar: lo arma tools/blog_estatico.py con DESTINOS y tools/destinos/distancias.csv
-  var LETREROS = {"mendoza": ["Los Andes", 80, "Mendoza", 355]};
+  var LETREROS = {"mendoza": ["Los Andes", 80, "Uspallata", 240, "Potrerillos", 300, "Mendoza", 355]};
 
   /* ================= UTILIDADES ================= */
   var IDIOMA = window.IDIOMA_PAGINA || "es", RAIZ = IDIOMA === "es" ? "" : "../", CARPETA = IDIOMA === "en" ? "destinations/" : "destinos/"; // carpeta de las páginas de destinos
@@ -2336,11 +2337,11 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       var F = L.filter(function(x){ return x.f; }).sort(function(a, b){ return a.f < b.f ? -1 : 1; }); if(F.length) L = F; if(!L.length) return;
       // La van avanza: la primera pasada muestra los kilómetros reales desde Santiago y cada una de las siguientes, menos. Al llegar (o a las 4 pasadas, si hay varios destinos) parte el viaje que sigue.
       if(senalN < 0 || senalKm === 0 || (L.length > 1 && senalV >= 4)){ senalN = (senalN + 1) % L.length; senalV = 0; senalKm = -1; }
-      var x = L[senalN % L.length]; if(x.k !== senalClave){ senalV = 0; senalKm = -1; } senalClave = x.k; x = x.l;
-      if(senalKm < 0) senalKm = x[3]; else { senalKm -= Math.max(3, Math.round(x[3] * (.032 + Math.random() * .02))); if(senalKm < 3) senalKm = 0; }
-      senalV++; var va = x[3] - senalKm, inter = x[1] - va; // inter: lo que falta para el punto intermedio; una vez que se pasa, ya no sale
+      var x = L[senalN % L.length]; if(x.k !== senalClave){ senalV = 0; senalKm = -1; } senalClave = x.k; x = x.l; var total = x[x.length - 1], i = 0; // x: los puntos intermedios en orden y, al final, el destino: nombre, km, nombre, km...
+      if(senalKm < 0) senalKm = total; else { senalKm -= Math.max(3, Math.round(total * (.032 + Math.random() * .02))); if(senalKm < 3) senalKm = 0; }
+      senalV++; var va = total - senalKm; while(i < x.length - 2 && x[i + 1] - va < 2) i += 2; // el punto intermedio al que ya se llegó sale y entra el que sigue; pasados todos, queda solo el destino
       if(senalV === 1) document.dispatchEvent(new CustomEvent("mt-destino"));
-      senalBase = senalKm ? (inter > 1 ? "<span>" + x[0] + "</span><b>" + inter + "</b>" : "") + "<span>" + x[2] + "</span><b>" + senalKm + "</b>" : '<span style="grid-column:1/-1">' + T.llegada + " " + x[2] + "</span>";
+      senalBase = senalKm ? (i < x.length - 2 ? "<span>" + x[i] + "</span><b>" + (x[i + 1] - va) + "</b>" : "") + "<span>" + x[x.length - 2] + "</span><b>" + senalKm + "</b>" : '<span class="senal__fin">' + T.llegada + "</span>";
     }
     // Señales oficiales de curva de Chile (img/senales: PG-1 a PG-6 del Manual de Señalización de Tránsito) y, enseguida, la velocidad máxima que corresponde a esa curva: [código, km/h, placa de texto]
     var CURVAS = [["1b", 80], ["1a", 80], ["4b", 60], ["3a", 50, 1], ["2a", 40], ["6b", 30], ["4a", 60], ["5b", 40], ["2b", 40], ["3b", 50, 1], ["5a", 40], ["6a", 30]], curvaN = -1;

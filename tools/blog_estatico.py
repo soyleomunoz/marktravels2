@@ -653,7 +653,8 @@ def og_inicio():
 
 
 def letreros():
-    """Letrero de la carretera: por cada destino de DESTINOS, su punto intermedio y sus kilómetros, desde tools/destinos/distancias.csv.
+    """Letrero de la carretera: por cada destino de DESTINOS, sus puntos intermedios y sus kilómetros, desde tools/destinos/distancias.csv.
+    Desde 250 km de Santiago, tres puntos en orden (separados con ">"); más cerca, uno.
     Deja el resultado en index.html (var LETREROS y el texto inicial del letrero)."""
     import csv
     ruta = RAIZ / "index.html"
@@ -671,14 +672,19 @@ def letreros():
                     sys.exit("Fotos del inicio de «%s»: no existe img/viajes/%s.webp" % (d["es"]["nombre"], f["f"]))
         nombre = d.get("letrero") or d["es"]["nombre"]       # "letrero" en la ficha: solo si el viaje se llama distinto que en la lista
         x = filas.get(clave(nombre))
-        v = filas.get(clave(x["intermedio"])) if x and x["intermedio"] else None
-        if not x or not v:
+        v = [filas.get(clave(p)) for p in x["intermedio"].split(">")] if x and x["intermedio"] else []
+        km = lambda f: int(f["kilometros_desde_santiago"])
+        if x and v and all(v) and len(v) != (3 if km(x) >= 250 else 1):
+            sys.exit("Letrero de la carretera: «%s» está a %d km y debe llevar %d intermedio(s) en tools/destinos/distancias.csv" % (nombre, km(x), 3 if km(x) >= 250 else 1))
+        if x and v and all(v) and [km(f) for f in v + [x]] != sorted({km(f) for f in v + [x]}):
+            sys.exit("Letrero de la carretera: los intermedios de «%s» no van de más cerca a más lejos de Santiago" % nombre)
+        if not x or not v or not all(v):
             sys.exit("Letrero de la carretera: a «%s» le falta %s en tools/destinos/distancias.csv" % (nombre, "su punto intermedio" if x else "su fila"))
-        sale[k] = [v["nombre"], int(v["kilometros_desde_santiago"]), x["nombre"], int(x["kilometros_desde_santiago"])]
+        sale[k] = [z for f in v + [x] for z in (f["nombre"], km(f))]
     js = "var LETREROS = " + json.dumps(sale, ensure_ascii=False) + ";"
     nuevo, n = re.subn(r"var LETREROS = \{.*?\};", lambda m: js, es, count=1)
     a = next(iter(sale.values()))
-    nuevo, m = re.subn(r'(<div class="letrero"><span class="senal">).*?(</span></div>)', lambda g: g[1] + "<span>%s</span><b>%d</b><span>%s</span><b>%d</b>" % tuple(a) + g[2], nuevo, count=1)
+    nuevo, m = re.subn(r'(<div class="letrero"><span class="senal">).*?(</span></div>)', lambda g: g[1] + "<span>%s</span><b>%d</b><span>%s</span><b>%d</b>" % tuple(a[:2] + a[-2:]) + g[2], nuevo, count=1)
     if n != 1 or m != 1:
         sys.exit("Letrero de la carretera: no encontré LETREROS o el letrero en index.html")
     if nuevo != es:

@@ -18,6 +18,8 @@ INTERMEDIO,Los Andes,80,
 INTERMEDIO,San Felipe,95,
 INTERMEDIO,Tiltil,55,
 INTERMEDIO,Quillota,110,
+INTERMEDIO,Uspallata,240,
+INTERMEDIO,Potrerillos,300,
 DESTINO,Valparaíso,120,Casablanca
 DESTINO,Viña del Mar,122,Casablanca
 DESTINO,Reñaca,128,Casablanca
@@ -68,16 +70,16 @@ DESTINO,Río Los Cipreses,120,Rancagua
 DESTINO,Santa Cruz,180,San Fernando
 DESTINO,Valle de Colchagua,180,San Fernando
 DESTINO,Lolol,205,San Fernando
-DESTINO,Radal Siete Tazas,250,Molina
-DESTINO,Lago Vichuquén,280,Curicó
-DESTINO,Iloca,290,Curicó
-DESTINO,Duao,285,Curicó
-DESTINO,Lago Colbún,300,Talca
-DESTINO,Altos de Lircay,320,Talca
-DESTINO,Constitución,350,Talca
+DESTINO,Radal Siete Tazas,250,Rancagua > San Fernando > Molina
+DESTINO,Lago Vichuquén,280,Rancagua > San Fernando > Curicó
+DESTINO,Iloca,290,Rancagua > San Fernando > Curicó
+DESTINO,Duao,285,Rancagua > San Fernando > Curicó
+DESTINO,Lago Colbún,300,Rancagua > Curicó > Talca
+DESTINO,Altos de Lircay,320,Rancagua > Curicó > Talca
+DESTINO,Constitución,350,Rancagua > Curicó > Talca
 DESTINO,Portillo,165,Los Andes
 DESTINO,Laguna del Inca,165,Los Andes
-DESTINO,Mendoza,355,Los Andes
+DESTINO,Mendoza,355,Los Andes > Uspallata > Potrerillos
 DESTINO,Putaendo,115,San Felipe
 DESTINO,Olmué,90,Tiltil
 DESTINO,La Campana,100,Tiltil
