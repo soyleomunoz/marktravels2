@@ -45,8 +45,8 @@
 .px[data-eq="dron"] .px-f{background:#fdfdfb;border-radius:3px;box-shadow:0 14px 24px -12px rgba(22,34,46,.55),0 0 0 1px rgba(22,34,46,.08)}
 .px[data-eq="dron"] .px-f img{left:6px;top:6px;width:calc(100% - 12px);border-radius:1px}
 .px[data-eq="dron"] .px-f figcaption{color:#1c262e}
-/* de noche: imagen de luz, sin marco y con el borde apenas suave, para que la luz llegue justo a las esquinas */
-.px[data-eq="cine"] .px-f img{-webkit-mask:linear-gradient(90deg,transparent,#000 1.2%,#000 98.8%,transparent),linear-gradient(transparent,#000 1.6%,#000 98.4%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 1.2%,#000 98.8%,transparent),linear-gradient(transparent,#000 1.6%,#000 98.4%,transparent);mask-composite:intersect}
+/* de noche: imagen de luz, sin marco y con los bordes difuminados, como una proyección */
+.px[data-eq="cine"] .px-f img{-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 .px[data-eq="cine"] .px-f figcaption{color:var(--hd);text-shadow:0 0 6px var(--bg),0 0 2px var(--bg)}
 .px[data-eq="cine"].vuela .px-fotos{animation:px-cine 5.3s linear infinite}
 @keyframes px-cine{0%,13%,17%,46%,49%,78%,82%,100%{opacity:1}15%,80%{opacity:.93}47.5%{opacity:.9}}

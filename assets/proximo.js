@@ -13,7 +13,7 @@ window.PROXIMO = function(K){
   // De atrás hacia adelante: brazo derecho, cuerpo con patas y gancho, y brazo izquierdo. Cada brazo lleva su motor y sus hélices, y se pliega (.plegado) para caber por la abertura
   var DRON = pieza("bd", "dron-brazos") + '<u class="ud">' + pieza("hd", "dron-aspas") + pieza("md", "dron-brazos") + "<s></s></u>" + pieza("", "dron-cuerpo") + pieza("bi", "dron-brazos") + '<u class="ui">' + pieza("hi", "dron-aspas") + pieza("mi", "dron-brazos") + "<s></s></u>";
 
-  var px = nodo('<div class="px"><div class="px-luz"><svg><defs><linearGradient id="px-g" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff3cf" stop-opacity=".78"/><stop offset=".3" stop-color="#fff3cf" stop-opacity=".3"/><stop offset="1" stop-color="#fff3cf" stop-opacity=".13"/></linearGradient></defs><polygon fill="url(#px-g)"/><polygon fill="url(#px-g)" opacity=".45"/></svg><canvas></canvas></div>'
+  var px = nodo('<div class="px"><div class="px-luz"><svg><defs><linearGradient id="px-g" gradientUnits="userSpaceOnUse"></linearGradient><linearGradient id="px-g2" gradientUnits="userSpaceOnUse"></linearGradient></defs><polygon fill="url(#px-g)"/><polygon fill="url(#px-g2)"/></svg><canvas></canvas></div>'
     + '<div class="px-sube"><div class="px-cuelga"><div class="px-fotos"><svg class="px-hilos"><path/></svg><svg class="px-hilos"><path/></svg><figure class="px-f"><img alt=""><figcaption></figcaption></figure><figure class="px-f"><img alt=""><figcaption></figcaption></figure></div></div>'
     + '<div class="px-x"><div class="px-y"><div class="px-dron" style="visibility:hidden">' + DRON + "</div></div></div></div></div>");
   var techo = nodo('<div class="px-techo"><i class="px-proy plegado">' + pieza("lente", "proyector") + pieza("caja", "proyector") + '</i><div class="px-dron plegado" style="position:absolute">' + DRON + '</div><i class="px-base"></i></div>');
@@ -82,11 +82,15 @@ window.PROXIMO = function(K){
     var ab = M.h - 24, la = Math.max(3, M.V.w * .0095), Lx = M.lx, sup = [M.a.x, M.a.y], inf = [M.b.x, M.b.y + ab * M.b.s], P = [[[Lx, M.ly - la], sup, [M.a.x, inf[1]], inf, [Lx, M.ly + la]], [[Lx, M.ly - la], [M.b.x, M.b.y], inf, [Lx, M.ly + la]]];
     haces.forEach(function(n, i){ n.setAttribute("points", P[i].map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ")); });
     cono = { x: Lx, y: M.ly, la: la, sup: sup, inf: inf }; medirPolvo();
-    var g = $("linearGradient", luz); g.setAttribute("x1", M.lx); g.setAttribute("x2", M.a.x); g.setAttribute("y1", M.ly); g.setAttribute("y2", M.ly + 60);
+    // la luz se apaga de a poco y llega en cero a cada foto: nunca se corta en una línea recta (pedido de Leonardo, 29 dic 2026)
+    var fb = (M.b.x - Lx) / (M.a.x - Lx);
+    difuminar(0, M.a.x, [[0, .78], [.14 * fb, .5], [.3 * fb, .31], [.5 * fb, .17], [.68 * fb, .085], [.84 * fb, .032], [fb, .008], [1, 0]]);
+    difuminar(1, M.b.x, [[0, .35], [.25, .14], [.5, .06], [.75, .018], [1, 0]]);
     va.style.cssText = "left:" + M.b.x + "px;top:" + M.a.y + "px;width:" + (M.R - M.b.x) + "px;height:" + (M.B - M.a.y) + "px";
     if(est.on) correr(M.corre, 0);
     aparato(); puestos(); if(est.on && est.eq === "dron" && !ocupado){ ejeX.style.transform = en(M.dx, M.dy); }
   }
+  function difuminar(i, x2, E){ var g = luz.querySelectorAll("linearGradient")[i]; g.setAttribute("x1", M.lx); g.setAttribute("x2", x2); g.setAttribute("y1", M.ly); g.setAttribute("y2", M.ly); g.innerHTML = E.map(function(e){ return '<stop offset="' + e[0].toFixed(3) + '" stop-color="#fff3cf" stop-opacity="' + e[1] + '"/>'; }).join(""); }
   function puestos(){ [0, 1].forEach(function(i){ var p = i === frente ? M.a : M.b; F[i].style.transform = en(p.x, p.y, p.s, est.cine ? 0 : i === frente ? .6 : -2.2); F[i].classList.toggle("atras", i !== frente); F[i].style.zIndex = hilos[i].style.zIndex = i === frente ? 2 : 1; }); colgar(); }
 
   function aparato(){ // la zona que recibe el doble clic
@@ -105,7 +109,7 @@ window.PROXIMO = function(K){
   function dentro(t, u){ var S = cono.sup, I = cono.inf, y = cono.y - caj.y, ax = (S[0] - cono.x) * t, ay = y - cono.la + (S[1] - cono.y + cono.la) * t, bx = (I[0] - cono.x) * t, by = y + cono.la + (I[1] - cono.y - cono.la) * t; return [ax + (bx - ax) * u, ay + (by - ay) * u]; }
   function pintarPolvo(){
     if(!cono || est.eq !== "cine") return; var c = cx2, k; c.setTransform(caj.D, 0, 0, caj.D, 0, 0); c.clearRect(0, 0, caj.w, caj.h); c.globalCompositeOperation = "lighter";
-    var g = c.createLinearGradient(0, 0, caj.w, 0); g.addColorStop(0, "rgba(255,243,207,.5)"); g.addColorStop(.35, "rgba(255,243,207,.2)"); g.addColorStop(1, "rgba(255,243,207,.05)"); c.fillStyle = g;
+    var g = c.createLinearGradient(0, 0, caj.w, 0); g.addColorStop(0, "rgba(255,243,207,.5)"); var fin = Math.min(1, (cono.inf[0] - cono.x) / caj.w); g.addColorStop(.35 * fin, "rgba(255,243,207,.2)"); g.addColorStop(.7 * fin, "rgba(255,243,207,.06)"); g.addColorStop(fin, "rgba(255,243,207,0)"); c.fillStyle = g;
     for(k = 0; k < 8; k++){
       var u = (k + .5) / 8 + Math.sin(hora * .23 + k * 2.1) * .05, an = .035 + .03 * Math.sin(hora * .31 + k * 1.7), p = dentro(0, u), q = dentro(1, Math.max(0, u - an)), r = dentro(1, Math.min(1, u + an));
       c.globalAlpha = .3 + .3 * Math.sin(hora * .7 + k * 2.6); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.lineTo(r[0], r[1]); c.fill();
