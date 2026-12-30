@@ -7,7 +7,7 @@ Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 /* Mark Travels · Fotos del próximo destino delante de la van (pedido de Leonardo, 29 dic 2026). Solo computador; lo carga index.html.
    Dos fotos solapadas que se alternan cada 7 s, siempre del destino final que muestra el letrero (DESTINOS[k].inicio).
    De día, siempre, las lleva un dron con fotos de día; de noche, siempre, las muestra un proyector con fotos de noche. Los dos salen del mismo lugar del techo.
-   El equipo nunca se ve sin fotos: se guardan juntos con el botón o con doble clic en el equipo. En las festividades no aparecen. Al cambiar este archivo o el .css, subir VP en index.html. */
+   El equipo nunca se ve sin fotos: se guardan juntos con el botón o con un clic en el equipo. En las festividades no aparecen. Al cambiar este archivo o el .css, subir VP en index.html. */
 window.PROXIMO = function(K){
   "use strict";
   var SEMILLA = "584186849c42b4ba0d8a84495d5b305c7381fd48219fa1468fe03c69a06d652e";
@@ -36,12 +36,12 @@ window.PROXIMO = function(K){
   function leyenda(e){ var q = va.getBoundingClientRect(), x = e && e.clientX ? e.clientX + 16 : q.left + q.width / 2 - ley.offsetWidth / 2, y = e && e.clientX ? e.clientY + 20 : q.top + 14; ley.classList.add("ve"); ley.style.left = Math.max(8, Math.min(document.documentElement.clientWidth - ley.offsetWidth - 8, x)).toFixed(0) + "px"; ley.style.top = Math.max(8, Math.min(window.innerHeight - ley.offsetHeight - 8, y)).toFixed(0) + "px"; }
   function sinLeyenda(){ ley.classList.remove("ve"); }
   va.addEventListener("pointerenter", leyenda); va.addEventListener("pointermove", leyenda, { passive: true }); va.addEventListener("pointerleave", sinLeyenda); va.addEventListener("focus", function(){ if(va.matches(":focus-visible")) leyenda(); }); va.addEventListener("blur", sinLeyenda);
-  var ap = nodo('<div class="px-ap" aria-hidden="true"></div>'); hero.appendChild(ap); // el equipo: con doble clic se guarda, junto con sus fotos
+  var ap = nodo('<div class="px-ap" aria-hidden="true"></div>'); hero.appendChild(ap); // el equipo: con un clic se guarda, junto con sus fotos
   var bot = nodo('<button type="button" class="flota-pausa flota-fotos" id="ver-fotos"><svg class="ic" aria-hidden="true"><use href="#i-dron"/></svg></button>'); $("#pausa").after(bot); if(getComputedStyle($("#pausa")).display === "none") bot.style.left = "clamp(12px,2vw,24px)"; // sin botón de pausa a la vista, toma su lugar
   var tipo = "dron"; // el equipo que toca a esta hora: el botón muestra su dibujo
-  function rotular(){ var c = tipo === "cine", t = quiere ? c ? T.px_cine_no : T.px_dron_no : c ? T.px_cine_si : T.px_dron_si; $("use", bot).setAttribute("href", c ? "#i-camara" : "#i-dron"); ap.dataset.tip = c ? T.px_cine_doble : T.px_dron_doble; bot.setAttribute("aria-label", t); bot.dataset.tip = t; bot.setAttribute("aria-pressed", quiere); }
+  function rotular(){ var c = tipo === "cine", t = quiere ? c ? T.px_cine_no : T.px_dron_no : c ? T.px_cine_si : T.px_dron_si; $("use", bot).setAttribute("href", c ? "#i-camara" : "#i-dron"); ap.dataset.tip = c ? T.px_cine_clic : T.px_dron_clic; bot.setAttribute("aria-label", t); bot.dataset.tip = t; bot.setAttribute("aria-pressed", quiere); bot.classList.toggle("llama", !quiere); } // guardado: el botón late suave para mostrar por dónde vuelve
   function cambiar(){ quiere = !quiere; rotular(); revisar(); }
-  bot.addEventListener("click", cambiar); ap.addEventListener("dblclick", function(e){ e.preventDefault(); if(quiere) cambiar(); }); rotular();
+  bot.addEventListener("click", cambiar); ap.addEventListener("click", function(){ if(quiere) cambiar(); }); rotular();
 
   function espera(ms){ return new Promise(function(r){ setTimeout(r, K.quieto.matches ? 0 : ms); }); }
   // Anima y deja puesto el último estado, para poder partir desde ahí la próxima vez
@@ -100,7 +100,7 @@ window.PROXIMO = function(K){
   function difuminar(i, x2, E){ var g = luz.querySelectorAll("linearGradient")[i]; g.setAttribute("x1", M.lx); g.setAttribute("x2", x2); g.setAttribute("y1", M.ly); g.setAttribute("y2", M.ly); g.innerHTML = E.map(function(e){ return '<stop offset="' + e[0].toFixed(3) + '" stop-color="#fff3cf" stop-opacity="' + e[1] + '"/>'; }).join(""); }
   function puestos(){ [0, 1].forEach(function(i){ var p = i === frente ? M.a : M.b; F[i].style.transform = en(p.x, p.y, p.s, est.cine ? 0 : i === frente ? .6 : -2.2); F[i].classList.toggle("atras", i !== frente); F[i].style.zIndex = hilos[i].style.zIndex = i === frente ? 2 : 1; }); colgar(); }
 
-  function aparato(){ // la zona que recibe el doble clic
+  function aparato(){ // la zona que recibe el clic
     if(!M) return; var c = est.eq === "cine", w = c ? M.V.w * .12 : M.dw, h = c ? w * 140 / 257 : M.dh, x = c ? M.lx - w * .99 : M.dx, y = c ? M.ly - h * .37 : M.dy;
     ap.style.cssText = "left:" + (x - 10).toFixed(0) + "px;top:" + (y - 10).toFixed(0) + "px;width:" + (w + 20).toFixed(0) + "px;height:" + (h + 20).toFixed(0) + "px";
   }

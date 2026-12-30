@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-1kwfDkziQHtkLkvQA/xZWFfqu3pihJSvhyAJGXG7AAk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-Paf9HBPoN23OJfpzZdJYsQgyrM5ixteAQkGQmZENPXI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -416,7 +416,7 @@ html:not([data-modo="real"]) .escena :is(.estrellas,.luna){--velo:1!important;--
 .relampago{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:rgba(235,240,255,.22)}
 .relampago svg{position:absolute;top:4%;left:var(--rx,62%);width:clamp(26px,3vw,46px);height:var(--rh,42%);transform:scaleX(var(--rs,1)) rotate(var(--ra,0deg));transform-origin:50% 0;fill:#f4f7ff;filter:drop-shadow(0 0 10px rgba(200,215,255,.9));opacity:0}
 .escena:not([data-clima="tormenta"]) .relampago{display:none!important}
-@media (pointer:coarse){.hero{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}} /* que el doble toque en la luna no seleccione texto ni haga zoom */
+@media (pointer:coarse){.hero{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}} /* que tocar la luna no seleccione texto ni haga zoom */
 .relampago.ve{animation:destello .7s ease-out}
 .relampago.ve svg{animation:rayo .7s ease-out}
 @keyframes destello{0%,100%{opacity:0}8%{opacity:1}16%{opacity:.15}26%{opacity:.8}60%{opacity:.1}}
@@ -1826,7 +1826,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
   /* Textos que usa el JavaScript. En en/ y pt/ los reemplaza tools/generar_idiomas.py ("js" de tools/idiomas/*.json). */
   var T = {
     local: "es-CL",
-    pausa: "Pausar animaciones", sigue: "Reanudar animaciones", llegada: "¡Gracias por viajar con Mark Travels!", curvas: "Curvas peligrosas", px_dron_si: "Sacar el dron con las fotos", px_dron_no: "Guardar el dron y las fotos", px_dron_doble: "Doble clic para guardar el dron", px_cine_si: "Encender el proyector con las fotos", px_cine_no: "Apagar el proyector y las fotos", px_cine_doble: "Doble clic para guardar el proyector", px_va: "Ver el viaje a {d}", px_ley: "Conoce {d}", px_ley_ver: "Haz clic para ver los viajes que hemos realizado a este lugar.", px_ley_sin: "Haz clic para ver los detalles de este viaje.", px_ref: "Imagen referencial", paso_epoca: {"verano": "En verano suele atender las 24 horas.", "fiestas": "En verano suele atender las 24 horas, pero las noches del 24 y del 31 de diciembre suele reducir el horario.", "otono": "En esta época suele atender las 24 horas, pero ya puede cerrar por nieve.", "invierno": "En invierno suele atender de 8:00 a 20:00, hora de Chile. La nieve y el viento pueden cerrarlo por varios días.", "primavera": "En esta época todavía puede cerrar por nieve, a veces por varios días."}, paso_aviso: {"aviso": "Último aviso oficial de Argentina, {f}:", "sin": "Argentina no publica avisos nuevos sobre este paso desde el {f}.", "ver": "Ver los avisos oficiales de Argentina"},
+    pausa: "Pausar animaciones", sigue: "Reanudar animaciones", llegada: "¡Gracias por viajar con Mark Travels!", curvas: "Curvas peligrosas", px_dron_si: "Sacar el dron con las fotos", px_dron_no: "Guardar el dron y las fotos", px_dron_clic: "Haz clic para guardar el dron", px_cine_si: "Encender el proyector con las fotos", px_cine_no: "Apagar el proyector y las fotos", px_cine_clic: "Haz clic para guardar el proyector", px_va: "Ver el viaje a {d}", px_ley: "Conoce {d}", px_ley_ver: "Haz clic para ver los viajes que hemos realizado a este lugar.", px_ley_sin: "Haz clic para ver los detalles de este viaje.", px_ref: "Imagen referencial", paso_epoca: {"verano": "En verano suele atender las 24 horas.", "fiestas": "En verano suele atender las 24 horas, pero las noches del 24 y del 31 de diciembre suele reducir el horario.", "otono": "En esta época suele atender las 24 horas, pero ya puede cerrar por nieve.", "invierno": "En invierno suele atender de 8:00 a 20:00, hora de Chile. La nieve y el viento pueden cerrarlo por varios días.", "primavera": "En esta época todavía puede cerrar por nieve, a veces por varios días."}, paso_aviso: {"aviso": "Último aviso oficial de Argentina, {f}:", "sin": "Argentina no publica avisos nuevos sobre este paso desde el {f}.", "ver": "Ver los avisos oficiales de Argentina"},
     ahora: "Ahora", mza_rango: "Máx. {a}°  Mín. {b}°", climas: {"despejado": "despejado", "pocas": "algunas nubes", "nubes": "parcialmente nublado", "nublado": "nublado", "llovizna": "llovizna", "lluvia": "lluvia", "nieve": "nieve", "tormenta": "tormenta"},
     ver_video: "Ver video con sonido", wa_guia: "Hola Mark Travels, me gustaría proponer un destino para un viaje: ", wa_general: "Hola Mark Travels, vengo desde la web y quiero hacer una consulta.",
     wa_mara: "Hola Mara, quiero preguntar por un viaje.", wa_paseo: "Hola Mark Travels, quiero cotizar un paseo en grupo.",
@@ -2064,7 +2064,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       cuentaRayo();
     }
     // Constelaciones (solo en el menú de prueba): el dibujo está en assets/constelaciones.js y se descarga al elegirlo. Al cambiar ese archivo, subir VC.
-    var cieloEl = null, cieloOn = false, VC = "?v=16", cieloVista = (/[?&]ver=(constelaciones|planetas|via|andromeda|estacion)/.exec(location.search) || [])[1] || "todo"; // qué se ve: todo, constelaciones, planetas, via, andromeda o estacion (fila "Ver" del menú)
+    var cieloEl = null, cieloOn = false, VC = "?v=17", cieloVista = (/[?&]ver=(constelaciones|planetas|via|andromeda|estacion)/.exec(location.search) || [])[1] || "todo"; // qué se ve: todo, constelaciones, planetas, via, andromeda o estacion (fila "Ver" del menú)
     function verCielo(v){ cieloVista = v; if(cieloEl) cieloEl.ver(v); }
     function constelaciones(on){
       if(on === cieloOn) return; cieloOn = on;
@@ -2378,7 +2378,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     })();
     // Fotos del próximo destino delante de la van, solo en computador: el dron (día) y el proyector (noche) están en assets/proximo.js y .css. Al cambiar alguno, subir VP.
     (function(){
-      var VP = "?v=15", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
+      var VP = "?v=16", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
       function cargar(){
         if(ya || !ancho.matches || !esc.animate && !quieto.matches) return; ya = true;
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/proximo.css" + VP; document.head.appendChild(l);
@@ -2702,12 +2702,12 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     document.addEventListener("visibilitychange", pedir);
 
     // Panel de pruebas: solo con ?pruebas=1 en la dirección. Los visitantes nunca lo ven.
-    // Luna de cerca con doble clic (todos los visitantes) y planetas (solo con el Easter Egg): assets/planetas.js, que se descarga al verse la luna o al abrir el menú. Al cambiarlo, subir el ?v= de abajo.
+    // Luna de cerca con un clic (todos los visitantes) y planetas (solo con el Easter Egg): assets/planetas.js, que se descarga al verse la luna o al abrir el menú. Al cambiarlo, subir el ?v= de abajo.
     function astros(){
       if(astrosEl || astrosPide) return; astrosPide = true;
       function ya(){ astrosEl = window.PLANETAS({ esc: esc, $: $, doc: doc, quieto: quieto, parado: parado, idioma: IDIOMA, raiz: RAIZ, aviso: aviso, todo: function(){ return !!(panelEl || window.PRUEBA_FIJADA); }, cielo: function(){ return cieloEl; }, fase: function(){ return faseMano !== null ? faseMano : faseReal(); }, nombre: function(t, sig){ mostrarCuenta("astro", t && panelEl ? "" : null, t, sig); } }); }
       if(window.PLANETAS){ ya(); return; }
-      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=10"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
+      var j = document.createElement("script"); j.src = RAIZ + "assets/planetas.js?v=11"; j.onload = ya; j.onerror = function(){ astrosNo = true; j.remove(); }; document.head.appendChild(j);
     }
     function miraLuna(){ // de noche, apenas se arma la página (sin esperar a que bajen todas las imágenes)
       if(astrosEl || astrosPide) return; if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", function(){ setTimeout(miraLuna, 700); }, { once: true }); return; }

@@ -68,7 +68,7 @@ Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 .px-ley b{display:block;font-weight:800;font-size:.98rem;margin-bottom:1px}
 .px-va:focus-visible{outline:3px solid var(--rojo-tx);outline-offset:4px}
 
-/* El equipo: doble clic lo guarda, con sus fotos */
+/* El equipo: un clic lo guarda, con sus fotos */
 .px-ap{position:absolute;z-index:8;display:none;cursor:pointer;-webkit-user-select:none;user-select:none}
 .px-ap.ve{display:block}
 @media (hover:hover){.px-ap:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);padding:7px 10px 5px;border-radius:9px;background:var(--hd);color:var(--bg);font:600 .76rem/1.2 Overpass,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;pointer-events:none}}
@@ -76,6 +76,11 @@ Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 /* Botón que saca o guarda el equipo que toca, dron o proyector: relleno = está afuera, con sus fotos */
 .flota-fotos{display:none;left:calc(clamp(12px,2vw,24px) + 52px)} /* al costado derecho del botón de pausa */
 @media (min-width:1024px) and (hover:hover) and (pointer:fine){html.en-inicio .flota-fotos.ve{display:grid}}
+/* Guardado por la persona: un anillo muy tenue, blanco porque siempre va sobre la carretera, que sale del botón cada 3 s, para mostrar que con él vuelven las fotos */
+.flota-fotos.llama::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none;animation:px-llama 3s ease-out infinite}
+@keyframes px-llama{0%{opacity:0;transform:scale(1)}12%{opacity:.6}60%,100%{opacity:0;transform:scale(1.4)}}
+.flota-fotos.llama:hover::before,html.pausa .flota-fotos.llama::before{animation:none}
+@media (prefers-reduced-motion:reduce){.flota-fotos.llama::before{animation:none}}
 .flota-fotos[aria-pressed="true"]{background:var(--hd);color:var(--bg)}
 .flota-fotos:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);padding:7px 10px 5px;border-radius:9px;background:var(--hd);color:var(--bg);font:600 .76rem/1.2 Overpass,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.escena.con-px:not([data-evento]) .letrero{transform:translate3d(var(--sx,10vw),0,0)}.px,.px *,.px-techo *{animation:none!important;transition:none!important}}

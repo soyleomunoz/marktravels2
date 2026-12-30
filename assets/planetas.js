@@ -5,7 +5,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 */
 /* Mark Travels · luna y planetas con su imagen real. chico(k, r) entrega el planeta en tamaño chico a constelaciones.js (la luna chica se arma en index.html, porque también la ven los visitantes):
-   sale de los mismos mapas y la misma fórmula de luz, así al acercarse no hay cambio de dibujo a foto. Doble clic (o doble toque) sobre la luna o un planeta para verlo de cerca. Solo con el Easter Egg: lo descarga abrirPanel() en index.html.
+   sale de los mismos mapas y la misma fórmula de luz, así al acercarse no hay cambio de dibujo a foto. Un clic (o un toque) sobre la luna o un planeta para verlo de cerca. Solo con el Easter Egg: lo descarga abrirPanel() en index.html.
    El astro crece desde donde está hasta que se ve cerca de un cuarto de él, detrás de las cintas, las montañas, el logo y el camino, y sin tocar los textos.
    Se dibuja como una esfera real (WebGL2) con los mapas de img/planetas (Solar System Scope, CC BY 4.0; ver LICENCIA.txt).
    De cerca se pasa al siguiente (contador "Siguiente" o flechas del teclado) sin volver a achicarse, en el orden de ORDEN, con la luna incluida.
@@ -13,8 +13,8 @@ Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
    K: esc, $, doc, quieto, parado(), idioma, raiz, todo(), cielo() (el clima Espacio, si está puesto), fase() (de la luna), nombre(texto, siguiente) (contador), aviso(). */
 window.PLANETAS = function(K){
   var esc = K.esc, $ = K.$, I = { es: 0, en: 1, pt: 2 }[K.idioma] || 0, RAD = Math.PI / 180;
-  var CERCA = ["Doble clic para acercarte", "Double-click to get closer", "Clique duplo para se aproximar"], LEJOS = ["Doble clic o Esc para alejarte", "Double-click or Esc to move away", "Clique duplo ou Esc para se afastar"],
-      TCERCA = ["Toca dos veces para acercarte", "Double-tap to get closer", "Toque duas vezes para se aproximar"], TLEJOS = ["Toca dos veces para alejarte", "Double-tap to move away", "Toque duas vezes para se afastar"],
+  var CERCA = ["Haz clic para acercarte", "Click to get closer", "Clique para se aproximar"], LEJOS = ["Haz clic o presiona Esc para alejarte", "Click or press Esc to move away", "Clique ou pressione Esc para se afastar"],
+      TCERCA = ["Toca para acercarte", "Tap to get closer", "Toque para se aproximar"], TLEJOS = ["Toca para alejarte", "Tap to move away", "Toque para se afastar"],
       FLECHAS = ["Flechas ← → para cambiar de planeta", "Arrows ← → to change planet", "Setas ← → para mudar de planeta"];
   // mira: latitud y longitud que quedan al centro de lo que se ve, y giro; o polo: inclinación hacia nosotros y giro del eje (de lejos y de cerca), con la longitud lon (poloM y lonM, en celular, donde el logo y los textos están en otro lado)
   // det: recorte en alta resolución [lon, lon, lat, lat]; rel: relieve; aire: [grosor, color]; vel: grados por segundo
@@ -65,7 +65,7 @@ luna: { n: ["Luna", "Moon", "Lua"], d: ["Cada círculo es un cráter, la huella 
     "if(plano>0.&&r>1.-px){float q=(r-1.)/.24;s+=(1.-s.a)*vec4(.94,.93,.86,1.)*.17*exp(-q*q-.8*q)*plano;}" + // el resplandor de la luna chica (drop-shadow de .luna)
     "if(conAnillos){float z=-dot(d,N.xy)/N.z;vec3 q=vec3(d,z);float ro=length(q);vec4 a=aro(ro);if(a.a>0.){bool ante=r>=1.||z>0.;float som=1.;float pl=dot(q,L);if(pl<0.)som=mix(.06,1.,smoothstep(.985,1.02,length(q-L*pl)));vec4 t=vec4(a.rgb*som*a.a,a.a);if(ante)s=t+s*(1.-t.a);else s=s+t*(1.-s.a);}}" +
     "s.rgb*=mix(1.,mix(.3,1.,smoothstep(.2,1.,(alt-gl_FragCoord.y)/arriba)),sube);sal=s*alfa;}"; // arriba, más oscuro: el menú se tiene que leer
-  var ORDEN = ["luna", "saturno", "marte", "jupiter", "venus", "mercurio", "urano", "neptuno"], IMGS = {}, act = null, ocupado = false, muerto = false, ficha = document.createElement("div"), ultimo = null, dedo = 0 /* último toque: el dblclick que el navegador agrega después no cuenta */, tFicha = 0;
+  var ORDEN = ["luna", "saturno", "marte", "jupiter", "venus", "mercurio", "urano", "neptuno"], IMGS = {}, act = null, ocupado = false, muerto = false, ficha = document.createElement("div"), baja = null, hecho = -1e4, tFicha = 0;
   ficha.className = "cielo-ficha"; ficha.innerHTML = "<b></b><span></span><em></em>"; document.body.appendChild(ficha);
   var CHICA = { luna: 1, "luna-cerca": 1, "marte-cerca": 1, mercurio: 1 }, MO = Math.min(screen.width, screen.height) < 600 ? "-m" : ""; // en celular, versiones livianas
   function imagen(n){ return IMGS[n] || (IMGS[n] = new Promise(function(si, no){ var i = new Image(); i.onload = function(){ (i.decode ? i.decode() : Promise.resolve()).then(function(){ si(i); }, function(){ si(i); }); }; i.onerror = function(){ delete IMGS[n]; no(); }; i.src = K.raiz + "img/planetas/" + n + (CHICA[n] ? MO : "") + ".webp"; })); }
@@ -164,19 +164,19 @@ luna: { n: ["Luna", "Moon", "Lua"], d: ["Cada círculo es un cráter, la huella 
   function alejar(){ if(!act || act.va < 0) return; var o = origen(act.k); if(o) act.de = { x: o.x, y: o.y, r: o.r }; else act.nada = true; K.nombre(null); if(K.quieto.matches){ terminar(); return; } act.va = -1; ficha.classList.remove("si"); }
   // ---- qué hay bajo el mouse o el dedo
   function sobre(e){
-    if(muerto || !K.doc.classList.contains("en-inicio") || !e.target.closest || !e.target.closest("#inicio") || e.target.closest("a,button")) return null;
+    if(muerto || !K.doc.classList.contains("en-inicio") || !e.target.closest || !e.target.closest("#inicio") || e.target.closest("a,button,.px-ap")) return null;
     var o = esc.getBoundingClientRect(), x = e.clientX - o.left, y = e.clientY - o.top, m = e.pointerType === "mouse" ? 4 : 30;
     if(act) return act.v && Math.hypot(x - act.v.x, y - act.v.y) < act.v.r ? { k: act.k, dentro: 1 } : null;
 var p = K.todo() && K.cielo() && K.cielo().planeta(); if(p && Math.hypot(x - p.x, y - p.y) < p.r + m) return p; var l = lunaChica(); return l && Math.hypot(x - l.x, y - l.y) < l.r + m ? l : null;
   }
-  function doble(e){
-    if(e.type === "pointerdown"){ if(e.pointerType === "mouse"){ return; } if(e.isPrimary === false) return; dedo = Date.now();
-      // doble toque con holgura: hasta 0,65 s y 80 px entre uno y otro, y basta con que uno de los dos caiga en el astro
-      var u = ultimo; ultimo = { t: e.timeStamp, x: e.clientX, y: e.clientY, o: sobre(e) }; if(!u || ultimo.t - u.t > 650 || Math.hypot(ultimo.x - u.x, ultimo.y - u.y) > 80) return; var v = ultimo; ultimo = null;
-      if(ocupado || act && (act.va < 0 || act.p < .95)) return; // mientras se acerca o se aleja, los toques de más no lo devuelven
-      var ob = v.o || u.o; if(!ob) return; if(e.cancelable) e.preventDefault(); if(act) alejar(); else acercar(ob); return; }
-    else if(Date.now() - dedo < 900 || e.pointerType && e.pointerType !== "mouse" || e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
-    var o = sobre(e); if(!o) return; e.preventDefault(); var s = window.getSelection && getSelection(); if(s && s.removeAllRanges) s.removeAllRanges(); if(act) alejar(); else acercar(o);
+  // Un clic (o un toque) sobre la luna o un planeta lo acerca; otro, lo aleja. Se mira al soltar: si el dedo se movió (deslizar la página) o quedó apretado, no cuenta.
+  // Con pointerup y no con click: en iPhone el click sobre algo que no es un botón no siempre llega.
+  function clic(e){
+    if(e.type === "pointercancel"){ baja = null; return; } if(e.isPrimary === false || e.button) return;
+    if(e.type === "pointerdown"){ baja = { t: e.timeStamp, x: e.clientX, y: e.clientY, o: sobre(e) }; return; }
+    var b = baja, dedo = e.pointerType !== "mouse"; baja = null; if(!b || !b.o || e.timeStamp - b.t > 700 || Math.hypot(e.clientX - b.x, e.clientY - b.y) > (dedo ? 14 : 6)) return;
+    if(ocupado || e.timeStamp - hecho < 600 || act && (act.va < 0 || dedo && act.p < .95)) return; // el segundo clic de quien hace doble clic por costumbre no lo devuelve; en celular, tampoco los toques de más mientras se acerca
+    var o = act ? sobre(e) : b.o; if(!o) return; hecho = e.timeStamp; if(act) alejar(); else acercar(o);
   }
   function mueve(e){
     var raton = e.pointerType === "mouse"; if(raton ? e.type === "pointerdown" : e.type !== "pointerdown") return; var o = sobre(e); clearTimeout(tFicha);
@@ -196,6 +196,6 @@ var p = K.todo() && K.cielo() && K.cielo().planeta(); if(p && Math.hypot(x - p.x
   // doble clic en el cielo: que no quede seleccionada la letra más cercana del título
   function sinMarca(e){ if(e.detail > 1 && e.target.closest && e.target.closest("#inicio") && !e.target.closest("h1,p,a,button,span")) e.preventDefault(); }
   document.addEventListener("mousedown", sinMarca);
-  document.addEventListener("dblclick", doble); document.addEventListener("pointerdown", doble); document.addEventListener("pointermove", mueve, { passive: true }); document.addEventListener("pointerdown", mueve, { passive: true }); window.addEventListener("keydown", tecla, true);
-  return { chico: chico, fin: function(){ if(muerto) return; muerto = true; if(act) terminar(); K.doc.style.cursor = ""; document.removeEventListener("dblclick", doble); document.removeEventListener("mousedown", sinMarca); document.removeEventListener("pointerdown", doble); document.removeEventListener("pointermove", mueve); document.removeEventListener("pointerdown", mueve); window.removeEventListener("keydown", tecla, true); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); }, _ver: function(){ return act; }, _siguiente: siguiente };
+  ["pointerdown", "pointerup", "pointercancel"].forEach(function(t){ document.addEventListener(t, clic); }); document.addEventListener("pointermove", mueve, { passive: true }); document.addEventListener("pointerdown", mueve, { passive: true }); window.addEventListener("keydown", tecla, true);
+  return { chico: chico, fin: function(){ if(muerto) return; muerto = true; if(act) terminar(); K.doc.style.cursor = ""; ["pointerdown", "pointerup", "pointercancel"].forEach(function(t){ document.removeEventListener(t, clic); }); document.removeEventListener("mousedown", sinMarca); document.removeEventListener("pointermove", mueve); document.removeEventListener("pointerdown", mueve); window.removeEventListener("keydown", tecla, true); ficha.classList.remove("si"); setTimeout(function(){ ficha.remove(); }, 300); }, _ver: function(){ return act; }, _siguiente: siguiente };
 };
