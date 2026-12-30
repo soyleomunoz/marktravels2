@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-egPeOcbIIaVryDx2lpC9gvkm4i6bvopMcerARdqmSlw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-Pz54i7yKU98OFhOKUo3mXJmfhq7/82Ox4JIjDDiDwRs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -403,6 +403,23 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .cartel--vel{padding-bottom:clamp(34px,5.6vh,58px)}.cartel--vel svg{width:clamp(42px,3.9vw,58px)}
 [data-theme="dark"] .cartel>*{filter:brightness(.88)}
 .escena[data-evento] .cartel{opacity:0;visibility:hidden}
+/* Valla publicitaria de GestixPro: su logo y sus colores oficiales. Se puede tocar: abre gestixpro.cl */
+.valla{position:absolute;left:0;bottom:calc(var(--calz) - 2px);z-index:3;width:max-content;padding-bottom:clamp(20px,calc((100vh - 657px)*.45 + 42px),108px);transform:translate3d(calc(100vw + 60px),0,0);will-change:transform;transition:opacity 1.2s linear,visibility 1.2s;font-size:clamp(.74rem,min(1.2vw,1.9vh),1.16rem)} /* bajo los botones del inicio y casi entera sobre el techo de la van */
+.valla::before,.valla::after{content:"";position:absolute;bottom:0;width:9px;top:30px;background:var(--poste);z-index:-1}
+.valla::before{left:20%}.valla::after{right:20%}
+.valla a{position:relative;display:grid;gap:.5em;padding:.72em 1.1em 0;border-radius:5px;overflow:hidden;color:#f5f9ff;text-decoration:none;background:radial-gradient(120% 130% at 100% 0,rgba(30,111,255,.62),transparent 58%),linear-gradient(160deg,#091836,#050d1f);box-shadow:0 0 0 3px #c9d3df,0 0 0 4px rgba(5,13,31,.45),0 10px 18px -10px rgba(5,13,31,.6)}
+.valla__logo{justify-self:start;display:inline-flex;flex-direction:column;align-items:flex-end;font:800 1.72em/1.05 'Syne',system-ui,sans-serif;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.valla__logo b{font-weight:800;color:#00c2e0}
+.valla__logo small{margin:3px -.22em 0 0;font:500 .42em/1.3 'DM Sans',system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a8d8ff}
+.valla__txt{font:500 1.12em/1.24 'DM Sans',system-ui,sans-serif;white-space:nowrap}
+.valla__url{margin:.12em -1.1em 0;padding:.32em 1.1em .36em;font:500 1em/1.2 'DM Sans',system-ui,sans-serif;background:linear-gradient(90deg,#0a4bda,#0b5ee0);color:#fff}
+.valla i{position:absolute;z-index:1;top:-13px;width:20px;height:7px;margin-left:-10px;border-radius:4px 4px 2px 2px;background:#56636f}.valla i::before{content:"";position:absolute;left:9px;top:6px;width:2px;height:9px;background:#56636f}
+.valla i:nth-of-type(1){left:20%}.valla i:nth-of-type(2){left:50%}.valla i:nth-of-type(3){left:80%}
+[data-theme="dark"] .valla i{background:#ffeec2;box-shadow:0 0 10px 2px rgba(255,236,186,.55)}
+[data-theme="dark"] .valla a::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(34% 74% at 20% 0,rgba(255,240,205,.26),transparent),radial-gradient(34% 74% at 50% 0,rgba(255,240,205,.26),transparent),radial-gradient(34% 74% at 80% 0,rgba(255,240,205,.26),transparent)}
+@media (hover:hover){.valla a:hover .valla__url{background:#1e6fff}}
+.escena[data-evento] .valla{opacity:0;visibility:hidden}
+.hero__in{pointer-events:none}.hero__in :is(a,button,.hero__txt>*,.hero__logo>*){pointer-events:auto} /* para que se pueda tocar lo que pasa por el camino */
 /* Lo que pasa por el camino sale de a uno, con su espacio: el turno lo da enFila() */
 .al-paso{animation:al-paso 9s linear forwards}
 @keyframes al-paso{from{transform:translate3d(calc(100vw + 60px),0,0)}to{transform:translate3d(calc(-100% - 60px),0,0)}}
@@ -610,6 +627,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
   .hero__cta{margin-top:20px;gap:10px}
   .van{left:9%}
   .cartel{padding-bottom:26px}.cartel img{width:62px}.cartel--vel{padding-bottom:24px}.cartel--vel svg{width:36px}
+  .valla{padding-bottom:calc(var(--vw)*.12);font-size:.7rem}.valla a{gap:.4em;padding-block:.6em .7em}.valla__url{display:none}.valla::before,.valla::after{width:6px}.valla i{transform:scale(.7);transform-origin:50% 100%}
   .letrero{padding-bottom:30px}.letrero .senal{font-size:.86rem} /* pasa por debajo de los botones */
   .bus.al-paso{animation-duration:3.6s}
 }
@@ -638,7 +656,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero *,.hero *::before,.hero__txt>*{animation:none!important}
-  .bus,.cartel{display:none}.letrero{transform:translate3d(calc(100vw - 100% - 130px),0,0)}
+  .bus,.cartel,.valla{display:none}.letrero{transform:translate3d(calc(100vw - 100% - 130px),0,0)}
   @media (max-width:860px){.escena .letrero{display:none}.escena:not([data-evento]) .letrero{transform:translate3d(calc(100vw - 100% - 14px),0,0)}} /* celular quieto: letrero sobre la van, a la derecha, si cabe bajo los botones */
   @media (max-width:860px) and (min-height:700px){.escena:not([data-evento]) .letrero{display:block}}
   @media (max-width:860px) and (max-height:699px){.escena :is(.pino,.fonda,.sv-arco){display:none}}
@@ -1227,6 +1245,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     <div class="letrero"><span class="senal"><span>Los Andes</span><b>80</b><span>Mendoza</span><b>355</b></span></div>
     <div class="cartel cartel--curva"><img alt="" width="96" height="96"><p></p></div>
     <div class="cartel cartel--vel"><svg viewBox="0 0 602 602"><circle cx="301" cy="301" r="300" fill="#e63228"/><circle cx="301" cy="301" r="228" fill="#fff"/><text x="294" y="425" text-anchor="middle">80</text></svg></div>
+    <div class="valla"><i></i><i></i><i></i><a href="https://gestixpro.cl/" target="_blank" rel="noopener sponsored" tabindex="-1" draggable="false"><span class="valla__logo"><span>Gestix<b>Pro</b></span><small data-i="valla_sub">Agência Digital</small></span><span class="valla__txt" data-i="valla_txt">Sites, software e aplicativos</span><span class="valla__url">gestixpro.cl</span></a></div>
     <div class="baranda"></div>
     <div class="calzada"></div>
     <div class="veh bus"><i class="rin" style="--x:21.21;--y:84.43;--dm:4.943"></i><i class="rin" style="--x:71.523;--y:84.177;--dm:4.943"></i><i class="rin" style="--x:81.999;--y:84.304;--dm:4.943"></i></div>
@@ -2670,6 +2689,8 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     // El camino es una sola fila: adornos de la festividad, letrero, señales y bus salen de a uno, y nunca uno encima de otro.
     // Cada uno espera a que haya espacio libre con todos los que van en pantalla. El bus es más rápido: sale solo si no alcanza a nadie.
     var filaUlt = null, filaEspera = 2, senalPaso = false, VEL = 240; // px por segundo de lo que está al borde del camino
+    // La valla de GestixPro nunca pasa por detrás de los botones del inicio: si en esta pantalla no cabe entre ellos y el camino, no sale
+    function cabeValla(n){ var c = $(".hero__cta"); return !c || $("a", n).getBoundingClientRect().top - 12 >= c.getBoundingClientRect().bottom; }
     function enFila(){
       if(quieto.matches || parado() || document.hidden || esc.closest(".hero").classList.contains("quieta")) return;
       var W = esc.clientWidth, hueco = Math.max(90, Math.min(200, W * .12)), bus = $(".bus", esc), velBus = (W + bus.offsetWidth * 1.1) / (window.innerWidth <= 860 ? 3.6 : 3.15), x0 = esc.getBoundingClientRect().left;
@@ -2678,7 +2699,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         if(!viva){ n.classList.remove("al-paso"); n.style.animationDuration = ""; } return viva;
       });
       if((filaEspera -= .2) > 0) return;
-      var fila = $$(".pino,.fp-pasa,.letrero,.cartel,.bus", esc).filter(function(n){ return !(evento && n.classList.contains("cartel")) && !n.classList.contains("ev-sale") && n.offsetWidth && (!n.classList.contains("ev") || fiesta > +getComputedStyle(n).getPropertyValue("--desde")); });
+      var fila = $$(".pino,.fp-pasa,.letrero,.cartel,.valla,.bus", esc).filter(function(n){ return !(evento && n.matches(".cartel,.valla")) && !n.classList.contains("ev-sale") && n.offsetWidth && (!n.classList.contains("valla") || cabeValla(n)) && (!n.classList.contains("ev") || fiesta > +getComputedStyle(n).getPropertyValue("--desde")); });
       var n = fila[(fila.indexOf(filaUlt) + 1) % fila.length]; if(!n || van.indexOf(n) >= 0) return;
       var vel = n === bus ? velBus : VEL;
       // espacio al salir y también cuando el de adelante deja la pantalla, por si el de atrás es más rápido
