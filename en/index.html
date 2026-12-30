@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-2vSR2XKMEDaa0K5qNDVZvKAZjbNSDdeZgTA6eLtElzU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-qxCPZDglpp5eKyobDADiYm5+3GawmsfG2rrH08sIJps='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Group trips and bus hire from Santiago</title>
@@ -1471,6 +1471,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
           <div class="campo"><label for="c-fono" data-i="f_fono">Phone</label><input id="c-fono" name="fono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required aria-describedby="e-fono"><p class="error" id="e-fono"></p></div>
         </div>
         <div class="campo"><label for="c-detalle"><span data-i="f_detalle">Service details</span> <small data-i="f_opcional">(optional)</small></label><textarea id="c-detalle" name="detalle" rows="3"></textarea></div>
+        <div class="campo"><label for="c-conocio"><span data-i="f_conocio">How did you hear about us?</span> <small data-i="f_opcional">(optional)</small></label><select id="c-conocio" name="conocio"><option value="" data-i="f_con_elige">Choose an option</option><option value="ig" data-i="f_con_ig">Instagram</option><option value="google" data-i="f_con_google">Google</option><option value="ia" data-i="f_con_ia">ChatGPT or another AI</option><option value="fb" data-i="f_con_fb">Facebook</option><option value="amigo" data-i="f_con_amigo">A friend or relative</option><option value="cliente" data-i="f_con_cliente">A previous trip with you</option><option value="otro" data-i="f_con_otro">Something else</option></select></div>
         <button class="btn btn--rojo btn--envia" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="f_enviar">Send on WhatsApp</span></button>
         <p class="legal" data-i="f_legal">Nothing is stored on this site: the message is sent from your own WhatsApp. Read the <a href="#politica-de-privacidad" data-pp>privacy policy</a>.</p>
         <p class="listo" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><span></span></p>
@@ -1641,7 +1642,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     <p>The controller of the personal data processed through this site is <strong>Mark Travels</strong> (trade name), a transport and tourism company from Santiago, Chile, with Sernatur registration No. 110049. Contact: WhatsApp +56 9 3745 9478 and Instagram @marktravels.cl.</p>
     <h3 id="pp-2">2. Data collected</h3>
     <ul>
-      <li><strong>Quote form:</strong> name, phone, company (if given), service, origin, destination, date, time, number of people or cargo, and the details you write.</li>
+      <li><strong>Quote form:</strong> name, phone, company (if given), service, origin, destination, date, time, number of people or cargo, the details you write, and how you heard about us (if given).</li>
       <li><strong>Drivers form:</strong> name, phone, district, valid licences, type and year of your vehicle if you apply with one, and the experience you share.</li>
       <li><strong>WhatsApp and Instagram:</strong> if you write to us, we receive your number or username, your profile name and whatever you send.</li>
       <li><strong>Hosting logs:</strong> the site's provider may record the IP address, browser and date of the visit, for security and operation.</li>
@@ -1928,6 +1929,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     "nombre": "Name",
     "fono": "Phone",
     "detalle": "Details",
+    "conocio": "I found you through",
     "comuna": "District",
     "lic": "Licences",
     "vehiculo": "Vehicle",
@@ -2554,7 +2556,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     })();
     // Fotos del próximo destino delante de la van, solo en computador: el dron (día) y el proyector (noche) están en assets/proximo.js y .css. Al cambiar alguno, subir VP.
     (function(){
-      var VP = "?v=14", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
+      var VP = "?v=15", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
       function cargar(){
         if(ya || !ancho.matches || !esc.animate && !quieto.matches) return; ya = true;
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/proximo.css" + VP; document.head.appendChild(l);
@@ -3251,6 +3253,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     if(v("nombre")) r.push([L.nombre, v("nombre")]);
     if(v("fono")) r.push([L.fono, v("fono")]);
     if(v("detalle")) r.push([L.detalle, v("detalle")]);
+    if(v("conocio")) r.push([L.conocio, c.conocio.options[c.conocio.selectedIndex].text]);
     return r;
   }
   function previa(){ vista.innerHTML = esc(T.cot_inicio) + "\n\n" + lineasCot().map(function(x){ return "<b>" + esc(x[0]) + ":</b> " + esc(x[1]); }).join("\n"); }

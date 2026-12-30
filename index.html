@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-OUrtdkg4b/JdvmEoXz+AdayiM225j4QIiceoz5lUUCM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-wrrHRtAjR3A8uf23EzKcueJ+QQwJn+OaYI1xNa+6frI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -1395,6 +1395,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
           <div class="campo"><label for="c-fono" data-i="f_fono">Teléfono</label><input id="c-fono" name="fono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required aria-describedby="e-fono"><p class="error" id="e-fono"></p></div>
         </div>
         <div class="campo"><label for="c-detalle"><span data-i="f_detalle">Detalles del servicio</span> <small data-i="f_opcional">(opcional)</small></label><textarea id="c-detalle" name="detalle" rows="3"></textarea></div>
+        <div class="campo"><label for="c-conocio"><span data-i="f_conocio">¿Cómo nos conociste?</span> <small data-i="f_opcional">(opcional)</small></label><select id="c-conocio" name="conocio"><option value="" data-i="f_con_elige">Elige una opción</option><option value="ig" data-i="f_con_ig">Instagram</option><option value="google" data-i="f_con_google">Google</option><option value="ia" data-i="f_con_ia">ChatGPT u otra IA</option><option value="fb" data-i="f_con_fb">Facebook</option><option value="amigo" data-i="f_con_amigo">Un amigo o familiar</option><option value="cliente" data-i="f_con_cliente">Un viaje anterior con ustedes</option><option value="otro" data-i="f_con_otro">Otro medio</option></select></div>
         <button class="btn btn--rojo btn--envia" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="f_enviar">Enviar por WhatsApp</span></button>
         <p class="legal" data-i="f_legal">Nada se guarda en este sitio: el mensaje sale desde tu WhatsApp. Revisa la <a href="#politica-de-privacidad" data-pp>política de privacidad</a>.</p>
         <p class="listo" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><span></span></p>
@@ -1565,7 +1566,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     <p>El responsable de los datos personales tratados a través de este sitio es <strong>Mark Travels</strong> (nombre comercial), empresa de transporte y turismo de Santiago, Chile, con registro Sernatur N° 110049. Contacto: WhatsApp +56 9 3745 9478 e Instagram @marktravels.cl.</p>
     <h3 id="pp-2">2. Datos que se recogen</h3>
     <ul>
-      <li><strong>Formulario de cotización:</strong> nombre, teléfono, empresa (si la indicas), servicio, origen, destino, fecha, hora, cantidad de personas o carga y los detalles que escribas.</li>
+      <li><strong>Formulario de cotización:</strong> nombre, teléfono, empresa (si la indicas), servicio, origen, destino, fecha, hora, cantidad de personas o carga, los detalles que escribas y cómo nos conociste (si lo indicas).</li>
       <li><strong>Formulario de conductores:</strong> nombre, teléfono, comuna, licencias vigentes, tipo y año de tu vehículo si postulas con uno, y la experiencia que cuentes.</li>
       <li><strong>WhatsApp e Instagram:</strong> si nos escribes, recibimos tu número o usuario, tu nombre de perfil y lo que nos envíes.</li>
       <li><strong>Registros técnicos del alojamiento:</strong> el proveedor del sitio puede registrar la dirección IP, el navegador y la fecha de la visita, por seguridad y funcionamiento.</li>
@@ -1832,7 +1833,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     wa_articulo: "Hola Mark Travels, leí “{t}” en la web y quiero hacer una consulta.",
     cot_inicio: "Hola Mark Travels, quiero cotizar un servicio.",
     servicios: { pasajeros: "Transporte de pasajeros", personal: "Transporte de personal", encomiendas: "Encomiendas y traspasos", turismo: "Turismo", especiales: "Viaje especial" },
-    l: { servicio: "Servicio", ruta: "Ruta", fecha: "Fecha", personas: "Personas", carga: "Carga", vuelta: "Ida y vuelta", si: "sí", empresa: "Empresa", nombre: "Nombre", fono: "Teléfono", detalle: "Detalles", comuna: "Comuna", lic: "Licencias", vehiculo: "Vehículo", exp: "Experiencia", modo: "Modalidad" },
+    l: { servicio: "Servicio", ruta: "Ruta", fecha: "Fecha", personas: "Personas", carga: "Carga", vuelta: "Ida y vuelta", si: "sí", empresa: "Empresa", nombre: "Nombre", fono: "Teléfono", detalle: "Detalles", conocio: "Los conocí por", comuna: "Comuna", lic: "Licencias", vehiculo: "Vehículo", exp: "Experiencia", modo: "Modalidad" },
     origen: "origen", destino: "destino",
     cond_inicio: "Hola Mark Travels, quiero inscribirme como conductor.",
     modos: { propio: "con vehículo propio", empresa: "con vehículo de la empresa" },
@@ -2376,7 +2377,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     })();
     // Fotos del próximo destino delante de la van, solo en computador: el dron (día) y el proyector (noche) están en assets/proximo.js y .css. Al cambiar alguno, subir VP.
     (function(){
-      var VP = "?v=14", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
+      var VP = "?v=15", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
       function cargar(){
         if(ya || !ancho.matches || !esc.animate && !quieto.matches) return; ya = true;
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/proximo.css" + VP; document.head.appendChild(l);
@@ -3241,6 +3242,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     if(v("nombre")) r.push([L.nombre, v("nombre")]);
     if(v("fono")) r.push([L.fono, v("fono")]);
     if(v("detalle")) r.push([L.detalle, v("detalle")]);
+    if(v("conocio")) r.push([L.conocio, c.conocio.options[c.conocio.selectedIndex].text]);
     return r;
   }
   function previa(){ vista.innerHTML = esc(T.cot_inicio) + "\n\n" + lineasCot().map(function(x){ return "<b>" + esc(x[0]) + ":</b> " + esc(x[1]); }).join("\n"); }

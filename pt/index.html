@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-7mJY+fuqugCDyyjaeO/7C4xhBjRVcXzPF4fqWnseM64='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-7RoO7D/6pkXVabVobFuT3KDgNY+DklwFErpSpYp/1yU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -1471,6 +1471,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
           <div class="campo"><label for="c-fono" data-i="f_fono">Telefone</label><input id="c-fono" name="fono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required aria-describedby="e-fono"><p class="error" id="e-fono"></p></div>
         </div>
         <div class="campo"><label for="c-detalle"><span data-i="f_detalle">Detalhes do serviço</span> <small data-i="f_opcional">(opcional)</small></label><textarea id="c-detalle" name="detalle" rows="3"></textarea></div>
+        <div class="campo"><label for="c-conocio"><span data-i="f_conocio">Como você nos conheceu?</span> <small data-i="f_opcional">(opcional)</small></label><select id="c-conocio" name="conocio"><option value="" data-i="f_con_elige">Escolha uma opção</option><option value="ig" data-i="f_con_ig">Instagram</option><option value="google" data-i="f_con_google">Google</option><option value="ia" data-i="f_con_ia">ChatGPT ou outra IA</option><option value="fb" data-i="f_con_fb">Facebook</option><option value="amigo" data-i="f_con_amigo">Um amigo ou familiar</option><option value="cliente" data-i="f_con_cliente">Uma viagem anterior com vocês</option><option value="otro" data-i="f_con_otro">Outro meio</option></select></div>
         <button class="btn btn--rojo btn--envia" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-i="f_enviar">Enviar pelo WhatsApp</span></button>
         <p class="legal" data-i="f_legal">Nada fica salvo neste site: a mensagem sai do seu WhatsApp. Leia a <a href="#politica-de-privacidad" data-pp>política de privacidade</a>.</p>
         <p class="listo" role="status" hidden><svg class="ic" aria-hidden="true"><use href="#i-ok"/></svg><span></span></p>
@@ -1641,7 +1642,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     <p>O responsável pelos dados pessoais tratados neste site é a <strong>Mark Travels</strong> (nome comercial), empresa de transporte e turismo de Santiago, Chile, com registro Sernatur N° 110049. Contato: WhatsApp +56 9 3745 9478 e Instagram @marktravels.cl.</p>
     <h3 id="pp-2">2. Dados coletados</h3>
     <ul>
-      <li><strong>Formulário de orçamento:</strong> nome, telefone, empresa (se você informar), serviço, origem, destino, data, hora, quantidade de pessoas ou carga e os detalhes que escrever.</li>
+      <li><strong>Formulário de orçamento:</strong> nome, telefone, empresa (se você informar), serviço, origem, destino, data, hora, quantidade de pessoas ou carga, os detalhes que escrever e como nos conheceu (se você informar).</li>
       <li><strong>Formulário de motoristas:</strong> nome, telefone, comuna, carteiras válidas, tipo e ano do seu veículo, se for com um, e a experiência que contar.</li>
       <li><strong>WhatsApp e Instagram:</strong> se você nos escrever, recebemos seu número ou usuário, seu nome de perfil e o que enviar.</li>
       <li><strong>Registros técnicos da hospedagem:</strong> o provedor do site pode registrar o endereço IP, o navegador e a data da visita, por segurança e funcionamento.</li>
@@ -1928,6 +1929,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     "nombre": "Nome",
     "fono": "Telefone",
     "detalle": "Detalhes",
+    "conocio": "Conheci vocês por",
     "comuna": "Comuna",
     "lic": "Carteiras",
     "vehiculo": "Veículo",
@@ -2554,7 +2556,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     })();
     // Fotos del próximo destino delante de la van, solo en computador: el dron (día) y el proyector (noche) están en assets/proximo.js y .css. Al cambiar alguno, subir VP.
     (function(){
-      var VP = "?v=14", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
+      var VP = "?v=15", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
       function cargar(){
         if(ya || !ancho.matches || !esc.animate && !quieto.matches) return; ya = true;
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/proximo.css" + VP; document.head.appendChild(l);
@@ -3251,6 +3253,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     if(v("nombre")) r.push([L.nombre, v("nombre")]);
     if(v("fono")) r.push([L.fono, v("fono")]);
     if(v("detalle")) r.push([L.detalle, v("detalle")]);
+    if(v("conocio")) r.push([L.conocio, c.conocio.options[c.conocio.selectedIndex].text]);
     return r;
   }
   function previa(){ vista.innerHTML = esc(T.cot_inicio) + "\n\n" + lineasCot().map(function(x){ return "<b>" + esc(x[0]) + ":</b> " + esc(x[1]); }).join("\n"); }

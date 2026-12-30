@@ -116,7 +116,7 @@ window.PROXIMO = function(K){
   function dentro(t, u){ var S = cono.sup, I = cono.inf, y = cono.y - caj.y, ax = (S[0] - cono.x) * t, ay = y - cono.la + (S[1] - cono.y + cono.la) * t, bx = (I[0] - cono.x) * t, by = y + cono.la + (I[1] - cono.y - cono.la) * t; return [ax + (bx - ax) * u, ay + (by - ay) * u]; }
   function pintarPolvo(){
     if(!cono || est.eq !== "cine") return; var c = cx2, k; c.setTransform(caj.D, 0, 0, caj.D, 0, 0); c.clearRect(0, 0, caj.w, caj.h); c.globalCompositeOperation = "lighter";
-    var g = c.createLinearGradient(0, 0, caj.w, 0); g.addColorStop(0, "rgba(255,243,207,.5)"); var fin = Math.min(1, (cono.inf[0] - cono.x) / caj.w); g.addColorStop(.35 * fin, "rgba(255,243,207,.2)"); g.addColorStop(.7 * fin, "rgba(255,243,207,.06)"); g.addColorStop(fin, "rgba(255,243,207,0)"); c.fillStyle = g;
+    var g = c.createLinearGradient(0, 0, caj.w, 0); g.addColorStop(0, "rgba(255,243,207,.5)"); var fin = Math.max(.01, Math.min(1, (cono.inf[0] - cono.x) / caj.w)); g.addColorStop(.35 * fin, "rgba(255,243,207,.2)"); g.addColorStop(.7 * fin, "rgba(255,243,207,.06)"); g.addColorStop(fin, "rgba(255,243,207,0)"); c.fillStyle = g;
     for(k = 0; k < 8; k++){
       var u = (k + .5) / 8 + Math.sin(hora * .23 + k * 2.1) * .05, an = .035 + .03 * Math.sin(hora * .31 + k * 1.7), p = dentro(0, u), q = dentro(1, Math.max(0, u - an)), r = dentro(1, Math.min(1, u + an));
       c.globalAlpha = .3 + .3 * Math.sin(hora * .7 + k * 2.6); c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.lineTo(r[0], r[1]); c.fill();
