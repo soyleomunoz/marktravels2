@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-yhzMhUd5vXToN6f+SN1x63SXfSySr5xINnd60E3jOUs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-+pVhTyn/4SkG/nzRQLt2ayVU0gp3U0BbBhAzUpJu9j4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -402,7 +402,6 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .cartel p{margin:3px 0 0;padding:.6em .8em .42em;border-radius:5px;background:#ffe100;color:#000;box-shadow:inset 0 0 0 1px #ffe100,inset 0 0 0 2.6px #000;font-size:clamp(.6rem,.74vw,.72rem);font-weight:800;line-height:1.12;letter-spacing:.02em;text-transform:uppercase;text-align:center;width:min-content}.cartel p:empty{display:none}
 .cartel--vel{padding-bottom:clamp(34px,5.6vh,58px)}.cartel--vel svg{width:clamp(42px,3.9vw,58px)}
 [data-theme="dark"] .cartel>*{filter:brightness(.88)}
-.escena[data-evento]:not([data-evento="nuevo"]) .cartel{opacity:0;visibility:hidden}
 /* Valla publicitaria de GestixPro: su logo y sus colores oficiales. Se puede tocar: abre gestixpro.cl */
 .valla{position:absolute;left:0;bottom:calc(var(--calz) - 2px);z-index:3;width:max-content;padding-bottom:clamp(20px,calc((100vh - 657px)*.45 + 42px),108px);transform:translate3d(calc(100vw + 60px),0,0);will-change:transform;transition:opacity 1.2s linear,visibility 1.2s;font-size:clamp(.74rem,min(1.2vw,1.9vh),1.16rem)} /* bajo los botones del inicio y casi entera sobre el techo de la van */
 .valla::before,.valla::after{content:"";position:absolute;bottom:0;width:9px;top:30px;background:var(--poste);z-index:-1}
@@ -421,7 +420,6 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 [data-theme="dark"] .valla i{background:#ffeec2;box-shadow:0 0 10px 2px rgba(255,236,186,.55)}
 [data-theme="dark"] .valla a::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(34% 74% at 20% 0,rgba(255,240,205,.26),transparent),radial-gradient(34% 74% at 50% 0,rgba(255,240,205,.26),transparent),radial-gradient(34% 74% at 80% 0,rgba(255,240,205,.26),transparent)}
 @media (hover:hover){.valla a:hover .valla__url{background:#1e6fff}}
-.escena[data-evento]:not([data-evento="nuevo"]) .valla{opacity:0;visibility:hidden}
 .hero__in{pointer-events:none}.hero__in :is(a,button,.hero__txt>*,.hero__logo>*){pointer-events:auto} /* para que se pueda tocar lo que pasa por el camino */
 /* Lo que pasa por el camino sale de a uno, con su espacio: el turno lo da enFila() */
 .al-paso{animation:al-paso 9s linear forwards}
@@ -698,7 +696,6 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .saludo-arco text{font-size:var(--arco,54px);font-weight:800;letter-spacing:.01em;fill:var(--hd);stroke:var(--bg);stroke-width:.2em;stroke-linejoin:round;paint-order:stroke;animation:saludo .9s var(--sale) 1.5s backwards}
 @keyframes saludo{from{opacity:0;transform:translate3d(0,10px,0)}}
 .pino{position:absolute;left:0;bottom:calc(var(--calz) - 6px);z-index:3;width:clamp(84px,9.6vw,150px);aspect-ratio:300/531;background:url(../img/eventos/arbol.webp) 0 0/100% 100% no-repeat;transform:translate3d(calc(100vw + 60px),0,0);will-change:transform}
-.pino--2{width:clamp(66px,7.4vw,116px)}
 .van .v-carga,.van .v-corona,.van .v-globos{position:absolute;background:0 0/100% 100% no-repeat}
 .van .v-carga{left:6%;bottom:97.6%;width:50%;aspect-ratio:760/193;background-image:url(../img/eventos/carga.webp)}
 .van .v-corona{left:20.6%;top:44%;width:9.6%;aspect-ratio:220/241;background-image:url(../img/eventos/corona.webp)}
@@ -812,7 +809,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (max-height:500px) and (pointer:coarse){.emblema{max-width:clamp(108px,34vh,150px)}}
 @media (max-height:500px) and (pointer:coarse){.volantin{left:62%;top:40%;width:var(--mw)}.volantin:nth-child(2){left:82%;top:62%}.cueca{display:none!important}}
 @media (prefers-reduced-motion:reduce){.fp-pasa{transform:translate3d(4vw,0,0)}.fonda~.cueca{transform:translate3d(calc(4vw + var(--vw)*.56),0,0)}.mastil{display:none}.volantin,.cueca i{animation:none}}
-@media (prefers-reduced-motion:reduce){.trineo{transform:translate3d(52vw,58vh,0)}.pino{transform:translate3d(12vw,0,0)}.pino--2{display:none}}
+@media (prefers-reduced-motion:reduce){.trineo{transform:translate3d(52vw,58vh,0)}.pino{transform:translate3d(12vw,0,0)}}
 @media (min-width:861px) and (prefers-reduced-motion:reduce){.escena[data-evento="navidad"] .pino{transform:translate3d(5vw,0,0)}.escena[data-evento="navidad"] .letrero{transform:translate3d(17vw,0,0)}.escena[data-evento] .van{left:calc(56% - var(--vw)*.5)}.trineo{top:0;transform-origin:0 0;transform:translate3d(calc(100vw - var(--tw)*.8 - 16px),calc(min(100vh,1020px)*.6),0) scale(.8)}} /* quieto: árbol y letrero a la izquierda de la van, trineo a la derecha */
 @media (prefers-reduced-transparency:reduce){.nav.fija .nav__in{background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-contrast:more){:root{--linea:currentColor;--linea2:currentColor}.nav.fija .nav__in{background:var(--bg)}}
@@ -2658,10 +2655,20 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     // El camino es una sola fila: adornos de la festividad, letrero, señales y bus salen de a uno, y nunca uno encima de otro.
     // Cada uno espera a que haya espacio libre con todos los que van en pantalla. El bus es más rápido: sale solo si no alcanza a nadie.
     var filaUlt = null, filaEspera = 2, senalPaso = false, senalFiesta = false, VEL = 240; // px por segundo de lo que está al borde del camino
-    // La valla de GestixPro nunca pasa por detrás de los botones del inicio: si en esta pantalla no cabe entre ellos y el camino, no sale
+    // La valla de GestixPro nunca pasa por detrás de los botones del inicio: si falta espacio, se ajusta
     // Tampoco sale seguido, para no molestar: la primera vez a los 45 s de entrar y después una vez cada 3 minutos (pedido de Leonardo, 29 dic 2026)
     var vallaProx = performance.now() + 45000, VALLA_CADA = 180000;
-    function cabeValla(n){ var c = $(".hero__cta"); return !c || $("a", n).getBoundingClientRect().top - 12 >= c.getBoundingClientRect().bottom; }
+    // Si le falta espacio, primero baja (postes más cortos) y después se achica hasta un 74 %; solo si ni así cabe, no sale
+    function cabeValla(n){
+      var c = $(".hero__cta"), a = $("a", n), i, falta, pb; n.style.paddingBottom = n.style.fontSize = ""; if(!c) return true;
+      var tope = c.getBoundingClientRect().bottom + 12, fs = parseFloat(getComputedStyle(n).fontSize);
+      for(i = 0; i < 5; i++){
+        if(i){ n.style.paddingBottom = ""; n.style.fontSize = (fs * (1 - i * .065)).toFixed(2) + "px"; }
+        falta = tope - a.getBoundingClientRect().top; if(falta <= 0) return true;
+        pb = parseFloat(getComputedStyle(n).paddingBottom) - falta; if(pb >= 12){ n.style.paddingBottom = pb.toFixed(1) + "px"; return true; }
+      }
+      n.style.paddingBottom = n.style.fontSize = ""; return false;
+    }
     function enFila(){
       if(quieto.matches || parado() || document.hidden || esc.closest(".hero").classList.contains("quieta")) return;
       var W = esc.clientWidth, hueco = Math.max(90, Math.min(200, W * .12)), bus = $(".bus", esc), velBus = (W + bus.offsetWidth * 1.1) / (window.innerWidth <= 860 ? 3.6 : 3.15), x0 = esc.getBoundingClientRect().left;
@@ -2670,23 +2677,26 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         if(!viva){ n.classList.remove("al-paso"); n.style.animationDuration = ""; } return viva;
       });
       if((filaEspera -= .2) > 0) return;
-      var fila = $$(".pino,.fp-pasa,.letrero,.cartel,.valla,.bus", esc).filter(function(n){ return !(evento && evento !== "nuevo" && n.matches(".cartel,.valla")) && !n.classList.contains("ev-sale") && n.offsetWidth && (!n.classList.contains("valla") || performance.now() >= vallaProx && cabeValla(n)) && (!n.classList.contains("ev") || fiesta > +getComputedStyle(n).getPropertyValue("--desde")); });
-      var n = fila[(fila.indexOf(filaUlt) + 1) % fila.length]; if(!n || van.indexOf(n) >= 0) return;
+      var fila = $$(".pino,.fp-pasa,.letrero,.cartel,.valla,.bus", esc).filter(function(n){ return !n.classList.contains("ev-sale") && n.offsetWidth && (!n.classList.contains("valla") || performance.now() >= vallaProx && cabeValla(n)) && (!n.classList.contains("ev") || fiesta > +getComputedStyle(n).getPropertyValue("--desde")); });
+      var n = fila[(fila.indexOf(filaUlt) + 1) % fila.length], va = $(".valla", esc);
+      if(fila.indexOf(va) >= 0 && !(filaUlt && filaUlt.classList.contains("cartel--curva"))) n = va; // cuando le toca, la valla tiene prioridad (sin separar la curva de su velocidad)
+      if(!n || van.indexOf(n) >= 0) return;
       var vel = n === bus ? velBus : VEL;
       // espacio al salir y también cuando el de adelante deja la pantalla, por si el de atrás es más rápido
       if(!van.every(function(o){ var d = o.getBoundingClientRect().right - x0; return d + hueco <= W && W - vel * d / (o === bus ? velBus : VEL) >= hueco; })) return;
       if(n !== bus) n.style.animationDuration = ((W + n.offsetWidth + 120) / VEL).toFixed(2) + "s";
-      if(senalEv && n.contains(senalEv)){ if(evento === "nuevo" && fiesta > .3) senalFiesta = !senalFiesta; else senalFiesta = false; if(!senalFiesta){ if(senalPaso) siguienteSenal(); senalPaso = true; } cambiarSenal(); } // aún está fuera de la pantalla
+      if(senalEv && n.contains(senalEv)){ if(evento && fiesta > .3) senalFiesta = !senalFiesta; else senalFiesta = false; if(!senalFiesta){ if(senalPaso) siguienteSenal(); senalPaso = true; } cambiarSenal(); } // aún está fuera de la pantalla
       if(n.classList.contains("cartel--curva")) siguienteCurva();
       n.classList.add("al-paso"); if(n.classList.contains("valla")) vallaProx = performance.now() + VALLA_CADA; else filaUlt = n; // la valla va intercalada: después sigue lo que tocaba
-      filaEspera = !evento || evento === "nuevo" ? (n === bus ? 5 : 2.5) : n === bus ? 4 : fila.length > 2 ? 0 : 9;
+      filaEspera = !evento || evento === "nuevo" ? (n === bus ? 5 : 2.5) : n === bus ? 3 : n.classList.contains("ev") ? 0 : .8;
     }
     if(esc.getAnimations) setInterval(enFila, 200);
     // El letrero cambia de texto cuando está fuera de la pantalla
-    // Año nuevo: pasan todos los letreros, como en claro u oscuro. El de los kilómetros se turna con "Próximo destino 2027", también después de la medianoche: "¡Feliz 2027!" va solo en el logo (pedido de Leonardo, 30 dic 2026)
+    // En todas las festividades pasan todos los letreros, como en claro u oscuro, y el de los kilómetros se turna con el saludo (pedido de Leonardo, 30 dic 2026).
+    // En Año nuevo el saludo es "Próximo destino 2027", también después de la medianoche: "¡Feliz 2027!" va solo en el logo (pedido de Leonardo, 30 dic 2026)
     function cambiarSenal(ya){
       if(!senalEv) return;
-      var v = fiesta > .3 ? evento : "", h = v === "valentin" ? '<span style="grid-column:1/-1">' + EV_T.destino + ": " + EV_T.juntos + "</span>" : v === "navidad" || diaYNoche(v) ? '<span style="grid-column:1/-1">' + EV_T[v] + "</span>" : v === "nuevo" && (senalFiesta || quieto.matches) ? '<span style="grid-column:1/-1">' + EV_T.destino + " " + anioNuevo() + "</span>" : senalBase;
+      var v = fiesta > .3 && (senalFiesta || quieto.matches) ? evento : "", h = v === "valentin" ? '<span style="grid-column:1/-1">' + EV_T.destino + ": " + EV_T.juntos + "</span>" : v === "navidad" || diaYNoche(v) ? '<span style="grid-column:1/-1">' + EV_T[v] + "</span>" : v === "nuevo" ? '<span style="grid-column:1/-1">' + EV_T.destino + " " + anioNuevo() + "</span>" : senalBase;
       if(senalEv._h === h) return;
       var q = senalEv.getBoundingClientRect();
       if(ya || quieto.matches || q.left > window.innerWidth || q.right < 0){ senalEv.innerHTML = h; senalEv._h = h; clearTimeout(senalEv._t); }
@@ -2700,6 +2710,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       setTimeout(function(){ viejos.forEach(function(n){ n.remove(); }); if(fv) fv.fin(); }, quieto.matches ? 0 : 1900);
       evento = v; if(v) esc.dataset.evento = v; else delete esc.dataset.evento;
       fiesta = -1; arcoN++; filaUlt = null; filaEspera = 0; senalFiesta = false; // lo de la festividad parte altiro
+      if(v) vallaProx = Math.min(vallaProx, performance.now() + 20000); // en una festividad, la valla de GestixPro sale a los 20 s y sigue cada 3 minutos
       var caja = $(".van__caja", esc);
       if(v === "navidad"){
         var renos = "", x = [33, 53, 73], i;
@@ -2707,7 +2718,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         renos += '<svg viewBox="0 0 620 270" preserveAspectRatio="none"><path d="M0 122C120 138 380 116 575 106M0 116C120 128 380 104 585 96" fill="none" stroke="#4a2a1c" stroke-width="3.4"/></svg>';
         for(i = 0; i < 3; i++) renos += '<i class="t-reno" style="--x:' + x[i] + "%;--dl:" + (-i * .23) + 's"></i>';
         evPon(esc, '<div class="ev trineo"><div class="trineo__x"><div class="trineo__t"><i class="t-polvo"></i>' + renos + '<i class="t-pascuero"></i></div></div></div>', $(".letrero", esc));
-        evPon(esc, '<div class="ev pino"></div><div class="ev pino pino--2"></div>', $(".letrero", esc));
+        evPon(esc, '<div class="ev pino"></div>', $(".letrero", esc));
         evPon(caja, '<i class="ev v-carga"></i>' + guirnalda(["#ff3b3f", "#ffd36b", "#35d07f", "#f4f5f3"]) + '<i class="ev v-corona"></i>');
       } else if(v === "nuevo"){
         evPon(caja, '<i class="ev v-globos"></i>' + guirnalda(["#ffd36b", "#fff3cf", "#f2b632"]));
