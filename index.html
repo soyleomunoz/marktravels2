@@ -2,7 +2,7 @@
 <html lang="es-CL" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-dBJU8Vpts0e4vIFlzemjcQYQ1LWzcj2fylcWWArsFSM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-DnSbHyGYJP7rqiplCzp3cPL3hUePX5GRZT1DjHwRh5Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -1169,7 +1169,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     <div class="letrero"><span class="senal"><span>Los Andes</span><b>80</b><span>Mendoza</span><b>355</b></span></div>
     <div class="cartel cartel--curva"><img alt="" width="96" height="96"><p></p></div>
     <div class="cartel cartel--vel"><svg viewBox="0 0 602 602"><circle cx="301" cy="301" r="300" fill="#e63228"/><circle cx="301" cy="301" r="228" fill="#fff"/><text x="294" y="425" text-anchor="middle">80</text></svg></div>
-    <div class="valla"><i></i><i></i><i></i><a href="https://gestixpro.cl/" target="_blank" rel="noopener sponsored" tabindex="-1" draggable="false"><span class="valla__logo"><span>Gestix<b>Pro</b></span><small data-i="valla_sub">Agencia Digital</small></span><span class="valla__txt" data-i="valla_txt">Páginas web, software y apps</span><span class="valla__url">gestixpro.cl</span></a></div>
+    <div class="valla"><i></i><i></i><i></i><a href="https://gestixpro.cl/" target="_blank" rel="noopener sponsored" tabindex="-1" draggable="false"><span class="valla__logo"><span>Gestix<b>Pro</b></span><small data-i="valla_sub">Agencia Digital</small></span><span class="valla__txt" data-i="valla_txt">Sitios web, software y apps</span><span class="valla__url">gestixpro.cl</span></a></div>
     <div class="baranda"></div>
     <div class="calzada"></div>
     <div class="veh bus"><i class="rin" style="--x:21.21;--y:84.43;--dm:4.943"></i><i class="rin" style="--x:71.523;--y:84.177;--dm:4.943"></i><i class="rin" style="--x:81.999;--y:84.304;--dm:4.943"></i></div>
@@ -2512,6 +2512,8 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     // Cada uno espera a que haya espacio libre con todos los que van en pantalla. El bus es más rápido: sale solo si no alcanza a nadie.
     var filaUlt = null, filaEspera = 2, senalPaso = false, VEL = 240; // px por segundo de lo que está al borde del camino
     // La valla de GestixPro nunca pasa por detrás de los botones del inicio: si en esta pantalla no cabe entre ellos y el camino, no sale
+    // Tampoco sale seguido, para no molestar: la primera vez a los 45 s de entrar y después una vez cada 3 minutos (pedido de Leonardo, 29 dic 2026)
+    var vallaProx = performance.now() + 45000, VALLA_CADA = 180000;
     function cabeValla(n){ var c = $(".hero__cta"); return !c || $("a", n).getBoundingClientRect().top - 12 >= c.getBoundingClientRect().bottom; }
     function enFila(){
       if(quieto.matches || parado() || document.hidden || esc.closest(".hero").classList.contains("quieta")) return;
@@ -2521,7 +2523,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         if(!viva){ n.classList.remove("al-paso"); n.style.animationDuration = ""; } return viva;
       });
       if((filaEspera -= .2) > 0) return;
-      var fila = $$(".pino,.fp-pasa,.letrero,.cartel,.valla,.bus", esc).filter(function(n){ return !(evento && n.matches(".cartel,.valla")) && !n.classList.contains("ev-sale") && n.offsetWidth && (!n.classList.contains("valla") || cabeValla(n)) && (!n.classList.contains("ev") || fiesta > +getComputedStyle(n).getPropertyValue("--desde")); });
+      var fila = $$(".pino,.fp-pasa,.letrero,.cartel,.valla,.bus", esc).filter(function(n){ return !(evento && n.matches(".cartel,.valla")) && !n.classList.contains("ev-sale") && n.offsetWidth && (!n.classList.contains("valla") || performance.now() >= vallaProx && cabeValla(n)) && (!n.classList.contains("ev") || fiesta > +getComputedStyle(n).getPropertyValue("--desde")); });
       var n = fila[(fila.indexOf(filaUlt) + 1) % fila.length]; if(!n || van.indexOf(n) >= 0) return;
       var vel = n === bus ? velBus : VEL;
       // espacio al salir y también cuando el de adelante deja la pantalla, por si el de atrás es más rápido
@@ -2529,7 +2531,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       if(n !== bus) n.style.animationDuration = ((W + n.offsetWidth + 120) / VEL).toFixed(2) + "s";
       if(senalEv && n.contains(senalEv)){ if(senalPaso) siguienteSenal(); senalPaso = true; cambiarSenal(); } // aún está fuera de la pantalla
       if(n.classList.contains("cartel--curva")) siguienteCurva();
-      n.classList.add("al-paso"); filaUlt = n;
+      n.classList.add("al-paso"); if(n.classList.contains("valla")) vallaProx = performance.now() + VALLA_CADA; else filaUlt = n; // la valla va intercalada: después sigue lo que tocaba
       filaEspera = !evento ? (n === bus ? 5 : 2.5) : n === bus ? 4 : fila.length > 2 ? 0 : 9;
     }
     if(esc.getAnimations) setInterval(enFila, 200);
