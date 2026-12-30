@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-M/NUtEBizzD32UWlBUcvb02diHp5EXLW3AO6ZlA0OOg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-uFmcSls5lHRDUsMNvZIOUeWfQJ2OxEEMCmusHaUKHS0=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-g6NBkCAC4P7SA7E5KjUj3oE1oy5rAcJyrARB/8ed3pE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/blog_estatico.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>From Santiago to Mendoza, across the Andes | Mark Travels</title>
@@ -307,11 +307,12 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
 .galeria>*{position:relative;overflow:hidden;display:block;width:100%;height:100%;padding:0;border:0;border-radius:var(--r);background:var(--bg3);aspect-ratio:4/3}
 .galeria img,.galeria video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .galeria button{cursor:zoom-in}.galeria button:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
-.galeria button img{transition:transform .5s var(--sale)}
+.galeria button :is(img,video){transition:transform .5s var(--sale),opacity .3s ease}
+.galeria button video{opacity:0;pointer-events:none}.galeria button.muestra video{opacity:1} /* con el mouse encima: 3 segundos sin sonido */
 .galeria .g-izq img{object-position:0 50%}.galeria .g-alta :is(img,video){object-position:100% 100%} /* que el recorte no se lleve la marca de agua */
 .galeria .g-ancha{grid-column:1/-1}.galeria .g-alta{aspect-ratio:9/14}
-@media (hover:hover) and (pointer:fine){.galeria button:hover img{transform:scale(1.03)}}
-@media (prefers-reduced-motion:reduce){.galeria button img{transition:none}}
+@media (hover:hover) and (pointer:fine){.galeria button:hover :is(img,video){transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.galeria button :is(img,video){transition:none}}
 @media (min-width:900px){.galeria{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.galeria .g-ancha{grid-column:span 2;grid-row:span 2}.galeria .g-alta{grid-row:span 2;aspect-ratio:auto}.galeria .g-der{grid-column:3/5;grid-row:3/5}}
 /* Foto en grande */
 .visor:not([open]){display:none}
@@ -719,20 +720,28 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
   })();
 
   /* ================= GALERÍA ================= */
+  // Vista previa de los videos, igual en todo el sitio. La misma función está en index.html (video de Mara): cambiar ambas.
+  function muestraVideo(a){
+    var v = a.querySelector("video"), quieto = window.QUIETO, dentro = false; if(!v || !window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    v.muted = true;
+    if("IntersectionObserver" in window){ var o = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ o.disconnect(); v.preload = "auto"; } }, { rootMargin: "200px" }); o.observe(a); }
+    function fin(){ dentro = false; a.classList.remove("muestra"); setTimeout(function(){ if(!dentro) v.pause(); }, 300); }
+    a.addEventListener("pointerenter", function(e){
+      if(e.pointerType !== "mouse" || quieto && quieto.matches) return;
+      dentro = true; try{ v.currentTime = 0; }catch(x){} var p = v.play(); if(p) p.catch(function(){});
+    });
+    v.addEventListener("playing", function(){ if(dentro) a.classList.add("muestra"); });
+    v.addEventListener("ended", fin); a.addEventListener("pointerleave", fin); a.addEventListener("click", fin);
+  }
   function galeria(){
     var g = $("#lista-fotos"), v = $("#visor"), n = 0, x0 = null; if(!g) return;
     var B = RAIZ + "img/viajes/", im = $("img", v), vi = $("video", v);
     // g-izq: solo la versión de 800 px, que ya viene recortada con su marca de agua a la vista (RECORTES en tools/marca_agua.py)
     g.innerHTML = FOTOS.map(function(x, i){
-      return x.video ? '<button type="button" class="' + x.c + '" data-foto="' + i + '" aria-label="' + T.ver_video + ": " + x[IDIOMA] + '"><video src="' + B + x.f + '.mp4" poster="' + B + x.f + '.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"><\/video><span class="g-play"><svg class="ic" aria-hidden="true"><use href="#i-sigue"/><\/svg><\/span><\/button>'
+      return x.video ? '<button type="button" class="' + x.c + '" data-foto="' + i + '" aria-label="' + T.ver_video + ": " + x[IDIOMA] + '"><img src="' + B + x.f + '.webp" loading="lazy" decoding="async" alt=""><video src="' + B + x.f + '.mp4" muted playsinline preload="none" tabindex="-1" aria-hidden="true"><\/video><span class="g-play"><svg class="ic" aria-hidden="true"><use href="#i-sigue"/><\/svg><\/span><\/button>'
         : '<button type="button" class="' + x.c + '" data-foto="' + i + '"><img src="' + B + x.f + '-800.webp"' + (/g-izq/.test(x.c) ? "" : ' srcset="' + B + x.f + "-800.webp 800w, " + B + x.f + '.webp 1600w" sizes="' + (/ancha/.test(x.c) ? "(max-width:899px) 94vw, 600px" : "(max-width:899px) 46vw, 300px") + '"') + ' width="' + x.w + '" height="' + x.h + '" loading="lazy" decoding="async" alt="' + x[IDIOMA] + '"><\/button>';
     }).join("");
-    // El video se mueve solo mientras se ve, y respeta la pausa y el movimiento reducido.
-    $$("video", g).forEach(function(d){
-      var ve = false; d.muted = true;
-      function ver(){ if(ve && !parado() && !quieto.matches){ var q = d.play(); if(q) q.catch(function(){}); } else d.pause(); }
-      alVer(d, function(e){ ve = e; ver(); }, { threshold: .25 }); document.addEventListener("mt-pausa", ver);
-    });
+    $$("button", g).forEach(function(b){ if($("video", b)) muestraVideo(b); });
     // Fotos y video van en el mismo recorrido. El video se abre completo y con sonido.
     function poner(i){
       n = (i + FOTOS.length) % FOTOS.length; var x = FOTOS[n], p = $("p", v); vi.pause();

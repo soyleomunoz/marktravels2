@@ -22,11 +22,12 @@
 .galeria>*{position:relative;overflow:hidden;display:block;width:100%;height:100%;padding:0;border:0;border-radius:var(--r);background:var(--bg3);aspect-ratio:4/3}
 .galeria img,.galeria video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .galeria button{cursor:zoom-in}.galeria button:focus-visible{outline:3px solid var(--rojo);outline-offset:3px}
-.galeria button img{transition:transform .5s var(--sale)}
+.galeria button :is(img,video){transition:transform .5s var(--sale),opacity .3s ease}
+.galeria button video{opacity:0;pointer-events:none}.galeria button.muestra video{opacity:1} /* con el mouse encima: 3 segundos sin sonido */
 .galeria .g-izq img{object-position:0 50%}.galeria .g-alta :is(img,video){object-position:100% 100%} /* que el recorte no se lleve la marca de agua */
 .galeria .g-ancha{grid-column:1/-1}.galeria .g-alta{aspect-ratio:9/14}
-@media (hover:hover) and (pointer:fine){.galeria button:hover img{transform:scale(1.03)}}
-@media (prefers-reduced-motion:reduce){.galeria button img{transition:none}}
+@media (hover:hover) and (pointer:fine){.galeria button:hover :is(img,video){transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.galeria button :is(img,video){transition:none}}
 @media (min-width:900px){.galeria{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.galeria .g-ancha{grid-column:span 2;grid-row:span 2}.galeria .g-alta{grid-row:span 2;aspect-ratio:auto}.galeria .g-der{grid-column:3/5;grid-row:3/5}}
 /* Foto en grande */
 .visor:not([open]){display:none}
