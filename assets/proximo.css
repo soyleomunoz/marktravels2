@@ -9,7 +9,9 @@
 .px-base{left:35%;width:30%;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(#59636c,#1d242a)!important;opacity:0;transition:opacity .5s linear}
 .px-techo[data-eq] .px-base{opacity:1;transition-duration:.12s}
 .px-techo .px-dron{left:50%;width:var(--dw);translate:-49.1% 0;bottom:2px;visibility:hidden}
-.px-techo .px-proy{left:calc(50% - var(--vw)*.12*.426);width:calc(var(--vw)*.12);aspect-ratio:257/140;bottom:2px;visibility:hidden}
+.px-techo .px-proy{left:calc(50% - var(--vw)*.12*.37);width:calc(var(--vw)*.12);aspect-ratio:257/140;bottom:2px;visibility:hidden}
+/* El lente se recoge dentro de la caja (.plegado): la caja sola mide un poco menos que la abertura del techo */
+.px-proy b{position:absolute;inset:0;background:0 0/100% 100% no-repeat}.px-proy .caja{clip-path:inset(0 26.1% 0 0)}.px-proy .lente{clip-path:inset(0 0 0 73.5%);transition:transform .42s cubic-bezier(.45,0,.25,1)}.px-proy.plegado .lente{transform:translateX(-26.5%)}
 
 .px-dron{width:var(--dw);aspect-ratio:556/156}
 .px-dron b{position:absolute;inset:0;background:0 0/100% 100% no-repeat}
