@@ -1,9 +1,16 @@
+/*!
+(c) 2026 Todos los derechos reservados. Prohibida su copia o uso sin autorización escrita.
+All rights reserved. Do not copy or reuse without written permission.
+Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
+Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
+*/
 /* Mark Travels · Fotos del próximo destino delante de la van (pedido de Leonardo, 29 dic 2026). Solo computador; lo carga index.html.
    Dos fotos solapadas que se alternan cada 7 s, siempre del destino final que muestra el letrero (DESTINOS[k].inicio).
    De día, siempre, las lleva un dron con fotos de día; de noche, siempre, las muestra un proyector con fotos de noche. Los dos salen del mismo lugar del techo.
    El equipo nunca se ve sin fotos: se guardan juntos con el botón o con doble clic en el equipo. En las festividades no aparecen. Al cambiar este archivo o el .css, subir VP en index.html. */
 window.PROXIMO = function(K){
   "use strict";
+  var SEMILLA = "584186849c42b4ba0d8a84495d5b305c7381fd48219fa1468fe03c69a06d652e";
   var $ = K.$, esc = K.esc, doc = K.doc, T = K.T, hero = esc.closest(".hero"), van = $(".van", esc), caja = $(".van__caja", esc);
   var SUAVE = "cubic-bezier(.45,0,.25,1)", SALE = "cubic-bezier(.16,1,.3,1)";
   var est = { eq: "", on: false, clave: "" }, ocupado = false, M = null, frente = 0, reloj = 0, quiere = true; // al entrar o recargar, siempre parte afuera, con sus fotos (pedido de Leonardo, 29 dic 2026)

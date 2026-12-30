@@ -1,3 +1,9 @@
+/*!
+(c) 2026 Todos los derechos reservados. Prohibida su copia o uso sin autorización escrita.
+All rights reserved. Do not copy or reuse without written permission.
+Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
+Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
+*/
 /* Mark Travels · Fotos del próximo destino delante de la van (solo computador). Lo carga index.html junto con assets/proximo.js.
    De día las lleva un dron; de noche las muestra un proyector. Los dos salen del mismo lugar del techo. */
 .px{position:absolute;inset:0;z-index:4;pointer-events:none} /* todo lo del camino, también el bus (z-index 3), pasa por detrás de las fotos */

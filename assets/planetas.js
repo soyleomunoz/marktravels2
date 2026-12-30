@@ -1,3 +1,9 @@
+/*!
+(c) 2026 Todos los derechos reservados. Prohibida su copia o uso sin autorización escrita.
+All rights reserved. Do not copy or reuse without written permission.
+Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
+Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
+*/
 /* Mark Travels · luna y planetas con su imagen real. chico(k, r) entrega el planeta en tamaño chico a constelaciones.js (la luna chica se arma en index.html, porque también la ven los visitantes):
    sale de los mismos mapas y la misma fórmula de luz, así al acercarse no hay cambio de dibujo a foto. Doble clic (o doble toque) sobre la luna o un planeta para verlo de cerca. Solo con el Easter Egg: lo descarga abrirPanel() en index.html.
    El astro crece desde donde está hasta que se ve cerca de un cuarto de él, detrás de las cintas, las montañas, el logo y el camino, y sin tocar los textos.

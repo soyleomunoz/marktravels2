@@ -1,3 +1,9 @@
+/*!
+(c) 2026 Todos los derechos reservados. Prohibida su copia o uso sin autorización escrita.
+All rights reserved. Do not copy or reuse without written permission.
+Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
+Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
+*/
 /* Mark Travels · clima "Constelaciones" del Easter Egg. Se descarga solo al elegirlo (constelaciones() en index.html).
    Las estrellas van en su posición real (ascensión recta en horas, declinación en grados, magnitud), giradas como se ven desde Chile:
    mirando al norte quedan al revés que en los mapas europeos; la Cruz del Sur, mirando al sur, queda derecha.

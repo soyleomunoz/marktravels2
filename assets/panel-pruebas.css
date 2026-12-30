@@ -1,3 +1,9 @@
+/*!
+(c) 2026 Todos los derechos reservados. Prohibida su copia o uso sin autorización escrita.
+All rights reserved. Do not copy or reuse without written permission.
+Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
+Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
+*/
 /* Mark Travels · Easter Egg: menú y contadores. Lo carga abrirPanel() en index.html.
    Minimalista (pedido de Leonardo, 28 dic 2026): una sola fila de íconos y, encima, una cuadrícula de íconos por grupo */
 .pruebas{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(clamp(14px,2vw,24px) + 74px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;width:max-content;max-width:calc(100vw - 12px);padding:5px;border-radius:20px;background:var(--vidrio);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--linea2);box-shadow:var(--sombra);font-size:.78rem;line-height:1}

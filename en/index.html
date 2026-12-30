@@ -1,8 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark" class="sin-js">
 <head>
+<!--
+(c) 2026 Todos los derechos reservados. Prohibida su copia o uso sin autorización escrita.
+All rights reserved. Do not copy or reuse without written permission.
+Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
+Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
+-->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-poaMcdd4ZBvKI6IXJ8s+x/rnlgoXM9EWT/HZ53+VBE4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-he0/dKoMCMZcdfV6EgU8t70vV0Y9SGbwcsqWNJRtlzc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Group trips and bus hire from Santiago</title>
@@ -213,7 +219,7 @@ var IDIOMA_PAGINA = "en";
    Colores sacados del logo y del banner de la marca: rojo, verde, blanco y el negro azulado del fondo.
    Tipografía Overpass: basada en la letra de las señales de carretera.
    Formas: botones redondeados completos, tarjetas 22px, campos 12px, señales de ruta 10px. */
-:root{
+:root{--grano:"584186849c42b4ba0d8a84495d5b305c7381fd48219fa1468fe03c69a06d652e";
   --f:"Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;
   --r:22px;--r-in:12px;--r-s:10px;
   --sale:cubic-bezier(.23,1,.32,1);--mueve:cubic-bezier(.77,0,.175,1);--cajon:cubic-bezier(.32,.72,0,1);
@@ -1878,6 +1884,8 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
 (function(){
   "use strict";
   /* ================= CONFIGURACIÓN ================= */
+  var SEMILLA = "584186849c42b4ba0d8a84495d5b305c7381fd48219fa1468fe03c69a06d652e";
+  try{ console.log("%cMark Travels%c\nSitio diseñado y desarrollado por GestixPro: https://gestixpro.cl/\n© 2026 Todos los derechos reservados. Prohibida su copia sin autorización.", "font:800 20px sans-serif;color:#c4151d", "font:14px sans-serif"); }catch(e){}
   var WHATSAPP = "56937459478";      // cotizaciones, consultas y postulaciones de conductores
   var GX_WHATSAPP = "56975233425";   // publicidad de GestixPro al final de cada artículo (no es el del cliente)
 

@@ -1,3 +1,9 @@
+/*!
+(c) 2026 Todos los derechos reservados. Prohibida su copia o uso sin autorización escrita.
+All rights reserved. Do not copy or reuse without written permission.
+Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
+Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
+*/
 /* Mark Travels · menú de prueba (Hora, Clima y Festividades). Se descarga solo al abrirlo: 5 toques en el logo o ?pruebas=1.
    K trae las variables y funciones del clima que viven en index.html (ver abrirPanel): leer y escribir K.algo cambia el valor allá. */
 window.PANEL_PRUEBAS = function(K){

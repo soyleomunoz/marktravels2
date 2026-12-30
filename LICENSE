@@ -1,0 +1,28 @@
+Copyright (c) 2026. Todos los derechos reservados. / All rights reserved.
+
+Sitio web de Mark Travels: https://marktravels.cl/
+Diseño, programación y animaciones: Leonardo Muñoz (GestixPro), https://gestixpro.cl/
+Marca, logo, fotografías y videos: Mark Travels.
+
+ESPAÑOL
+El código, el diseño, los textos, las ilustraciones, las animaciones, las fotografías y los videos de este repositorio y del
+sitio publicado no son de uso libre. Que se puedan ver o descargar no autoriza a usarlos. Sin permiso previo y por escrito no
+se permite copiarlos, modificarlos, publicarlos, distribuirlos, venderlos ni usarlos en otro sitio o proyecto, completos o en
+parte. Queda a salvo lo que permitan la ley y las condiciones de uso de GitHub.
+Permisos y cotizaciones: https://gestixpro.cl/
+
+ENGLISH
+The code, design, texts, illustrations, animations, photographs and videos in this repository and on the published site are not
+free to use. Being able to view or download them grants no licence. Copying, modifying, publishing, distributing, selling or
+reusing them, in whole or in part, requires prior written permission, except where allowed by law or by GitHub's Terms of
+Service. Permissions: https://gestixpro.cl/
+
+MATERIAL DE TERCEROS / THIRD-PARTY MATERIAL
+Lo siguiente conserva su propia licencia y no queda cubierto por este aviso:
+- Tipografías Overpass, Syne, DM Sans y Lobster (recortada como fonda-mark): SIL Open Font License 1.1. Ver assets/fonts/.
+- Íconos Phosphor: MIT.
+- Íconos del clima Meteocons: MIT. Ver img/clima/LICENCIA-meteocons.txt.
+- Mapas de la luna y los planetas, Solar System Scope: CC BY 4.0. Ver img/planetas/LICENCIA.txt.
+- Modelos 3D de la Estación Espacial y del astronauta: NASA.
+- Señales de tránsito de Chile: dominio público. Ver img/senales/LICENCIA.txt.
+- Datos del tiempo: MET Norway.

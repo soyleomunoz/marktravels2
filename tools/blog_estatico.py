@@ -734,7 +734,9 @@ def main():
     (RAIZ / "sitemap.xml").write_text(sitemap(todos), encoding="utf-8")
     (RAIZ / "robots.txt").write_text(robots(), encoding="utf-8")
     (RAIZ / "llms.txt").write_text(llms(todos), encoding="utf-8")
+    import autoria
     import seguridad
+    print("Aviso de autoría en %d archivos" % autoria.main())
     print("Regla de seguridad en %d páginas" % seguridad.main())      # siempre al final: usa la huella de cada script
     print("%d páginas de artículo, %d de destino, %d imágenes nuevas; 404, sitemap, robots y llms actualizados" % (n, 3 * len(todos["destinos"]), imagenes))
 

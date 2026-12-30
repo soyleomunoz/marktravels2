@@ -1,3 +1,9 @@
+/*!
+(c) 2026 Todos los derechos reservados. Prohibida su copia o uso sin autorización escrita.
+All rights reserved. Do not copy or reuse without written permission.
+Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
+Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
+*/
 @font-face{font-family:"Overpass";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/overpass-latin-wght-normal.woff2) format("woff2")}
 :root{color-scheme:dark;--bg:#1b1e21;--bg2:#23272b;--tx:#d7dde2;--hd:#f4f5f3;--mu:#9aa6b0;--linea:rgba(255,255,255,.14);--rojo:#dc1620;--verde:#0a7239;--verde-tx:#2fbf71;--aviso:#e3a12f;--aviso-tx:#111}
 @media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#e6eaed;--bg2:#f1f4f6;--tx:#36434e;--hd:#121b23;--mu:#53616d;--linea:rgba(18,27,35,.16);--verde-tx:#07663a;--aviso:#8a5a00;--aviso-tx:#fff}}
