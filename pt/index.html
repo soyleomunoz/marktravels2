@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-kCEqWhfxGuc9Pwf++citeaFvVS2I3wuMgyBgqv8xg8s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-yhzMhUd5vXToN6f+SN1x63SXfSySr5xINnd60E3jOUs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -2718,9 +2718,9 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         evPon(esc, mastil() + '<div class="ev fp-pasa fonda"></div><div class="ev fp-pasa cueca"><i class="c-huaso"></i><i class="c-china"></i></div>' + mastil(), $(".letrero", esc));
       } else if(v === "valentin"){
         evPon(caja, '<i class="ev v-globos v-globos--sv"></i><i class="ev v-carga v-carga--sv"></i>' + guirnalda(["#ff3b3f", "#ff9dbb", "#fff1f4"]));
-        evPon(esc, vueloAmor()); // al final: el cartel pasa por delante del arco y del puesto
         evPon(esc, petalosAmor());
         evPon(esc, corazones(), $(".letrero", esc));
+        evPon(esc, vueloAmor(), $(".letrero", esc)); // antes del camino: la avioneta pasa por detrás de los letreros y adornos
         evPon(esc, caminoAmor(), $(".letrero", esc)); // en fila por el camino, en este orden: arco, pareja y puesto
       }
       if(v){
