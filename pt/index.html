@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" class="sin-js">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-SDN84Gz2H3F5uGIveoBkTlqjs4PpvLy0ad5nHn4r66o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-jGB6YRnOz6HuVVo6mFAapmQMPjjKeLbmIXnHThWt2gA=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-bfs5ijctjgNWkl4dCyjLrcD3x0b5iatmvSefqfAfTmo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -1961,6 +1961,9 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
   "px_cine_si": "Ligar o projetor com as fotos",
   "px_cine_no": "Desligar o projetor e as fotos",
   "px_cine_doble": "Clique duplo para guardar o projetor",
+  "px_ley": "Conheça {d}",
+  "px_ley_ver": "Clique para ver as viagens que já fizemos a este lugar.",
+  "px_ley_sin": "Clique para ver os detalhes desta viagem.",
   "px_va": "Ver a viagem a {d}",
   "px_ref": "Imagem de referência",
   "climas": {
@@ -2010,7 +2013,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
      salidas: solo fechas confirmadas, { fecha: "2027-01-17", precio: 100000 } (precio por persona en pesos, o null). Las que ya pasaron se ocultan solas.
      letrero: nombre en tools/destinos/distancias.csv, solo si es distinto del nombre del viaje. hechos: fechas de viajes realizados. guia: clave del artículo del blog que ayuda a preparar el viaje.
      fotos: f = archivo en img/viajes, c = lugar en la cuadrícula: g-ancha (2x2), g-alta (vertical), g-der (a la derecha). Un video lleva su versión completa en video.
-     inicio: fotos que muestra el inicio en computador, delante de la van: dos de día y dos de noche. f = archivo horizontal 4:3 en img/viajes. ref: true si no es una foto propia (agrega "Imagen referencial").
+     inicio: fotos que muestra el inicio en computador, delante de la van: mínimo dos de día y dos de noche; con más, se van turnando de a dos. f = archivo horizontal 4:3 en img/viajes. ref: true si no es una foto propia (agrega "Imagen referencial").
      Lo propio de un destino (en Mendoza, el clima, el paso y la ruta) va en tools/destinos/<clave>.html, .css y .js. */
   var DESTINOS = {
     mendoza: {
@@ -2024,10 +2027,10 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       pt: { nombre: "Mendoza", pais: "Argentina", frase: "Termas de Cacheuta, represa de Potrerillos, chocolateria, Cerro de la Gloria e passeio pela cidade.", alt: "O grupo junto ao lago, com a cordilheira ao fundo",
         titulo: "De Santiago a Mendoza, cruzando os Andes", intro: "São cerca de 360 quilômetros pelo passo Los Libertadores, a mais de 3.000 metros de altitude.", desc: "Viagem em grupo a Mendoza saindo de Santiago: lugares que visitamos, datas, rota por Los Libertadores, clima, situação do passo e fotos.",
         fotos_h: "Como foi nossa viagem a Mendoza", fotos_p: "5 de dezembro de 2026: termas, almoço, passeio pela cidade e muitas fotos em grupo." },
-      // Fotos del inicio (dron de día, proyector de noche): dos de día y dos de noche, siempre del destino final y de lugares que el viaje incluye
+      // Fotos del inicio (dron de día, proyector de noche): dos o más de día y dos o más de noche, siempre del destino final y de lugares que el viaje incluye
       inicio: {
-        dia: [{ f: "mendoza-lago", es: "Nuestro viaje a Mendoza", en: "Our trip to Mendoza", pt: "Nossa viagem a Mendoza" }, { f: "mendoza-monumento-ancho", es: "Cerro de la Gloria, Mendoza", en: "Cerro de la Gloria, Mendoza", pt: "Cerro de la Gloria, Mendoza" }],
-        noche: [{ f: "mendoza-letras", es: "Mendoza de noche", en: "Mendoza at night", pt: "Mendoza à noite" }, { f: "mendoza-parque", es: "Nuestro grupo en Mendoza", en: "Our group in Mendoza", pt: "Nosso grupo em Mendoza" }]
+        dia: [{ f: "mendoza-lago", es: "Nuestro viaje a Mendoza", en: "Our trip to Mendoza", pt: "Nossa viagem a Mendoza" }, { f: "mendoza-monumento-ancho", es: "Cerro de la Gloria, Mendoza", en: "Cerro de la Gloria, Mendoza", pt: "Cerro de la Gloria, Mendoza" }, { f: "mendoza-cerro", es: "En el Cerro de la Gloria", en: "At Cerro de la Gloria", pt: "No Cerro de la Gloria" }],
+        noche: [{ f: "mendoza-letras", es: "Mendoza de noche", en: "Mendoza at night", pt: "Mendoza à noite" }, { f: "mendoza-parque", es: "Nuestro grupo en Mendoza", en: "Our group in Mendoza", pt: "Nosso grupo em Mendoza" }, { f: "mendoza-grupo-noche", es: "Paseo nocturno en Mendoza", en: "Evening walk in Mendoza", pt: "Passeio noturno em Mendoza" }]
       },
       // Lugares que incluye el viaje: solo los que confirme Mara (los de Mendoza, el 28 dic 2026)
       lugares: [
@@ -2537,7 +2540,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     })();
     // Fotos del próximo destino delante de la van, solo en computador: el dron (día) y el proyector (noche) están en assets/proximo.js y .css. Al cambiar alguno, subir VP.
     (function(){
-      var VP = "?v=12", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
+      var VP = "?v=13", ancho = window.matchMedia("(min-width:1024px) and (hover:hover) and (pointer:fine)"), ya = false;
       function cargar(){
         if(ya || !ancho.matches || !esc.animate && !quieto.matches) return; ya = true;
         var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/proximo.css" + VP; document.head.appendChild(l);

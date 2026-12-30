@@ -264,6 +264,9 @@
     "px_cine_si": "Turn on the projector with the photos",
     "px_cine_no": "Turn off the projector and the photos",
     "px_cine_doble": "Double-click to put away the projector",
+    "px_ley": "Discover {d}",
+    "px_ley_ver": "Click to see the trips we have made to this place.",
+    "px_ley_sin": "Click to see the details of this trip.",
     "px_va": "See the trip to {d}",
     "px_ref": "Reference image",
     "climas": {

@@ -663,6 +663,12 @@ def letreros():
         filas = {clave(x["nombre"]): x for x in csv.DictReader(f)}
     sale = {}
     for k, d in gi.leer_js(es, "var DESTINOS = ").items():
+        for luz in ("dia", "noche"):                         # fotos del inicio: mínimo dos de día y dos de noche; con más, se turnan
+            if d.get("inicio") and len(d["inicio"].get(luz, [])) < 2:
+                sys.exit("Fotos del inicio de «%s»: faltan fotos de %s, el mínimo son 2 (DESTINOS, inicio)" % (d["es"]["nombre"], luz.replace("dia", "día")))
+            for f in d.get("inicio", {}).get(luz, []):
+                if not (RAIZ / "img" / "viajes" / (f["f"] + ".webp")).exists():
+                    sys.exit("Fotos del inicio de «%s»: no existe img/viajes/%s.webp" % (d["es"]["nombre"], f["f"]))
         nombre = d.get("letrero") or d["es"]["nombre"]       # "letrero" en la ficha: solo si el viaje se llama distinto que en la lista
         x = filas.get(clave(nombre))
         v = filas.get(clave(x["intermedio"])) if x and x["intermedio"] else None

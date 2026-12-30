@@ -57,6 +57,9 @@
 /* Zona que se puede tocar: lleva a la página del destino */
 .px-va{position:absolute;z-index:7;border-radius:12px;display:none}
 .px-va.ve{display:block}
+.px-ley{position:fixed;z-index:46;left:0;top:0;max-width:270px;padding:11px 14px 9px;border-radius:12px;background:var(--hd);color:var(--bg);font:500 .86rem/1.35 Overpass,"Helvetica Neue",Arial,sans-serif;box-shadow:0 10px 26px -10px rgba(10,18,26,.5);visibility:hidden;pointer-events:none}
+.px-ley.ve{visibility:visible}
+.px-ley b{display:block;font-weight:800;font-size:.98rem;margin-bottom:1px}
 .px-va:focus-visible{outline:3px solid var(--rojo-tx);outline-offset:4px}
 
 /* El equipo: doble clic lo guarda, con sus fotos */
@@ -70,4 +73,4 @@
 .flota-fotos[aria-pressed="true"]{background:var(--hd);color:var(--bg)}
 .flota-fotos:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);padding:7px 10px 5px;border-radius:9px;background:var(--hd);color:var(--bg);font:600 .76rem/1.2 Overpass,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.escena.con-px:not([data-evento]) .letrero{transform:translate3d(var(--sx,10vw),0,0)}.px,.px *,.px-techo *{animation:none!important;transition:none!important}}
-@media not all and (min-width:1024px){.px,.px-techo,.px-va,.px-ap{display:none!important}}
+@media not all and (min-width:1024px){.px,.px-techo,.px-va,.px-ap,.px-ley{display:none!important}}

@@ -264,6 +264,9 @@
     "px_cine_si": "Ligar o projetor com as fotos",
     "px_cine_no": "Desligar o projetor e as fotos",
     "px_cine_doble": "Clique duplo para guardar o projetor",
+    "px_ley": "Conheça {d}",
+    "px_ley_ver": "Clique para ver as viagens que já fizemos a este lugar.",
+    "px_ley_sin": "Clique para ver os detalhes desta viagem.",
     "px_va": "Ver a viagem a {d}",
     "px_ref": "Imagem de referência",
     "climas": {

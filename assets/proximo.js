@@ -24,6 +24,11 @@ window.PROXIMO = function(K){
 
   // Enlace a la página del destino (la escena es solo dibujo: el enlace va aparte, para mouse y teclado) y botón para mostrar u ocultar
   var va = nodo('<a class="px-va" href="#"></a>'); hero.appendChild(va);
+  // Leyenda al pasar el mouse por las fotos: aparece al instante, junto al puntero (pedido de Leonardo, 29 dic 2026)
+  var ley = nodo('<div class="px-ley" aria-hidden="true"><b></b><span></span></div>'); document.body.appendChild(ley);
+  function leyenda(e){ var q = va.getBoundingClientRect(), x = e && e.clientX ? e.clientX + 16 : q.left + q.width / 2 - ley.offsetWidth / 2, y = e && e.clientX ? e.clientY + 20 : q.top + 14; ley.classList.add("ve"); ley.style.left = Math.max(8, Math.min(document.documentElement.clientWidth - ley.offsetWidth - 8, x)).toFixed(0) + "px"; ley.style.top = Math.max(8, Math.min(window.innerHeight - ley.offsetHeight - 8, y)).toFixed(0) + "px"; }
+  function sinLeyenda(){ ley.classList.remove("ve"); }
+  va.addEventListener("pointerenter", leyenda); va.addEventListener("pointermove", leyenda, { passive: true }); va.addEventListener("pointerleave", sinLeyenda); va.addEventListener("focus", function(){ if(va.matches(":focus-visible")) leyenda(); }); va.addEventListener("blur", sinLeyenda);
   var ap = nodo('<div class="px-ap" aria-hidden="true"></div>'); hero.appendChild(ap); // el equipo: con doble clic se guarda, junto con sus fotos
   var bot = nodo('<button type="button" class="flota-pausa flota-fotos" id="ver-fotos"><svg class="ic" aria-hidden="true"><use href="#i-dron"/></svg></button>'); $("#pausa").after(bot); if(getComputedStyle($("#pausa")).display === "none") bot.style.left = "clamp(12px,2vw,24px)"; // sin botón de pausa a la vista, toma su lugar
   var tipo = "dron"; // el equipo que toca a esta hora: el botón muestra su dibujo
@@ -124,14 +129,21 @@ window.PROXIMO = function(K){
     if(!K.ancho.matches || !M || !k || !K.destinos[k] || esc.dataset.evento || cl === "constelaciones") return { eq: "", on: false, clave: "", puede: false };
     return { eq: !quiere ? "" : noche ? "cine" : "dron", on: quiere, tipo: noche ? "cine" : "dron", clave: k + (noche ? "|noche" : "|dia"), puede: true };
   }
+  // Siempre se ven dos fotos. Si hay más de dos para esa hora, en cada cambio la que pasa atrás se reemplaza por la que sigue, hasta mostrarlas todas (pedido de Leonardo, 29 dic 2026)
+  var lista = [], sig = 0;
+  function bajar(f){ var im = new Image(); im.alt = ""; im.src = K.raiz + "img/viajes/" + f.f + "-800.webp"; return im.decode().then(function(){ return im; }); }
+  function colocar(i, f, im){ $("img", F[i]).replaceWith(im); $("figcaption", F[i]).textContent = f[K.idioma] + (f.ref ? ". " + T.px_ref : ""); }
+  function proxima(){ // la foto que viene, ya descargada; null si no hay más de dos o no cargó
+    if(lista.length < 3) return Promise.resolve(null); var f = lista[sig]; sig = (sig + 1) % lista.length;
+    return bajar(f).then(function(im){ return { f: f, im: im }; }, function(){ return null; });
+  }
   function cargar(clave){
     var k = clave.split("|"), d = K.destinos[k[0]], t = d[K.idioma], L = d.inicio && d.inicio[k[1]];
     if(!L) L = (d.fotos || []).filter(function(f){ return !f.video && f.w > f.h; }).slice(0, 2).map(function(f){ var o = { f: f.f }; o[K.idioma] = t.nombre; return o; });
     if(L.length < 2) return Promise.reject();
-    va.href = K.carpeta + k[0] + ".html"; va.setAttribute("aria-label", T.px_va.replace("{d}", t.nombre)); frente = 0;
-    return Promise.all(L.slice(0, 2).map(function(f, i){
-      var im = $("img", F[i]); $("figcaption", F[i]).textContent = f[K.idioma] + (f.ref ? ". " + T.px_ref : ""); im.src = K.raiz + "img/viajes/" + f.f + "-800.webp"; return im.decode();
-    }));
+    va.href = K.carpeta + k[0] + ".html"; va.setAttribute("aria-label", T.px_va.replace("{d}", t.nombre) + ". " + (d.hechos && d.hechos.length ? T.px_ley_ver : T.px_ley_sin)); frente = 0; lista = L; sig = 2 % L.length;
+    ley.firstChild.textContent = T.px_ley.replace("{d}", t.nombre); ley.lastChild.textContent = d.hechos && d.hechos.length ? T.px_ley_ver : T.px_ley_sin;
+    return Promise.all(L.slice(0, 2).map(function(f, i){ return bajar(f).then(function(im){ colocar(i, f, im); }); }));
   }
 
   // La van retrocede para dar espacio a las fotos, o vuelve al centro
@@ -221,7 +233,7 @@ window.PROXIMO = function(K){
     }).then(function(){ px.classList.add("vuela"); va.classList.add("ve"); ap.classList.add("ve"); reloj = 0; if(eq === "dron" && !K.quieto.matches && !onda){ ult = performance.now(); prox = rel + 1.2; onda = requestAnimationFrame(ondear); } });
   }
   function apagar(eq){
-    va.classList.remove("ve"); ap.classList.remove("ve"); px.classList.remove("vuela");
+    va.classList.remove("ve"); sinLeyenda(); ap.classList.remove("ve"); px.classList.remove("vuela");
     if(eq === "cine"){ mover(fotos, [{ opacity: 1 }, { opacity: 0 }], 420, "linear"); return mover(luz, [{ opacity: 1 }, { opacity: 0 }], 520, "linear", 180); }
     posar();
     return mover(fotos, [{ opacity: 1, transform: "scale(1)" }, { opacity: 1, offset: .7 }, { opacity: 0, transform: "scale(.3,.12)" }], 380).then(function(){ if(M) return volar([M.dx, M.dy], [M.px0, M.py0], 1450);
@@ -250,7 +262,7 @@ window.PROXIMO = function(K){
   // Cada 7 s cambian de lugar: colgadas del dron se cruzan; en el proyector, como una diapositiva, se va una y entra la otra
   function alternar(){
     if(ocupado || !est.on) return; ocupado = true; var a = frente, b = 1 - frente, A = M.a, Z = M.b, p;
-    if(est.eq === "cine") p = mover(fotos, [{ opacity: 1 }, { opacity: 0 }], 260, "linear").then(function(){ frente = b; puestos(); return mover(fotos, [{ opacity: 0 }, { opacity: .6, offset: .3 }, { opacity: .35, offset: .42 }, { opacity: 1 }], 620, "linear"); });
+    if(est.eq === "cine") p = proxima().then(function(n){ return mover(fotos, [{ opacity: 1 }, { opacity: 0 }], 260, "linear").then(function(){ if(n) colocar(a, n.f, n.im); }); }).then(function(){ frente = b; puestos(); return mover(fotos, [{ opacity: 0 }, { opacity: .6, offset: .3 }, { opacity: .35, offset: .42 }, { opacity: 1 }], 620, "linear"); });
     else {
       var abre = Math.max(10, Math.min(M.w * .44, M.tope - M.R)), lado = M.w * .24, alza = Math.max(0, Math.min(lado, Z.y - gancho[1] - 12 - M.w * Z.s * .073)); // la de adelante se abre a la derecha; la otra, un poco a la izquierda y sin pasar sobre el gancho, para que siempre se vean sus hilos
       while(lado > 0 && Z.x - lado < frenteVan(M.V, Z.y - alza + M.h * Z.s * 1.04)) lado -= 2;
@@ -258,7 +270,9 @@ window.PROXIMO = function(K){
 p = cruzar(1250, function(u, paso2){
         if(paso2 && F[b].style.zIndex !== "2"){ F[b].style.zIndex = hilos[b].style.zIndex = 2; F[a].style.zIndex = hilos[a].style.zIndex = 1; F[a].classList.add("atras"); F[b].classList.remove("atras"); }
         poner(F[a], [A.x, A.y, 1, .6], [A.x + abre, A.y + 3, .94, 2.2], [Z.x, Z.y, Z.s, -2.2], u); poner(F[b], [Z.x, Z.y, Z.s, -2.2], [Z.x - lado, Z.y - alza, Z.s * 1.04, -4], [A.x, A.y, 1, .6], u); colgar();
-      }).then(function(){ frente = b; });
+      }).then(function(){ frente = b; return proxima(); }).then(function(n){ // ya atrás, la foto se funde con la que sigue
+        if(!n) return; var v = $("img", F[a]); v.after(n.im); return mover(n.im, [{ opacity: 0 }, { opacity: 1 }], 700, "linear").then(function(){ n.im.remove(); colocar(a, n.f, n.im); });
+      });
     }
     p.then(function(){ ocupado = false; puestos(); revisar(); });
   }
