@@ -275,6 +275,13 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .flota-pausa .ic{width:19px;height:19px}.flota-pausa:active{transform:scale(.94)}
 @media (hover:hover) and (pointer:fine){.flota-pausa:hover{transform:translateY(-2px)}}
 @media (prefers-reduced-motion:reduce){.flota-pausa{display:none}} /* ya está todo quieto */
+/* En pausa: el mismo anillo tenue del botón de las fotos (px-llama, en assets/proximo.css), para mostrar que con él vuelven las animaciones. Blanco sobre la carretera del inicio; en el resto, el color del texto */
+html.pausa #pausa::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--hd);opacity:0;pointer-events:none;animation:llama 3s ease-out infinite}
+html.pausa.en-inicio #pausa::before{border-color:#fff}
+@keyframes llama{0%{opacity:0;transform:scale(1)}12%{opacity:.6}60%,100%{opacity:0;transform:scale(1.4)}}
+html.pausa #pausa:hover::before{animation:none}
+@media (hover:none){html.pausa #pausa:hover::before{animation:llama 3s ease-out infinite}} /* en celular el botón queda "con el mouse encima" después de tocarlo */
+@media (prefers-reduced-motion:reduce){html.pausa #pausa::before{animation:none!important}}
 html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las animaciones */
 @media (hover:hover) and (pointer:fine){.flota-gx:hover{transform:translateY(-3px);box-shadow:0 18px 30px -12px rgba(0,0,0,.75)}.flota-sube:hover{background:var(--rojo);color:#fff}}
 @media (prefers-reduced-motion:reduce){.flota-wa,.flota-wa::before{animation:none}}
