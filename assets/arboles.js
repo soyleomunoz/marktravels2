@@ -1,0 +1,74 @@
+/*!
+(c) 2026 Todos los derechos reservados. Prohibida su copia o uso sin autorización escrita.
+All rights reserved. Do not copy or reuse without written permission.
+Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
+Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
+*/
+/* Mark Travels · árboles del camino, según la estación del año (pedido de Leonardo, 31 dic 2026). Lo descarga index.html cuando la página ya cargó; al cambiarlo, subir VA.
+   Van detrás de los letreros, la van y las fotos, y delante de las montañas. Avanzan más lento que los letreros porque están más lejos. K trae lo que vive en index.html. */
+window.ARBOLES = function(K){
+  var esc = K.esc, quieto = K.quieto, caja = document.createElement("div"), pone = "", ve = false, fijo = null, turno = 0;
+  caja.className = "arboles"; esc.insertBefore(caja, K.$(".letrero", esc));
+  // Dos filas: la de cerca y la de lejos. v: px por segundo (los letreros van a 240); hueco: tramo vacío entre un grupo y el que sigue, en anchos de pantalla
+  var FILAS = [{ v: 150, hueco: [.45, .85] }, { v: 95, hueco: [.5, 1], lejos: true }];
+  // Grupos: a = álamo, c = copa redonda, con su tamaño (1 = el álamo más alto). La copa mide cerca de dos tercios del álamo
+  var GRUPOS = [[["a", .92], ["a", 1], ["a", .83]], [["c", .7]], [["c", .67], ["a", 1]], [["a", .88], ["a", 1]], [["a", .8], ["c", .7]], [["a", .97]]];
+  var NOMBRE = { a: "alamo", c: "copa" }, bolsa = [];
+  function azar(a, b){ return a + Math.random() * (b - a); }
+  function grupo(celular){
+    if(!bolsa.length) bolsa = GRUPOS.slice().sort(function(){ return Math.random() - .5; });
+    var g = bolsa.pop(); return celular ? g.slice(0, 2) : g; // en celular, uno o dos
+  }
+  function src(t){ return K.raiz + "img/arboles/" + NOMBRE[t] + "-" + pone + ".webp"; }
+  // Alto disponible: entre los botones (o el logo) y el camino. Nunca llegan a los textos
+  function medir(){
+    var suelo = K.$(".calzada", esc).getBoundingClientRect().top, tope = 0, H = esc.closest(".hero").clientHeight;
+    [".hero__cta", ".ev-venta", ".emblema"].forEach(function(s){ var n = K.$(s, esc.parentNode), r = n && n.getBoundingClientRect(); if(r && r.height) tope = Math.max(tope, r.bottom); });
+    var h = Math.min(suelo - tope - 14, Math.max(118, Math.min(H * .238, 236))); caja.style.setProperty("--ah", Math.round(h) + "px"); return h;
+  }
+  function plantar(f, x){ // x: dónde parte el grupo, en px; sin x, entra por la derecha
+    var W = esc.clientWidth, cel = W <= 860, d = document.createElement("div"), h = f.lejos ? .66 : 1;
+    d.className = "arb" + (f.lejos ? " arb--lejos" : "");
+    grupo(cel).forEach(function(t, i){
+      var s = document.createElement("span"), m = new Image(); m.alt = ""; m.src = src(t[0]); m.dataset.t = t[0]; s.className = "arb__" + t[0]; s.style.setProperty("--k", (t[1] * h * azar(.95, 1.04)).toFixed(3));
+      if(i) s.style.marginLeft = "calc(var(--ah) * " + azar(-.06, .1).toFixed(3) + ")"; if(Math.random() < .5) m.style.transform = "scaleX(-1)";
+      s.appendChild(m); if(!f.lejos) for(var n = 0; n < 3; n++){ // hojas (otoño) y pétalos (primavera): se sueltan de la copa. Solo en Tema real
+        var e = document.createElement("i"); e.style.cssText = "--x:" + Math.round(azar(8, 80)) + "%;--y:" + azar(.45, .8).toFixed(2) + ";--t:" + azar(4, 7).toFixed(1) + "s;--d:-" + azar(0, 7).toFixed(1) + "s;--g:" + Math.round(azar(0, 360)) + "deg"; s.appendChild(e);
+      }
+      d.appendChild(s);
+    });
+    caja.appendChild(d); f.ult = d; var w = d.offsetWidth, largo = W + w + 120, seg = largo / f.v;
+    if(quieto.matches) d.style.transform = "translate3d(" + Math.round(x) + "px,0,0)";
+    else { d.style.animation = "al-paso " + seg.toFixed(2) + "s linear " + (x === undefined ? 0 : -(W + 60 - x) / f.v).toFixed(2) + "s forwards"; d.addEventListener("animationend", function(e){ if(e.target === d) d.remove(); }); }
+    f.sig = azar(f.hueco[0], f.hueco[1]) * Math.max(W, 520) * (K.fiesta() ? 1.8 : 1);
+    return w;
+  }
+  function llenar(){ // al partir, el camino ya tiene árboles
+    caja.textContent = ""; fijo = quieto.matches; var W = esc.clientWidth; FILAS.forEach(function(f){ f.ult = null; });
+    if(fijo){ bolsa = [GRUPOS[1], GRUPOS[W <= 860 ? 5 : 0]]; plantar(FILAS[0], W <= 860 ? 6 : W * .015); if(W > 860) plantar(FILAS[0], W * .885); return; }
+    FILAS.forEach(function(f, i){ if(!toca(f)) return; for(var x = W * (i ? .3 : .02), n = 0; x < W && n < 6; n++) x += plantar(f, x) + f.sig; });
+  }
+  function toca(f){ return !f.lejos || !K.fiesta() && esc.clientWidth > 860; } // en festividades y en celular, solo la fila de cerca
+  function mostrar(si){ ve = si; caja.classList.toggle("ve", si); }
+  function revisar(){
+    var e = K.estacion(), hay = K.hay() && medir() >= 74;
+    if(!hay || quieto.matches && K.fiesta()){ if(ve) mostrar(false); return; }
+    if(e !== pone || fijo !== quieto.matches || !ve && !caja.firstChild){ // cambia la estación: se funden, cambian y vuelven
+      var yo = ++turno, espera = ve ? 620 : 0; pone = e; fijo = quieto.matches; mostrar(false); caja.dataset.estacion = e;
+      var faltan = 2; function lista(){ if(--faltan || yo !== turno) return; setTimeout(function(){ if(yo !== turno) return; llenar(); void caja.offsetWidth; caja.dataset.lista = e; mostrar(K.hay()); }, espera); }
+      ["a", "c"].forEach(function(t){ var m = new Image(); m.onload = m.onerror = lista; m.src = src(t); }); return;
+    }
+    if(!ve && caja.dataset.lista === e) mostrar(true);
+  }
+  // Cada 400 ms mira si ya hay espacio para el grupo que sigue
+  setInterval(function(){
+    if(!ve || fijo || K.parado() || document.hidden || esc.closest(".hero").classList.contains("quieta")) return;
+    var der = esc.getBoundingClientRect().right;
+    FILAS.forEach(function(f){ if(toca(f) && (!f.ult || !f.ult.isConnected || der - f.ult.getBoundingClientRect().right > f.sig)) plantar(f); });
+  }, 400);
+  var t = 0; function luego(){ clearTimeout(t); t = setTimeout(revisar, 120); }
+  new MutationObserver(luego).observe(esc, { attributes: true, attributeFilter: ["data-clima", "data-evento", "data-fiesta"] });
+  document.addEventListener("mt-fija", function(){ fijo = null; luego(); }); window.addEventListener("resize", function(){ if(fijo) fijo = null; luego(); });
+  setInterval(function(){ if(!document.hidden) revisar(); }, 60000); // por si cambia la estación con la página abierta
+  revisar(); return { revisar: revisar };
+};

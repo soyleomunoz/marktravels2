@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-2ZDJNzVhFzFYpTxMeXiZFqNKf0D/F37GSlNtSBr1ExY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-ZGGhszee8lwwGMdbRP8tPwHoqDDCp5bJGOTpVrvMG18='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -317,6 +317,17 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .sierra--lejos{--w:calc(var(--sw)*.62);--t:300s;--m-c:var(--m2-c);--m-t:var(--m2-t);z-index:1;margin-left:calc(var(--sw)*-.24);bottom:calc(var(--calz) + 2vh)}
 .sierra--cerca{--w:var(--sw);--t:190s;margin-left:calc(var(--sw)*-.06)}
 .bruma{position:absolute;inset:auto 0 calc(var(--calz) - 10px);height:clamp(120px,24vh,230px);background:linear-gradient(to top,var(--bruma),transparent);z-index:2;pointer-events:none}
+.arboles{position:absolute;inset:0 0 calc(var(--calz) - 6px);z-index:2;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s linear,visibility .6s} /* árboles según la estación: assets/arboles.js */
+.arboles.ve{opacity:1;visibility:visible}
+.arb{position:absolute;left:0;bottom:0;display:flex;align-items:flex-end;width:max-content;will-change:transform;transition:filter 3s linear}
+.arb span{position:relative;flex:none;height:calc(var(--ah)*var(--k))}.arb__a{aspect-ratio:129/460}.arb__c{aspect-ratio:261/276}
+.arb img{display:block;width:100%;height:100%;max-width:none}
+.arb--lejos{bottom:9px;opacity:.8;filter:saturate(.72) contrast(.86) brightness(1.06)}
+[data-theme="dark"] .arb{filter:brightness(.62) saturate(.7)}[data-theme="dark"] .arb--lejos{filter:brightness(.46) saturate(.6)}[data-theme="dark"] [data-estacion="invierno"] .arb{filter:brightness(.95) saturate(.7)}
+.arb i{display:none;position:absolute;left:var(--x);bottom:0;width:8px;height:5px;border-radius:90% 10% 80% 20%;background:#d9771a;animation:hoja-cae var(--t) linear var(--d) infinite}
+[data-modo="real"] [data-estacion="otono"] .arb i,[data-modo="real"] [data-estacion="primavera"] .arb__c i{display:block}
+.arb__a i{background:#e0a21e}[data-estacion="primavera"] .arb__c i{width:6px;height:4px;background:#f0b6c6}
+@keyframes hoja-cae{0%{opacity:0;transform:translate3d(0,calc(var(--ah)*var(--y)*-1),0) rotate(var(--g))}10%{opacity:1}50%{transform:translate3d(-34px,calc(var(--ah)*var(--y)*-.5),0) rotate(calc(var(--g) + 210deg))}88%{opacity:1}100%{opacity:0;transform:translate3d(-52px,-2px,0) rotate(calc(var(--g) + 400deg))}}
 .calzada{position:absolute;inset:auto 0 0;height:var(--calz);background:linear-gradient(180deg,var(--ruta-a),var(--ruta-b));z-index:3;overflow:hidden;border-top:3px solid var(--ruta-l)}
 .calzada::before{content:"";position:absolute;top:35%;left:-20%;width:calc(120% + 320px);height:5px;background:repeating-linear-gradient(90deg,var(--ruta-l) 0 96px,transparent 96px 240px);transform:skewX(-50deg);animation:raya .36s linear infinite;will-change:transform}
 @keyframes raya{to{transform:translate3d(-240px,0,0) skewX(-50deg)}}
@@ -586,7 +597,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero *,.hero *::before,.hero__txt>*{animation:none!important}
-  .bus,.cartel,.valla{display:none}.letrero{transform:translate3d(calc(100vw - 100% - 130px),0,0)}
+  .bus,.cartel,.valla,.arb i{display:none!important}.letrero{transform:translate3d(calc(100vw - 100% - 130px),0,0)}
   @media (max-width:860px){.escena .letrero{display:none}.escena:not([data-evento]) .letrero{transform:translate3d(calc(100vw - 100% - 14px),0,0)}} /* celular quieto: letrero sobre la van, a la derecha, si cabe bajo los botones */
   @media (max-width:860px) and (min-height:700px){.escena:not([data-evento]) .letrero{display:block}}
   @media (max-width:860px) and (max-height:699px){.escena :is(.pino,.fonda,.sv-arco){display:none}}
@@ -2353,7 +2364,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     // Tema simulado (data-simulado en <html>): lo que se ve no es lo real, porque la persona eligió algo en el Easter Egg. Se calcula cada vez: al deshacer
     // lo elegido termina solo y vuelve el tema de antes. Por dentro sigue usando data-modo="real", que es el que muestra clima, luna y festividades.
     function revisarSimulado(){
-      var si = !!(aMano || vientoMano || luzMano || window.TEMA_PRUEBA) || fugazNo !== null || lluviaMano !== null || satMano !== null || faseMano !== null || (eventoMano !== null && eventoMano !== (eventoPorFecha() || "")), era = doc.hasAttribute("data-simulado");
+      var si = !!(aMano || vientoMano || luzMano || window.TEMA_PRUEBA) || fugazNo !== null || lluviaMano !== null || satMano !== null || faseMano !== null || estacionMano !== null || (eventoMano !== null && eventoMano !== (eventoPorFecha() || "")), era = doc.hasAttribute("data-simulado");
       if(!si && window.MODO_PRUEBA){ window.MODO_PRUEBA = false; temaSegunSol(); }
       if(si === era) return; doc.toggleAttribute("data-simulado", si); if(si && panelEl) avisoTema(TXT_MODO.av.sim);
     }
@@ -2361,13 +2372,13 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       if(!sigue){ doc.classList.remove("sin-textos"); try{ localStorage.removeItem("mark-pruebas"); }catch(x){} }
       if(panelEl && !sigue) try{ localStorage.removeItem("mark-tema"); }catch(x){} // cancelar (X, Esc o 5 toques en el logo) deja siempre Tema real; confirmar (visto o Enter) deja lo simulado
       window.TEMA_PRUEBA = null; window.MODO_PRUEBA = false; temaSegunSol();
-      if(PORPARAM || /[?&](clima|evento)=/.test(location.search)){
-        try{ var u = new URL(location.href); if(!sigue) u.searchParams.delete("pruebas"); u.searchParams.delete("clima"); u.searchParams.delete("ver"); u.searchParams.delete("evento"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }catch(x){}
+      if(PORPARAM || /[?&](clima|evento|estacion)=/.test(location.search)){
+        try{ var u = new URL(location.href); if(!sigue) u.searchParams.delete("pruebas"); u.searchParams.delete("clima"); u.searchParams.delete("ver"); u.searchParams.delete("evento"); u.searchParams.delete("estacion"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); }catch(x){}
         if(!sigue) PORPARAM = false;
       }
       if(panelEl && sigue) panelEl.dataset.real = "1"; else if(panelEl){ panelEl.remove(); panelEl = null; } cuentaRayo(); window.PRUEBA_FIJADA = false;
       // vuelve todo a lo real
-      aMano = ""; vientoMano = false; lluviaMano = fugazNo = satMano = null; faseMano = null; eventoMano = null; demoFin = 0; revisarEvento(); contar();
+      aMano = ""; vientoMano = false; lluviaMano = fugazNo = satMano = null; faseMano = null; eventoMano = null; demoFin = 0; revisarEvento(); contar(); elegirEstacion(null);
       viento(null); pararHora(); dibujarLuna(faseReal()); poner("despejado"); cieloVista = "todo";
       pedir(); revisarSimulado(); if(panelEl && panelEl._marcar) panelEl._marcar();
     }
@@ -2438,6 +2449,26 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       function luego(){ setTimeout(cargar, 1000); } // la van ya casi llegó a su lugar
       if(document.readyState === "complete") luego(); else window.addEventListener("load", luego);
       ancho.addEventListener("change", cargar);
+    })();
+    // Árboles del camino, según la estación del año en Chile. estacionMano: la elegida en el Easter Egg (Hora > Estación) o con ?estacion=. Al cambiar assets/arboles.js, subir VA.
+    var estacionMano = (/[?&]estacion=(primavera|verano|otono|invierno)/.exec(location.search) || [])[1] || null, arboles = null;
+    function estacion(){
+      if(estacionMano) return estacionMano;
+      if(evento === "patrias") return "primavera"; if(eventoMano) return "verano"; // en Fiestas Patrias ya hay árboles en flor; las otras festividades son en verano
+      var m = fechaChile().md; return m >= 1221 || m < 321 ? "verano" : m < 621 ? "otono" : m < 923 ? "invierno" : "primavera";
+    }
+    function elegirEstacion(v){ estacionMano = v; if(arboles) arboles.revisar(); }
+    (function(){
+      var VA = "?v=1";
+      function cargar(){
+        var j = document.createElement("script"); j.src = RAIZ + "assets/arboles.js" + VA; document.head.appendChild(j);
+        j.onload = function(){ arboles = window.ARBOLES({ $: $, esc: esc, raiz: RAIZ, quieto: quieto, parado: parado, estacion: estacion,
+          fiesta: function(){ return !!evento && fiesta > 0; },
+          hay: function(){ return !(evento === "navidad" && fiesta > 0) && !(doc.getAttribute("data-modo") === "real" && esc.getAttribute("data-clima") === "constelaciones"); } }); }; // ni en Navidad (ya está el árbol grande) ni en Espacio
+      }
+      function luego(){ setTimeout(cargar, 300); }
+      if(document.readyState === "complete") luego(); else window.addEventListener("load", luego);
+      new MutationObserver(function(){ if(arboles) arboles.revisar(); }).observe(doc, { attributes: true, attributeFilter: ["data-modo"] });
     })();
     function fechaChile(t){
       var x; try{ x = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t || Date.now())); }
@@ -2858,6 +2889,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         get puedeSatelite(){ return puedeSatelite; },
         get elegirSatelite(){ return elegirSatelite; },
         get satOn(){ return satOn; },
+        get estacionMano(){ return estacionMano; }, elegirEstacion: elegirEstacion,
         get satMano(){ return satMano; }, set satMano(v){ satMano = v; },
         get revisarFugaz(){ return revisarFugaz; },
         get fugazProx(){ return fugazProx; },
@@ -2886,7 +2918,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); astros(); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=44"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=45"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }
