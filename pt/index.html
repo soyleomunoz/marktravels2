@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-G6T/CXgj2DhfqGuC3+F9LRUU0CUiZ6NOg3A/9gm47xc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-oN8FSDScZIBXUBB0iBmFhUh8sAyqbMQ5bqRNtPTQCpo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -521,6 +521,10 @@ html:not([data-modo="real"]) .aurora,[data-theme="light"]:not(.tema-lento) .auro
 .astro{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .6s linear}.astro.se-va{opacity:0}.escena.de-cerca .luna{opacity:0!important;transition:none}.escena.de-cerca .constel--frente{opacity:0!important;transition:opacity .3s linear}html:not(.en-inicio) .cielo-ficha{opacity:0;visibility:hidden}
 html:not([data-modo="real"]) .constel,[data-theme="light"]:not(.tema-lento) .constel{display:none}
 .escena[data-clima="constelaciones"]:not(.con-luna) .luna,.escena[data-clima="aurora"] .luna{--velo:0} /* con aurora nunca hay luna */
+/* Satélites: un punto firme que cruza el cielo sin titilar, o un tren de nueve en fila. Los crea lanzarSatelite() */
+.satelite{position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity .8s ease}
+.satelite.se-va{opacity:0}
+.satelite b{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;opacity:0;background:radial-gradient(circle,#f7f8f4 0 16%,rgba(214,230,246,.45) 30%,rgba(214,230,246,0) 68%)}
 /* Estrella fugaz: solo tema real, de noche, despejado o con pocas nubes. La crea lanzarFugaz(): <i> es la estela y <b> la cabeza, que destella al final. --fc: tono de la estela */
 .fugaz{position:absolute;z-index:1;width:var(--fl);height:var(--fg);transform-origin:0 50%;opacity:0;pointer-events:none}
 .fugaz i{position:absolute;inset:0;border-radius:9px;transform-origin:0 50%;background:linear-gradient(90deg,#f7f8f4,rgba(var(--fc),.62) 14%,rgba(var(--fc),0))}
@@ -2367,7 +2371,37 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     function puedeFugaz(){ return !!esc.animate && !quieto.matches && !parado() && evento !== "nuevo" && doc.getAttribute("data-modo") === "real" && doc.getAttribute("data-theme") === "dark" && (!esc.dataset.clima || esc.dataset.clima === "pocas" || esc.dataset.clima === "aurora" || esc.dataset.clima === "constelaciones") && !(parseFloat(esc.style.getPropertyValue("--noche")) < .6); }
     function apagarFugaz(){ fugazNo = claveClima(); lluviaMano = null; revisarFugaz(); }
     function cancelarFugaz(){ var ll = hayLluvia(); apagarFugaz(); aviso(ll ? "Lluvia de estrellas cancelada" : "Estrella fugaz cancelada"); }
+    // Satélites para todos los visitantes: con las mismas condiciones de la estrella fugaz, menos en Aurora y en Espacio (que tiene los suyos). El primero entre 12 y 20 s después y luego
+    // uno cada 45 a 90 s (con el Easter Egg abierto, cada 18 a 30 s). Uno de cada tres es un tren, y nunca dos trenes seguidos.
+    var satT = 0, satOn = false, satN = Math.floor(Math.random() * 3);
+    function puedeSatelite(){ return puedeFugaz() && (!esc.dataset.clima || esc.dataset.clima === "pocas"); }
+    function lanzarSatelite(tren){
+      if($(".satelite", esc)) return;
+      var w = esc.clientWidth, h = esc.clientHeight, chico = w < 900, n = tren ? 9 : 1, ida = Math.random() < .5, dur = chico ? 9000 : 12000, hueco = chico ? .03 : .013, alto = $(".nav").offsetHeight + 14;
+      var y0 = alto + Math.random() * h * .1, y1 = alto + Math.random() * h * .16, e = document.createElement("div"), ultimo; e.className = "satelite";
+      for(var j = 0; j < n; j++){
+        var b = document.createElement("b"), pasos = []; e.appendChild(b);
+        for(var i = 0; i <= 24; i++){ // arco suave; aparece al entrar y se apaga antes de salir, al llegar a la sombra de la Tierra
+          var k = i / 24, v = ida ? k : 1 - k, x = -14 + v * (w + 28), y = y0 + (y1 - y0) * v - Math.sin(v * Math.PI) * h * .035, sol = tren ? 0 : Math.pow(Math.max(0, 1 - Math.abs(k - .46) * 8), 2); // reflejo del sol en sus paneles
+          pasos.push({ transform: "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) scale(" + ((tren ? .78 : 1) + sol * .9).toFixed(2) + ")", opacity: Math.min(1, k * 9) * Math.min(1, Math.max(0, (.96 - k) / .16)) * (tren ? .85 : .95) });
+        }
+        ultimo = b.animate(pasos, { duration: dur, delay: j * hueco * dur, easing: "linear" });
+      }
+      ultimo.onfinish = function(){ e.remove(); };
+      esc.insertBefore(e, $(".estrellas", esc));
+    }
+    function programarSatelite(primera){
+      clearTimeout(satT); satT = setTimeout(function(){
+        if(satOn && puedeSatelite() && !document.hidden && !$("#inicio").classList.contains("quieta")) lanzarSatelite(satN++ % 3 === 1);
+        if(satOn) programarSatelite();
+      }, primera ? 12000 + Math.random() * 8000 : panelEl ? 18000 + Math.random() * 12000 : 45000 + Math.random() * 45000);
+    }
+    function revisarSatelite(){
+      var on = puedeSatelite(); if(on === satOn) return; satOn = on; clearTimeout(satT);
+      if(on) programarSatelite(true); else $$(".satelite", esc).forEach(function(e){ e.classList.add("se-va"); setTimeout(function(){ e.remove(); }, 850); });
+    }
     function revisarFugaz(){
+      revisarSatelite();
       // Con aurora boreal y en Espacio (todas sus vistas) vienen apagadas: solo si se eligen en el menú (lluviaMano deja de ser null)
       var on = puedeFugaz() && (claveClima() === "aurora" || claveClima() === "constelaciones" ? lluviaMano !== null : fugazNo !== claveClima());
       if(on === !!fugazProx) return;
