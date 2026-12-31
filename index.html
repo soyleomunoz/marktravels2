@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-FPbsGXowtTh8SJU4lRH69sWXl0a/fVvQ5NyTurGplfQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-bDh0UL1hTClXH8JFMkY/ZLmnSw2+ULT9R7kfhB77mUA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -320,17 +320,18 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .arboles{position:absolute;inset:0 0 calc(var(--calz) - 6px);z-index:2;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s linear,visibility .6s} /* árboles según la estación: assets/arboles.js */
 .arboles.ve{opacity:1;visibility:visible}
 .arb{transform:translate3d(calc(100vw + 60px),0,0);position:absolute;left:0;bottom:0;display:flex;align-items:flex-end;width:max-content;will-change:transform;transition:filter 3s linear}
-.arb span{position:relative;flex:none;height:calc(var(--ah)*var(--k))}.arb__a{aspect-ratio:129/460}.arb__c{aspect-ratio:261/276}.arb__s{aspect-ratio:444/520}.arb__r{aspect-ratio:504/420}
+.arb span{position:relative;flex:none;height:calc(var(--ah)*var(--k))}.arb span{aspect-ratio:3/4}
 .arb img{display:block;width:100%;height:100%;max-width:none}
 .arb--lejos{bottom:9px;opacity:.8;filter:saturate(.72) contrast(.86) brightness(1.06)}
-[data-theme="dark"] .arb{filter:brightness(.62) saturate(.7)}[data-theme="dark"] .arb--lejos{filter:brightness(.46) saturate(.6)}[data-theme="dark"] [data-estacion="invierno"] .arb{filter:brightness(.95) saturate(.7)}
+[data-theme="dark"] .arb{filter:brightness(.7) saturate(.78)}[data-theme="dark"] .arb--lejos{filter:brightness(.46) saturate(.6)}[data-theme="dark"] [data-estacion="invierno"] .arb{filter:brightness(.72) saturate(.75)}
 .arb i{display:none;position:absolute;left:var(--x);bottom:0;width:8px;height:5px;border-radius:90% 10% 80% 20%;background:#d9771a;animation:hoja-cae var(--t) linear var(--d) infinite}
-[data-modo="real"] [data-estacion="otono"] .arb i,[data-modo="real"] [data-estacion="primavera"] .arb__c i{display:block}
-.arb__r i{background:#cf5a1c}
-.arb__a i{background:#e0a21e}[data-estacion="primavera"] .arb__c i{width:6px;height:4px;background:#f0b6c6}
-.matas{position:absolute;left:0;right:0;bottom:calc(var(--calz) - 4px);height:var(--mh);--mh:clamp(38px,6.8vh,60px);--mt:calc(var(--mh)*18.1034);z-index:2;pointer-events:none;overflow:hidden;transition:filter 3s linear} /* pastos y arbustos detrás de la cerca */
-.matas i{position:absolute;left:0;top:0;height:100%;width:calc(100% + var(--mt));background:0 100%/var(--mt) 100% repeat-x;opacity:0;transition:opacity 1.2s linear;animation:matas calc(1s * 6.4) linear infinite;will-change:transform}.matas i.ve{opacity:1}
-[data-theme="dark"] .matas{filter:brightness(.5) saturate(.7)}
+[data-modo="real"] .arb i{display:block}
+[data-estacion="primavera"] .arb i{width:7px;height:5px}
+[data-estacion="verano"] .arb i{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,rgba(255,250,225,.75) 22%,rgba(255,250,225,0) 72%);animation-name:semilla} /* semillas que flotan */
+@keyframes semilla{0%{opacity:0;transform:translate3d(0,calc(var(--ah)*var(--y)*-.5),0)}15%{opacity:.95}50%{transform:translate3d(-46px,calc(var(--ah)*var(--y)*-.5 - 26px),0)}85%{opacity:.8}100%{opacity:0;transform:translate3d(-104px,calc(var(--ah)*var(--y)*-.5 - 18px),0)}}
+.matas{position:absolute;left:0;right:0;bottom:calc(var(--calz) - 4px);height:var(--mh);--mh:clamp(44px,8vh,74px);--mt:calc(var(--mh)*18.1034);z-index:2;pointer-events:none;overflow:hidden;transition:filter 3s linear} /* pastos y arbustos detrás de la cerca */
+.matas i{position:absolute;left:0;top:0;height:100%;width:calc(100% + var(--mt));background:0 100%/var(--mt) 100% repeat-x;opacity:0;transition:opacity 1.2s linear;animation:matas calc(1s * 7.8) linear infinite;will-change:transform}.matas i.ve{opacity:1}
+[data-theme="dark"] .matas{filter:brightness(.62) saturate(.78)}
 @supports (width:round(1px,1px)){.matas{--mt:round(calc(var(--mh)*18.1034),1px)}} /* ancho entero: la repetición calza justo */
 @keyframes matas{to{transform:translate3d(calc(var(--mt)*-1),0,0)}}
 @keyframes hoja-cae{0%{opacity:0;transform:translate3d(0,calc(var(--ah)*var(--y)*-1),0) rotate(var(--g))}10%{opacity:1}50%{transform:translate3d(-34px,calc(var(--ah)*var(--y)*-.5),0) rotate(calc(var(--g) + 210deg))}88%{opacity:1}100%{opacity:0;transform:translate3d(-52px,-2px,0) rotate(calc(var(--g) + 400deg))}}
@@ -2466,7 +2467,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     }
     function elegirEstacion(v){ estacionMano = v; if(arboles) arboles.revisar(); }
     (function(){
-      var VA = "?v=3";
+      var VA = "?v=4";
       function cargar(){
         var j = document.createElement("script"); j.src = RAIZ + "assets/arboles.js" + VA; document.head.appendChild(j);
         j.onload = function(){ arboles = window.ARBOLES({ $: $, esc: esc, raiz: RAIZ, quieto: quieto, parado: parado, estacion: estacion,
