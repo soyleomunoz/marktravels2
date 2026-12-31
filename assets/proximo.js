@@ -7,7 +7,7 @@ Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 /* Mark Travels · Fotos del próximo destino delante de la van (pedido de Leonardo, 29 dic 2026). Solo computador; lo carga index.html.
    Dos fotos solapadas que se alternan cada 7 s, siempre del destino final que muestra el letrero (DESTINOS[k].inicio).
    De día, siempre, las lleva un dron con fotos de día; de noche, siempre, las muestra un proyector con fotos de noche. Los dos salen del mismo lugar del techo.
-   El equipo nunca se ve sin fotos: se guardan juntos con el botón o con un clic en el equipo. En las festividades no aparecen. Al cambiar este archivo o el .css, subir VP en index.html. */
+   El equipo nunca se ve sin fotos: se guardan juntos con el botón o con un clic en el equipo. También aparecen en las festividades (pedido de Leonardo, 31 dic 2026); solo en Espacio se guardan. Al cambiar este archivo o el .css, subir VP en index.html. */
 window.PROXIMO = function(K){
   "use strict";
   var SEMILLA = "584186849c42b4ba0d8a84495d5b305c7381fd48219fa1468fe03c69a06d652e";
@@ -137,7 +137,7 @@ window.PROXIMO = function(K){
   // Lo que corresponde mostrar ahora
   function toca(){
     var cl = doc.getAttribute("data-modo") === "real" ? esc.dataset.clima : "", noche = doc.getAttribute("data-theme") !== "light", k = K.destino();
-    if(!K.ancho.matches || !M || !k || !K.destinos[k] || esc.dataset.evento || cl === "constelaciones") return { eq: "", on: false, clave: "", puede: false };
+    if(!K.ancho.matches || !M || !k || !K.destinos[k] || cl === "constelaciones") return { eq: "", on: false, clave: "", puede: false };
     return { eq: !quiere ? "" : noche ? "cine" : "dron", on: quiere, tipo: noche ? "cine" : "dron", clave: k + (noche ? "|noche" : "|dia"), puede: true };
   }
   // Siempre se ven dos fotos. Si hay más de dos para esa hora, en cada cambio la que pasa atrás se reemplaza por la que sigue, hasta mostrarlas todas (pedido de Leonardo, 29 dic 2026)
@@ -160,7 +160,7 @@ window.PROXIMO = function(K){
   // La van retrocede para dar espacio a las fotos, o vuelve al centro
   var corrida = 0, paso = Promise.resolve();
   function correr(x, ms){
-    if(x === corrida) return paso; var a = corrida; corrida = x; esc.style.setProperty("--sx", x && M ? M.sx + "px" : "10vw");
+    if(x === corrida) return paso; var a = corrida; corrida = x; esc.classList.toggle("px-fuera", !!x); esc.style.setProperty("--corre", x + "px"); /* los pétalos de San Valentín caen donde quedó la van */ esc.style.setProperty("--sx", x && M ? M.sx + "px" : "10vw");
     compas(); return paso = mover(van, [{ translate: a + "px 0px" }, { translate: x + "px 0px" }], ms === undefined ? 600 + Math.min(900, Math.abs(x - a) * 4) : ms);
   }
 
