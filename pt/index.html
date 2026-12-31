@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-oN8FSDScZIBXUBB0iBmFhUh8sAyqbMQ5bqRNtPTQCpo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-LLhkx1Rs3J25Kv/zbKLnx1XlnekKBpZpOT1DPNuu+Pg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -2616,12 +2616,12 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       catch(e){ x = new Date((t || Date.now()) - 108e5).toISOString().slice(0, 10); }
       x = x.split("-"); return { a: +x[0], md: +x[1] * 100 + +x[2] };
     }
-    // La noche antes, durante y la noche después: parte cuando el cielo se pone rojizo la víspera (24 o 31) y termina con el amanecer que sigue a la última noche (27 o 3).
+    // Parte cuando el cielo se pone rojizo y termina con el amanecer que sigue a la última noche. Navidad: noches del 24, 25 y 26 (hasta el amanecer del 27). Año nuevo: 2 noches antes y 2 después del cambio de año, noches del 30, 31, 1 y 2 (hasta el amanecer del 3).
     function eventoPorFecha(){
-      var ahora = Date.now(), m = fechaChile().md, v = m >= 1224 && m <= 1227 ? "navidad" : m === 1231 || m <= 103 ? "nuevo" : m >= 911 && m <= 926 ? "patrias" : m >= 213 && m <= 215 ? "valentin" : "";
+      var ahora = Date.now(), m = fechaChile().md, v = m >= 1224 && m <= 1227 ? "navidad" : m >= 1230 || m <= 103 ? "nuevo" : m >= 911 && m <= 926 ? "patrias" : m >= 213 && m <= 215 ? "valentin" : "";
       if(!v || diaYNoche(v)) return v; // Fiestas Patrias: del 11 al 26 de septiembre (una semana antes y una después del 18 y 19). San Valentín: 13 al 15 de febrero. Días completos, de medianoche a medianoche
       function sol(tipo){ var x = (TEMA_SOL(ahora).ev || []).filter(function(e){ return e[1] === tipo && fechaChile(e[0]).md === m; })[0]; return x ? x[0] : 0; }
-      if((m === 1224 || m === 1231) && ahora < sol("dark") - 18e5) return "";
+      if((m === 1224 || m === 1230) && ahora < sol("dark") - 18e5) return "";
       if((m === 1227 || m === 103) && ahora > sol("light") + 18e5) return "";
       return v;
     }
@@ -2821,7 +2821,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       clearTimeout(cuentaT); cuentaT = 0;
       var caja = $(".cuenta-logo:not(.ev-sale)"), f = fechaChile(), fin = 0, a = anioNuevo(), feliz = f.md <= 103;
       if(evento !== "nuevo"){ quitarCuenta(caja); return; }
-      if(demoFin) fin = demoFin; else if(f.md === 1231) fin = Date.UTC(f.a + 1, 0, 1, 3);
+      if(demoFin) fin = demoFin; else if(f.md >= 1230) fin = Date.UTC(f.a + 1, 0, 1, 3);
       var falta = fin - Date.now(); if(fin && falta <= 0) feliz = true; else if(fin) feliz = false;
       if(!fin && !feliz){ quitarCuenta(caja); return; }
       if(!caja){ var emb = $(".hero__logo .emblema"); emb.insertAdjacentHTML("beforeend", '<g class="cuenta-logo"></g>'); caja = emb.lastElementChild; }
