@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-ZGGhszee8lwwGMdbRP8tPwHoqDDCp5bJGOTpVrvMG18='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-zBejCMQtBgq86oqr8mgRq+zmmVBclm8VdALLbw1bWa4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -320,13 +320,18 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .arboles{position:absolute;inset:0 0 calc(var(--calz) - 6px);z-index:2;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s linear,visibility .6s} /* árboles según la estación: assets/arboles.js */
 .arboles.ve{opacity:1;visibility:visible}
 .arb{position:absolute;left:0;bottom:0;display:flex;align-items:flex-end;width:max-content;will-change:transform;transition:filter 3s linear}
-.arb span{position:relative;flex:none;height:calc(var(--ah)*var(--k))}.arb__a{aspect-ratio:129/460}.arb__c{aspect-ratio:261/276}
+.arb span{position:relative;flex:none;height:calc(var(--ah)*var(--k))}.arb__a{aspect-ratio:129/460}.arb__c{aspect-ratio:261/276}.arb__s{aspect-ratio:444/520}.arb__r{aspect-ratio:504/420}
 .arb img{display:block;width:100%;height:100%;max-width:none}
 .arb--lejos{bottom:9px;opacity:.8;filter:saturate(.72) contrast(.86) brightness(1.06)}
 [data-theme="dark"] .arb{filter:brightness(.62) saturate(.7)}[data-theme="dark"] .arb--lejos{filter:brightness(.46) saturate(.6)}[data-theme="dark"] [data-estacion="invierno"] .arb{filter:brightness(.95) saturate(.7)}
 .arb i{display:none;position:absolute;left:var(--x);bottom:0;width:8px;height:5px;border-radius:90% 10% 80% 20%;background:#d9771a;animation:hoja-cae var(--t) linear var(--d) infinite}
 [data-modo="real"] [data-estacion="otono"] .arb i,[data-modo="real"] [data-estacion="primavera"] .arb__c i{display:block}
+.arb__r i{background:#cf5a1c}
 .arb__a i{background:#e0a21e}[data-estacion="primavera"] .arb__c i{width:6px;height:4px;background:#f0b6c6}
+.matas{position:absolute;left:0;right:0;bottom:calc(var(--calz) - 4px);height:var(--mh);--mh:clamp(38px,6.8vh,60px);--mt:calc(var(--mh)*18.1034);z-index:2;pointer-events:none;overflow:hidden;transition:filter 3s linear} /* pastos y arbustos detrás de la cerca */
+.matas i{position:absolute;left:0;top:0;height:100%;width:calc(100% + var(--mt));background:0 100%/var(--mt) 100% repeat-x;opacity:0;transition:opacity 1.2s linear;animation:matas calc(1s * 6.4) linear infinite;will-change:transform}.matas i.ve{opacity:1}
+[data-theme="dark"] .matas{filter:brightness(.5) saturate(.7)}
+@keyframes matas{to{transform:translate3d(calc(var(--mt)*-1),0,0)}}
 @keyframes hoja-cae{0%{opacity:0;transform:translate3d(0,calc(var(--ah)*var(--y)*-1),0) rotate(var(--g))}10%{opacity:1}50%{transform:translate3d(-34px,calc(var(--ah)*var(--y)*-.5),0) rotate(calc(var(--g) + 210deg))}88%{opacity:1}100%{opacity:0;transform:translate3d(-52px,-2px,0) rotate(calc(var(--g) + 400deg))}}
 .calzada{position:absolute;inset:auto 0 0;height:var(--calz);background:linear-gradient(180deg,var(--ruta-a),var(--ruta-b));z-index:3;overflow:hidden;border-top:3px solid var(--ruta-l)}
 .calzada::before{content:"";position:absolute;top:35%;left:-20%;width:calc(120% + 320px);height:5px;background:repeating-linear-gradient(90deg,var(--ruta-l) 0 96px,transparent 96px 240px);transform:skewX(-50deg);animation:raya .36s linear infinite;will-change:transform}
@@ -722,6 +727,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 /* Fiestas Patrias: fonda, pareja de cueca y banderas al borde del camino, volantines en el cielo, banderines y carga en la van */
 .fp-pasa{position:absolute;left:0;bottom:calc(var(--calz) - 7px);z-index:3;transform:translate3d(calc(100vw + 60px),0,0);will-change:transform}
 .escena .fp-pasa{--desde:.3}.escena .volantines{--desde:.1}
+.copihues{width:min(calc(var(--vw)*.47),31vh,300px);aspect-ratio:680/554;background:url(img/eventos/copihues.webp) 0 0/100% 100% no-repeat}[data-theme="dark"] .copihues{filter:brightness(.82)}
 .fonda{width:min(calc(var(--vw)*.54),350px);aspect-ratio:680/505;background:url(img/eventos/fonda.webp) 0 0/100% 100% no-repeat}
 .fonda::before{--ha:calc(min(calc(var(--vw)*.54),350px)*.037);content:"";position:absolute;inset:0;background:radial-gradient(circle at 13.8% 38.6%,rgba(255,226,160,.75) 0,rgba(255,190,104,.32) calc(var(--ha)*.45),transparent var(--ha)),radial-gradient(circle at 20.4% 40.4%,rgba(255,226,160,.75) 0,rgba(255,190,104,.32) calc(var(--ha)*.45),transparent var(--ha)),radial-gradient(circle at 27.8% 36.6%,rgba(255,226,160,.75) 0,rgba(255,190,104,.32) calc(var(--ha)*.45),transparent var(--ha)),radial-gradient(circle at 35.7% 33.9%,rgba(255,226,160,.75) 0,rgba(255,190,104,.32) calc(var(--ha)*.45),transparent var(--ha)),radial-gradient(circle at 47.9% 32.3%,rgba(255,226,160,.75) 0,rgba(255,190,104,.32) calc(var(--ha)*.45),transparent var(--ha)),radial-gradient(circle at 62.9% 34.1%,rgba(255,226,160,.75) 0,rgba(255,190,104,.32) calc(var(--ha)*.45),transparent var(--ha)),radial-gradient(circle at 71.8% 37.2%,rgba(255,226,160,.75) 0,rgba(255,190,104,.32) calc(var(--ha)*.45),transparent var(--ha)),radial-gradient(circle at 79.1% 40.2%,rgba(255,226,160,.75) 0,rgba(255,190,104,.32) calc(var(--ha)*.45),transparent var(--ha)),radial-gradient(circle at 86.2% 43.0%,rgba(255,226,160,.75) 0,rgba(255,190,104,.32) calc(var(--ha)*.45),transparent var(--ha));opacity:0;transition:opacity 1.8s linear} /* de noche, solo brillan las ampolletas: sin resplandor alrededor de la fonda */
 [data-theme="dark"] .fonda::before{opacity:1}
@@ -757,7 +763,7 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .hero[data-ajuste="4"] .volantin{width:calc(var(--mw)*.8)}
 @media (max-height:500px) and (pointer:coarse){.emblema{max-width:clamp(108px,34vh,150px)}}
 @media (max-height:500px) and (pointer:coarse){.volantin{left:62%;top:40%;width:var(--mw)}.volantin:nth-child(2){left:82%;top:62%}.cueca{display:none!important}}
-@media (prefers-reduced-motion:reduce){.fp-pasa{transform:translate3d(4vw,0,0)}.fonda~.cueca{transform:translate3d(calc(4vw + var(--vw)*.56),0,0)}.mastil{display:none}.volantin,.cueca i{animation:none}}
+@media (prefers-reduced-motion:reduce){.fp-pasa{transform:translate3d(4vw,0,0)}.fonda~.cueca{transform:translate3d(calc(4vw + var(--vw)*.56),0,0)}.mastil,.copihues{display:none}.volantin,.cueca i{animation:none}}
 @media (prefers-reduced-motion:reduce){.trineo{transform:translate3d(52vw,58vh,0)}.pino{transform:translate3d(12vw,0,0)}}
 @media (min-width:861px) and (prefers-reduced-motion:reduce){.escena[data-evento="navidad"] .pino{transform:translate3d(5vw,0,0)}.escena[data-evento="navidad"] .letrero{transform:translate3d(17vw,0,0)}.escena[data-evento] .van{left:calc(56% - var(--vw)*.5)}.trineo{top:0;transform-origin:0 0;transform:translate3d(calc(100vw - var(--tw)*.8 - 16px),calc(min(100vh,1020px)*.6),0) scale(.8)}} /* quieto: árbol y letrero a la izquierda de la van, trineo a la derecha */
 @media (prefers-reduced-transparency:reduce){.nav.fija .nav__in{background:var(--bg2);-webkit-backdrop-filter:none;backdrop-filter:none}}
@@ -2459,7 +2465,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     }
     function elegirEstacion(v){ estacionMano = v; if(arboles) arboles.revisar(); }
     (function(){
-      var VA = "?v=1";
+      var VA = "?v=2";
       function cargar(){
         var j = document.createElement("script"); j.src = RAIZ + "assets/arboles.js" + VA; document.head.appendChild(j);
         j.onload = function(){ arboles = window.ARBOLES({ $: $, esc: esc, raiz: RAIZ, quieto: quieto, parado: parado, estacion: estacion,
@@ -2672,7 +2678,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         evPon(caja, '<i class="ev v-carga-fp"></i>' + banderines());
         evPon(esc, volantines(), $(".letrero", esc)); // siempre por delante de las montañas y detrás del camino
         // van en fila por el camino, en este orden (enFila): bandera, fonda, pareja de cueca y otra bandera
-        evPon(esc, mastil() + '<div class="ev fp-pasa fonda"><svg viewBox="0 0 500 110" aria-hidden="true"><text x="250" y="70" text-anchor="middle"></text></svg></div><div class="ev fp-pasa cueca"><i class="c-huaso"></i><i class="c-china"></i></div>' + mastil(), $(".letrero", esc)); if(quieto.matches) nombreFonda(); // en movimiento, el nombre se elige al salir (enFila)
+        evPon(esc, mastil() + '<div class="ev fp-pasa fonda"><svg viewBox="0 0 500 110" aria-hidden="true"><text x="250" y="70" text-anchor="middle"></text></svg></div><div class="ev fp-pasa cueca"><i class="c-huaso"></i><i class="c-china"></i></div><div class="ev fp-pasa copihues"></div>' + mastil(), $(".letrero", esc)); if(quieto.matches) nombreFonda(); // en movimiento, el nombre se elige al salir (enFila)
       } else if(v === "valentin"){
         evPon(caja, '<i class="ev v-globos v-globos--sv"></i><i class="ev v-carga v-carga--sv"></i>' + guirnalda(["#ff3b3f", "#ff9dbb", "#fff1f4"]));
         evPon(esc, petalosAmor());
