@@ -2,14 +2,15 @@
   "site": "https://marktravels.cl",
   "nombre": "Mark Travels",
   "llms": {
-    "resumen": "Mark Travels es una empresa chilena de transporte y turismo de Santiago. Traslada pasajeros, personal de empresas, encomiendas y mercadería entre locales, y organiza viajes de turismo y viajes especiales dentro y fuera de Chile, con flota propia y registro Sernatur N° 110049.",
+    "resumen": "Mark Travels es una empresa chilena de transporte y turismo de Santiago. Traslada pasajeros y personal de empresas, arrienda bus para grupos y organiza viajes de turismo y viajes especiales dentro y fuera de Chile, con flota propia y registro Sernatur N° 110049.",
     "datos": [
       "Ciudad: Santiago, Chile",
       "WhatsApp: +56 9 3745 9478",
       "Instagram: https://www.instagram.com/marktravels.cl/",
       "Registro Sernatur: N° 110049",
       "Flota propia: bus y vans",
-      "Uno de sus principales clientes: supermercados Líder (traslado de personal, encomiendas y traspasos)",
+      "Uno de sus principales clientes: supermercados Líder (traslado de personal)",
+      "Próximamente: encomiendas y traspasos entre locales (todavía no se cotizan)",
       "Software propio de gestión de transporte: versión web y app móvil para Android y iPhone",
       "Turismo: actualmente realiza viajes a Mendoza, Argentina",
       "Conductores: recibe postulaciones con vehículo propio y para vehículos de la empresa",

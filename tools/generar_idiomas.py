@@ -238,7 +238,7 @@ def generar(fuente, codigo):
             if nodo["@type"] == "TravelAgency":
                 nodo["description"] = meta["desc"]
                 nodo["slogan"] = d["textos"]["emblema"].split(": ", 1)[1].capitalize()
-                for oferta, k in zip(nodo["makesOffer"], ("s1_t", "s2_t", "s3_t", "s4_t", "s5_t")):
+                for oferta, k in zip(nodo["makesOffer"], ("s1_t", "s2_t", "s4_t", "s5_t")):
                     oferta["itemOffered"]["name"] = d["textos"][k]
             if nodo["@type"] == "FAQPage":
                 nodo["mainEntity"] = [{"@type": "Question", "name": sin_etiquetas(d["textos"]["q%d" % n]),
