@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-kwECQGxI6JqOkOLCbp+Yl5wW1HOMGgyswhEsIfxt+II='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-qIAqzlLlsQJDpmWzNpnLrEHC4JZsXGLkPe3EniGMTJU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -2843,31 +2843,81 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       var c = cv.getContext("2d"), W = 0, H = 0, vivos = [], prox = 0, raf = 0, espera = 0, activo = true, saliendo = false, fiestaFin = 0, chico = false, lentos = 0, previo = 0, calidad = 1, ult = -1;
       function medir(){ W = cv.clientWidth; H = cv.clientHeight; chico = W < 861; var r = Math.min(window.devicePixelRatio || 1, chico ? 1.25 : 1.5); cv.width = W * r; cv.height = H * r; c.setTransform(r, 0, 0, r, 0, 0); c.lineCap = "round"; }
       function az(a, b){ return a + Math.random() * (b - a); }
-      function colores(){ return doc.getAttribute("data-theme") === "light" ? ["#c4151d", "#0b7a43", "#c77700", "#1c5fb8", "#a3195b"] : ["#ff5a5a", "#46e08a", "#ffd071", "#fff4dc", "#8fc4ff"]; }
+      // rojo, verde, dorado, blanco cálido, celeste, naranjo y lila
+      function colores(){ return doc.getAttribute("data-theme") === "light" ? ["#c4151d", "#0b7a43", "#c77700", "#8a6a1f", "#1c5fb8", "#d2600f", "#6a3fb5"] : ["#ff5a5a", "#46e08a", "#ffd071", "#fff4dc", "#8fc4ff", "#ff9d5c", "#c8a2ff"]; }
+      // Tipos, como los de verdad. n: chispas; vida: segundos; g: caída; R: tamaño; d: segundos de cada tramo de la estela; k: tramos; w: grosor.
+      // bola (a veces cambia de color), crisantemo (estelas largas), doble (otra bola al centro), sauce (cae dorado), anillo (con bola al medio), palma, espiral (brazos que giran al abrirse),
+      // giran (molinetes que se alejan dando vueltas), abejas (nadan para cualquier lado), nube (polvo que titila y cruje, con humo), cruceta (cada cometa se parte en cuatro) y flores (varios estallidos chicos)
+      var TIPOS = {
+        bola: { n: 130, vida: 2.2, g: .042 }, crisantemo: { n: 96, vida: 2.8, g: .05, d: .1 }, doble: { n: 130, vida: 2.3, g: .042 }, sauce: { n: 90, vida: 3.6, g: .06, d: .095 }, anillo: { n: 126, vida: 2.3, g: .042 },
+        palma: { n: 20, vida: 2.4, g: .05, d: .095, w: 3.4, fijo: 1 }, espiral: { n: 132, vida: 2.7, g: .03, d: .06, w: 2.4 }, giran: { n: 9, vida: 3.1, g: .035, d: .03, k: 13, w: 2.5, R: .85, fijo: 1 },
+        abejas: { n: 34, vida: 2.7, g: .02, d: .042, k: 7, w: 2.7, R: .85, fijo: 1 }, nube: { n: 300, vida: 3.5, g: .016, d: .025, k: 1, w: 2.3, R: .95 }, cruceta: { n: 48, vida: 2.4, g: .04, d: .06, k: 6, w: 2.8, fijo: 1 }, flores: { n: 168, vida: 3, g: .035, d: .055, k: 4, w: 2.1, R: 1.05 }
+      }, saco = [], ultimo = "";
+      // todos salen antes de repetirse, en un orden distinto cada vez y nunca dos iguales seguidos
+      function sacar(){ if(!saco.length) do { saco = Object.keys(TIPOS).map(function(x){ return [Math.random(), x]; }).sort().map(function(x){ return x[1]; }); } while(saco[saco.length - 1] === ultimo); return ultimo = saco.pop(); }
+      function esfera(v){ var z = az(-1, 1), r = Math.sqrt(1 - z * z), a = az(0, Math.PI * 2); return [Math.cos(a) * r * v, Math.sin(a) * r * v]; }
       function nuevo(t, sube){
-        var K = colores(), i = Math.floor(az(0, K.length)), tipo = ["bola", "doble", "sauce", "anillo", "palma"][Math.floor(az(0, 5))], n, ps = [], q;
+        var K = colores(), i = Math.floor(az(0, K.length)), tipo = sacar(), D = TIPOS[tipo], ps = [], q, e;
         var zona; do { zona = Math.floor(az(0, 4)); } while(zona === ult); ult = zona; // reparte los estallidos por todo el ancho
-        var o = { t: t, sube: sube ? az(.85, 1.15) : 0, x: W * (zona + az(.15, .85)) / 4, y: H * (chico ? az(.1, .52) : az(.12, .46)), R: chico ? W * az(.36, .56) : Math.min(W * .27, H * .46) * az(.72, 1.12), c1: K[i], c2: K[(i + 1 + Math.floor(az(0, K.length - 1))) % K.length], tipo: tipo, vida: 2.3, g: .042 };
-        if(tipo === "sauce"){ o.vida = 3.6; o.g = .06; o.c1 = K[2]; }
-        n = Math.round((tipo === "palma" ? 20 : tipo === "anillo" ? 126 : tipo === "sauce" ? 90 : 130) * (chico && tipo !== "palma" ? .62 : 1) * calidad);
-        var ang = az(0, Math.PI), ap = az(.3, .8);
+        function otro(m){ return K[(i + m) % K.length]; }
+        var o = { t: t, sube: sube ? az(.8, 1.25) : 0, x: W * (zona + az(.15, .85)) / 4, y: H * (chico ? az(.1, .52) : az(.12, .46)), R: (chico ? W * az(.32, .56) : Math.min(W * .27, H * .46) * az(.62, 1.14)) * (D.R || 1), tipo: tipo, D: D, vida: D.vida * az(.92, 1.1), viento: az(-.012, .012),
+          C: [K[i], otro(1 + Math.floor(az(0, K.length - 1)))], gira: Math.random() < .5 ? -1 : 1, ang: az(0, Math.PI), ap: az(.35, .85), curva: Math.random() < .3 ? az(3, 7) : 0 };
+        o.x0 = o.x + az(-.05, .05) * W; // sube un poco inclinado; algunos, serpenteando
+        if(tipo === "sauce") o.C[0] = K[2]; if(tipo === "nube") o.C = [K[Math.random() < .6 ? 2 : i], K[3]]; if(tipo === "giran") o.C = [K[Math.random() < .5 ? 2 : i], K[3]]; if(tipo === "flores") o.C = [K[i], otro(2), otro(4)];
+        o.cambia = (tipo === "bola" || tipo === "crisantemo") && Math.random() < .5; // cambia de color a mitad de camino
+        var n = Math.round(D.n * (D.fijo ? 1 : (chico ? .62 : 1) * calidad)), brazos = Math.floor(az(3, 6)), focos = [];
+        if(tipo === "nube" || tipo === "flores") for(q = 0; q < (tipo === "nube" ? 7 : 7); q++) focos.push({ x: Math.cos(q * .9 + o.ang) * (q ? az(.42, .72) : 0), y: Math.sin(q * .9 + o.ang) * (q ? az(.42, .72) : 0) * (tipo === "nube" ? .55 : 1), n: az(.28, .95), r: tipo === "nube" ? az(.32, .46) : az(.38, .54) });
+        o.focos = focos;
         for(q = 0; q < n; q++){
-          var a = Math.PI * 2 * q / n, dx, dy, v;
-          if(tipo === "anillo" && q % 3 === 0){ dx = Math.cos(a); dy = Math.sin(a) * ap; var X = dx * Math.cos(ang) - dy * Math.sin(ang); dy = dx * Math.sin(ang) + dy * Math.cos(ang); dx = X; }
-          else if(tipo === "palma"){ a += az(-.1, .1); v = az(.75, 1.05); dx = Math.cos(a) * v; dy = Math.sin(a) * v - .12; }
-          else { var z = az(-1, 1), rr = Math.sqrt(1 - z * z); a = az(0, Math.PI * 2); v = tipo === "sauce" ? az(.55, 1) : az(.9, 1.04); if(tipo === "doble" && q % 3 === 0) v *= .5; if(tipo === "anillo") v *= .58; dx = Math.cos(a) * rr * v; dy = Math.sin(a) * rr * v; }
-          ps.push(dx, dy);
+          var a = Math.PI * 2 * q / n, x = { g: 0, n: 0, v: az(.72, 1) }; // g: color; n: cuándo nace; v: cuánto dura (así no se apagan todas a la vez)
+          if(tipo === "palma"){ a += az(-.1, .1); e = az(.75, 1.05); x.x = Math.cos(a) * e; x.y = Math.sin(a) * e - .12; }
+          else if(tipo === "anillo" && q % 3 === 0){ var ax = Math.cos(a), ay = Math.sin(a) * o.ap; x.x = ax * Math.cos(o.ang) - ay * Math.sin(o.ang); x.y = ax * Math.sin(o.ang) + ay * Math.cos(o.ang); x.g = 1; }
+          else if(tipo === "espiral"){ var b = q % brazos, u = Math.floor(q / brazos) / Math.floor(n / brazos); x.r = .1 + u * .92 + az(-.02, .02); x.a = Math.PI * 2 * b / brazos + o.gira * u * 2.7 + az(-.05, .05); x.g = b % 2; }
+          else if(tipo === "giran"){ a += az(-.25, .25); e = az(.55, .95); x.x = Math.cos(a) * e; x.y = Math.sin(a) * e; x.a = az(0, 6.3); x.w = az(11, 15) * (q % 2 ? 1 : -1); x.r = az(.08, .13); x.g = q % 3 === 0 ? 1 : 0; }
+          else if(tipo === "abejas"){ a += az(-.2, .2); x.x = Math.cos(a) * az(.75, 1.1); x.y = Math.sin(a) * az(.75, 1.1); x.a = az(0, 6.3); x.w = az(5, 10); x.r = az(.05, .12); x.g = q % 4 === 0 ? 1 : 0; }
+          else if(tipo === "nube"){ var f = focos[q % 7]; e = esfera(Math.pow(Math.random(), .45) * f.r * 1.15); x.x = f.x + e[0]; x.y = f.y + e[1] * .8; x.g = Math.random() < .3 ? 1 : 0; x.v = az(.5, 1); }
+          else if(tipo === "cruceta"){ var m = Math.floor(q / 4), am = Math.PI * 2 * m / (n / 4) + o.ang, h = Math.PI / 2 * (q % 4) + am + .78; x.x = Math.cos(am) * (m % 2 ? .95 : .6); x.y = Math.sin(am) * (m % 2 ? .95 : .6); x.n = .5; x.hx = Math.cos(h) * .34; x.hy = Math.sin(h) * .34; x.g = m % 2; x.v = .9; }
+          else if(tipo === "flores"){ f = focos[q % 7]; e = esfera(az(.85, 1) * f.r); x.x = f.x; x.y = f.y; x.n = f.n; x.hx = e[0]; x.hy = e[1]; x.g = (q % 7) % 3; }
+          else { e = esfera(tipo === "sauce" ? az(.55, 1) : az(.88, 1.04)); if(tipo === "doble" && q % 3 === 0){ e[0] *= .48; e[1] *= .48; x.g = 1; } if(tipo === "anillo"){ e[0] *= .55; e[1] *= .55; } x.x = e[0]; x.y = e[1]; }
+          x.uno = tipo === "flores" ? q < 7 : q % 4 === 0; // antes de partirse, un solo punto por cometa
+          ps.push(x);
         }
         o.ps = ps; vivos.push(o);
       }
-      function trazo(o, s, k, cual){ // tramo k de la estela de las chispas de un color
-        var d = (o.tipo === "sauce" || o.tipo === "palma" ? .095 : .07) * (chico ? 1.6 : 1), s1 = Math.max(0, s - d * k), s0 = Math.max(0, s - d * (k + 1));
-        var f1 = o.R * (1 - Math.exp(-2.5 * s1)), f0 = o.R * (1 - Math.exp(-2.5 * s0)), g1 = o.g * H * s1 * s1 * .5, g0 = o.g * H * s0 * s0 * .5, ps = o.ps, chispea = s > o.vida * .55;
-        c.beginPath();
-        for(var i = 0, q = 0; i < ps.length; i += 2, q++){
-          if((o.tipo === "doble" || o.tipo === "anillo") && (q % 3 === 0) !== (cual === 1)) continue;
-          if(chispea && k < 2 && Math.random() < .4) continue;
-          c.moveTo(o.x + ps[i] * f0, o.y + ps[i + 1] * f0 + g0); c.lineTo(o.x + ps[i] * f1, o.y + ps[i + 1] * f1 + g1 + .01);
+      var pX = 0, pY = 0;
+      function donde(o, x, s){ // dónde va una chispa a los s segundos, en pX y pY
+        var f = 1 - Math.exp(-2.5 * s), X, Y, h, tp = o.tipo;
+        if(tp === "espiral"){ h = x.a + o.gira * f * 1.5; var ax = Math.cos(h) * x.r * f, ay = Math.sin(h) * x.r * f * o.ap; X = ax * Math.cos(o.ang) - ay * Math.sin(o.ang); Y = ax * Math.sin(o.ang) + ay * Math.cos(o.ang); }
+        else if(tp === "giran"){ f = 1 - Math.exp(-1.7 * s); h = x.r * Math.min(1, s * 2.6) * (1 - .35 * s / o.vida); X = x.x * f + Math.cos(x.a + x.w * s) * h; Y = x.y * f + Math.sin(x.a + x.w * s) * h; }
+        else if(tp === "abejas"){ f = f * .5 + s * .2; h = Math.sin(x.a + x.w * s) * x.r * Math.min(1, s * 1.6) + Math.sin(x.a * 2 + x.w * .43 * s) * x.r * .8 * Math.min(1, s); X = x.x * f - x.y * h; Y = x.y * f + x.x * h; }
+        else if(x.n && s > x.n){ var f0 = 1 - Math.exp(-2.5 * x.n), f1 = 1 - Math.exp(-3.2 * (s - x.n)), sig = tp === "cruceta" ? (f - f0) * .5 : 0; X = x.x * (f0 + sig) + x.hx * f1; Y = x.y * (f0 + sig) + x.hy * f1; }
+        else { X = x.x * f; Y = x.y * f; }
+        pX = o.x + X * o.R + o.viento * W * s * s * .5; pY = o.y + Y * o.R + o.D.g * H * s * s * .5;
+      }
+      function humo(o, s, noche){ // nubes de humo suaves, alumbradas por las chispas
+        var a = Math.min(1, s * 1.6) * Math.pow(Math.max(0, 1 - s / o.vida), 1.1) * (noche ? .15 : .1), f = 1 - Math.exp(-2.5 * s);
+        for(var i = 0; i < o.focos.length; i++){ var q = o.focos[i], r = o.R * q.r * (1.1 + s * .12), x = o.x + q.x * f * o.R + o.viento * W * s * s * .5, y = o.y + q.y * f * o.R, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, o.C[0]); g.addColorStop(.45, o.C[0] + "77"); g.addColorStop(1, o.C[0] + "00"); c.globalAlpha = a; c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
+      }
+      function chispas(o, s, noche){
+        var D = o.D, largo = D.k || (chico ? 3 : 5), d = (D.d || .07) * (chico && !D.k ? 1.6 : 1), ps = o.ps, n = ps.length, paso = largo + 2, P = new Float32Array(n * paso * 2), ve = [], i, k, m, grupos = o.C.length;
+        for(i = 0; i < n; i++){ var x = ps[i]; ve[i] = s < o.vida * x.v && (s > x.n || x.uno) ? x.g + 1 : 0; if(ve[i]) for(k = 0; k < paso; k++){ donde(o, x, Math.max(0, s - d * k)); P[(i * paso + k) * 2] = pX; P[(i * paso + k) * 2 + 1] = pY; } }
+        var vis = s < o.vida * .42 ? 1 : Math.pow(Math.max(0, 1 - (s - o.vida * .42) / (o.vida * .58)), 1.5), grueso = (D.w || 2.6) * (chico ? .75 : 1), chispea = s > o.vida * .55, nube = o.tipo === "nube";
+        for(m = 0; m < grupos; m++){
+          c.strokeStyle = o.cambia && s > .95 ? o.C[1] : o.C[m];
+          for(k = largo; k >= 0; k--){
+            c.beginPath(); var hay = false;
+            for(i = 0; i < n; i++){
+              if(ve[i] !== m + 1 || nube && Math.random() < .45 || chispea && k < 2 && Math.random() < .35) continue;
+              var z = (i * paso + k) * 2; hay = true; c.moveTo(P[z + 2], P[z + 3]); c.lineTo(P[z], P[z + 1] + .01);
+            }
+            if(!hay) continue;
+            c.globalAlpha = vis * (D.k ? Math.pow(1 - k / (largo + 1), 1.4) : (chico ? [1, .5, .24, .1] : [1, .62, .4, .25, .15, .08])[k]); c.lineWidth = grueso * (1 - k * .5 / largo); c.stroke();
+            if(k === 0 && noche && !chico){ c.globalAlpha = vis * .22; c.lineWidth = grueso * 3.6; c.stroke(); }
+          }
+        }
+        if((nube && s > .7) || (o.tipo === "sauce" && s > o.vida * .5)){ // cruje: destellos blancos sueltos
+          c.beginPath(); for(i = 0; i < n; i++) if(ve[i] && Math.random() < (nube ? .07 : .04)){ c.moveTo(P[i * paso * 2], P[i * paso * 2 + 1]); c.lineTo(P[i * paso * 2], P[i * paso * 2 + 1] + .01); }
+          c.strokeStyle = noche ? "#fffaf0" : "#c77700"; c.globalAlpha = Math.min(1, vis * 1.4); c.lineWidth = grueso * 1.9; c.stroke();
         }
       }
       function pintar(t){
@@ -2876,18 +2926,13 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         vivos.forEach(function(o){
           var s = t - o.t - o.sube;
           if(s < 0){ // cohete que sube desde detrás de las montañas
-            for(var j = 0; j < 5; j++){ var u = 1 + s / o.sube, a = Math.max(0, u - j * .035), b = Math.max(0, a - .035), y = function(w){ return H * .82 + (o.y - H * .82) * (1 - (1 - w) * (1 - w)); }; c.globalAlpha = .8 * (1 - j / 5); c.strokeStyle = noche ? "#ffe3ad" : "#b86a00"; c.lineWidth = 2.4 - j * .35; c.beginPath(); c.moveTo(o.x, y(b)); c.lineTo(o.x, y(a)); c.stroke(); }
+            var lado = function(w){ return o.x0 + (o.x - o.x0) * w + Math.sin(w * 24) * o.curva * (1 - w); };
+            for(var j = 0; j < 5; j++){ var u = 1 + s / o.sube, a = Math.max(0, u - j * .035), b = Math.max(0, a - .035), y = function(w){ return H * .82 + (o.y - H * .82) * (1 - (1 - w) * (1 - w)); }; c.globalAlpha = .8 * (1 - j / 5); c.strokeStyle = noche ? "#ffe3ad" : "#b86a00"; c.lineWidth = 2.4 - j * .35; c.beginPath(); c.moveTo(lado(b), y(b)); c.lineTo(lado(a), y(a)); c.stroke(); }
             return;
           }
-          var vis = s < o.vida * .42 ? 1 : Math.pow(1 - (s - o.vida * .42) / (o.vida * .58), 1.7), grueso = o.tipo === "palma" ? 3.4 : chico ? 1.8 : 2.6, caras = o.tipo === "doble" || o.tipo === "anillo" ? 2 : 1;
-          if(noche && s < .5){ var gr = c.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.R * 1.2); gr.addColorStop(0, o.c1); gr.addColorStop(1, "rgba(0,0,0,0)"); c.globalAlpha = .34 * (1 - s / .5); c.fillStyle = gr; c.fillRect(o.x - o.R * 1.2, o.y - o.R * 1.2, o.R * 2.4, o.R * 2.4); }
-          for(var m = 0; m < caras; m++){
-            c.strokeStyle = m ? o.c2 : o.c1;
-            for(var k = chico ? 3 : 5; k >= 0; k--){ // celular: estela en menos tramos, más largos
-              trazo(o, s, k, m); c.globalAlpha = vis * (chico ? [1, .5, .24, .1] : [1, .62, .4, .25, .15, .08])[k]; c.lineWidth = grueso * (1 - k * .1); c.stroke();
-              if(k === 0 && noche && !chico){ c.globalAlpha = vis * .22; c.lineWidth = grueso * 3.6; c.stroke(); }
-            }
-          }
+          if(noche && s < .5){ var gr = c.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.R * 1.2); gr.addColorStop(0, o.C[0]); gr.addColorStop(1, "rgba(0,0,0,0)"); c.globalAlpha = .34 * (1 - s / .5); c.fillStyle = gr; c.fillRect(o.x - o.R * 1.2, o.y - o.R * 1.2, o.R * 2.4, o.R * 2.4); }
+          if(o.tipo === "nube") humo(o, s, noche);
+          chispas(o, s, noche);
         });
         c.globalAlpha = 1;
       }
@@ -2898,11 +2943,11 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         if(chico && previo && ms - previo < 30){ raf = requestAnimationFrame(paso); return; } // celular: 30 cuadros por segundo
         var t = ms / 1000, fiestaYa = t < fiestaFin;
         if(previo){ lentos = ms - previo > (chico ? 48 : 30) ? lentos + 1 : Math.max(0, lentos - .5); if(lentos > 25 && calidad > .5){ calidad -= .2; lentos = 0; } } previo = ms;
-        if(!saliendo && t > prox && vivos.length < (chico ? 4 : 7) + (fiestaYa ? 3 : 0)){ nuevo(t, true); prox = t + (fiestaYa ? az(.18, .42) : chico ? az(.7, 1.25) : az(.32, .85)) / Math.max(.3, fiesta); }
+        if(!saliendo && t > prox && vivos.length < (chico ? 4 : 7) + (fiestaYa ? 3 : 0)){ nuevo(t, true); prox = t + (fiestaYa ? az(.18, .42) : Math.random() < .22 ? az(.08, .2) : chico ? az(.8, 1.5) : az(.38, 1.15)) / Math.max(.3, fiesta); }
         pintar(t); raf = requestAnimationFrame(paso);
       }
       medir(); var ro = window.ResizeObserver ? new ResizeObserver(function(){ medir(); if(quieto.matches) fija(); }) : null; if(ro) ro.observe(cv);
-      function fija(){ vivos = []; for(var i = 0; i < (chico ? 2 : 4); i++) nuevo(-1, false); pintar(0); }
+      function fija(){ vivos = []; for(var i = 0; i < (chico ? 2 : 4); i++) nuevo(-1.05, false); pintar(0); }
       if(quieto.matches) fija(); else raf = requestAnimationFrame(paso);
       return { salir: function(){ saliendo = true; }, fiesta: function(){ fiestaFin = performance.now() / 1000 + 45; prox = 0; }, fin: function(){ activo = false; cancelAnimationFrame(raf); clearTimeout(espera); if(ro) ro.disconnect(); } };
     }
