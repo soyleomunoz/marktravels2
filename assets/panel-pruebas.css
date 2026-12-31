@@ -34,6 +34,11 @@ Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 .celda i{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:3px}
 .celda u{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.4}.celda u.si{opacity:1;box-shadow:0 0 0 1px currentColor}
 #pr-hora .celda,#pr-fiestas .celda{flex:1 1 0}
+#pr-clima{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 2px}
+.parte{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-column:span var(--n);gap:0 2px;min-width:0}
+.parte:first-child{--n:5}.parte:nth-child(2){--n:3}.parte:nth-child(3){--n:1;grid-column:span 2}
+.parte small{grid-column:1/-1;padding:3px 0 4px 9px;color:var(--mu);font-size:.64rem;font-weight:700;line-height:1.1;white-space:nowrap}
+.parte+.parte{padding-top:4px;margin-top:4px;border-top:1px solid var(--linea2)}.parte:nth-child(3){padding-left:6px;border-left:1px solid var(--linea2)}
 .pruebas__fuegos{flex:1 0 100%;display:flex;gap:3px;padding:3px;margin-top:3px;border-radius:15px;box-shadow:inset 0 0 0 1px var(--linea2)}
 .pruebas__fuegos button{flex:1 1 0;height:34px;border-radius:12px;font-size:.72rem;font-weight:600;white-space:nowrap}.pruebas__fuegos button[aria-pressed="true"]{background:var(--hd);color:var(--bg)}
 /* transparente con el mouse o el dedo fuera, y grupo escondido hasta volver al menú; el pincho lo deja fijo */
@@ -58,7 +63,7 @@ Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 /* celular */
 @media (max-width:620px){.pruebas{bottom:calc(10px + env(safe-area-inset-bottom))}}
 @media (max-width:440px){.pruebas{width:calc(100vw - 12px)}.pruebas__barra{gap:2px}.pruebas__barra button{flex:1 1 38px;height:40px}.pruebas__barra button[data-p="real"]{flex:none;width:72px}.pruebas__sep{display:none}}
-@media (max-width:350px){.pruebas__barra button[data-p="real"]{width:62px;font-size:.7rem}.pruebas .celda{font-size:.6rem}}
+@media (max-width:350px){.pruebas__barra button[data-p="real"]{width:62px;font-size:.7rem}.pruebas .celda{font-size:.6rem}.parte .celda{font-size:.55rem}}
 @media (max-height:500px) and (pointer:coarse){.pruebas{bottom:calc(8px + env(safe-area-inset-bottom))}.pruebas .celda{height:48px}}
 /* computador: abajo al centro, a la altura de los botones flotantes. Más angosto taparía "Desarrollado por GestixPro" */
 @media (min-width:1060px) and (min-height:501px){.pruebas{bottom:calc(clamp(14px,2vw,24px) + env(safe-area-inset-bottom))}}
