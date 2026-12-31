@@ -39,10 +39,12 @@ window.PANEL_PRUEBAS = function(K){
       ["Estrellas", "estrellas", [['[data-p="fugaz"]', "Estrella fugaz"], ['[data-p="estrellas"]', "Lluvia fugaz"]], 1]],
     fiestas: Object.keys(FIESTAS).map(function(k){ return uno(k, FIESTAS[k]); })
   };
+  // Con Año nuevo puesto, una segunda fila elige los fuegos artificiales. Quedan guardados en este navegador (K.elegirFuegos), también al cerrar el menú o recargar
+  var FUEGOS = '<div class="pruebas__fuegos" role="group" aria-label="Fuegos artificiales" hidden><button type="button" data-fuegos="antes" data-tip="Los anteriores: 5 tipos">Fuegos anteriores</button><button type="button" data-fuegos="nuevos" data-tip="Los actuales: 12 tipos">Fuegos actuales</button></div>';
   function grupo(id){
     return '<div class="pruebas__grupo" id="pr-' + id + '" hidden>' + CELDAS[id].map(function(q, i){
       return '<button type="button" class="celda" data-celda="' + i + '" aria-pressed="false">' + svg(q[1]) + '<span>' + q[0] + '</span>' + (q[2].length > 1 ? '<i>' + q[2].map(function(){ return "<u></u>"; }).join("") + '</i>' : "") + '</button>';
-    }).join("") + '</div>';
+    }).join("") + (id === "fiestas" ? FUEGOS : "") + '</div>';
   }
   function abre(id, ic){ return '<button type="button" data-grupo="' + id + '" aria-expanded="false" aria-controls="pr-' + id + '">' + svg(ic) + '</button>'; }
   function lista(o){ return Object.keys(o).map(function(k){ return boton(k, o[k]); }).join(""); }
@@ -61,7 +63,7 @@ window.PANEL_PRUEBAS = function(K){
     var g = b.parentNode.id.slice(3), q = CELDAS[g][+b.getAttribute("data-celda")], v = q[2].map(function(x){ return K.$(".pruebas__motor " + x[0], p); }), n = actual(q), m;
     if(q[1] === "constelaciones") m = K.aMano === "constelaciones" && n >= 0 ? v[(n + 1) % v.length] : K.$('.pruebas__motor [data-p="constelaciones"]', p);
     else if(n < 0) m = v[0]; else if(q[3] && n === v.length - 1) m = v[n]; /* otro toque en la última lo apaga */ else m = v[(n + 1) % v.length];
-    m.click(); if(v.length > 1){ abrirGrupo(g); b.focus({ preventScroll: true }); }
+    m.click(); if(v.length > 1 || (q[1] === "nuevo" && K.evento === "nuevo" && n < 0)){ /* con Año nuevo recién puesto queda abierto, para elegir los fuegos */ abrirGrupo(g); b.focus({ preventScroll: true }); }
   }
   function actual(q){ // variante puesta, o -1
     if(q[1] === "constelaciones" && (K.esc.getAttribute("data-clima") !== "constelaciones" || temaFijo())) return -1;
@@ -70,7 +72,7 @@ window.PANEL_PRUEBAS = function(K){
   // Descripción de cada ícono al pasar el mouse (pedido de Leonardo, 28 dic 2026)
   var DICE = { amanecer: "Reproduce el amanecer en 20 segundos", atardecer: "Reproduce el anochecer en 20 segundos", luna: "Fases de la luna", despejado: "Cielo despejado", nubes: "Pocas nubes, nubes o nublado", lluvia: "Llovizna, lluvia o tormenta con rayos",
     nieve: "Nieve", aurora: "Aurora boreal", constelaciones: "Constelaciones, planetas, galaxias y la Estación Espacial", viento: "Viento suave o fuerte", estrellas: "Estrella fugaz o lluvia de estrellas",
-    valentin: "San Valentín: 13 al 15 de febrero", patrias: "Fiestas Patrias: 11 al 26 de septiembre", navidad: "Navidad: noches del 24 al 26 de diciembre", nuevo: "Año nuevo: noches del 31 de diciembre al 2 de enero" };
+    valentin: "San Valentín: 12 al 16 de febrero", patrias: "Fiestas Patrias: 11 al 26 de septiembre", navidad: "Navidad: noches del 23 al 26 de diciembre", nuevo: "Año nuevo: noches del 30 de diciembre al 2 de enero" };
   function pintarCeldas(){
     Object.keys(CELDAS).forEach(function(g){ K.$$("#pr-" + g + " .celda", p).forEach(function(b, i){
       var q = CELDAS[g][i], n = actual(q), on = n >= 0 && !(q[1] === "luna" && K.faseMano === null), t = on ? q[2][n][1] : q[0], s = K.$("span", b);
@@ -271,6 +273,7 @@ window.PANEL_PRUEBAS = function(K){
       if(b.disabled && b.getAttribute("aria-expanded") === "true") abrirGrupo("");
     });
     pintarCeldas();
+    K.$(".pruebas__fuegos", p).hidden = !(K.evento === "nuevo" && K.fiesta > 0); K.$$("[data-fuegos]", p).forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-fuegos") === K.cualesFuegos() ? "true" : "false"); });
     if(tipDe && tipDe.isConnected && tipDe.offsetWidth && tip.classList.contains("si") && tip.textContent !== tipDe.dataset.tip) verTip(tipDe); // la descripción a la vista sigue al cambio
   }
   p._marcar = marcar; var marcaT = setInterval(function(){ if(!p.isConnected) clearInterval(marcaT); else { marcar(); recordar(); } }, 2000);
@@ -317,6 +320,10 @@ window.PANEL_PRUEBAS = function(K){
     var b = e.target.closest("button"); if(!b || b.disabled) return;
     if(b.classList.contains("pruebas__cerrar")){ K.cerrarPanel(); K.aviso("Easter Egg Desactivado"); return; }
     if(b.hasAttribute("data-celda")){ tocarCelda(b); return; }
+    if(b.hasAttribute("data-fuegos")){
+      var fu = b.getAttribute("data-fuegos"), otro = fu !== K.cualesFuegos(); usado = true; K.elegirFuegos(fu); marcar();
+      if(otro) K.aviso(fu === "antes" ? "Fuegos anteriores guardados" : "Fuegos actuales guardados"); return;
+    }
     if(b === dn || b === txt || b === ok || b === pincho || b === mover || b === volver) return;
     if(b.hasAttribute("data-grupo") && reabrio === b.getAttribute("data-grupo")){ reabrio = ""; return; }
     if(b.hasAttribute("data-grupo")){ abrirGrupo(b.getAttribute("aria-expanded") === "true" ? "" : b.getAttribute("data-grupo")); return; }

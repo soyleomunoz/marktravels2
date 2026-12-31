@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-o9ik1TU9nxwtDP1KIp5XsYo6QH8f8jlsCkphm3tDW6c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-/B5aDbdLWhg3DHEp5eMviLwo5YHrynOKsARTQWS64EY=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-Be1g01WnpaK18VkampsrEwrjWey0/bYcLP9hLBbt8BY=' 'sha256-ErR66vvV2LSnf5MHRRnoK+uvZ/HgJ4PPm5/fi7MtDOk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viajes en grupo y arriendo de bus desde Santiago</title>
 <meta name="description" content="Salidas de fin de semana desde Santiago, viajes a Mendoza y arriendo de bus para grupos. También transporte de personal. Registro Sernatur N° 110049.">
@@ -2588,6 +2588,27 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
       if(ya || quieto.matches || q.left > window.innerWidth || q.right < 0){ senalEv.innerHTML = h; senalEv._h = h; clearTimeout(senalEv._t); }
       else { clearTimeout(senalEv._t); senalEv._t = setTimeout(cambiarSenal, 700); }
     }
+    // Fuegos artificiales de Año nuevo: "nuevos" (doce tipos, lanzarFuegos) o "antes" (los cinco anteriores, en assets/fuegos-antes.js). Se eligen en el Easter Egg y quedan guardados en ese navegador (localStorage mark-fuegos).
+    // FUEGOS_WEB: los que ve quien nunca ha elegido, o sea, los visitantes
+    var FUEGOS_WEB = "nuevos";
+    function cualesFuegos(){ var g = leer("mark-fuegos"); return g === "nuevos" || g === "antes" ? g : FUEGOS_WEB; }
+    function ponerFuegos(){
+      evPon(esc, '<canvas class="ev fuegos"></canvas>', $(".nubes", esc)); var cv = evNodos[evNodos.length - 1];
+      if(cualesFuegos() !== "antes"){ fuegos = lanzarFuegos(cv); return; }
+      var real = null, pide = false, fin = false, yo = fuegos = { salir: function(){ if(real) real.salir(); else fin = true; }, fiesta: function(){ if(real) real.fiesta(); else pide = true; }, fin: function(){ fin = true; if(real) real.fin(); } };
+      function partir(){ if(fin || real) return; real = window.FUEGOS_ANTES(cv, { doc: doc, quieto: quieto, parado: parado, $: $, fiesta: function(){ return fiesta; } }); if(pide) real.fiesta(); }
+      if(window.FUEGOS_ANTES){ partir(); return; }
+      var j = document.createElement("script"); j.src = RAIZ + "assets/fuegos-antes.js?v=1"; j.onload = partir; // subir v al cambiar ese archivo
+      j.onerror = function(){ if(!fin && fuegos === yo) real = lanzarFuegos(cv); }; document.head.appendChild(j);
+    }
+    function elegirFuegos(v){ // cambia los que están a la vista con un fundido y lo deja guardado
+      if(v === cualesFuegos()){ guardar("mark-fuegos", v); return; }
+      guardar("mark-fuegos", v); if(evento !== "nuevo") return;
+      var cv = evNodos.filter(function(n){ return n.classList.contains("fuegos"); })[0], fv = fuegos; if(!cv) return;
+      evNodos.splice(evNodos.indexOf(cv), 1); cv.classList.add("ev-sale"); if(fv) fv.salir();
+      setTimeout(function(){ cv.remove(); if(fv) fv.fin(); }, quieto.matches ? 0 : 1900);
+      ponerFuegos();
+    }
     function ponerEvento(v){
       if(v === evento) return;
       // lo anterior no desaparece de golpe: se desvanece y se borra después
@@ -2608,7 +2629,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         evPon(caja, '<i class="ev v-carga"></i>' + guirnalda(["#ff3b3f", "#ffd36b", "#35d07f", "#f4f5f3"]) + '<i class="ev v-corona"></i>');
       } else if(v === "nuevo"){
         evPon(caja, '<i class="ev v-globos"></i>' + guirnalda(["#ffd36b", "#fff3cf", "#f2b632"]));
-        evPon(esc, '<canvas class="ev fuegos"></canvas>', $(".nubes", esc)); fuegos = lanzarFuegos(evNodos[evNodos.length - 1]);
+        ponerFuegos();
       } else if(v === "patrias"){
         evPon(caja, '<i class="ev v-carga-fp"></i>' + banderines());
         evPon(esc, volantines(), $(".letrero", esc)); // siempre por delante de las montañas y detrás del camino
@@ -2844,6 +2865,8 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         get revisarSimulado(){ return revisarSimulado; },
         get eventoPorFecha(){ return eventoPorFecha; },
         get fijarTema(){ return fijarTema; },
+        get cualesFuegos(){ return cualesFuegos; },
+        get elegirFuegos(){ return elegirFuegos; },
         get temaLento(){ return temaLento; },
         get temaPrueba(){ return temaPrueba; },
         get temaSegunSol(){ return temaSegunSol; },
@@ -2852,7 +2875,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
         get vientoMano(){ return vientoMano; }, set vientoMano(v){ vientoMano = v; } };
       function listo(){ if(!cargandoPanel) return; cargandoPanel = false; if(window.PANEL_PRUEBAS) window.PANEL_PRUEBAS(K); astros(); }
       if(window.PANEL_PRUEBAS){ listo(); return; }
-      var faltan = 2, V = "?v=42"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
+      var faltan = 2, V = "?v=43"; function uno(){ if(!--faltan) listo(); } // subir V al cambiar alguno de los dos archivos
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = RAIZ + "assets/panel-pruebas.css" + V; l.onload = l.onerror = uno; document.head.appendChild(l);
       var j = document.createElement("script"); j.src = RAIZ + "assets/panel-pruebas.js" + V; j.onload = uno; j.onerror = function(){ cargandoPanel = false; j.remove(); l.remove(); }; document.head.appendChild(j);
     }
