@@ -7,7 +7,7 @@ Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 /* Mark Travels · árboles del camino, según la estación del año (pedido de Leonardo, 31 dic 2026). Lo descarga index.html cuando la página ya cargó; al cambiarlo, subir VA.
    Van detrás de los letreros, la van y las fotos, y delante de las montañas. Avanzan más lento que los letreros porque están más lejos. K trae lo que vive en index.html. */
 window.ARBOLES = function(K){
-  var esc = K.esc, quieto = K.quieto, caja = document.createElement("div"), pone = "", ve = false, fijo = null, turno = 0;
+  var esc = K.esc, quieto = K.quieto, caja = document.createElement("div"), pone = "", ve = false, fijo = null, turno = 0, alto = 0, oculto = 0;
   caja.className = "arboles"; esc.insertBefore(caja, K.$(".letrero", esc));
   var matas = document.createElement("div"); matas.className = "matas"; esc.insertBefore(matas, K.$(".letrero", esc)); // pastos y arbustos detrás de la cerca: siempre, en todos los temas, climas y festividades
   // Dos filas: la de cerca y la de lejos. v: px por segundo (los letreros van a 240); hueco: tramo vacío entre un grupo y el que sigue, en anchos de pantalla
@@ -24,13 +24,13 @@ window.ARBOLES = function(K){
   // Alto disponible: entre los botones (o el logo) y el camino. Nunca llegan a los textos
   function medir(){
     var suelo = K.$(".calzada", esc).getBoundingClientRect().top, tope = 0, H = esc.closest(".hero").clientHeight;
-    [".hero__cta", ".ev-venta", ".emblema"].forEach(function(s){ var n = K.$(s, esc.parentNode), r = n && n.getBoundingClientRect(); if(r && r.height) tope = Math.max(tope, r.bottom); });
+    [".hero__cta", ".ev-venta", ".emblema"].forEach(function(s){ var n = K.$(s, esc.parentNode), r = n && n.getBoundingClientRect(); if(r && r.height) tope = Math.max(tope, r.bottom - new DOMMatrix(getComputedStyle(n).transform).m42); }); // sin contar la animación de entrada de los textos
     var libre = suelo - tope - 14, h = Math.min(libre, esc.clientWidth > 860 ? 440 : Math.max(118, Math.min(H * .238, 236))); // en computador, hasta el máximo
-    caja.style.setProperty("--ah", Math.round(h) + "px"); return h;
+    alto = Math.round(h); return h;
   }
   function plantar(f, x){ // x: dónde parte el grupo, en px; sin x, entra por la derecha
     var W = esc.clientWidth, cel = W <= 860, d = document.createElement("div"), h = f.lejos ? .66 : 1;
-    d.className = "arb" + (f.lejos ? " arb--lejos" : "");
+    d.className = "arb" + (f.lejos ? " arb--lejos" : ""); d._h = alto; d.style.setProperty("--ah", alto + "px"); // cada grupo conserva su alto hasta salir: los que ya se ven nunca cambian de tamaño
     grupo(cel).forEach(function(t, i){
       var s = document.createElement("span"), m = new Image(); m.alt = ""; m.src = src(t[0]); m.dataset.t = t[0]; s.className = "arb__" + t[0]; s.style.setProperty("--k", (t[1] * h * azar(.95, 1)).toFixed(3));
       if(i) s.style.marginLeft = "calc(var(--ah) * " + azar(-.06, .1).toFixed(3) + ")"; if(Math.random() < .5) m.style.transform = "scaleX(-1)";
@@ -41,7 +41,7 @@ window.ARBOLES = function(K){
     });
     caja.appendChild(d); f.ult = d; var w = d.offsetWidth, largo = W + w + 120, seg = largo / f.v;
     if(quieto.matches) d.style.transform = "translate3d(" + Math.round(x) + "px,0,0)";
-    else { d.style.animation = "al-paso " + seg.toFixed(2) + "s linear " + (x === undefined ? 0 : -(W + 60 - x) / f.v).toFixed(2) + "s forwards"; d.addEventListener("animationend", function(e){ if(e.target === d) d.remove(); }); }
+    else { d.style.animation = "al-paso " + seg.toFixed(2) + "s linear " + (x === undefined ? 0 : -(W + 60 - x) / f.v).toFixed(2) + "s both"; d.addEventListener("animationend", function(e){ if(e.target === d) d.remove(); }); }
     f.sig = azar(f.hueco[0], f.hueco[1]) * Math.max(W, 520) * (K.fiesta() ? 1.8 : 1);
     return w;
   }
@@ -66,6 +66,7 @@ window.ARBOLES = function(K){
       var T = Object.keys(NOMBRE), faltan = T.length; function lista(){ if(--faltan || yo !== turno) return; setTimeout(function(){ if(yo !== turno) return; llenar(); void caja.offsetWidth; caja.dataset.lista = e; mostrar(K.hay()); }, espera); }
       T.forEach(function(t){ var m = new Image(); m.onload = m.onerror = lista; m.src = src(t); }); return;
     }
+    if(ve && [].some.call(caja.children, function(n){ return n._h > alto + 3; })){ pone = ""; revisar(); return; } // ahora caben menos altos: se funden y vuelven a su medida
     if(!ve && caja.dataset.lista === e) mostrar(true);
   }
   // Cada 400 ms mira si ya hay espacio para el grupo que sigue
@@ -77,6 +78,7 @@ window.ARBOLES = function(K){
   var t = 0; function luego(){ clearTimeout(t); t = setTimeout(revisar, 120); }
   new MutationObserver(luego).observe(esc, { attributes: true, attributeFilter: ["data-clima", "data-evento", "data-fiesta"] });
   document.addEventListener("mt-fija", function(){ fijo = null; luego(); }); window.addEventListener("resize", function(){ if(fijo) fijo = null; luego(); });
+  document.addEventListener("visibilitychange", function(){ if(document.hidden){ oculto = Date.now(); return; } if(ve && !fijo && !K.parado() && Date.now() - oculto > 5000) llenar(); }); // al volver a la pestaña, el camino ya tiene árboles
   setInterval(function(){ if(!document.hidden) revisar(); }, 60000); // por si cambia la estación con la página abierta
   revisar(); return { revisar: revisar };
 };

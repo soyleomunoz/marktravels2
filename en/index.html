@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-A5Z2Dutc++cC4MRaSjwdlX3zACo9H6rNqKmgO2ebVpY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hWWh0M+JauoHGYHAjqnZxSIUZGdsA0CIehKnpEWW004=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-VmmC+DX3HzHwntAhc2iZ49hAqGQG0otroQXl85jhN9w=' 'sha256-Rmtnbj3ERXxgOizrJBiHkMlM6tJHYEQIsta7lEwV2EU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Group trips and bus hire from Santiago</title>
@@ -391,11 +391,11 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .sierra svg{flex:none;width:var(--w);height:calc(var(--w)*.4009);margin-right:calc(var(--w)*-.075);overflow:visible}
 @keyframes pasa{to{transform:translate3d(calc(var(--w)*-1.85),0,0)}}
 .sierra--lejos{--w:calc(var(--sw)*.62);--t:300s;--m-c:var(--m2-c);--m-t:var(--m2-t);z-index:1;margin-left:calc(var(--sw)*-.24);bottom:calc(var(--calz) + 2vh)}
-.sierra--cerca{--w:var(--sw);--t:190s;margin-left:calc(var(--sw)*-.06)}
+.sierra--cerca{--w:var(--sw);--t:190s;margin-left:calc(var(--sw)*-.08)}
 .bruma{position:absolute;inset:auto 0 calc(var(--calz) - 10px);height:clamp(120px,24vh,230px);background:linear-gradient(to top,var(--bruma),transparent);z-index:2;pointer-events:none}
 .arboles{position:absolute;inset:0 0 calc(var(--calz) - 6px);z-index:2;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .6s linear,visibility .6s} /* árboles según la estación: assets/arboles.js */
 .arboles.ve{opacity:1;visibility:visible}
-.arb{position:absolute;left:0;bottom:0;display:flex;align-items:flex-end;width:max-content;will-change:transform;transition:filter 3s linear}
+.arb{transform:translate3d(calc(100vw + 60px),0,0);position:absolute;left:0;bottom:0;display:flex;align-items:flex-end;width:max-content;will-change:transform;transition:filter 3s linear}
 .arb span{position:relative;flex:none;height:calc(var(--ah)*var(--k))}.arb__a{aspect-ratio:129/460}.arb__c{aspect-ratio:261/276}.arb__s{aspect-ratio:444/520}.arb__r{aspect-ratio:504/420}
 .arb img{display:block;width:100%;height:100%;max-width:none}
 .arb--lejos{bottom:9px;opacity:.8;filter:saturate(.72) contrast(.86) brightness(1.06)}
@@ -407,11 +407,12 @@ html.tema-lento{transition:--barra 6s ease-in-out,--barra-f 6s ease-in-out,--bg 
 .matas{position:absolute;left:0;right:0;bottom:calc(var(--calz) - 4px);height:var(--mh);--mh:clamp(38px,6.8vh,60px);--mt:calc(var(--mh)*18.1034);z-index:2;pointer-events:none;overflow:hidden;transition:filter 3s linear} /* pastos y arbustos detrás de la cerca */
 .matas i{position:absolute;left:0;top:0;height:100%;width:calc(100% + var(--mt));background:0 100%/var(--mt) 100% repeat-x;opacity:0;transition:opacity 1.2s linear;animation:matas calc(1s * 6.4) linear infinite;will-change:transform}.matas i.ve{opacity:1}
 [data-theme="dark"] .matas{filter:brightness(.5) saturate(.7)}
+@supports (width:round(1px,1px)){.matas{--mt:round(calc(var(--mh)*18.1034),1px)}} /* ancho entero: la repetición calza justo */
 @keyframes matas{to{transform:translate3d(calc(var(--mt)*-1),0,0)}}
 @keyframes hoja-cae{0%{opacity:0;transform:translate3d(0,calc(var(--ah)*var(--y)*-1),0) rotate(var(--g))}10%{opacity:1}50%{transform:translate3d(-34px,calc(var(--ah)*var(--y)*-.5),0) rotate(calc(var(--g) + 210deg))}88%{opacity:1}100%{opacity:0;transform:translate3d(-52px,-2px,0) rotate(calc(var(--g) + 400deg))}}
 .calzada{position:absolute;inset:auto 0 0;height:var(--calz);background:linear-gradient(180deg,var(--ruta-a),var(--ruta-b));z-index:3;overflow:hidden;border-top:3px solid var(--ruta-l)}
 .calzada::before{content:"";position:absolute;top:35%;left:-20%;width:calc(120% + 320px);height:5px;background:repeating-linear-gradient(90deg,var(--ruta-l) 0 96px,transparent 96px 240px);transform:skewX(-50deg);animation:raya .36s linear infinite;will-change:transform}
-@keyframes raya{to{transform:translate3d(-240px,0,0) skewX(-50deg)}}
+@keyframes raya{from{transform:translate3d(0,0,0) skewX(-50deg)}to{transform:translate3d(-240px,0,0) skewX(-50deg)}}
 .baranda{position:absolute;left:0;bottom:calc(var(--calz) - 2px);height:25px;width:calc(100% + 360px);z-index:3;animation:post .82s linear infinite;will-change:transform;background:linear-gradient(var(--poste),var(--poste)) 0 4px/100% 7px no-repeat,repeating-linear-gradient(90deg,var(--poste) 0 5px,transparent 5px 180px);opacity:.75}
 @keyframes post{to{transform:translate3d(-180px,0,0)}}
 .letrero{position:absolute;left:0;bottom:calc(var(--calz) - 2px);z-index:3;transform:translate3d(calc(100vw + 60px),0,0);will-change:transform;padding-bottom:clamp(50px,9vh,92px)}
@@ -700,8 +701,8 @@ html:not([data-modo="real"]) .hero[data-rafaga] .emblema .e-ave{animation:planea
 .ev-venta a{display:inline-flex;align-items:center;gap:.4em;margin-left:.3em;color:var(--hd);text-decoration:underline;text-decoration-color:var(--rojo);text-decoration-thickness:2px;text-underline-offset:.28em}.ev-venta .ic{width:.95em;height:.95em}
 .ev-venta.ev-sale{position:absolute;visibility:hidden}
 @media (max-width:860px) and (orientation:portrait){.ev-venta{margin-top:10px;font-size:1rem;line-height:1.35}.hero__txt:has(.ev-venta:not(.ev-sale)) .sub{display:none}.ev-venta a{margin-left:0;padding-block:.25em}}
-.trineo{position:absolute;left:0;top:0;z-index:3;--tw:clamp(400px,34vw,580px);animation:trineo-y 27s infinite}
-.trineo__x{animation:trineo-x 27s linear infinite;transform-origin:0 0;will-change:transform}
+.trineo{position:absolute;left:0;top:0;z-index:3;--tw:clamp(400px,34vw,580px);animation:trineo-y 27s infinite both}
+.trineo__x{animation:trineo-x 27s linear infinite both;transform-origin:0 0;will-change:transform}
 .trineo__t{position:relative;width:var(--tw);aspect-ratio:1/.27;transition:filter .5s}
 .trineo i{position:absolute;background:0 0/100% 100% no-repeat}
 .trineo .t-pascuero{left:0;top:0;width:36%;aspect-ratio:620/438;background-image:url(../img/eventos/trineo.webp);animation:mece 2.6s ease-in-out infinite alternate}
@@ -2644,7 +2645,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     }
     function elegirEstacion(v){ estacionMano = v; if(arboles) arboles.revisar(); }
     (function(){
-      var VA = "?v=2";
+      var VA = "?v=3";
       function cargar(){
         var j = document.createElement("script"); j.src = RAIZ + "assets/arboles.js" + VA; document.head.appendChild(j);
         j.onload = function(){ arboles = window.ARBOLES({ $: $, esc: esc, raiz: RAIZ, quieto: quieto, parado: parado, estacion: estacion,
