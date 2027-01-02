@@ -8,7 +8,7 @@ Diseño y desarrollo: Leonardo Muñoz (GestixPro) https://gestixpro.cl/
 Marca, fotos y videos: Mark Travels https://marktravels.cl/ Detalle: /LICENSE
 -->
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-rRJRNWV+F+lcIs5o7A7tvYlFmnM6dY7CeDUt5hRzN7E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pqg3+OYjWnAFRtCwemXyGnx2odfbOC8QkgjrK13JYIg=' 'sha256-/6H4FaKEx+ViJzryqRDvL8fhtC1tct71qqzMxYEjxDM=' 'sha256-n1BOcp3Z4OSWMG6vThmjMJhW1Mjh6rFpZOz9D377FH0=' 'sha256-GRJVF85+UzHH4dRuV9nRMLzLp/X1MZH989wEOKEP9lU=' 'sha256-IDF8cjwl+79kt47MJ8eDRCqCd0P2Gtp5fbhjynz2l9I=' 'sha256-rRJRNWV+F+lcIs5o7A7tvYlFmnM6dY7CeDUt5hRzN7E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; manifest-src 'self'; connect-src 'self' https://api.met.no https://marktravels-vistas.leonardo-mr.workers.dev; form-action 'self'; base-uri 'none'">
 <!-- Página generada por tools/generar_idiomas.py a partir de index.html y tools/idiomas/. No editar a mano. -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Travels | Viagens em grupo e aluguel de ônibus em Santiago</title>
@@ -1669,7 +1669,7 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
   <div class="hoja__bar"><strong data-i="pp_t">Política de privacidade</strong><button type="button" class="redondo" data-cerrar aria-label="Fechar" data-ia="aria-label:cerrar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="hoja__scroll pp" tabindex="-1" data-i="pp_html">
     <h2 id="pp-t">Política de privacidade</h2>
-    <p>Última atualização: 29 de dezembro de 2026. A versão em espanhol desta política é a oficial.</p>
+    <p>Última atualização: 2 de janeiro de 2027. A versão em espanhol desta política é a oficial.</p>
     <ul class="indice"><li><a href="#pp-1">Responsável</a></li><li><a href="#pp-2">Dados coletados</a></li><li><a href="#pp-3">Para que são usados</a></li><li><a href="#pp-4">Base legal</a></li><li><a href="#pp-5">Dados sensíveis</a></li><li><a href="#pp-6">Formulários e WhatsApp</a></li><li><a href="#pp-7">Cookies e publicidade</a></li><li><a href="#pp-8">Fornecedores</a></li><li><a href="#pp-9">Conservação e segurança</a></li><li><a href="#pp-10">Seus direitos</a></li><li><a href="#pp-11">Mudanças e contato</a></li></ul>
     <h3 id="pp-1">1. Responsável pelo tratamento</h3>
     <p>O responsável pelos dados pessoais tratados neste site é a <strong>Mark Travels</strong> (nome comercial), empresa de transporte e turismo de Santiago, Chile, com registro Sernatur N° 110049. Contato: WhatsApp +56 9 3745 9478 e Instagram @marktravels.cl.</p>
@@ -1691,11 +1691,12 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
     <h3 id="pp-6">6. Formulários e WhatsApp</h3>
     <p>Os formulários não enviam nem guardam dados em um servidor deste site. Com o que você escreve, seu navegador monta uma mensagem e abre o WhatsApp; nada é enviado até que você envie pelo aplicativo. WhatsApp e Instagram são serviços da Meta e seguem suas próprias condições e políticas de privacidade.</p>
     <h3 id="pp-7">7. Cookies e publicidade</h3>
-    <div data-tracking="off"><p>Este site não usa cookies de publicidade nem de análise. Só guarda no seu navegador preferências técnicas, como o idioma ou o modo de cor escolhido.</p></div>
+    <div data-tracking="off"><p>Este site não usa cookies de publicidade nem de análise. Só guarda no seu navegador preferências técnicas, como o idioma ou o modo de cor escolhido, e quais vídeos você viu hoje, para não contar duas vezes a mesma visualização.</p></div>
     <div data-tracking="on" hidden><p>Com o seu consentimento, este site usa ferramentas de medição e publicidade que instalam cookies ou identificadores semelhantes. Se você recusar, elas não são carregadas. Você pode mudar sua escolha quando quiser em “Preferências de cookies”, no rodapé.</p></div>
     <h3 id="pp-8">8. Fornecedores e transferências internacionais</h3>
     <ul>
       <li><strong>GitHub, Inc.</strong> (GitHub Pages, Estados Unidos): hospedagem do site.</li>
+      <li><strong>Cloudflare, Inc.</strong> (Estados Unidos): conta quantas vezes os vídeos do site são vistos. Guardamos apenas quantidades por dia, vídeo e idioma, sem cookies e sem o endereço IP nem outro dado de quem os vê.</li>
       <li><strong>MET Norway</strong> (Instituto Meteorológico da Noruega): fornece o clima de Santiago e de Mendoza mostrado no site, com licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>. Ao fazer o pedido, pode registrar o endereço IP do visitante; a localização não é enviada.</li>
       <li><strong>Imagens do céu</strong>: a Lua e os planetas usam mapas da <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, com licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>, adaptados para este site; a Estação Espacial e o astronauta foram feitos com modelos 3D da NASA. Estão hospedadas neste site e não recebem dados.</li>
       <li><strong>WhatsApp LLC e Meta Platforms:</strong> mensagens e rede social, quando você decide nos escrever.</li>
@@ -3494,5 +3495,6 @@ html.fija #pausa{display:grid} /* pantalla fija: este botón ofrece ver las anim
   }
 })();
 </script>
+<script src="../assets/vistas.js?v=1" defer></script>
 </body>
 </html>

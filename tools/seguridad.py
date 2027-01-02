@@ -22,7 +22,7 @@ SCRIPT = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
 
 def externos():
     """Direcciones que dependen de la configuración: la medición."""
-    script, conectar, img = [], ["https://api.met.no"], []
+    script, conectar, img = [], ["https://api.met.no", "https://marktravels-vistas.leonardo-mr.workers.dev"], []
     t = re.search(r"TRACKING = \{(.*?)\}", (RAIZ / "index.html").read_text(encoding="utf-8"), re.S)
     if not t:
         raise SystemExit("seguridad.py: no se encontró TRACKING en index.html")

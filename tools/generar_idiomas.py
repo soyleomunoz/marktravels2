@@ -184,7 +184,7 @@ def subir(texto, prefijo="../"):
         t = re.sub(r'(\ssrcset=")([^"]*)(")',
                    lambda m: m.group(1) + ", ".join(ruta(x.strip()) for x in m.group(2).split(",")) + m.group(3), t)
         partes[i] = re.sub(r"url\((['\"]?)(assets/|img/)", lambda m: "url(" + m.group(1) + prefijo + m.group(2), t)
-    return "".join(partes)
+    return "".join(partes).replace('<script src="assets/', '<script src="%sassets/' % prefijo)
 
 
 def reemplazar(texto, patron, nuevo):

@@ -248,6 +248,8 @@ def tarjeta(a, arriba):
 def envoltorio(d, es, arriba, contenido, *, titulo, desc, url, alternas, og, og_alt, ld, tipo, js, meta="", css="", css_extra="", antes_js=""):
     """El <head> y el cierre que comparten las páginas de artículo y las de destino."""
     css = gi.subir("<style>\n" + pieza(es, r'@font-face\{font-family:"Overpass".*?\n') + estilos(es) + css + "</style>", arriba)
+    # contador de vistas de los videos, solo en las páginas de destinos; la misma línea (y su versión) que en index.html
+    contador = "\n" + gi.subir(pieza(es, r'<script src="assets/vistas\.js.*?</script>'), arriba) if tipo == "website" else ""
     return f"""<!DOCTYPE html>
 <html lang="{d['meta']['lang']}" data-theme="dark" class="sin-js">
 <head>
@@ -291,7 +293,7 @@ def envoltorio(d, es, arriba, contenido, *, titulo, desc, url, alternas, og, og_
 {contenido}
 {antes_js}<script>
 {js}
-</script>
+</script>{contador}
 </body>
 </html>
 """
