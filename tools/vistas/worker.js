@@ -2,7 +2,7 @@
 // No guarda la IP ni ningún dato de quien visita, no usa cookies y no lleva registros (observability apagado).
 // DB: base D1. HUELLA: huella de la clave de la página privada (la clave misma no se guarda aquí).
 const ORIGEN = "https://marktravels.cl";
-const PAGINA = ORIGEN + "/tools/vistas/pagina.html"; // la página vive en el repositorio; los datos, solo aquí
+const PAGINA = ORIGEN + "/assets/vistas-pagina.txt"; // la página vive en el repositorio; los datos, solo aquí
 const HUELLA = "__HUELLA__";
 const seg = { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow", "referrer-policy": "no-referrer", "x-content-type-options": "nosniff", "x-frame-options": "DENY" };
 const hoy = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
