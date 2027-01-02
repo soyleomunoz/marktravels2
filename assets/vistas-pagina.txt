@@ -1,72 +1,110 @@
 <!DOCTYPE html>
 <html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Videos de Mark Travels</title><meta name="robots" content="noindex,nofollow">
+<title>Estadísticas de Mark Travels</title><meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#091836;--mu:#4d5f7c;--li:#d9e2f0;--sup:#eef3fb;--barra:#0a4bda;--foco:#0a4bda;--h:Syne,system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#050d1f;--ink:#f5f9ff;--mu:#9fb1cb;--li:#1b2f52;--sup:#0d1f3c;--barra:#1e6fff;--foco:#00c2e0}}
 *{box-sizing:border-box;min-width:0}html,body{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
-.w{max-width:1040px;margin:auto;padding-inline:20px}h1,h2,p{margin:0}h2{font:700 1.25rem/1.25 var(--h)}
+.w{max-width:1160px;margin:auto;padding-inline:20px}h1,h2,p{margin:0}h2{font:700 1.25rem/1.25 var(--h);font-variant-numeric:lining-nums}
 button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--foco);outline-offset:2px}[hidden]{display:none!important}
 .top{--foco:#00c2e0;background:#091836;color:#fff;padding:18px 0 26px}
 .fila{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
 .logo{display:inline-flex;flex-direction:column;align-items:flex-end;font:800 1.6rem/1.05 var(--h);letter-spacing:-.02em;color:#f5f9ff;white-space:nowrap}.logo b{font-weight:800;color:#00c2e0}.logo small{margin:3px -.22em 0 0;font:600 .42em/1.3 "DM Sans",system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8fa3c0}
-.top h1{font:800 clamp(1.7rem,5vw,2.6rem)/1.15 var(--h);letter-spacing:-.02em;margin:6px 0 20px;font-variant-numeric:lining-nums;text-wrap:balance}.cl{color:#a8d8ff}
+.top h1{font:800 clamp(1.7rem,5vw,2.7rem)/1.15 var(--h);letter-spacing:-.02em;margin:6px 0 20px;font-variant-numeric:lining-nums;text-wrap:balance}.cl{color:#a8d8ff}
 .sel{display:inline-flex;max-width:100%;border-radius:99px;background:#050d1f;padding:3px}.sel button{min-height:44px;padding:0 15px;border:0;border-radius:99px;background:none;color:#fff;font-weight:600;white-space:nowrap}.sel button[aria-pressed=true]{background:#fff;color:#091836}
-.cols{display:flex;align-items:flex-end;gap:2px;height:150px;margin-top:8px;border-bottom:1px solid #2b4a80}
+.cols{display:flex;align-items:flex-end;gap:2px;height:160px;margin-top:8px;border-bottom:1px solid #2b4a80}
 .cols button{flex:1;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end;justify-content:center}.cols i{display:block;width:100%;max-width:26px;border-radius:4px 4px 0 0;background:#1e6fff}.cols button:hover i,.cols .on i{background:#00c2e0}
 .eje{display:flex;justify-content:space-between;font-size:.85rem;color:#a8d8ff;margin-top:6px}
-.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;padding-block:36px}.dos p,.pie p{color:var(--mu);margin-top:6px}
-.lista{margin-top:16px;display:grid;gap:14px}.lista>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.lista u{grid-column:1/-1;display:block;height:10px;border-radius:4px;background:var(--sup)}.lista u i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--barra)}
-.lista b{font-weight:600;font-variant-numeric:tabular-nums}.lista em{font-style:normal;font-weight:400;color:var(--mu)}
-.pie{background:var(--sup);padding:30px 0 38px}.pie .dos{padding-block:0}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--li)}.cifras div{padding:24px 18px 22px 0}.cifras strong{display:block;font-size:2.3rem;line-height:1.15;font-weight:600;letter-spacing:-.02em}.cifras small{display:block;font-size:.9rem;color:var(--mu)}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px;padding-block:40px}.dos p,.pie p{color:var(--mu);margin-top:6px;font-size:.95rem}
+.lista{margin-top:16px;display:grid;gap:12px;color:var(--mu)}.lista>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;color:var(--ink)}.lista u{grid-column:1/-1;display:block;height:10px;border-radius:4px;background:var(--sup)}.lista u i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--barra)}
+.lista b{font-weight:600;font-variant-numeric:tabular-nums}.lista em{font-style:normal;font-weight:400;color:var(--mu)}.lista .mas{justify-self:start}
+.pie{background:var(--sup);padding:34px 0 42px}.pie .dos{padding-block:0}
 .int{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:0 22px;border-radius:99px;border:2px solid var(--barra);background:none;color:var(--ink);font-weight:600;text-decoration:none}
+.enl{display:grid;gap:10px;margin-top:14px}.enl div{display:flex;gap:10px;align-items:center}.enl code{flex:1;padding:12px 14px;border:1px solid var(--li);border-radius:10px;background:var(--bg);font:500 .92rem/1.4 "DM Sans",system-ui,sans-serif;overflow-wrap:anywhere}.enl .int{margin:0;min-height:44px;padding:0 16px}
 .err{max-width:560px;padding-block:60px}.err p{margin-top:10px;color:var(--mu)}
-@media(max-width:760px){.dos{grid-template-columns:minmax(0,1fr)}.sel button{padding:0 12px}}
+@media(max-width:760px){.cifras{grid-template-columns:1fr 1fr}.cifras div{padding:18px 10px 14px 0}.cifras strong{font-size:2rem}.dos{grid-template-columns:minmax(0,1fr);padding-block:32px}.sel button{padding:0 12px}}
 </style></head><body>
 <header class="top"><div class="w"><div class="fila"><span class="logo" role="img" aria-label="GestixPro, Agencia Digital"><span>Gestix<b>Pro</b></span><small>Agencia Digital</small></span></div>
-<div id="cab" hidden><p class="cl" style="margin-top:28px">Videos de marktravels.cl</p><h1 id="titular"></h1>
+<div id="cab" hidden><p class="cl" id="desde" style="margin-top:28px"></p><h1 id="titular"></h1>
 <div class="sel" id="dias" role="group" aria-label="Período"><button data-d="7">7 días</button><button data-d="30">30 días</button><button data-d="90">90 días</button><button data-d="0">Todo</button></div>
 <p class="cl" id="lee" aria-live="polite" style="margin-top:18px;min-height:1.5em"></p><div class="cols" id="cols"></div><div class="eje" id="eje"></div></div></div></header>
 <main id="nada" class="w err"><h2 id="e1">Cargando</h2><p id="e2"></p></main>
-<main id="datos" hidden><div class="w dos">
-<section><h2>Por video</h2><p>Cuenta desde los 3 segundos vistos, una vez por persona al día en cada equipo. Pasar el mouse no suma.</p><div class="lista" id="videos"></div></section>
-<section><h2>Por idioma</h2><p>La versión de la web que estaban leyendo.</p><div class="lista" id="idiomas"></div></section></div>
+<main id="datos" hidden><div class="w"><div class="cifras" id="cifras"></div><div class="dos">
+<section><h2>De dónde llegaron</h2><p>"Directo" es quien escribió la dirección o abrió un enlace que no dice de dónde viene. WhatsApp casi nunca avisa: usa el enlace especial de más abajo.</p><div class="lista" id="origen"></div></section>
+<section><h2>Recomendados por una IA</h2><p>Le preguntaron a un asistente, les mostró la web y apretaron el enlace. Es un mínimo: algunas apps no avisan.</p><div class="lista" id="ia"></div></section>
+<section><h2>Videos</h2><p>Cuenta desde los 3 segundos vistos, una vez al día en cada equipo. Pasar el mouse no suma.</p><div class="lista" id="videos"></div></section>
+<section><h2>Botones que apretaron</h2><p>Cada botón cuenta una vez por visita. "Formulario listo" es cuando se abre WhatsApp con el mensaje escrito; si lo enviaron, lo ve quien atiende ese WhatsApp.</p><div class="lista" id="botones"></div></section>
+<section><h2>Páginas más vistas</h2><p>Una visita puede ver varias. Los tres idiomas suman juntos.</p><div class="lista" id="paginas"></div></section>
+<section><h2>Desde qué ciudad</h2><p>Aproximada, según la conexión. Con datos del celular suele aparecer otra ciudad.</p><div class="lista" id="ciudad"></div></section>
+<section><h2>Equipo</h2><p>Con qué entraron.</p><div class="lista" id="equipo"></div></section>
+<section><h2>Idioma</h2><p>La versión de la web a la que llegaron.</p><div class="lista" id="idioma"></div></section></div></div>
 <div class="pie"><div class="w dos">
+<section style="grid-column:1/-1"><h2>Enlaces para saber de dónde llegan</h2><p>Comparte estos en vez de la dirección normal. Llevan a la misma página.</p><div class="enl" id="enl"></div></section>
 <section><h2>No contar este equipo</h2><p>Abre la web una vez con este botón en cada computador, celular y navegador que uses. Verás un aviso que lo confirma. En iPhone conviene repetirlo de vez en cuando, porque Safari borra esa marca si pasas 7 días sin entrar.</p><a class="int" href="https://marktravels.cl/?no-contar=1" target="_blank" rel="noopener">No contar este equipo</a></section>
 <section><h2 id="c1">Esta conexión sí se cuenta</h2><p>Úsalo solo en el wifi de tu casa u oficina: deja fuera a todos los que salgan por esa conexión. Con los datos del celular podría dejar fuera a otras personas.</p><button class="int" id="con"></button></section>
 </div></div></main>
 <script>
 (function(){
-  var $ = function(i){ return document.getElementById(i); }, f = function(n){ return Math.round(n).toLocaleString("es-CL"); }, k = location.hash.slice(1), R = [], FUERA = false, HOY = "", D = 30;
+  var $ = function(i){ return document.getElementById(i); }, f = function(n){ return Math.round(n).toLocaleString("es-CL"); }, k = location.hash.slice(1), R = [], C = [], FUERA = false, HOY = "", D = 30;
   try{ if(k) localStorage.setItem("clave", k); else k = localStorage.getItem("clave") || ""; }catch(e){}
   if(location.hash) history.replaceState(null, "", "/");
-  var N = { mara: "Mara, la guía", termas: "Termas de Cacheuta" }, I = { es: "Español", en: "Inglés", pt: "Portugués" };
+  var N = { mara: "Mara, la guía", termas: "Termas de Cacheuta" }, I = { es: "Español", en: "Inglés", pt: "Portugués" },
+    O = { directo: "Directo", instagram: "Instagram", google: "Google", whatsapp: "WhatsApp", ia: "Inteligencia artificial", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube", buscador: "Otros buscadores", gestixpro: "Webs de GestixPro", otra: "Otras webs" },
+    IA = { chatgpt: "ChatGPT", gemini: "Gemini", perplexity: "Perplexity", copilot: "Copilot", claude: "Claude", otra: "Otra" },
+    B = { whatsapp: "WhatsApp", reserva: "Reservar o avisar de un viaje", propuesta: "Proponer un destino", cotizar: "Cotizar servicio", cotizacion: "Formulario de cotización listo", postulacion: "Formulario de conductor listo", viajes: "Ver los viajes", bus: "Arrendar el bus", instagram: "Instagram", gestixpro: "Publicidad de GestixPro" },
+    E = { celular: "Celular", computador: "Computador", tablet: "Tablet" },
+    P = { "/": "Portada", "/destinos/mendoza": "Viaje a Mendoza", "/no-existe": "Página que no existe", "/blog/santiago-mendoza-por-tierra-ruta-documentos": "Blog: Santiago a Mendoza por tierra", "/blog/licencia-para-conducir-van-chile": "Blog: licencia para conducir una van", "/blog/paseo-en-grupo-bus-o-van": "Blog: paseo en grupo, bus o van", "/blog/traslado-de-personal-por-turnos": "Blog: traslado de personal por turnos", "/blog/traspasos-entre-locales-como-ordenarlos": "Blog: traspasos entre locales" };
+  function pagina(p){ if(P[p]) return P[p]; var t = p.split("/").pop().replace(/-/g, " "); return (/^\/blog\//.test(p) ? "Blog: " : "") + (/^\/destinos\//.test(p) ? "Viaje a " + t.charAt(0).toUpperCase() + t.slice(1) : t); }
+  function ciudad(c){ var x = c.split("|"), pais = x[1]; try{ pais = new Intl.DisplayNames(["es"], { type: "region" }).of(x[1]); }catch(e){} return x[0] ? x[0] + (x[1] === "CL" ? "" : ", " + pais) : pais ? pais + ", sin ciudad" : "Sin dato"; }
   function pide(r, m){ return fetch(r, { method: m || "GET", headers: { Authorization: "Bearer " + k } }).then(function(x){ if(!x.ok) throw x.status; return x.json(); }); }
   function dia(s, o){ return new Date(s + "T12:00:00Z").toLocaleDateString("es-CL", Object.assign({ timeZone: "UTC" }, o || { day: "numeric", month: "short" })); }
   function resta(s, n){ var d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); }
   function suma(a){ return a.reduce(function(t, x){ return t + x.n; }, 0); }
-  function lista(id, l){ var m = Math.max.apply(0, l.map(function(x){ return x[1]; }).concat(1)), c = $(id); c.textContent = ""; l.forEach(function(x){ var d = document.createElement("div"), s = document.createElement("span"), b = document.createElement("b"), u = document.createElement("u"), i = document.createElement("i"); s.textContent = x[0]; b.textContent = f(x[1]) + " "; if(x[2]){ var e = document.createElement("em"); e.textContent = x[2]; b.appendChild(e); } i.style.width = x[1] / m * 100 + "%"; u.appendChild(i); d.append(s, b, u); c.appendChild(d); }); if(!l.length) c.textContent = "Sin vistas en este período."; }
+  function lista(id, l, todo){
+    var m = Math.max.apply(0, l.map(function(x){ return x[1]; }).concat(1)), c = $(id); c.textContent = "";
+    (todo ? l : l.slice(0, 10)).forEach(function(x){ var d = document.createElement("div"), s = document.createElement("span"), b = document.createElement("b"), u = document.createElement("u"), i = document.createElement("i"); s.textContent = x[0]; b.textContent = f(x[1]) + " "; if(x[2]){ var e = document.createElement("em"); e.textContent = x[2]; b.appendChild(e); } i.style.width = x[1] / m * 100 + "%"; u.appendChild(i); d.append(s, b, u); c.appendChild(d); });
+    if(!l.length) c.textContent = "Nada en este período.";
+    if(!todo && l.length > 10){ var q = document.createElement("button"); q.className = "int mas"; q.textContent = "Ver los " + l.length; q.onclick = function(){ lista(id, l, true); }; c.appendChild(q); }
+  }
+  function junta(a, tipo){ var o = {}; a.forEach(function(x){ if(x.tipo === tipo) o[x.clave] = (o[x.clave] || 0) + x.n; }); return Object.keys(o).map(function(q){ return [q, o[q]]; }).sort(function(p, q){ return q[1] - p[1]; }); }
+  function reparte(l, nombre, tot){ return l.map(function(x){ return [typeof nombre === "function" ? nombre(x[0]) : nombre[x[0]] || x[0], x[1], tot ? Math.round(x[1] / tot * 100) + " %" : ""]; }); }
   function pinta(){
-    var primero = R.length ? R[0].dia : HOY, largo = D || Math.max(7, Math.round((new Date(HOY) - new Date(primero)) / 864e5) + 1), desde = resta(HOY, largo - 1);
-    var a = R.filter(function(x){ return x.dia >= desde; }), v = a.filter(function(x){ return x.tipo === "vista"; }), t = suma(v), c = suma(a) - t;
-    $("titular").textContent = (t === 1 ? "1 vista " : f(t) + " vistas ") + (D ? "en " + D + " días" : "en total") + (t ? ", " + f(c) + (c === 1 ? " completa" : " completas") : "");
-    var paso = Math.ceil(largo / 45), g = []; for(var i = 0; i < largo; i += paso){ var x = resta(HOY, largo - 1 - i), y = resta(HOY, Math.max(0, largo - i - paso)); g.push({ t: paso > 1 && x !== y ? dia(x) + " al " + dia(y) : dia(x, { weekday: "long", day: "numeric", month: "long" }), n: suma(v.filter(function(q){ return q.dia >= x && q.dia <= y; })) }); }
+    var primero = [R[0], C[0]].filter(Boolean).map(function(x){ return x.dia; }).sort()[0] || HOY, largo = D || Math.max(7, Math.round((new Date(HOY) - new Date(primero)) / 864e5) + 1), desde = resta(HOY, largo - 1), antes = resta(HOY, 2 * largo - 1);
+    function en(l, x, y){ return l.filter(function(q){ return q.dia >= x && q.dia <= y; }); }
+    var c = en(C, desde, HOY), r = en(R, desde, HOY), ca = en(C, antes, resta(desde, 1)), ra = en(R, antes, resta(desde, 1)), compara = D && primero <= antes;
+    function num(l, tipo, claves){ return suma(l.filter(function(x){ return x.tipo === tipo && (!claves || claves.indexOf(x.clave) > -1); })); }
+    function mara(l){ return suma(l.filter(function(x){ return x.video === "mara" && x.tipo === "vista"; })); }
+    var v = num(c, "visita"), or = junta(c, "origen");
+    $("desde").textContent = "Estadísticas de marktravels.cl, desde el " + dia(primero, { day: "numeric", month: "long", year: "numeric" });
+    $("titular").textContent = (v === 1 ? "1 visita " : f(v) + " visitas ") + (D ? "en " + D + " días" : "en total") + (v > 9 && or.length > 1 && or[0][1] > or[1][1] ? ". Lo que más trajo: " + O[or[0][0]] : "");
+    var paso = Math.ceil(largo / 45), g = []; for(var i = 0; i < largo; i += paso){ var x = resta(HOY, largo - 1 - i), y = resta(HOY, Math.max(0, largo - i - paso)); g.push({ t: paso > 1 && x !== y ? dia(x) + " al " + dia(y) : dia(x, { weekday: "long", day: "numeric", month: "long" }), n: num(en(C, x, y), "visita") }); }
     var m = Math.max.apply(0, g.map(function(x){ return x.n; }).concat(1)), co = $("cols"); co.textContent = "";
-    function ve(i){ $("lee").textContent = g[i].t + ": " + f(g[i].n) + (g[i].n === 1 ? " vista" : " vistas"); Array.prototype.forEach.call(co.children, function(b, j){ b.classList.toggle("on", i === j); }); }
+    function ve(i){ $("lee").textContent = g[i].t + ": " + f(g[i].n) + (g[i].n === 1 ? " visita" : " visitas"); Array.prototype.forEach.call(co.children, function(b, j){ b.classList.toggle("on", i === j); }); }
     g.forEach(function(x, i){ var b = document.createElement("button"), z = document.createElement("i"); b.setAttribute("aria-label", x.t + ": " + x.n); z.style.height = (x.n ? Math.max(3, x.n / m * 100) : 1) + "%"; b.appendChild(z); ["pointerenter", "focus", "click"].forEach(function(e){ b.addEventListener(e, function(){ ve(i); }); }); co.appendChild(b); });
     ve(g.length - 1); $("eje").innerHTML = "<span>" + dia(desde) + "</span><span>hoy</span>";
-    var vs = {}, is = {}; a.forEach(function(x){ var o = vs[x.video] = vs[x.video] || { v: 0, c: 0 }; o[x.tipo === "vista" ? "v" : "c"] += x.n; if(x.tipo === "vista") is[x.idioma] = (is[x.idioma] || 0) + x.n; });
-    var l = []; Object.keys(vs).sort(function(p, q){ return vs[q].v - vs[p].v; }).forEach(function(q){ var o = vs[q]; l.push([N[q] || q, o.v]); l.push(["Visto completo", o.c, o.v ? Math.round(o.c / o.v * 100) + " %" : ""]); }); lista("videos", l);
-    lista("idiomas", Object.keys(is).sort(function(p, q){ return is[q] - is[p]; }).map(function(q){ return [I[q] || q, is[q], Math.round(is[q] / t * 100) + " %"]; }));
+    var wa = ["whatsapp", "reserva", "propuesta"]; $("cifras").textContent = "";
+    [["Visitas", v, num(ca, "visita")], ["Vistas del video de Mara", mara(r), mara(ra)], ["Clics hacia WhatsApp", num(c, "boton", wa), num(ca, "boton", wa)], ["Cotizaciones listas para enviar", num(c, "boton", ["cotizacion"]), num(ca, "boton", ["cotizacion"])]].forEach(function(x){
+      var d = document.createElement("div"), a = document.createElement("small"), b = document.createElement("strong"), e = document.createElement("small"), p = x[2] ? Math.round((x[1] / x[2] - 1) * 100) : null;
+      a.textContent = x[0]; b.textContent = f(x[1]); e.textContent = !compara ? "" : p === null ? (x[1] ? "antes, ninguna" : "igual que antes") : p > 0 ? p + " % más que antes" : p < 0 ? -p + " % menos que antes" : "igual que antes"; d.append(a, b, e); $("cifras").appendChild(d);
+    });
+    lista("origen", reparte(or, O, v)); lista("ia", reparte(junta(c, "ia"), IA)); lista("botones", reparte(junta(c, "boton"), B)); lista("paginas", reparte(junta(c, "pagina"), pagina));
+    lista("ciudad", reparte(junta(c, "ciudad"), ciudad, v)); lista("equipo", reparte(junta(c, "equipo"), E, v)); lista("idioma", reparte(junta(c, "idioma"), I, v));
+    var vs = {}; r.forEach(function(x){ var o = vs[x.video] = vs[x.video] || { v: 0, c: 0 }; o[x.tipo === "vista" ? "v" : "c"] += x.n; });
+    var l = []; Object.keys(vs).sort(function(p, q){ return vs[q].v - vs[p].v; }).forEach(function(q){ var o = vs[q]; l.push([N[q] || q, o.v]); l.push([(N[q] || q).split(",")[0] + ", visto completo", o.c, o.v ? Math.round(o.c / o.v * 100) + " %" : ""]); }); lista("videos", l, true);
     Array.prototype.forEach.call($("dias").children, function(b){ b.setAttribute("aria-pressed", +b.dataset.d === D); });
   }
+  [["whatsapp", "WhatsApp"], ["instagram", "Instagram"]].forEach(function(x){
+    var d = document.createElement("div"), c = document.createElement("code"), b = document.createElement("button"), u = "https://marktravels.cl/?de=" + x[0]; c.textContent = u; b.className = "int"; b.textContent = "Copiar"; b.setAttribute("aria-label", "Copiar el enlace para " + x[1]);
+    b.onclick = function(){ navigator.clipboard.writeText(u).then(function(){ b.textContent = "Copiado"; setTimeout(function(){ b.textContent = "Copiar"; }, 2000); }); }; d.append(c, b); $("enl").appendChild(d);
+  });
   function con(){ $("c1").textContent = FUERA ? "Esta conexión no se cuenta" : "Esta conexión sí se cuenta"; $("con").textContent = FUERA ? "Volver a contarla" : "No contar esta conexión"; }
   $("dias").addEventListener("click", function(e){ var b = e.target.closest("button"); if(b){ D = +b.dataset.d; pinta(); } });
   $("con").addEventListener("click", function(){ pide("/conexion", FUERA ? "DELETE" : "PUT").then(function(r){ FUERA = r.fuera; con(); }).catch(function(){ $("c1").textContent = "No se pudo guardar. Inténtalo de nuevo."; }); });
   function error(a, b){ $("e1").textContent = a; $("e2").textContent = b; }
   if(!k) return error("Página privada", "Ábrela con tu enlace completo.");
-  pide("/datos").then(function(r){ R = r.filas; HOY = r.hoy; FUERA = r.fuera; $("nada").hidden = true; $("cab").hidden = $("datos").hidden = false; pinta(); con(); }).catch(function(s){ if(s === 401){ try{ localStorage.removeItem("clave"); }catch(e){} error("Página privada", "El enlace no es correcto."); } else error("No se pudieron cargar los datos", "Recarga la página en un momento."); });
+  pide("/datos").then(function(r){ R = r.filas; C = r.cuentas || []; HOY = r.hoy; FUERA = r.fuera; $("nada").hidden = true; $("cab").hidden = $("datos").hidden = false; pinta(); con(); }).catch(function(s){ if(s === 401){ try{ localStorage.removeItem("clave"); }catch(e){} error("Página privada", "El enlace no es correcto."); } else error("No se pudieron cargar los datos", "Recarga la página en un momento."); });
 })();
 </script></body></html>
